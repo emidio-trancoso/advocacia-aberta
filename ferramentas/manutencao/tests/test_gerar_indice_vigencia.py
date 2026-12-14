@@ -206,14 +206,14 @@ class IndicePublicadoTest(unittest.TestCase):
                     eventos += 1
                     if evento["diploma"] is None:
                         sem_diploma += 1
-        self.assertEqual(artigos, 7387)
-        self.assertEqual(eventos, 31894)
+        self.assertEqual(artigos, 7401)
+        self.assertEqual(eventos, 32130)
         self.assertEqual(situacoes.get("revogado"), 872)
         self.assertEqual(situacoes.get("vetado"), 393)
         self.assertEqual(situacoes.get("vigencia_encerrada"), 31)
         # Sem diploma nomeado é o marcador seco da fonte — "(Revogado)",
         # "(VETADO)", "(Vigência)" —, não falha de extração.
-        self.assertEqual(sem_diploma, 4924)
+        self.assertEqual(sem_diploma, 4929)
 
 
 if __name__ == "__main__":

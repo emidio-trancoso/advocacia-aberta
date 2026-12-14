@@ -23,9 +23,9 @@
     "fonte": {
       "arquivo": "lei_cpc.json",
       "colecao": "artigos",
-      "sha256": "1f52ffac4ef598f3d5161cda0b7b2c892db380223c588a2570c80cdaa4d18b68",
+      "sha256": "b552daaba43af994578ea771e69bfca3d3aa9cd60d51df6baa5b1178d1ccc7cd",
       "total_registros": 1074,
-      "gerado_em": "2026-11-12T19:41:00+00:00"
+      "gerado_em": "2026-12-14T21:10:01+00:00"
     },
     "relacao": {
       "chave": "numero",
@@ -1690,11 +1690,11 @@
           "unidade": "§ 2º",
           "diploma": {
             "especie": "Lei",
-            "numero": "15.484",
-            "ano": 2026
+            "numero": "13.256",
+            "ano": 2016
           },
-          "trecho": "…fraconstitucional e de recursos repetitivos, inclusive quanto à possibilidade de sobrestamento e do juízo de retratação.",
-          "literal": "(Redação dada pela Lei nº 15.484, de 2026)"
+          "trecho": "…vo o juízo de admissibilidade, determinar a remessa do recurso ao tribunal superior para julgamento das demais questões.",
+          "literal": "(Redação dada pela Lei nº 13.256, de 2016)"
         }
       ]
     },

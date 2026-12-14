@@ -23,15 +23,15 @@
     "fonte": {
       "arquivo": "lei_ld.json",
       "colecao": "artigos",
-      "sha256": "1b1df05329098db69ed4650250f441835f13ed23b3d5a9cfacc268c63ff972d0",
+      "sha256": "16a0275c04b9a3f89eb78f16e520a2f6bb237eddd25063003c50422a3f8005cb",
       "total_registros": 99,
-      "gerado_em": "2026-11-12T19:41:02+00:00"
+      "gerado_em": "2026-12-14T21:10:02+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
-      "artigos_com_anotacao": 47,
-      "anotacoes": 249,
+      "artigos_com_anotacao": 48,
+      "anotacoes": 251,
       "anotacoes_sem_diploma_nomeado": 38
     }
   },
@@ -2408,6 +2408,17 @@
           "literal": "(Redação dada pela Lei nº 13.886, de 2019)"
         },
         {
+          "tipo": "redacao",
+          "unidade": "§ 4º",
+          "diploma": {
+            "especie": "Medida Provisória",
+            "numero": "1.405",
+            "ano": 2026
+          },
+          "trecho": "…ncontram e a entidade ou o órgão em cujo poder estejam, para os fins de sua destinação nos termos da legislação vigente.",
+          "literal": "(Redação dada pela Medida Provisória nº 1.405, de 2026)"
+        },
+        {
           "tipo": "inclusao",
           "unidade": "§ 4º",
           "diploma": {
@@ -2430,15 +2441,15 @@
           "literal": "(Incluído pela Lei nº 13.886, de 2019)"
         },
         {
-          "tipo": "inclusao",
+          "tipo": "redacao",
           "unidade": "inciso II",
           "diploma": {
-            "especie": "Lei",
-            "numero": "13.886",
-            "ano": 2019
+            "especie": "Medida Provisória",
+            "numero": "1.405",
+            "ano": 2026
           },
-          "trecho": "…nio da União a incorporação e entrega do imóvel, tornando-o livre e desembaraçado de quaisquer ônus para sua destinação.",
-          "literal": "(Incluído pela Lei nº 13.886, de 2019)"
+          "trecho": "…e alienação, a incorporação e entrega do imóvel, tornando-o livre e desembaraçado de quaisquer ônus para sua destinação.",
+          "literal": "(Redação dada pela Medida Provisória nº 1.405, de 2026)"
         },
         {
           "tipo": "veto",
@@ -2507,15 +2518,15 @@
       "situacao": null,
       "eventos": [
         {
-          "tipo": "inclusao",
+          "tipo": "redacao",
           "unidade": "caput",
           "diploma": {
-            "especie": "Lei",
-            "numero": "13.886",
-            "ano": 2019
+            "especie": "Medida Provisória",
+            "numero": "1.405",
+            "ano": 2026
           },
           "trecho": "…não leiloados em caráter cautelar, cujo perdimento seja decretado em favor da União, por meio das seguintes modalidades:",
-          "literal": "(Incluído pela Lei nº 13.886, de 2019)"
+          "literal": "(Redação dada pela Medida Provisória nº 1.405, de 2026)"
         },
         {
           "tipo": "inclusao",
@@ -2661,15 +2672,15 @@
           "literal": "(Incluído pela Lei nº 13.886, de 2019)"
         },
         {
-          "tipo": "inclusao",
+          "tipo": "redacao",
           "unidade": "§ 7º",
           "diploma": {
-            "especie": "Lei",
-            "numero": "13.886",
-            "ano": 2019
+            "especie": "Medida Provisória",
+            "numero": "1.405",
+            "ano": 2026
           },
           "trecho": "…pios, bem como com comunidades terapêuticas acolhedoras, a fim de dar imediato cumprimento ao estabelecido neste artigo.",
-          "literal": "(Incluído pela Lei nº 13.886, de 2019)"
+          "literal": "(Redação dada pela Medida Provisória nº 1.405, de 2026)"
         },
         {
           "tipo": "inclusao",
@@ -2795,6 +2806,22 @@
           },
           "trecho": "§ 3º O condenado poderá demonstrar a inexistência da incompatibilidade ou a procedência lícita do patrimônio.",
           "literal": "(Incluído pela Lei nº 13.886, de 2019)"
+        }
+      ]
+    },
+    "64": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "redacao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Medida Provisória",
+            "numero": "1.405",
+            "ano": 2026
+          },
+          "trecho": "…rsos do Fundo Nacional Antidrogas – Funad, para a implantação e execução de programas relacionados à questão das drogas.",
+          "literal": "(Redação dada pela Medida Provisória nº 1.405, de 2026)"
         }
       ]
     },

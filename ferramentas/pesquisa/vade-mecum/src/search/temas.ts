@@ -31,6 +31,13 @@ export interface TemaData {
     readonly consultaProcessual?: string;
     readonly paginaTema?: string;
   };
+  /**
+   * A fonte (Temas.csv do STJ) publicou a linha com o tipo do precedente vazio
+   * e o registro nunca foi publicado como tipado (BASE-054). Desde out/2026 é o
+   * caso dos precedentes de relevância da questão federal, que seguem a
+   * numeração dos temas. A saída não pode chamá-lo de repetitivo.
+   */
+  readonly tipoAusenteNaFonte?: boolean;
 }
 
 // ── Data loading ───────────────────────────────────────────────────────────
@@ -117,16 +124,26 @@ export function formatTema(tema: TemaData): string {
   const fontes = links
     ? `\n**Proveniência:** ${FONTE_OFICIAL}\n${links}\n`
     : "\n**Proveniência:** links oficiais não disponíveis neste snapshot.\n";
-  const efeito = descreverEfeitoTema(tema.situacao, tema.teseFirmada);
+  // Sem o tipo informado pela fonte, afirmar "recurso repetitivo" e o art. 927,
+  // III, do CPC seria emprestar ao registro uma natureza que ninguém conferiu.
+  const efeito = tema.tipoAusenteNaFonte
+    ? "TIPO DO PRECEDENTE NÃO INFORMADO PELA FONTE — pode ser recurso repetitivo ou relevância da questão de direito federal; leia a situação e confira a página oficial do tema antes de atribuir efeito"
+    : descreverEfeitoTema(tema.situacao, tema.teseFirmada);
+  const rotulo = tema.tipoAusenteNaFonte
+    ? "TEMA STJ (tipo não informado pela fonte)"
+    : "TEMA REPETITIVO STJ";
+  const questao = tema.questao?.trim()
+    ? tema.questao
+    : "não informada pela fonte neste snapshot";
 
-  return `## 📋 ${NATUREZAS_DOCUMENTAIS.registroPrecedenteQualificado} | TEMA REPETITIVO STJ
+  return `## 📋 ${NATUREZAS_DOCUMENTAIS.registroPrecedenteQualificado} | ${rotulo}
 
 **Tema ${tema.numero} STJ**
 **Situação:** ${tema.situacao} | **Ramo:** ${tema.ramo}
 **Efeito jurídico:** ${efeito}
 
 **Questão submetida:**
-> ${tema.questao}
+> ${questao}
 ${tese}
 **Assuntos:** ${tema.assuntos.join(", ")}${tema.orgaoJulgador ? `\n**Órgão:** ${tema.orgaoJulgador}` : ""}${tema.dataAfetacao ? ` | **Afetação:** ${tema.dataAfetacao}` : ""}${tema.dataJulgamento ? ` | **Julgamento:** ${tema.dataJulgamento}` : ""}${fontes}
 `;

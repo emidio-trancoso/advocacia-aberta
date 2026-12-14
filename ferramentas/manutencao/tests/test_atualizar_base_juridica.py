@@ -900,6 +900,93 @@ class PipelineBaseJuridicaTest(unittest.TestCase):
             "df29da13-7d6b-41ba-ad96-cd1a5bbd191c",
         )
 
+    def test_tema_stj_sem_tipo_na_fonte_entra_com_a_lacuna_declarada(self) -> None:
+        """BASE-054: linha com tipoPrecedente vazio não some da base.
+
+        Entra quando traz número de tema que nenhuma linha tipada ocupa; o
+        registro inédito leva `tipoAusenteNaFonte`, o já publicado como tipado
+        mantém o tipo conhecido, e linha de outro tipo continua fora.
+        """
+        campos_temas = [
+            "sequencialPrecedente", "tipoPrecedente", "numeroPrecedente",
+            "dataPrimeiraAfetacao", "dataJulgamento", "situacao",
+            "questaoSubmetidaAJulgamento", "teseFirmada", "orgaoJulgador", "Assuntos",
+        ]
+        campos_processos = [
+            "sequencialPrecedente", "tipoPrecedente", "numeroPrecedente", "Processo",
+            "numeroRegistro", "ministroRelator", "leadingCase", "origemUF",
+        ]
+        config = {
+            "destino": "flash_temas_stj.json",
+            "package_id": "pacote",
+            "join_key": "sequencialPrecedente",
+            "fontes": [
+                {"url": "https://dadosabertos.web.stj.jus.br/pacote"},
+                {"resource_id": "t", "url": "https://dadosabertos.web.stj.jus.br/temas.csv"},
+                {"resource_id": "p", "url": "https://dadosabertos.web.stj.jus.br/processos.csv"},
+            ],
+        }
+
+        def linha(sequencial: str, tipo: str, numero: str, **extra: str) -> dict[str, str]:
+            base = {
+                "sequencialPrecedente": sequencial, "tipoPrecedente": tipo,
+                "numeroPrecedente": numero, "situacao": "Afetado",
+                "questaoSubmetidaAJulgamento": f"Questão {numero}.",
+                "teseFirmada": "", "orgaoJulgador": "S1", "Assuntos": "1- Assunto",
+            }
+            base.update(extra)
+            return base
+
+        with tempfile.TemporaryDirectory() as temp:
+            raiz = Path(temp)
+            bruto = raiz / "bruto"
+            publicados = raiz / "publicados"
+            bruto.mkdir()
+            publicados.mkdir()
+            with (bruto / "temas.csv").open("w", encoding="utf-8", newline="") as arquivo:
+                writer = csv.DictWriter(arquivo, fieldnames=campos_temas)
+                writer.writeheader()
+                writer.writerow(linha("10", "Tema", "1"))
+                writer.writerow(linha("20", "", "2"))  # já publicado como tipado
+                # inédito, sem tipo, sem questão e com tese; a fonte repete a linha
+                relevancia = linha(
+                    "30", "", "3", situacao="Relevância reconhecida",
+                    questaoSubmetidaAJulgamento="", teseFirmada="Tese 3.",
+                )
+                writer.writerow(relevancia)
+                writer.writerow(relevancia)
+                writer.writerow(linha("40", "Controvérsia", "4"))
+                writer.writerow(linha("50", "", "1"))  # número já ocupado por Tema
+            with (bruto / "processos.csv").open("w", encoding="utf-8", newline="") as arquivo:
+                writer = csv.DictWriter(arquivo, fieldnames=campos_processos)
+                writer.writeheader()
+                writer.writerow({
+                    "sequencialPrecedente": "30", "tipoPrecedente": "",
+                    "numeroPrecedente": "3", "Processo": "REsp 3",
+                    "numeroRegistro": "202600000003", "ministroRelator": "RELATOR",
+                    "leadingCase": "S", "origemUF": "DF",
+                })
+            (bruto / "metadados.json").write_text("{}", encoding="utf-8")
+            (publicados / "flash_temas_stj.json").write_text(
+                json.dumps({"_meta": {}, "temas": {"2": {"numero": 2}}}),
+                encoding="utf-8",
+            )
+            [saida] = pipeline.transformar_temas(
+                config, bruto, publicados, raiz / "candidatos"
+            )
+            objeto = json.loads(saida.read_text())
+        temas = objeto["temas"]
+        self.assertEqual(list(temas), ["1", "2", "3"])
+        self.assertEqual(temas["1"]["questao"], "Questão 1.")
+        self.assertNotIn("tipoAusenteNaFonte", temas["1"])
+        self.assertNotIn("tipoAusenteNaFonte", temas["2"])
+        self.assertTrue(temas["3"]["tipoAusenteNaFonte"])
+        self.assertEqual(temas["3"]["processo"], "REsp 3/DF")
+        meta = objeto["_meta"]
+        self.assertEqual(meta["semTipoNaFonte"]["temas"], ["3"])
+        self.assertEqual(meta["semTipoNaFonte"]["tipoConhecidoDeSnapshotAnterior"], ["2"])
+        self.assertEqual(meta["semQuestaoNaFonte"], ["3"])
+
     def test_relatorio_sinaliza_remocoes_antes_da_promocao(self) -> None:
         relatorio = {
             "conjuntos": {

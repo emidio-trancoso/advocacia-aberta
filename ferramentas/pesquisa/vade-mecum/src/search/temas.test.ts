@@ -1,7 +1,7 @@
 import { createRequire } from "module";
 import { describe, expect, test } from "bun:test";
 
-import { buscarTemas } from "./temas.js";
+import { buscarTemas, formatTema } from "./temas.js";
 
 const require = createRequire(import.meta.url);
 const raw = require("../../data/flash_temas_stj.json") as {
@@ -60,5 +60,27 @@ describe("busca de tema repetitivo por número", () => {
     // numérica pura: segue pelo índice, sem virar lookup falso.
     const achados = buscarTemas("prescricao 5 anos", 5);
     for (const tema of achados) expect(typeof tema.numero).toBe("number");
+  });
+});
+
+describe("tema sem tipo informado pela fonte (BASE-056)", () => {
+  // Desde out/2026 o STJ numera na sequência dos temas precedentes cuja linha
+  // vem sem tipo. A saída não pode chamá-los de repetitivos nem atribuir o
+  // efeito do art. 927, III, do CPC.
+  test("não afirma natureza de repetitivo nem efeito obrigatório", () => {
+    const [tema] = buscarTemas("1479");
+    expect(tema?.tipoAusenteNaFonte).toBe(true);
+    const saida = formatTema(tema!);
+    expect(saida).toContain("tipo não informado pela fonte");
+    expect(saida).toContain("TIPO DO PRECEDENTE NÃO INFORMADO PELA FONTE");
+    expect(saida).not.toContain("TEMA REPETITIVO STJ");
+    expect(saida).not.toContain("OBSERVÂNCIA OBRIGATÓRIA");
+    expect(saida).toContain("não informada pela fonte neste snapshot");
+  });
+
+  test("tema já publicado como tipado mantém o tratamento de repetitivo", () => {
+    const [tema] = buscarTemas("1270");
+    expect(tema?.tipoAusenteNaFonte).toBeUndefined();
+    expect(formatTema(tema!)).toContain("TEMA REPETITIVO STJ");
   });
 });

@@ -3,29 +3,47 @@
     "version": "1.0",
     "tipo": "temas_repercussao_geral",
     "tribunal": "STF",
-    "totalTemas": 1501,
-    "totalTemasNaFonte": 1502,
+    "totalTemas": 1507,
+    "totalTemasNaFonte": 1510,
     "excluidosPorLacunaDaFonte": [
       {
-        "numero": 1502,
-        "leadingCase": "RE 1619727",
+        "numero": 1508,
+        "leadingCase": "ARE 1628795",
         "relator": "MINISTRO PRESIDENTE",
         "situacao": "Em julgamento",
         "repercussao": "Não há (questão infraconstitucional)",
         "motivo": "titulo vazio na exportacao oficial",
-        "paginaTema": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=1502"
+        "paginaTema": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=1508"
+      },
+      {
+        "numero": 1509,
+        "leadingCase": "ARE 1595837",
+        "relator": "MINISTRO PRESIDENTE",
+        "situacao": "Em julgamento",
+        "repercussao": "Não há (questão infraconstitucional)",
+        "motivo": "titulo vazio na exportacao oficial",
+        "paginaTema": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=1509"
+      },
+      {
+        "numero": 1510,
+        "leadingCase": "ARE 1610544",
+        "relator": "MINISTRO PRESIDENTE",
+        "situacao": "Em julgamento",
+        "repercussao": "Não há (questão infraconstitucional)",
+        "motivo": "titulo vazio na exportacao oficial",
+        "paginaTema": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=1510"
       }
     ],
-    "temasComTese": 1318,
-    "generatedAt": "2026-11-23T21:53:23+00:00",
+    "temasComTese": 1319,
+    "generatedAt": "2026-12-14T21:06:26+00:00",
     "situacoes": {
       "Acórdão de Repercussão Geral publicado": 140,
-      "Acórdão de mérito publicado": 36,
-      "Analisada Preliminar de Repercussão Geral": 8,
+      "Acórdão de mérito publicado": 35,
+      "Analisada Preliminar de Repercussão Geral": 6,
       "Cancelado": 22,
-      "Em julgamento": 2,
-      "Mérito julgado": 8,
-      "Trânsito em Julgado": 1285
+      "Em julgamento": 4,
+      "Mérito julgado": 11,
+      "Trânsito em Julgado": 1289
     },
     "descricao": "Temas de Repercussão Geral do STF extraídos da exportação oficial",
     "source": {
@@ -36,7 +54,7 @@
         "temaUrlTemplate": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema={numero}"
       },
       "method": "Tabela HTML (application/vnd.ms-excel) do exportarDados.asp parseada com a biblioteca padrão; mojibake corrigido por célula (cp1252→utf-8).",
-      "collectedAt": "2026-11-23T21:53:23+00:00",
+      "collectedAt": "2026-12-14T21:06:26+00:00",
       "limitacoes": "A coluna 'Assuntos' do export duplica 'Descrição', então a taxonomia de assuntos não é fornecida por esta rota. O flag de suspensão nacional (art. 1.035, §5º, CPC) não existe nas rotas estáticas — só na base Qlik do STF. Tema que a exportação traz sem título fica fora da coleção e é listado em excluidosPorLacunaDaFonte (BASE-048)."
     },
     "transformacao": "temas_rg_stf_html_v1"
@@ -17937,7 +17955,7 @@
       "titulo": "Aferição da licitude da prova produzida durante o inquérito policial relativa ao acesso, sem autorização judicial, a registros e informações contidos em aparelho de telefone celular, relacionados à conduta delitiva e hábeis a identificar o agente do crime.",
       "descricao": "Recurso extraordinário em que se discute, à luz do art. 5º, incs. XII e LVI, da Constituição da República, a licitude da prova produzida durante o inquérito policial subsistente no acesso, sem autorização judicial, de registros e informações contidas em aparelho de telefonia celular relacionado à conduta delitiva, hábeis a identificar o agente do crime.",
       "repercussao": "Há",
-      "situacao": "Acórdão de mérito publicado",
+      "situacao": "Trânsito em Julgado",
       "dataJulgamento": "24/11/2017",
       "tese": "1. A mera apreensão do aparelho celular, nos termos do art. 6º do CPP ou em flagrante delito, não está sujeita à reserva de jurisdição. Contudo, o acesso aos dados nele contidos deve observar as seguintes condicionantes: 1.1 Nas hipóteses de encontro fortuito de aparelho celular, o acesso aos respectivos dados para o fim exclusivo de esclarecer a autoria do fato supostamente criminoso, ou de quem seja o seu proprietário, não depende de consentimento ou de prévia decisão judicial, desde que justificada posteriormente a adoção da medida. 1.2. Em se tratando de aparelho celular apreendido na forma do art. 6º do CPP ou por ocasião da prisão em flagrante, o acesso aos respectivos dados será condicionado ao consentimento expresso e livre do titular dos dados ou de prévia decisão judicial (cf. art. 7º, inciso III, e art. 10, § 2º, da Lei nº 12.965/2014) que justifique, com base em elementos concretos, a proporcionalidade da medida e delimite sua abrangência à luz de direitos fundamentais à intimidade, à privacidade, à proteção dos dados pessoais e à autodeterminação informacional, inclusive nos meios digitais (art. 5º, X e LXXIX, CRFB/88). Nesses casos, a celeridade se impõe, devendo a Autoridade Policial atuar com a maior rapidez e eficiência possíveis e o Poder Judiciário conferir tramitação e apreciação prioritárias aos pedidos dessa natureza, inclusive em regime de plantão. 2. A autoridade policial poderá adotar as providências necessárias para a preservação dos dados e metadados contidos no aparelho celular apreendido, antes da autorização judicial, justificando, posteriormente, as razões de referido acesso. 3. As teses acima enunciadas só produzirão efeitos prospectivos, ressalvados os pedidos eventualmente formulados por defesas até a data do encerramento do presente julgamento.",
       "dataTese": "25/06/2025",
@@ -22387,7 +22405,7 @@
       "titulo": "Adoção do piso nacional estipulado pela Lei federal 11.738/2008 como base para o vencimento inicial da carreira do magistério da Educação Básica estadual, com reflexos nos demais níveis, faixas e classes da carreira escalonada.",
       "descricao": "Recurso extraordinário em que se discute, à luz dos artigos 2º, 18, 37, X e XIII, e 169, § 1º, I e II, da Constituição Federal, a constitucionalidade da decisão judicial que concedeu a equiparação do salário-base do professor da educação básica do Estado de São Paulo ao piso nacional da categoria, estabelecido pela Lei 11.738/2008, com incidência escalonada nas diversas faixas, níveis e classes.",
       "repercussao": "Há",
-      "situacao": "Acórdão de Repercussão Geral publicado",
+      "situacao": "Mérito julgado",
       "dataJulgamento": "27/05/2022",
       "tese": "",
       "dataTese": "",
@@ -24061,7 +24079,7 @@
       "titulo": "Impossibilidade de o militar, portador assintomático do vírus HIV, ser reformado ex officio por incapacidade definitiva para o serviço ativo das Forças Armadas, somente por esse motivo, antes da alteração legislativa promovida pela Lei 13.954/2019.",
       "descricao": "Recurso extraordinário em que se discute à luz dos artigos 40; §1; I; § 4º; 93; IX; 142; e 201, da Constituição Federal, se o portador do vírus HIV assintomático é considerado incapaz para o serviço militar, devendo ser definitivamente afastado do serviço ativo das Forças Armadas.",
       "repercussao": "Há",
-      "situacao": "Acórdão de Repercussão Geral publicado",
+      "situacao": "Mérito julgado",
       "dataJulgamento": "10/08/2024",
       "tese": "",
       "dataTese": "",
@@ -24313,7 +24331,7 @@
       "titulo": "Revisão de salário-base de professor municipal, com base no valor de atualização do piso nacional da educação fixado em Portaria do Ministério da Educação – MEC.",
       "descricao": "Recurso extraordinário em que se discute à luz dos artigos 37; X; 169; § 1º; I; e 206; VIII, da Constituição Federal se o reajuste do valor do piso nacional da educação por Portarias do MEC deve ser estendido às carreiras da educação pública de outros entes federativos, independentemente de lei do respectivo ente federativo.",
       "repercussao": "Há",
-      "situacao": "Acórdão de Repercussão Geral publicado",
+      "situacao": "Mérito julgado",
       "dataJulgamento": "28/09/2024",
       "tese": "",
       "dataTese": "",
@@ -24855,7 +24873,7 @@
       "titulo": "Extinção de execução individual de sentença coletiva por ilegitimidade do exequente.",
       "descricao": "Recurso extraordinário que discute, à luz do artigo 37, §6º, da Constituição Federal, a possibilidade de extinção de execução individual de sentença coletiva devido à ilegitimidade ativa de servidores da administração indireta do Distrito Federal, considerando a impossibilidade de extensão dos efeitos da coisa julgada de ação coletiva ajuizada contra o Distrito Federal.",
       "repercussao": "Não há (questão infraconstitucional)",
-      "situacao": "Acórdão de Repercussão Geral publicado",
+      "situacao": "Trânsito em Julgado",
       "dataJulgamento": "12/11/2024",
       "tese": "",
       "dataTese": "",
@@ -26979,7 +26997,7 @@
     "1472": {
       "numero": 1472,
       "leadingCase": "RE 1614224",
-      "relator": "MINISTRO PRESIDENTE",
+      "relator": "MIN. GILMAR MENDES",
       "titulo": "Limite de famílias unipessoais por município como condicionante de ingresso no Programa Bolsa Família.",
       "descricao": "Recurso extraordinário em que se discute, à luz dos artigos 1º; III; 2º; 3º; III; 5º; II; 6º; parágrafo único; e 37. da Constituição Federal, a constitucionalidade e legalidade da imposição de um índice máximo de famílias unipessoais por Município como condicionante para o ingresso no Programa Bolsa Família.",
       "repercussao": "Há",
@@ -27289,7 +27307,7 @@
       "titulo": "Fixação do termo inicial da contagem e dos efeitos financeiros da progressão e da promoção funcional dos servidores do INSS em data distinta do ingresso na carreira.",
       "descricao": "Recurso extraordinário em que se discute, à luz dos artigos 5º; § 2º; 19; III; e 37; da Constituição Federal, a possibilidade, ou não, de a fixação do termo inicial da contagem e dos efeitos financeiros da promoção e da progressão funcional dos servidores do Instituto Nacional de Seguro Social ocorrerem em data distinta da entrada na carreira e da implementação dos requisitos, nos termos do Decreto nº 84.669/1980.",
       "repercussao": "Não há (questão infraconstitucional)",
-      "situacao": "Acórdão de Repercussão Geral publicado",
+      "situacao": "Trânsito em Julgado",
       "dataJulgamento": "",
       "tese": "",
       "dataTese": "",
@@ -27343,7 +27361,7 @@
       "titulo": "Inclusão do auxílio-refeição na base de cálculo das férias e do terço constitucional de servidores públicos.",
       "descricao": "Recurso extraordinário em que se discute, à luz dos artigos 2º; 5º; II; 37; X; 60; § 4º; I e III; 93; IX; e 169; § 1º; I e II, da Constituição Federal, a possibilidade de inclusão do auxílio-refeição na base de cálculo das férias e do terço constitucional de servidores públicos estaduais, considerando a natureza jurídica da parcela e a legislação estadual que disciplina o seu pagamento.",
       "repercussao": "Não há (questão infraconstitucional)",
-      "situacao": "Acórdão de Repercussão Geral publicado",
+      "situacao": "Trânsito em Julgado",
       "dataJulgamento": "",
       "tese": "",
       "dataTese": "",
@@ -27357,7 +27375,7 @@
     "1493": {
       "numero": 1493,
       "leadingCase": "RE 1621821",
-      "relator": "MINISTRO PRESIDENTE",
+      "relator": "MIN. GILMAR MENDES",
       "titulo": "Possibilidade de restringir a incidência do art. 62 do Código Florestal à consolidação de ocupações antrópicas anteriores a 22 de julho de 2008.",
       "descricao": "Recursos extraordinários em que se discute, à luz dos artigos 2º; 5º; XXII; 59; II; III; 97; 102; I; “a”; §2º; 170; II; 175; 225; §1º; III, e considerado o alcance do julgamento da ADC nº 42, a constitucionalidade da restrição da aplicação da faixa de área de preservação permanente prevista no art. 62 do Código Florestal, no entorno de reservatórios artificiais, às ocupações antrópicas preexistentes a 22 de julho de 2008, com manutenção, nas áreas não ocupadas e nas ocupações posteriores, dos limites definidos na licença ambiental.",
       "repercussao": "Há",
@@ -27375,7 +27393,7 @@
     "1494": {
       "numero": 1494,
       "leadingCase": "ARE 1619165",
-      "relator": "MINISTRO PRESIDENTE",
+      "relator": "MIN. LUIZ FUX",
       "titulo": "Presunção de hipossuficiência econômica decorrente do patrocínio da causa pela Defensoria Pública.",
       "descricao": "Recurso extraordinário em que se discute, à luz dos artigos 3º; 5º; XXXV: LXXIV; LXXVIII; 134; §2º e §3º, da Constituição Federal, se a presunção de hipossuficiência econômica, decorrente do patrocínio da causa pela Defensoria Pública, dispensa a comprovação adicional da condição econômica do assistido exigida pelo Poder Judiciário, consideradas a autonomia da instituição e a garantia de acesso à justiça.",
       "repercussao": "Há",
@@ -27393,11 +27411,11 @@
     "1495": {
       "numero": 1495,
       "leadingCase": "RE 1624749",
-      "relator": "MINISTRO PRESIDENTE",
+      "relator": "MIN. GILMAR MENDES",
       "titulo": "Prazo prescricional aplicável à pretensão de reparação de danos morais em ricochete decorrentes da morte de trabalhador.",
       "descricao": "Recurso extraordinário em que se discute, à luz dos artigos 7º, XXIX, e 114, VI, da Constituição Federal, se a pretensão de reparação de danos morais em ricochete decorrentes da morte de trabalhador se submete ao prazo prescricional bienal trabalhista ou ao prazo trienal previsto no art. 206, § 3º, do Código Civil, considerada a natureza jurídica da pretensão e a competência da Justiça do Trabalho após a Emenda Constitucional nº 45/2004.",
       "repercussao": "Há",
-      "situacao": "Analisada Preliminar de Repercussão Geral",
+      "situacao": "Acórdão de Repercussão Geral publicado",
       "dataJulgamento": "",
       "tese": "",
       "dataTese": "",
@@ -27411,11 +27429,11 @@
     "1496": {
       "numero": 1496,
       "leadingCase": "RE 1538549",
-      "relator": "MINISTRO PRESIDENTE",
+      "relator": "MIN. ANDRÉ MENDONÇA",
       "titulo": "Retomada da exigibilidade do adicional de 1% da Cofins-Importação após a revogação da Medida Provisória nº 774/2017 e incidência da anterioridade nonagesimal.",
       "descricao": "Recurso extraordinário em que se discute, à luz do artigo 62 da Constituição Federal, (i) a possibilidade do adicional de 1% da COFINS-Importação ter sua exigibilidade reiniciada após a revogação da Medida Provisória nº 774/2017 (que havia revogado a cobrança do referido adicional) pela Medida Provisória nº 794/2017, a qual também não foi convertida em lei no prazo previsto no art. 62, § 3º, da Constituição Federal; e (ii) caso seja afirmada a possibilidade de retomada da cobrança, se incide o princípio da anterioridade nonagesimal.",
       "repercussao": "Há",
-      "situacao": "Analisada Preliminar de Repercussão Geral",
+      "situacao": "Acórdão de Repercussão Geral publicado",
       "dataJulgamento": "",
       "tese": "",
       "dataTese": "",
@@ -27429,11 +27447,11 @@
     "1497": {
       "numero": 1497,
       "leadingCase": "RE 1597638",
-      "relator": "MINISTRO PRESIDENTE",
+      "relator": "MIN. NUNES MARQUES",
       "titulo": "Critérios de cálculo da aposentadoria da pessoa com deficiência após a Emenda Constitucional nº 103/2019.",
       "descricao": ": Recurso extraordinário em que se discute, à luz dos artigos 5º; I; 195; §5º; e 201; § 1º; I, da Constituição Federal e dos artigos 22 e 26 da Emenda Constitucional nº 103/2019, se continuam aplicáveis, exclusivamente para as pessoas com deficiência, o art. 8º da Lei Complementar nº 142/2013 e o art. 29, II, da Lei nº 8.213/1991, resguardando-se a estas o direito à apuração da média aritmética simples dos maiores salários de contribuição correspondentes a oitenta por cento de todo o período de contribuição, em exceção à regra geral de cálculo que considera a totalidade dos salários de contribuição, prevista no art. 26 da referida Emenda.",
       "repercussao": "Há",
-      "situacao": "Analisada Preliminar de Repercussão Geral",
+      "situacao": "Acórdão de Repercussão Geral publicado",
       "dataJulgamento": "",
       "tese": "",
       "dataTese": "",
@@ -27451,7 +27469,7 @@
       "titulo": "Requisitos para a contratação temporária de professor substituto no âmbito de instituições públicas distintas.",
       "descricao": "Recurso extraordinário em que se discute, à luz do artigo 37; I e IX, da Constituição Federal, se a vedação de nova admissão de professor substituto temporário, antes de decorridos 24 (vinte e quatro) meses do encerramento do contrato anterior, contida no art. 9º, III, da Lei 8.745/1993, se aplica aos contratos realizados por instituições públicas distintas.",
       "repercussao": "Não há (questão infraconstitucional)",
-      "situacao": "Analisada Preliminar de Repercussão Geral",
+      "situacao": "Acórdão de Repercussão Geral publicado",
       "dataJulgamento": "",
       "tese": "",
       "dataTese": "",
@@ -27465,11 +27483,11 @@
     "1499": {
       "numero": 1499,
       "leadingCase": "RE 1624991",
-      "relator": "MINISTRO PRESIDENTE",
+      "relator": "MIN. FLÁVIO DINO",
       "titulo": "Aplicação do divisor mínimo no cálculo do salário de benefício das aposentadorias concedidas entre a vigência da EC nº 103/2019 e a da Lei nº 14.331/2022.",
       "descricao": "Recurso extraordinário em que se discute, à luz dos artigos 194; V; e 201, da Constituição Federal e do artigo 26; §6º, da Emenda Constitucional nº 103/2019, a possibilidade de aplicação do divisor mínimo no cálculo do salário de benefício das aposentadorias concedidas entre 13/11/2019 (EC nº 103/2019) e 05/05/2022 (Lei nº 14.331/2022), ainda que ausente previsão expressa, ou se o cálculo pode se basear apenas na contribuição mais alta.",
       "repercussao": "Há",
-      "situacao": "Analisada Preliminar de Repercussão Geral",
+      "situacao": "Acórdão de Repercussão Geral publicado",
       "dataJulgamento": "",
       "tese": "",
       "dataTese": "",
@@ -27487,9 +27505,9 @@
       "titulo": "Direito à compensação de créditos tributários anteriores à impetração do mandado de segurança e não atingidos pela prescrição.",
       "descricao": "Recurso extraordinário em que se discute, à luz dos artigos 2º; 5º; LXIX; LXX; e 100, da Constituição Federal, a possibilidade de decisão judicial em mandado de segurança reconhecer o direito de o sujeito passivo realizar a compensação dos eventuais valores tributários indevidamente recolhidos antes da impetração do mandamus não atingidos pela prescrição.",
       "repercussao": "Não há (questão infraconstitucional)",
-      "situacao": "Analisada Preliminar de Repercussão Geral",
+      "situacao": "Acórdão de Repercussão Geral publicado",
       "dataJulgamento": "",
-      "tese": "",
+      "tese": "É infraconstitucional, a ela se aplicando os efeitos da ausência de repercussão geral, a controvérsia relativa à declaração, em decisão judicial em mandado de segurança, do direito do sujeito passivo à compensação dos eventuais valores tributários indevidamente recolhidos antes da impetração do mandamus não atingidos pela prescrição (STJ, EREsp nº 1.770.495/RS).”",
       "dataTese": "",
       "observacao": "",
       "links": {
@@ -27505,7 +27523,7 @@
       "titulo": "Cálculo do adicional de insalubridade de empregados públicos de empresa pública federal sobre o salário-base previsto em contrato de trabalho.",
       "descricao": "Recurso extraordinário em que se discute, à luz dos artigos 2º; 37; e 103-A, da Constituição Federal, se o cálculo do adicional de insalubridade sobre o salário-base previsto em contrato de trabalho de empregada da Empresa Brasileira de Serviços Hospitalares (EBSERH), e não sobre o salário mínimo, viola a Súmula Vinculante nº 4 do Supremo Tribunal Federal.",
       "repercussao": "Não há (questão infraconstitucional)",
-      "situacao": "Em julgamento",
+      "situacao": "Analisada Preliminar de Repercussão Geral",
       "dataJulgamento": "",
       "tese": "",
       "dataTese": "",
@@ -27514,6 +27532,114 @@
         "paginaTema": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=1501",
         "manifestacao": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verPronunciamento.asp?pronunciamento=12755220",
         "detalhamento": "https://portal.stf.jus.br/jurisprudenciaRepercussao/detalharProcesso.asp?numeroTema=1501"
+      }
+    },
+    "1502": {
+      "numero": 1502,
+      "leadingCase": "RE 1619727",
+      "relator": "MINISTRO PRESIDENTE",
+      "titulo": "Direito ao salário-maternidade da segurada contribuinte individual, especial ou facultativa que verteu uma única contribuição, sem cumprimento de período de carência.",
+      "descricao": "Recurso extraordinário em que se discute, à luz do decidido pelo Supremo Tribunal Federal nas Ações Diretas de Inconstitucionalidade 2.110 e 2.111, o direito ao salário-maternidade da gestante que verteu uma única contribuição à previdência, de modo a garantir a qualidade de segurada (contribuinte individual, segurada especial ou segurada facultativa), sem o cumprimento do período de carência de 10 meses, cuja exigência foi declarada inconstitucional.",
+      "repercussao": "Há",
+      "situacao": "Analisada Preliminar de Repercussão Geral",
+      "dataJulgamento": "",
+      "tese": "",
+      "dataTese": "",
+      "observacao": "",
+      "links": {
+        "paginaTema": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=1502",
+        "manifestacao": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verPronunciamento.asp?pronunciamento=12735669",
+        "detalhamento": "https://portal.stf.jus.br/jurisprudenciaRepercussao/detalharProcesso.asp?numeroTema=1502"
+      }
+    },
+    "1503": {
+      "numero": 1503,
+      "leadingCase": "ARE 1599737",
+      "relator": "MIN. DIAS TOFFOLI",
+      "titulo": "Manutenção na folha de antecedentes criminais de registros de investigações e de ações penais encerradas por absolvição ou extinção da punibilidade.",
+      "descricao": "Recurso extraordinário em que se discute, à luz do art. 5º, incisos X, XXXIII, LX e LXXIX; do art. 37, caput; do art. 93, inciso IX; e do art. 144 da Constituição Federal, (i) se é compatível com a Constituição a manutenção, na folha de antecedentes criminais, de registros de investigações e de ações penais encerradas por absolvição ou extinção da punibilidade; e (ii) se, nessas hipóteses, os autos e os registros do distribuidor devem permanecer acessíveis ao público após o trânsito em julgado, ou se é admissível alguma forma de restrição à sua publicidade.",
+      "repercussao": "Há",
+      "situacao": "Analisada Preliminar de Repercussão Geral",
+      "dataJulgamento": "",
+      "tese": "",
+      "dataTese": "",
+      "observacao": "",
+      "links": {
+        "paginaTema": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=1503",
+        "manifestacao": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verPronunciamento.asp?pronunciamento=12488509",
+        "detalhamento": "https://portal.stf.jus.br/jurisprudenciaRepercussao/detalharProcesso.asp?numeroTema=1503"
+      }
+    },
+    "1504": {
+      "numero": 1504,
+      "leadingCase": "RE 1622963",
+      "relator": "MINISTRO PRESIDENTE",
+      "titulo": "Natureza jurídica da participação nos lucros e resultados (PLR) e sua identidade com a gratificação semestral instituída por regulamento do empregador, bem como extensão da parcela aos aposentados, em face do alcance das normas coletivas de trabalho.",
+      "descricao": "Descrição: Recurso extraordinário em que se discute, à luz dos artigos 7º; XI; XXVI; 8º; III e VII, da Constituição Federal, se a participação nos lucros e resultados (PLR), prevista em norma coletiva de trabalho, possui a mesma natureza jurídica da gratificação semestral instituída por norma regulamentar do empregador, bem como se as normas coletivas supervenientes alcançam os aposentados que incorporaram ao seu patrimônio jurídico o direito ao recebimento da gratificação.",
+      "repercussao": "Não há (questão infraconstitucional)",
+      "situacao": "Analisada Preliminar de Repercussão Geral",
+      "dataJulgamento": "",
+      "tese": "",
+      "dataTese": "",
+      "observacao": "",
+      "links": {
+        "paginaTema": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=1504",
+        "manifestacao": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verPronunciamento.asp?pronunciamento=12777582",
+        "detalhamento": "https://portal.stf.jus.br/jurisprudenciaRepercussao/detalharProcesso.asp?numeroTema=1504"
+      }
+    },
+    "1505": {
+      "numero": 1505,
+      "leadingCase": "ARE 1632981",
+      "relator": "MINISTRO PRESIDENTE",
+      "titulo": "Reconhecimento da continuidade delitiva entre apropriação indébita previdenciária (art. 168-A do Código Penal) e sonegação de contribuição previdenciária (art. 337-A do Código Penal) e da desnecessidade de dolo específico.",
+      "descricao": "Recurso extraordinário em que se discute, à luz dos artigos 1º; III; 5º; XXXIX; XL; XLV; XLVI; LIV; LV; LVII; e 93; IX, da Constituição Federal, (i) se é possível o reconhecimento da continuidade delitiva entre apropriação indébita previdenciária (art. 168-A do Código Penal) e sonegação de contribuição previdenciária (art. 337-A do Código Penal); e (ii) se a comprovação desses crimes exige dolo específico ou se basta o dolo genérico.",
+      "repercussao": "Não há (questão infraconstitucional)",
+      "situacao": "Em julgamento",
+      "dataJulgamento": "",
+      "tese": "",
+      "dataTese": "",
+      "observacao": "",
+      "links": {
+        "paginaTema": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=1505",
+        "manifestacao": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verPronunciamento.asp?pronunciamento=12779402",
+        "detalhamento": "https://portal.stf.jus.br/jurisprudenciaRepercussao/detalharProcesso.asp?numeroTema=1505"
+      }
+    },
+    "1506": {
+      "numero": 1506,
+      "leadingCase": "ARE 1624730",
+      "relator": "MINISTRO PRESIDENTE",
+      "titulo": "Efeito da declaração de prescrição intercorrente do auto de infração ambiental no termo de embargo.",
+      "descricao": "Recursos extraordinários em que se discute, à luz dos artigos 5°; LV; 93; IX; e 225, da Constituição Federal, se a declaração de prescrição intercorrente do auto de infração atinge também o termo de embargo, ou se tal medida estaria protegida pela imprescritibilidade da pretensão de reparação do dano ambiental.",
+      "repercussao": "Não há (questão infraconstitucional)",
+      "situacao": "Em julgamento",
+      "dataJulgamento": "",
+      "tese": "",
+      "dataTese": "",
+      "observacao": "",
+      "links": {
+        "paginaTema": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=1506",
+        "manifestacao": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verPronunciamento.asp?pronunciamento=12775639",
+        "detalhamento": "https://portal.stf.jus.br/jurisprudenciaRepercussao/detalharProcesso.asp?numeroTema=1506"
+      }
+    },
+    "1507": {
+      "numero": 1507,
+      "leadingCase": "ARE 1601941",
+      "relator": "MINISTRO PRESIDENTE",
+      "titulo": "Constitucionalidade dos mecanismos de transparência salarial e de mitigação das desigualdades remuneratórias entre mulheres e homens, instituídos pela Lei nº 14.611/2023 e regulamentados pelo Decreto nº 11.795/2023 e pela Portaria MTE nº 3.714/2023.",
+      "descricao": ": Recursos extraordinários em que se discute, à luz dos artigos 5º; I; 7º; XX; XXX; 84; IV; 87; parágrafo único; II, da Constituição Federal, a constitucionalidade dos mecanismos de transparência, de fiscalização, de correção de distorções remuneratórias e de promoção da política pública dirigida à concretização da igualdade entre mulheres e homens no âmbito das relações de trabalho, instituídos pela Lei nº 14.611/2023 e regulamentados pelo Decreto nº 11.795/2023 e pela Portaria MTE nº 3.714/2023.",
+      "repercussao": "Não há (questão infraconstitucional)",
+      "situacao": "Em julgamento",
+      "dataJulgamento": "",
+      "tese": "",
+      "dataTese": "",
+      "observacao": "",
+      "links": {
+        "paginaTema": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=1507",
+        "manifestacao": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verPronunciamento.asp?pronunciamento=12775922",
+        "detalhamento": "https://portal.stf.jus.br/jurisprudenciaRepercussao/detalharProcesso.asp?numeroTema=1507"
       }
     }
   }

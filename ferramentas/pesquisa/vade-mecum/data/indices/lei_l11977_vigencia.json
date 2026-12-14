@@ -23,15 +23,15 @@
     "fonte": {
       "arquivo": "lei_l11977.json",
       "colecao": "artigos",
-      "sha256": "7b12edf4cdb1ccc784427348726a85f56be9ede8c56fdd2ab81a8f3d343b9422",
+      "sha256": "54dea6e8904ec6695545862cd1d7718f5622a108bd78b7f489f2104c3d253e73",
       "total_registros": 80,
-      "gerado_em": "2026-10-18T12:49:51+00:00"
+      "gerado_em": "2026-12-14T21:10:14+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
       "artigos_com_anotacao": 53,
-      "anotacoes": 277,
+      "anotacoes": 305,
       "anotacoes_sem_diploma_nomeado": 19
     }
   },
@@ -1752,15 +1752,15 @@
           "literal": "(Incluído pela Lei nº 14.118, de 2021)"
         },
         {
-          "tipo": "redacao",
+          "tipo": "inclusao",
           "unidade": "§ 1º",
           "diploma": {
-            "especie": "Medida Provisória",
-            "numero": "1.382",
-            "ano": 2026
+            "especie": "Lei",
+            "numero": "14.118",
+            "ano": 2021
           },
-          "trecho": "…rocedimentos necessários à inscrição das instituições ou dos agentes financeiros inadimplentes na Dívida Ativa da União.",
-          "literal": "(Redação dada pela Medida Provisória nº 1.382, de 2026)"
+          "trecho": "…procedimentos necessários para inscrição das instituições ou agentes financeiros inadimplentes na dívida ativa da União.",
+          "literal": "(Incluído pela Lei nº 14.118, de 2021)"
         },
         {
           "tipo": "inclusao",
@@ -1796,15 +1796,15 @@
           "literal": "(Incluído pela Lei nº 14.118, de 2021)"
         },
         {
-          "tipo": "redacao",
+          "tipo": "inclusao",
           "unidade": "§ 3º",
           "diploma": {
-            "especie": "Medida Provisória",
-            "numero": "1.382",
-            "ano": 2026
+            "especie": "Lei",
+            "numero": "14.118",
+            "ano": 2021
           },
-          "trecho": "…eclarar ao Ministério das Cidades as unidades habitacionais que tenham viabilidade de execução para conclusão e entrega.",
-          "literal": "(Redação dada pela Medida Provisória nº 1.382, de 2026)"
+          "trecho": "…tério do Desenvolvimento Regional as unidades habitacionais que tenham viabilidade de execução para conclusão e entrega.",
+          "literal": "(Incluído pela Lei nº 14.118, de 2021)"
         },
         {
           "tipo": "redacao",
@@ -1840,15 +1840,15 @@
           "literal": "(Incluído pela Lei nº 14.118, de 2021)"
         },
         {
-          "tipo": "redacao",
+          "tipo": "inclusao",
           "unidade": "§ 7º",
           "diploma": {
-            "especie": "Medida Provisória",
-            "numero": "1.382",
-            "ano": 2026
+            "especie": "Lei",
+            "numero": "14.118",
+            "ano": 2021
           },
-          "trecho": "…ção a que se refere o inciso II do § 2º pelas instituições ou pelos agentes financeiros implica a extinção da obrigação.",
-          "literal": "(Redação dada pela Medida Provisória nº 1.382, de 2026)"
+          "trecho": "…e se refere o inciso II do caput deste artigo pelas instituições ou agentes financeiros implica a extinção da obrigação.",
+          "literal": "(Incluído pela Lei nº 14.118, de 2021)"
         },
         {
           "tipo": "inclusao",
@@ -2099,12 +2099,23 @@
           "tipo": "redacao",
           "unidade": "caput",
           "diploma": {
-            "especie": "Medida Provisória",
-            "numero": "1.382",
-            "ano": 2026
+            "especie": "Lei",
+            "numero": "14.620",
+            "ano": 2023
           },
-          "trecho": "…conjunto do Ministério da Fazenda e do Ministério das Cidades, no âmbito dos programas habitacionais do Governo federal.",
-          "literal": "(Redação dada pela Medida Provisória nº 1.382, de 2026)"
+          "trecho": "…financeiras consignadas nas dotações anuais, do Fundo Garantidor da Habitação Popular (FGHab), que terá por finalidades:",
+          "literal": "(Redação dada pela Lei nº 14.620, de 2023)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "14.462",
+            "ano": 2022
+          },
+          "trecho": "…da capacidade de pagamento, para famílias com renda mensal de até R$ 4.650,00 (quatro mil seiscentos e cinquenta reais);",
+          "literal": "(Redação dada pela Lei nº 14.462, de 2022)"
         },
         {
           "tipo": "revogacao",
@@ -2114,8 +2125,19 @@
             "numero": "1.382",
             "ano": 2026
           },
-          "trecho": "I -",
+          "trecho": "…om renda mensal de até R$ 4.650,00 (quatro mil seiscentos e cinquenta reais); (Redação dada pela Lei nº 14.462, de 2022)",
           "literal": "(Revogado pela Medida Provisória nº 1.382, de 2026)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "14.462",
+            "ano": 2022
+          },
+          "trecho": "…sicos ao imóvel para mutuários com renda familiar mensal de até R$ 4.650,00 (quatro mil seiscentos e cinquenta reais); e",
+          "literal": "(Redação dada pela Lei nº 14.462, de 2022)"
         },
         {
           "tipo": "revogacao",
@@ -2125,8 +2147,19 @@
             "numero": "1.382",
             "ano": 2026
           },
-          "trecho": "II -",
+          "trecho": "…miliar mensal de até R$ 4.650,00 (quatro mil seiscentos e cinquenta reais); e (Redação dada pela Lei nº 14.462, de 2022)",
           "literal": "(Revogado pela Medida Provisória nº 1.382, de 2026)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "14.462",
+            "ano": 2022
+          },
+          "trecho": "… inciso III do § 6º do art. 3º desta Lei, no âmbito dos programas habitacionais do governo federal estabelecidos em lei.",
+          "literal": "(Redação dada pela Lei nº 14.462, de 2022)"
         },
         {
           "tipo": "revogacao",
@@ -2136,8 +2169,19 @@
             "numero": "1.382",
             "ano": 2026
           },
-          "trecho": "III -",
+          "trecho": "…o âmbito dos programas habitacionais do governo federal estabelecidos em lei. (Redação dada pela Lei nº 14.462, de 2022)",
           "literal": "(Revogado pela Medida Provisória nº 1.382, de 2026)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "inciso IV",
+          "diploma": {
+            "especie": "Medida Provisória",
+            "numero": "1.350",
+            "ano": 2026
+          },
+          "trecho": "…com a renda familiar mensal de que trata o art. 5º, caput, inciso I, e § 1º-A, da Lei nº 14.620, de 13 de julho de 2023.",
+          "literal": "(Redação dada pela Medida Provisória nº 1.350, de 2026)"
         },
         {
           "tipo": "revogacao",
@@ -2147,8 +2191,19 @@
             "numero": "1.382",
             "ano": 2026
           },
-          "trecho": "IV -",
+          "trecho": "…t, inciso I, e § 1º-A, da Lei nº 14.620, de 13 de julho de 2023. (Redação dada pela Medida Provisória nº 1.350, de 2026)",
           "literal": "(Revogado pela Medida Provisória nº 1.382, de 2026)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "§ 1º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "12.249",
+            "ano": 2010
+          },
+          "trecho": "…o estatuto do FGHab, que poderá estabelecer os casos em que será oferecida somente a cobertura de que trata o inciso II.",
+          "literal": "(Redação dada pela Lei nº 12.249, de 2010)"
         },
         {
           "tipo": "revogacao",
@@ -2158,8 +2213,19 @@
             "numero": "1.382",
             "ano": 2026
           },
-          "trecho": "§ 1o",
+          "trecho": "… os casos em que será oferecida somente a cobertura de que trata o inciso II. (Redação dada pela Lei nº 12.249, de 2010)",
           "literal": "(Revogado pela Medida Provisória nº 1.382, de 2026)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "§ 1º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.164",
+            "ano": 2025
+          },
+          "trecho": "…, III e IV do caput deste artigo para as quais as condições e os limites tenham sido estabelecidos no estatuto do FGHab.",
+          "literal": "(Redação dada pela Lei nº 15.164, de 2025)"
         },
         {
           "tipo": "revogacao",
@@ -2169,7 +2235,7 @@
             "numero": "1.382",
             "ano": 2026
           },
-          "trecho": "§ 1º-A.",
+          "trecho": "…ais as condições e os limites tenham sido estabelecidos no estatuto do FGHab. (Redação dada pela Lei nº 15.164, de 2025)",
           "literal": "(Revogado pela Medida Provisória nº 1.382, de 2026)"
         },
         {
@@ -2231,7 +2297,7 @@
             "numero": "1.382",
             "ano": 2026
           },
-          "trecho": "…de que trata este artigo, em moeda corrente, no montante de R$ 750.000.000,00 (setecentos e cinquenta milhões de reais).",
+          "trecho": "§ 5º-A",
           "literal": "(Incluído pela Medida Provisória nº 1.382, de 2026)"
         },
         {
@@ -2242,7 +2308,7 @@
             "numero": "1.382",
             "ano": 2026
           },
-          "trecho": "…, arresto, sequestro, busca e apreensão ou qualquer ato de constrição judicial decorrente de outras obrigações do Fundo.",
+          "trecho": "§ 7º",
           "literal": "(Incluído pela Medida Provisória nº 1.382, de 2026)"
         },
         {
@@ -2253,7 +2319,7 @@
             "numero": "1.382",
             "ano": 2026
           },
-          "trecho": "§ 8º A constituição do patrimônio de afetação será feita por registro em cartório de registro de títulos e documentos.",
+          "trecho": "§ 8º",
           "literal": "(Incluído pela Medida Provisória nº 1.382, de 2026)"
         },
         {
@@ -2264,7 +2330,7 @@
             "numero": "1.382",
             "ano": 2026
           },
-          "trecho": "…ão estabelecidos em ato conjunto do Ministério da Fazenda e do Ministério das Cidades e detalhados no estatuto do FGHab.",
+          "trecho": "§ 9º",
           "literal": "(Incluído pela Medida Provisória nº 1.382, de 2026)"
         },
         {
@@ -2275,7 +2341,7 @@
             "numero": "1.382",
             "ano": 2026
           },
-          "trecho": "…s em operações contratadas até 31 de maio de 2022 ficam mantidas, observado o regramento vigente à época da contratação.",
+          "trecho": "§ 10.",
           "literal": "(Incluído pela Medida Provisória nº 1.382, de 2026)"
         }
       ]
@@ -2291,7 +2357,18 @@
             "numero": "1.382",
             "ano": 2026
           },
-          "trecho": "Art. 21.",
+          "trecho": "…, arresto, sequestro, busca e apreensão ou qualquer ato de constrição judicial decorrente de outras obrigações do Fundo.",
+          "literal": "(Revogado pela Medida Provisória nº 1.382, de 2026)"
+        },
+        {
+          "tipo": "revogacao",
+          "unidade": "parágrafo único",
+          "diploma": {
+            "especie": "Medida Provisória",
+            "numero": "1.382",
+            "ano": 2026
+          },
+          "trecho": "…único. A constituição do patrimônio de afetação será feita por registro em cartório de registro de títulos e documentos.",
           "literal": "(Revogado pela Medida Provisória nº 1.382, de 2026)"
         }
       ]
@@ -2301,36 +2378,14 @@
       "eventos": [
         {
           "tipo": "redacao",
-          "unidade": "§ 2º",
-          "diploma": {
-            "especie": "Medida Provisória",
-            "numero": "1.382",
-            "ano": 2026
-          },
-          "trecho": "§ 2º A instituição financeira de que trata o caput, na forma estabelecida no estatuto do FGHab:",
-          "literal": "(Redação dada pela Medida Provisória nº 1.382, de 2026)"
-        },
-        {
-          "tipo": "redacao",
-          "unidade": "inciso I",
-          "diploma": {
-            "especie": "Medida Provisória",
-            "numero": "1.382",
-            "ano": 2026
-          },
-          "trecho": "…dos direitos do FGHab, de modo a zelar pela manutenção de sua rentabilidade e liquidez, após autorização dos cotistas; e",
-          "literal": "(Redação dada pela Medida Provisória nº 1.382, de 2026)"
-        },
-        {
-          "tipo": "redacao",
           "unidade": "inciso II",
           "diploma": {
-            "especie": "Medida Provisória",
-            "numero": "1.382",
-            "ano": 2026
+            "especie": "Lei",
+            "numero": "15.164",
+            "ano": 2025
           },
           "trecho": "…rio, somado a outras eventuais cobranças de caráter securitário, não ultrapasse 10% (dez por cento) da prestação mensal.",
-          "literal": "(Redação dada pela Medida Provisória nº 1.382, de 2026)"
+          "literal": "(Redação dada pela Lei nº 15.164, de 2025)"
         }
       ]
     },
@@ -2345,7 +2400,51 @@
             "numero": "1.382",
             "ano": 2026
           },
-          "trecho": "Art. 27.",
+          "trecho": "Art. 27. A garantia de que trata o inciso I do caput do art. 20 será prestada mediante as seguintes condições:",
+          "literal": "(Revogado pela Medida Provisória nº 1.382, de 2026)"
+        },
+        {
+          "tipo": "revogacao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Medida Provisória",
+            "numero": "1.382",
+            "ano": 2026
+          },
+          "trecho": "…, incluindo o número de prestações cobertas, a depender da renda familiar do mutuário, verificada no ato da contratação;",
+          "literal": "(Revogado pela Medida Provisória nº 1.382, de 2026)"
+        },
+        {
+          "tipo": "revogacao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Medida Provisória",
+            "numero": "1.382",
+            "ano": 2026
+          },
+          "trecho": "II – período de carência definido pelo estatuto;",
+          "literal": "(Revogado pela Medida Provisória nº 1.382, de 2026)"
+        },
+        {
+          "tipo": "revogacao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Medida Provisória",
+            "numero": "1.382",
+            "ano": 2026
+          },
+          "trecho": "…tacional ou com prorrogação do prazo inicial, atualizadas pelos mesmos índices previstos no contrato de financiamento; e",
+          "literal": "(Revogado pela Medida Provisória nº 1.382, de 2026)"
+        },
+        {
+          "tipo": "revogacao",
+          "unidade": "inciso IV",
+          "diploma": {
+            "especie": "Medida Provisória",
+            "numero": "1.382",
+            "ano": 2026
+          },
+          "trecho": "…) e 5% (cinco por cento), a ser absorvido após esgotadas medidas de cobrança e execução dos valores honrados pelo FGHab.",
           "literal": "(Revogado pela Medida Provisória nº 1.382, de 2026)"
         }
       ]
@@ -2354,6 +2453,17 @@
       "situacao": "revogado",
       "eventos": [
         {
+          "tipo": "redacao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.164",
+            "ano": 2025
+          },
+          "trecho": "…aput do art. 20 desta Lei serão prestadas por meio de condições e de limites a serem estabelecidos no estatuto do FGHab.",
+          "literal": "(Redação dada pela Lei nº 15.164, de 2025)"
+        },
+        {
           "tipo": "revogacao",
           "unidade": "caput",
           "diploma": {
@@ -2361,7 +2471,7 @@
             "numero": "1.382",
             "ano": 2026
           },
-          "trecho": "Art. 27-A.",
+          "trecho": "…or meio de condições e de limites a serem estabelecidos no estatuto do FGHab. (Redação dada pela Lei nº 15.164, de 2025)",
           "literal": "(Revogado pela Medida Provisória nº 1.382, de 2026)"
         }
       ]
@@ -2377,7 +2487,7 @@
             "numero": "1.382",
             "ano": 2026
           },
-          "trecho": "Art. 28.",
+          "trecho": "…dispensados da contratação de seguro com cobertura de Morte, Invalidez Permanente - MIP e Danos Físicos ao Imóvel - DFI.",
           "literal": "(Revogado pela Medida Provisória nº 1.382, de 2026)"
         }
       ]
@@ -2402,21 +2512,16 @@
       "situacao": "revogado",
       "eventos": [
         {
-          "tipo": "revogacao",
+          "tipo": "redacao",
           "unidade": "caput",
           "diploma": {
-            "especie": "Medida Provisória",
-            "numero": "1.382",
-            "ano": 2026
+            "especie": "Lei",
+            "numero": "14.462",
+            "ano": 2022
           },
-          "trecho": "Art. 30.",
-          "literal": "(Revogado pela Medida Provisória nº 1.382, de 2026)"
-        }
-      ]
-    },
-    "30-A": {
-      "situacao": "revogado",
-      "eventos": [
+          "trecho": "…Hab de que trata o art. 20 desta Lei serão prestadas às operações de financiamento habitacional nas seguintes hipóteses:",
+          "literal": "(Redação dada pela Lei nº 14.462, de 2022)"
+        },
         {
           "tipo": "revogacao",
           "unidade": "caput",
@@ -2425,7 +2530,210 @@
             "numero": "1.382",
             "ano": 2026
           },
-          "trecho": "Art. 30-A.",
+          "trecho": "…prestadas às operações de financiamento habitacional nas seguintes hipóteses: (Redação dada pela Lei nº 14.462, de 2022)",
+          "literal": "(Revogado pela Medida Provisória nº 1.382, de 2026)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "14.462",
+            "ano": 2022
+          },
+          "trecho": "I - produção ou aquisição de imóveis em áreas urbanas;",
+          "literal": "(Redação dada pela Lei nº 14.462, de 2022)"
+        },
+        {
+          "tipo": "revogacao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Medida Provisória",
+            "numero": "1.382",
+            "ano": 2026
+          },
+          "trecho": "I - produção ou aquisição de imóveis em áreas urbanas; (Redação dada pela Lei nº 14.462, de 2022)",
+          "literal": "(Revogado pela Medida Provisória nº 1.382, de 2026)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "12.249",
+            "ano": 2010
+          },
+          "trecho": "…ualificação de imóveis já existentes em áreas consolidadas no âmbito do Programa Nacional de Habitação Urbana - PNHU; ou",
+          "literal": "(Redação dada pela Lei nº 12.249, de 2010)"
+        },
+        {
+          "tipo": "revogacao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Medida Provisória",
+            "numero": "1.382",
+            "ano": 2026
+          },
+          "trecho": "…as consolidadas no âmbito do Programa Nacional de Habitação Urbana - PNHU; ou (Redação dada pela Lei nº 12.249, de 2010)",
+          "literal": "(Revogado pela Medida Provisória nº 1.382, de 2026)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "12.249",
+            "ano": 2010
+          },
+          "trecho": "III - produção de moradia no âmbito do Programa Nacional de Habitação Rural - PNHR.",
+          "literal": "(Redação dada pela Lei nº 12.249, de 2010)"
+        },
+        {
+          "tipo": "revogacao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Medida Provisória",
+            "numero": "1.382",
+            "ano": 2026
+          },
+          "trecho": "…produção de moradia no âmbito do Programa Nacional de Habitação Rural - PNHR. (Redação dada pela Lei nº 12.249, de 2010)",
+          "literal": "(Revogado pela Medida Provisória nº 1.382, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 1º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "12.249",
+            "ano": 2010
+          },
+          "trecho": "§ 1o A contratação das coberturas de que trata o caput está sujeita às seguintes condições:",
+          "literal": "(Incluído pela Lei nº 12.249, de 2010)"
+        },
+        {
+          "tipo": "revogacao",
+          "unidade": "§ 1º",
+          "diploma": {
+            "especie": "Medida Provisória",
+            "numero": "1.382",
+            "ano": 2026
+          },
+          "trecho": "…tratação das coberturas de que trata o caput está sujeita às seguintes condições: (Incluído pela Lei nº 12.249, de 2010)",
+          "literal": "(Revogado pela Medida Provisória nº 1.382, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "12.249",
+            "ano": 2010
+          },
+          "trecho": "I - os valores de financiamento devem obedecer aos limites definidos no estatuto do Fundo;",
+          "literal": "(Incluído pela Lei nº 12.249, de 2010)"
+        },
+        {
+          "tipo": "revogacao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Medida Provisória",
+            "numero": "1.382",
+            "ano": 2026
+          },
+          "trecho": "…lores de financiamento devem obedecer aos limites definidos no estatuto do Fundo; (Incluído pela Lei nº 12.249, de 2010)",
+          "literal": "(Revogado pela Medida Provisória nº 1.382, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "12.249",
+            "ano": 2010
+          },
+          "trecho": "II - a cobertura do FGHab está limitada a um único imóvel financiado por mutuário no âmbito do SFH; e",
+          "literal": "(Incluído pela Lei nº 12.249, de 2010)"
+        },
+        {
+          "tipo": "revogacao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Medida Provisória",
+            "numero": "1.382",
+            "ano": 2026
+          },
+          "trecho": "…FGHab está limitada a um único imóvel financiado por mutuário no âmbito do SFH; e (Incluído pela Lei nº 12.249, de 2010)",
+          "literal": "(Revogado pela Medida Provisória nº 1.382, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "12.249",
+            "ano": 2010
+          },
+          "trecho": "…o FGHab deve estar expressa em cláusula específica dos contratos celebrados entre os agentes financeiros e os mutuários.",
+          "literal": "(Incluído pela Lei nº 12.249, de 2010)"
+        },
+        {
+          "tipo": "revogacao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Medida Provisória",
+            "numero": "1.382",
+            "ano": 2026
+          },
+          "trecho": "… específica dos contratos celebrados entre os agentes financeiros e os mutuários. (Incluído pela Lei nº 12.249, de 2010)",
+          "literal": "(Revogado pela Medida Provisória nº 1.382, de 2026)"
+        },
+        {
+          "tipo": "renumeracao",
+          "unidade": "§ 2º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "12.249",
+            "ano": 2010
+          },
+          "trecho": "§ 2o O estatuto do FGHab definirá o prazo das coberturas oferecidas pelo Fundo.",
+          "literal": "(Renumerado pelo parágrafo único pela Lei nº 12.249, de 2010)"
+        },
+        {
+          "tipo": "revogacao",
+          "unidade": "§ 2º",
+          "diploma": {
+            "especie": "Medida Provisória",
+            "numero": "1.382",
+            "ano": 2026
+          },
+          "trecho": "…Hab definirá o prazo das coberturas oferecidas pelo Fundo. (Renumerado pelo parágrafo único pela Lei nº 12.249, de 2010)",
+          "literal": "(Revogado pela Medida Provisória nº 1.382, de 2026)"
+        }
+      ]
+    },
+    "30-A": {
+      "situacao": "revogado",
+      "eventos": [
+        {
+          "tipo": "redacao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.164",
+            "ano": 2025
+          },
+          "trecho": "…As coberturas do FGHab serão prestadas às operações de crédito para melhorias habitacionais, conforme estatuto do Fundo.",
+          "literal": "(Redação dada pela Lei nº 15.164, de 2025)"
+        },
+        {
+          "tipo": "revogacao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Medida Provisória",
+            "numero": "1.382",
+            "ano": 2026
+          },
+          "trecho": "…perações de crédito para melhorias habitacionais, conforme estatuto do Fundo. (Redação dada pela Lei nº 15.164, de 2025)",
           "literal": "(Revogado pela Medida Provisória nº 1.382, de 2026)"
         }
       ]

@@ -23,15 +23,15 @@
     "fonte": {
       "arquivo": "lei_l9478.json",
       "colecao": "artigos",
-      "sha256": "ee0b46cec3c0404f17dc7a385a22da95675d542f55312720ed90314d0cb852e3",
+      "sha256": "f5357d261e697d3d6557207d2bc43acef230ff7bbc844be01afa996096b41c9d",
       "total_registros": 110,
-      "gerado_em": "2026-10-18T12:49:59+00:00"
+      "gerado_em": "2026-12-14T21:10:17+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
       "artigos_com_anotacao": 56,
-      "anotacoes": 348,
+      "anotacoes": 349,
       "anotacoes_sem_diploma_nomeado": 35
     }
   },
@@ -1230,6 +1230,17 @@
           },
           "trecho": "…ssão de carbono que utilizem em seus processos produtivos insumos regulados por essas agências, na forma de regulamento.",
           "literal": "(Incluído pela Lei nº 14.948, de 2024)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso XXXIX",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "241",
+            "ano": 2026
+          },
+          "trecho": "…IX – solicitar, receber, armazenar e analisar informações fiscais dos agentes regulados, nos termos de lei complementar.",
+          "literal": "(Incluído pela Lei Complementar nº 241, de 2026)"
         },
         {
           "tipo": "redacao",

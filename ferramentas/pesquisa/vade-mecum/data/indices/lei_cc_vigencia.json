@@ -23,15 +23,15 @@
     "fonte": {
       "arquivo": "lei_cc.json",
       "colecao": "artigos",
-      "sha256": "d8da2c7dba0f85c0d0fa8071d8f2684e40842e40497da7640a000bb838420ac5",
+      "sha256": "10af45e018a43be91071121bdf91745be6d1e7b5b03a30b372888264e95ae3a6",
       "total_registros": 2084,
-      "gerado_em": "2026-11-12T19:40:55+00:00"
+      "gerado_em": "2026-12-14T21:10:00+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
       "artigos_com_anotacao": 188,
-      "anotacoes": 662,
+      "anotacoes": 663,
       "anotacoes_sem_diploma_nomeado": 187
     }
   },
@@ -890,6 +890,17 @@
           },
           "trecho": "II -",
           "literal": "(Revogado pela Lei nº 15.040, de 2024)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 6º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.579",
+            "ano": 2026
+          },
+          "trecho": "…, ou em legislação especial, contado o prazo prescricional a partir da data em que a vítima completar 18 (dezoito) anos.",
+          "literal": "(Incluído pela Lei nº 15.579, de 2026)"
         }
       ]
     },

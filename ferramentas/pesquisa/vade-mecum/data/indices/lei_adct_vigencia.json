@@ -23,16 +23,16 @@
     "fonte": {
       "arquivo": "lei_adct.json",
       "colecao": "artigos",
-      "sha256": "2eb72e89f150ea3f471826c5831ae5d6e9a9907ea64340a05696d910f6ce92b9",
-      "total_registros": 148,
-      "gerado_em": "2026-11-12T19:40:55+00:00"
+      "sha256": "26f8100a5ee0ae32a3cb33f11ed515a2707f4f67368c0311c980d37b20b282c7",
+      "total_registros": 151,
+      "gerado_em": "2026-12-14T21:10:00+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
-      "artigos_com_anotacao": 83,
-      "anotacoes": 481,
-      "anotacoes_sem_diploma_nomeado": 7
+      "artigos_com_anotacao": 86,
+      "anotacoes": 494,
+      "anotacoes_sem_diploma_nomeado": 9
     }
   },
   "vigencia": {
@@ -834,15 +834,15 @@
           "literal": "(Incluído pela Emenda Constitucional nº 135, de 2024)"
         },
         {
-          "tipo": "inclusao",
+          "tipo": "redacao",
           "unidade": "§ 6º",
           "diploma": {
             "especie": "Emenda Constitucional",
-            "numero": "135",
-            "ano": 2024
+            "numero": "142",
+            "ano": 2026
           },
-          "trecho": "… 12.351, de 22 de dezembro de 2010, e aos recursos a que se refere o art. 2º da Lei nº 12.858, de 9 de setembro de 2013.",
-          "literal": "(Incluído pela Emenda Constitucional nº 135, de 2024)"
+          "trecho": "…e 9 de setembro de 2013, e às receitas destinadas aos fundos a que se refere o § 11 do art. 144 da Constituição Federal.",
+          "literal": "(Redação dada pela Emenda Constitucional nº 142, de 2026)"
         }
       ]
     },
@@ -4498,70 +4498,133 @@
           "literal": "(Incluído pela Emenda Constitucional nº 132, de 2023)"
         },
         {
-          "tipo": "inclusao",
+          "tipo": "redacao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "I – será cobrada a contribuição prevista no inciso V do caput do art. 195 da Constituição Federal;",
+          "literal": "(Redação dada pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "revogacao",
+          "unidade": "alínea a",
+          "diploma": null,
+          "trecho": "a)",
+          "literal": "(revogada)"
+        },
+        {
+          "tipo": "redacao",
           "unidade": "alínea a",
           "diploma": {
             "especie": "Emenda Constitucional",
-            "numero": "132",
-            "ano": 2023
+            "numero": "143",
+            "ano": 2026
           },
-          "trecho": "a) a contribuição prevista no art. 195, V, da Constituição Federal;",
-          "literal": "(Incluído pela Emenda Constitucional nº 132, de 2023)"
+          "trecho": "a) (revogada);",
+          "literal": "(Redação dada pela Emenda Constitucional nº 143, de 2026)"
         },
         {
-          "tipo": "inclusao",
+          "tipo": "revogacao",
+          "unidade": "alínea b",
+          "diploma": null,
+          "trecho": "b)",
+          "literal": "(revogada)"
+        },
+        {
+          "tipo": "redacao",
           "unidade": "alínea b",
           "diploma": {
             "especie": "Emenda Constitucional",
-            "numero": "132",
-            "ano": 2023
+            "numero": "143",
+            "ano": 2026
           },
-          "trecho": "b) o imposto previsto no art. 153, VIII, da Constituição Federal;",
-          "literal": "(Incluído pela Emenda Constitucional nº 132, de 2023)"
+          "trecho": "b) (revogada);",
+          "literal": "(Redação dada pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…e trata o art. 239, todos da Constituição Federal, desde que instituída a contribuição referida no inciso I deste caput;",
+          "literal": "(Redação dada pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…V do caput do art. 153 da Constituição Federal terá suas alíquotas reduzidas a 0 (zero), exceto em relação aos produtos:",
+          "literal": "(Redação dada pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "alínea a",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…ue tenham industrialização incentivada na Zona Franca de Manaus, conforme critérios estabelecidos em lei complementar; e",
+          "literal": "(Redação dada pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "alínea b",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…tituiu, observado o disposto no inciso II do caput do art. 126-A deste Ato das Disposições Constitucionais Transitórias.",
+          "literal": "(Redação dada pela Emenda Constitucional nº 143, de 2026)"
+        }
+      ]
+    },
+    "126-A": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "inclusao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…A. A partir da produção de efeito das alíquotas a que se refere o inciso VI do § 6º do art. 153 da Constituição Federal:",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "I – será cobrado o imposto previsto no inciso VIII do caput do art. 153 da Constituição Federal; e",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
         },
         {
           "tipo": "inclusao",
           "unidade": "inciso II",
           "diploma": {
             "especie": "Emenda Constitucional",
-            "numero": "132",
-            "ano": 2023
+            "numero": "143",
+            "ano": 2026
           },
-          "trecho": "…trata o art. 239, todos da Constituição Federal, desde que instituída a contribuição referida na alínea \"a\" do inciso I;",
-          "literal": "(Incluído pela Emenda Constitucional nº 132, de 2023)"
-        },
-        {
-          "tipo": "inclusao",
-          "unidade": "inciso III",
-          "diploma": {
-            "especie": "Emenda Constitucional",
-            "numero": "132",
-            "ano": 2023
-          },
-          "trecho": "III - o imposto previsto no art. 153, IV, da Constituição Federal:",
-          "literal": "(Incluído pela Emenda Constitucional nº 132, de 2023)"
-        },
-        {
-          "tipo": "inclusao",
-          "unidade": "alínea a",
-          "diploma": {
-            "especie": "Emenda Constitucional",
-            "numero": "132",
-            "ano": 2023
-          },
-          "trecho": "…ue tenham industrialização incentivada na Zona Franca de Manaus, conforme critérios estabelecidos em lei complementar; e",
-          "literal": "(Incluído pela Emenda Constitucional nº 132, de 2023)"
-        },
-        {
-          "tipo": "inclusao",
-          "unidade": "alínea b",
-          "diploma": {
-            "especie": "Emenda Constitucional",
-            "numero": "132",
-            "ano": 2023
-          },
-          "trecho": "b) não incidirá de forma cumulativa com o imposto previsto no art. 153, VIII, da Constituição Federal.",
-          "literal": "(Incluído pela Emenda Constitucional nº 132, de 2023)"
+          "trecho": "…tos de que trata a alínea ‘b’ do inciso III do caput do art. 126 deste Ato das Disposições Constitucionais Transitórias.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
         }
       ]
     },
@@ -5711,6 +5774,93 @@
           },
           "trecho": "…na forma prevista na lei complementar de que trata o art. 6º da Emenda Constitucional nº 126, de 21 de dezembro de 2022.",
           "literal": "(Incluído pela Emenda Constitucional nº 135, de 2024)"
+        }
+      ]
+    },
+    "139": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "inclusao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "Art. 139. É vedada:",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…lementar nº 89, de 18 de fevereiro de 1997, exceto quando houver frustração na arrecadação das receitas correspondentes;",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…adas aos fundos a que se refere o inciso I deste caput em reservas de contingência de natureza primária ou financeira; e",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "… para o Tesouro do respectivo ente federativo, ficando o saldo creditado à conta do próprio fundo ao final do exercício.",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        }
+      ]
+    },
+    "140": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "inclusao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…erior, será destinado aos fundos de que trata o § 11 do art. 144 da Constituição Federal na modalidade não reembolsável.",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 1º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…ante de que trata o caput deste artigo a transferência obrigatória prevista no § 12 do art. 144 da Constituição Federal.",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 2º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…r à proporção de 1/3 (um terço) ao ano, a partir do exercício de 2027, atingindo sua integralidade no exercício de 2029.",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
         }
       ]
     }

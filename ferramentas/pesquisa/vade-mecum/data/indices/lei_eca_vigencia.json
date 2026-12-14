@@ -23,16 +23,16 @@
     "fonte": {
       "arquivo": "lei_eca.json",
       "colecao": "artigos",
-      "sha256": "bb7abad35754563acec5476f01c3afe671808a8f47fff0e7213809083db837b4",
+      "sha256": "447681f033066b4f08921f4c9c9aa1d7df96bc95559e4daccff763e03112c42c",
       "total_registros": 329,
-      "gerado_em": "2026-11-12T19:41:02+00:00"
+      "gerado_em": "2026-12-14T21:10:02+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
-      "artigos_com_anotacao": 143,
-      "anotacoes": 663,
-      "anotacoes_sem_diploma_nomeado": 12
+      "artigos_com_anotacao": 144,
+      "anotacoes": 670,
+      "anotacoes_sem_diploma_nomeado": 13
     }
   },
   "vigencia": {
@@ -2755,6 +2755,35 @@
       "eventos": [
         {
           "tipo": "redacao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.555",
+            "ano": 2026
+          },
+          "trecho": "… aos 17 (dezessete) anos de idade, assegurada sua oferta gratuita a todos que a ela não tiveram acesso na idade própria;",
+          "literal": "(Redação dada pela Lei nº 15.555, de 2026)"
+        },
+        {
+          "tipo": "revogacao",
+          "unidade": "inciso II",
+          "diploma": null,
+          "trecho": "II –",
+          "literal": "(revogado)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.555",
+            "ano": 2026
+          },
+          "trecho": "II – (revogado);",
+          "literal": "(Redação dada pela Lei nº 15.555, de 2026)"
+        },
+        {
+          "tipo": "redacao",
           "unidade": "inciso IV",
           "diploma": {
             "especie": "Lei",
@@ -2763,12 +2792,45 @@
           },
           "trecho": "IV – atendimento em creche e pré-escola às crianças de zero a cinco anos de idade;",
           "literal": "(Redação dada pela Lei nº 13.306, de 2016)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "inciso VII",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.555",
+            "ano": 2026
+          },
+          "trecho": "…básica, por meio de programas suplementares de material didático-escolar, transporte, alimentação e assistência à saúde.",
+          "literal": "(Redação dada pela Lei nº 15.555, de 2026)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "§ 3º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.555",
+            "ano": 2026
+          },
+          "trecho": "…zessete) anos de idade, fazer-lhes a chamada e zelar, juntamente com os pais ou o responsável, pela frequência à escola.",
+          "literal": "(Redação dada pela Lei nº 15.555, de 2026)"
         }
       ]
     },
     "56": {
       "situacao": null,
       "eventos": [
+        {
+          "tipo": "redacao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.555",
+            "ano": 2026
+          },
+          "trecho": "Art. 56. Os dirigentes de estabelecimentos de educação básica comunicarão ao Conselho Tutelar os casos de:",
+          "literal": "(Redação dada pela Lei nº 15.555, de 2026)"
+        },
         {
           "tipo": "inclusao",
           "unidade": "inciso IV",
@@ -2779,6 +2841,22 @@
           },
           "trecho": "IV – negligência, abuso ou abandono na forma prevista nos arts. 4º e 5º desta Lei.",
           "literal": "(Incluído pela Lei nº 15.240, de 2025)"
+        }
+      ]
+    },
+    "57": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "redacao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.555",
+            "ano": 2026
+          },
+          "trecho": "…ologia, didática e avaliação, com vistas à inserção de crianças e adolescentes excluídos da educação básica obrigatória.",
+          "literal": "(Redação dada pela Lei nº 15.555, de 2026)"
         }
       ]
     },

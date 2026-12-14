@@ -1,8 +1,8 @@
 {
   "_meta": {
     "version": "2.0",
-    "generatedAt": "2026-11-23T21:42:47+00:00",
-    "totalTemas": 1474,
+    "generatedAt": "2026-12-14T21:13:19+00:00",
+    "totalTemas": 1497,
     "source": {
       "provenanceStatus": "reproducible_pipeline",
       "dataset": "Precedentes qualificados — Portal de Dados Abertos do STJ",
@@ -22,16 +22,50 @@
         }
       },
       "method": "Junção determinística de Temas.csv e Processos.csv por sequencialPrecedente; seleção preferencial do leading case.",
-      "metadata_sha256": "5f84c43d13b8b3f51264f2cf44d7b3c745a2f512a99bfe30cea9e54a998c2336",
-      "collectedAt": "2026-11-23T21:42:47+00:00"
+      "metadata_sha256": "3cac9b5e77c8c6bfb1092dcc214d19c6e5897a7a9cc00fb591e1fb066a91252d",
+      "collectedAt": "2026-12-14T21:13:19+00:00"
     },
     "transformacao": "temas_stj_csv_v1",
-    "retidosPorInconsistenciaDaFonte": {
+    "semQuestaoNaFonte": [
+      "1476",
+      "1479",
+      "1482",
+      "1488",
+      "1493",
+      "1494",
+      "1495"
+    ],
+    "semTipoNaFonte": {
       "temas": [
-        "1270"
+        "1475",
+        "1476",
+        "1477",
+        "1478",
+        "1479",
+        "1480",
+        "1481",
+        "1482",
+        "1483",
+        "1484",
+        "1485",
+        "1486",
+        "1487",
+        "1488",
+        "1489",
+        "1490",
+        "1491",
+        "1492",
+        "1493",
+        "1494",
+        "1495",
+        "1496",
+        "1497"
       ],
-      "data": "2026-11-23",
-      "motivo": "O CSV de Temas do STJ recoletado em 2026-11-23 traz o Tema 1270 (acórdão publicado em 2026-10-23) com a coluna tipoPrecedente vazia, e o pipeline só aceita linhas do tipo \"Tema\"; o registro sairia da base embora siga vigente na fonte. Mantido o registro publicado anteriormente até a fonte preencher o tipo; conferir no portal do STJ (BASE-054)."
+      "tipoConhecidoDeSnapshotAnterior": [
+        "1270",
+        "1469"
+      ],
+      "motivo": "linha do Temas.csv com a coluna tipoPrecedente vazia; incluída por trazer número de tema não ocupado por linha tipada. Em 'temas', a natureza do precedente (repetitivo ou relevância da questão federal) não é informada pela fonte: leia o campo situacao e confira a página oficial. Em 'tipoConhecidoDeSnapshotAnterior', o registro já fora publicado a partir de linha tipada 'Tema' (BASE-054)."
     }
   },
   "temas": {
@@ -27906,10 +27940,10 @@
       "ramo": "DIREITO PROCESSUAL CIVIL E DO TRABALHO",
       "assuntos": [
         "DIREITO PROCESSUAL CIVIL E DO TRABALHO",
-        "Honorários Advocatícios",
         "Partes e Procuradores",
-        "Sucumbência",
-        "Honorários Advocatícios em Execução Contra a Fazenda Pública"
+        "Honorários Advocatícios",
+        "Honorários Advocatícios em Execução Contra a Fazenda Pública",
+        "Sucumbência"
       ],
       "questao": "Análise acerca da aplicabilidade da Súmula 345 do STJ diante da superveniência do art. 85, § 7º, do CPC/2015.",
       "teseFirmada": "O art. 85, § 7º, do CPC/2015 não afasta a aplicação do entendimento consolidado na Súmula 345 do STJ, de modo que são devidos honorários advocatícios nos procedimentos individuais de cumprimento de sentença decorrente de ação coletiva, ainda que não impugnados e promovidos em litisconsórcio.",
@@ -27967,8 +28001,8 @@
       "ramo": "DIREITO PREVIDENCIÁRIO",
       "assuntos": [
         "DIREITO PREVIDENCIÁRIO",
-        "Aposentadoria por Tempo de Serviço (Art. 52/4)",
-        "Decadência/Prescrição"
+        "Decadência/Prescrição",
+        "Aposentadoria por Tempo de Serviço (Art. 52/4)"
       ],
       "questao": "Questão atinente à incidência do prazo decadencial sobre o direito de revisão do ato de concessão de benefício previdenciário do regime geral (art. 103 da Lei 8.213/1991) nas hipóteses em que o ato administrativo da autarquia previdenciária não apreciou o mérito do objeto da revisão.",
       "teseFirmada": "Aplica-se o prazo decadencial de dez anos estabelecido no art. 103, caput, da Lei 8.213/1991 às hipóteses em que a questão controvertida não foi apreciada no ato administrativo de análise de concessão de benefício previdenciário.",
@@ -28587,8 +28621,8 @@
         "Obrigações",
         "Espécies de Contratos",
         "Compra e Venda",
-        "Compromisso",
-        "DIREITO CIVIL"
+        "DIREITO CIVIL",
+        "Compromisso"
       ],
       "questao": "Definir se:1.1) na aquisição de unidades autônomas futuras, financiadas na forma associativa, o contrato deverá estabelecer de forma expressa, clara e inteligível, o prazo certo para a formação do grupo de adquirentes e para a entrega do imóvel.1.2) o atraso da entrega do imóvel objeto de compromisso de compra e venda gera, para o promitente vendedor, a obrigação de indenizar o adquirente pela privação injusta do uso do bem, na forma de valor locatício, que pode ser calculado em percentual sobre o valor atualizado do contrato ou de mercado, correspondente ao que este deixou de receber, ou teve de pagar para fazer uso de imóvel semelhante, com termo final na data da disponibilização da posse direta da unidade autônoma já regularizada.1.3) é lícito o repasse dos \"juros de obra\", ou \"juros de evolução da obra\", ou \"taxa de evolução da obra\", ou outros encargos equivalentes, após o prazo ajustado no contrato para entrega das chaves da unidade autônoma, incluído o período de tolerância.1.4) o descumprimento do prazo de entrega de imóvel objeto de compromisso de venda e compra, computado o período de tolerância, faz cessar a incidência de correção monetária sobre o saldo devedor com base em indexador setorial, que reflete o custo da construção civil, o qual deverá ser substituído por indexador geral, salvo quando este último for mais gravoso ao consumidor.Será submetido à deliberação da Segunda Seção, por ocasião do julgamento do mérito do recurso especial, se apropriado atribuir tratamento distinto, a depender da origem e da finalidade do financiamento, na fixação e aplicação das teses firmadas, a saber: a) se alcançam apenas a aquisição de imóvel residencial ou também o comercial; e b) se a aquisição do imóvel se deu a título de investimento ou com o objetivo de moradia da família.",
       "teseFirmada": "As teses firmadas, para os fins do artigo 1.036 do CPC/2015, em contrato de promessa de compra e venda de imóvel na planta, no âmbito do Programa Minha Casa, Minha Vida, para os beneficiários das faixas de renda 1, 5, 2 e 3, foram as seguintes:1.1. Na aquisição de unidades autônomas em construção, o contrato deverá estabelecer, de forma clara, expressa e inteligível, o prazo certo para a entrega do imóvel, o qual não poderá estar vinculado à concessão do financiamento, ou a nenhum outro negócio jurídico, exceto o acréscimo do prazo de tolerância; 1.2. No caso de descumprimento do prazo para a entrega do imóvel, incluído o período de tolerância, o prejuízo do comprador é presumido, consistente na injusta privação do uso do bem, a ensejar o pagamento de indenização, na forma de aluguel mensal, com base no valor locatício de imóvel assemelhado, com termo final na data da disponibilização da posse direta ao adquirente da unidade autônoma. 1.3. É ilícito cobrar do adquirente juros de obra, ou outro encargo equivalente, após o prazo ajustado no contrato para a entrega das chaves da unidade autônoma, incluído o período de tolerância.1.4. O descumprimento do prazo de entrega do imóvel, computado o período de tolerância, faz cessar a incidência de correção monetária sobre o saldo devedor com base em indexador setorial, que reflete o custo da construção civil, o qual deverá ser substituído pelo IPCA, salvo quando este último for mais gravoso ao consumidor.",
@@ -31034,7 +31068,7 @@
     },
     "1079": {
       "numero": 1079,
-      "situacao": "Acórdão Publicado",
+      "situacao": "Acórdão Publicado - RE Pendente",
       "ramo": "Contribuições para o SEBRAE",
       "assuntos": [
         "Contribuições para o SEBRAE",
@@ -31065,13 +31099,13 @@
     },
     "1080": {
       "numero": 1080,
-      "situacao": "Afetado - Possível Revisão de Tese",
+      "situacao": "Mérito Julgado",
       "ramo": "Assistência Médico-Hospitalar",
       "assuntos": [
         "Assistência Médico-Hospitalar"
       ],
       "questao": "Definir se há direito de pensionista de militar à assistência médico-hospitalar por meio do Fundo de Saúde da Aeronáutica (FUNSA). Os processos afetados tratam de instituidores falecidos antes da vigência da Lei nº 13.954/2019, razão pela qual a discussão da tese está adstrita à legislação vigente antes das alterações promovidas pelo referido diploma legal.Proposta de revisitação da tese repetitiva alusiva ao Tema 1.080/STJ, para que seja sanada a dúvida acerca da extensão (ou não) da tese proferida em processo do Fundo de Saúde da Aeronáutica (FUNSA) aos outros fundos de saúde das Forças Armadas, FUSEX e FUSMA (Questão de ordem no REsp 2.234.270/PE, de relatoria do Ministro Afrânio Vilela, acolhida pela Primeira Seção).",
-      "teseFirmada": "Tese firmada pela Primeira Seção no julgamento do REsp 1.871.942/PE, REsp 1.880.246/RJ, REsp 1.880.241/RJ e REsp 1.880.238/RJ , em 06/02/2025, com acórdãos publicados no DJE de 13/02/2025:1. Não há direito adquirido a regime jurídico relativo à Assistência Médico-Hospitalar própria das Forças Armadas - benefício condicional, de natureza não previdenciária, diverso da pensão por morte e não vinculado a esta -, aos pensionistas ou dependentes de militares falecidos antes ou depois da vigência da Lei 13.954/2019; 2. A definição legal de \"rendimentos do trabalho assalariado\", referida no § 4º do art. 50 da Lei 6880/1980, na sua redação original, inclui as \"pensões, civis ou militares de qualquer natureza\", conforme expressamente estabelecido no art. 16, inciso XI, da Lei 4506/1964; 3. A Administração Militar tem o poder-dever de realizar a fiscalização e verificação periódica da manutenção dos requisitos à Assistência MédicoHospitalar, nos termos da legislação e do regulamento, respeitado o devido processo legal, não se aplicando o prazo decadencial do artigo 54 da Lei 9784/1999, ante a contrariedade à lei e afronta direta aos princípios da legalidade, moralidade e eficiência, previstos no art. 37, caput, bem como o princípio da probidade administrativa previsto no § 4º, além do art. 5º, II, da Constituição da República; 4) Para aferição da dependência econômica, em aplicação analógica do art. 198 do Estatuto dos Servidores Públicos (Lei 8.112/1990): não se configura a dependência econômica para fins de Assistência Médico-Hospitalar, quando o pretenso usuário perceber rendimento do trabalho ou de qualquer outra fonte, inclusive pensão ou provento da aposentadoria, em valor igual ou superior ao salário-mínimo.Tese após revisão: a definir.",
+      "teseFirmada": "Tese firmada pela Primeira Seção no julgamento do REsp 1.871.942/PE, REsp 1.880.246/RJ, REsp 1.880.241/RJ e REsp 1.880.238/RJ , em 06/02/2025, com acórdãos publicados no DJE de 13/02/2025:1. Não há direito adquirido a regime jurídico relativo à Assistência Médico-Hospitalar própria das Forças Armadas - benefício condicional, de natureza não previdenciária, diverso da pensão por morte e não vinculado a esta -, aos pensionistas ou dependentes de militares falecidos antes ou depois da vigência da Lei 13.954/2019; 2. A definição legal de \"rendimentos do trabalho assalariado\", referida no § 4º do art. 50 da Lei 6880/1980, na sua redação original, inclui as \"pensões, civis ou militares de qualquer natureza\", conforme expressamente estabelecido no art. 16, inciso XI, da Lei 4506/1964; 3. A Administração Militar tem o poder-dever de realizar a fiscalização e verificação periódica da manutenção dos requisitos à Assistência MédicoHospitalar, nos termos da legislação e do regulamento, respeitado o devido processo legal, não se aplicando o prazo decadencial do artigo 54 da Lei 9784/1999, ante a contrariedade à lei e afronta direta aos princípios da legalidade, moralidade e eficiência, previstos no art. 37, caput, bem como o princípio da probidade administrativa previsto no § 4º, além do art. 5º, II, da Constituição da República; 4) Para aferição da dependência econômica, em aplicação analógica do art. 198 do Estatuto dos Servidores Públicos (Lei 8.112/1990): não se configura a dependência econômica para fins de Assistência Médico-Hospitalar, quando o pretenso usuário perceber rendimento do trabalho ou de qualquer outra fonte, inclusive pensão ou provento da aposentadoria, em valor igual ou superior ao salário-mínimo.Tese após revisão: *Aguardando a publicação do acórdão do julgamento de mérito.",
       "orgaoJulgador": "Primeira Seção",
       "processo": "REsp 1880238/RJ",
       "relator": "OG FERNANDES",
@@ -32329,7 +32363,7 @@
     },
     "1124": {
       "numero": 1124,
-      "situacao": "Acórdão Publicado",
+      "situacao": "Trânsito em Julgado",
       "ramo": "Aposentadoria Urbana (Art. 48/51)",
       "assuntos": [
         "Aposentadoria Urbana (Art. 48/51)",
@@ -32471,7 +32505,7 @@
     },
     "1129": {
       "numero": 1129,
-      "situacao": "Acórdão Publicado - RE Pendente",
+      "situacao": "Trânsito em Julgado",
       "ramo": "Promoção / Ascensão",
       "assuntos": [
         "Promoção / Ascensão",
@@ -33917,14 +33951,14 @@
     },
     "1180": {
       "numero": 1180,
-      "situacao": "Mérito Julgado",
+      "situacao": "Acórdão Publicado",
       "ramo": "DIREITO PROCESSUAL CIVIL E DO TRABALHO",
       "assuntos": [
         "DIREITO PROCESSUAL CIVIL E DO TRABALHO",
         "Prazo"
       ],
       "questao": "Definir o marco inicial do prazo recursal nos casos de intimação eletrônica e de publicação no Diário da Justiça eletrônico.",
-      "teseFirmada": "*Aguardando a publicação do acórdão do julgamento de mérito.",
+      "teseFirmada": "O termo inicial de contagem dos prazos processuais, nas hipóteses de duplicidade de intimações – publicação no Diário de Justiça Eletrônico (DJe ou DJEN) e intimação pelo portal eletrônico – é o previsto no art. 5º da Lei n. 11.419/2006 (intimação pelo portal eletrônico), norma de caráter específico, assegurando previsibilidade e segurança na contagem de prazos, preservadas, quanto ao mais, as diretrizes para realização dos atos de comunicação constantes da Resolução CNJ n. 455/2022.",
       "orgaoJulgador": "Corte Especial",
       "processo": "REsp 1995908/DF",
       "relator": "JOÃO OTÁVIO DE NORONHA",
@@ -34794,7 +34828,7 @@
     },
     "1211": {
       "numero": 1211,
-      "situacao": "Acórdão Publicado",
+      "situacao": "Trânsito em Julgado",
       "ramo": "DIREITO DO CONSUMIDOR",
       "assuntos": [
         "DIREITO DO CONSUMIDOR",
@@ -35666,7 +35700,7 @@
     },
     "1242": {
       "numero": 1242,
-      "situacao": "Afetado",
+      "situacao": "Em Julgamento",
       "ramo": "Aposentadoria por Incapacidade Permanente",
       "assuntos": [
         "Aposentadoria por Incapacidade Permanente"
@@ -35921,7 +35955,7 @@
     },
     "1251": {
       "numero": 1251,
-      "situacao": "Acórdão Publicado",
+      "situacao": "Acórdão Publicado - RE Pendente",
       "ramo": "Indenização por Dano Moral",
       "assuntos": [
         "Indenização por Dano Moral",
@@ -36006,7 +36040,7 @@
     },
     "1254": {
       "numero": 1254,
-      "situacao": "Afetado",
+      "situacao": "Em Julgamento",
       "ramo": "Enquadramento",
       "assuntos": [
         "Enquadramento",
@@ -36452,7 +36486,7 @@
     },
     "1270": {
       "numero": 1270,
-      "situacao": "Acórdão Publicado",
+      "situacao": "Trânsito em Julgado",
       "ramo": "Pena Privativa de Liberdade",
       "assuntos": [
         "Pena Privativa de Liberdade"
@@ -36463,7 +36497,7 @@
       "processo": "REsp 2101592/SP",
       "relator": "ROGERIO SCHIETTI",
       "dataAfetacao": "03/07/2024",
-      "dataJulgamento": "23/10/2026",
+      "dataJulgamento": "08/10/2026",
       "links": {
         "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1270&cod_tema_final=1270",
         "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222101592%22&O=JT",
@@ -36588,7 +36622,7 @@
     },
     "1275": {
       "numero": 1275,
-      "situacao": "Afetado",
+      "situacao": "Em Julgamento",
       "ramo": "Contribuições para o SEBRAE",
       "assuntos": [
         "Contribuições para o SEBRAE",
@@ -36596,7 +36630,7 @@
         "SENAC",
         "SENAI e outros"
       ],
-      "questao": "Definir se há legitimidade dos terceiros destinatários de contribuições para integrar o polo passivo de ação judicial em que se discute a relação jurídico-tributária e/ou repetição de indébito entre o contribuinte e a União ou as suas Autarquias",
+      "questao": "Definir se há legitimidade dos terceiros destinatários de contribuições para integrar o polo passivo de ação judicial em que se discute a relação jurídico-tributária e/ou repetição de indébito entre o contribuinte e a União ou as suas Autarquias.",
       "teseFirmada": "",
       "orgaoJulgador": "Primeira Seção",
       "processo": "EREsp 1793915/RJ",
@@ -36868,7 +36902,7 @@
     },
     "1285": {
       "numero": 1285,
-      "situacao": "Acórdão Publicado",
+      "situacao": "Trânsito em Julgado",
       "ramo": "ISS/ Imposto sobre Serviços",
       "assuntos": [
         "ISS/ Imposto sobre Serviços",
@@ -37402,7 +37436,7 @@
     },
     "1304": {
       "numero": 1304,
-      "situacao": "Acórdão Publicado - RE Pendente",
+      "situacao": "Trânsito em Julgado",
       "ramo": "IPI/ Imposto sobre Produtos Industrializados",
       "assuntos": [
         "IPI/ Imposto sobre Produtos Industrializados"
@@ -37434,7 +37468,7 @@
       "assuntos": [
         "Reajuste da tabela do SUS"
       ],
-      "questao": "Definir:a) se a União deve figurar no polo passivo de demanda em que se pretende a revisão da Tabela de Procedimentos Ambulatoriais e Hospitalares do Sistema Único de Saúde - SUS;b) a (in)existência de litisconsórcio passivo necessário entre os entes federativos para integrarem a lide; ec) se é possível equiparar os valores da Tabela de Procedimentos Ambulatoriais e Hospitalares do Sistema Único de Saúde - SUS aos estabelecidos pela Agência da Nacional de Saúde - ANS (TUNEP/IVR), com o objetivo de preservar o equilíbrio econômico-financeiro de contrato ou convênio firmado com hospitais privados, para prestação de serviços de saúde em caráter complementar.",
+      "questao": "Definir:a) se a União deve figurar no polo passivo de demanda em que se pretende a revisão da Tabela de Procedimentos Ambulatoriais e Hospitalares do Sistema Único de Saúde - SUS;b) a (in)existência de litisconsórcio passivo necessário entre os entes federativos para integrarem a lide; ec) se é possível equiparar os valores da Tabela de Procedimentos Ambulatoriais e Hospitalares do Sistema Único de Saúde - SUS aos estabelecidos pela Agência Nacional de Saúde - ANS (TUNEP/IVR), com o objetivo de preservar o equilíbrio econômico-financeiro de contrato ou convênio firmado com hospitais privados, para prestação de serviços de saúde em caráter complementar.",
       "teseFirmada": "",
       "orgaoJulgador": "Primeira Seção",
       "processo": "REsp 2176896/DF",
@@ -37910,18 +37944,18 @@
     },
     "1322": {
       "numero": 1322,
-      "situacao": "Mérito Julgado",
+      "situacao": "Acórdão Publicado",
       "ramo": "Tratamento da Própria Saúde",
       "assuntos": [
         "Tratamento da Própria Saúde"
       ],
       "questao": "Definir se é legal a remoção de professores integrantes da carreira do magistério superior federal entre instituições federais de ensino.",
-      "teseFirmada": "*Aguardando a publicação do acórdão do julgamento de mérito.",
+      "teseFirmada": "Para fins de aplicação do instituto da remoção, os integrantes da Carreira do Magistério Superior, de que trata a Lei nº 7.596/1987, formam quadro único em todo o país, vinculado ao Ministério da Educação. Portanto, é cabível a remoção dos docentes do magistério federal superior entre diferentes Instituições Federais de Ensino Superior, nas hipóteses previstas no art. 36 da Lei nº 8.112/1990, aplicável por força do disposto no art. 1º § 5º, da Lei nº 12.772/2012.",
       "orgaoJulgador": "Primeira Seção",
       "processo": "REsp 2178234/DF",
       "relator": "TEODORO SILVA SANTOS",
       "dataAfetacao": "02/04/2025",
-      "dataJulgamento": "",
+      "dataJulgamento": "11/11/2026",
       "links": {
         "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1322&cod_tema_final=1322",
         "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222178234%22&O=JT",
@@ -38247,7 +38281,7 @@
     },
     "1334": {
       "numero": 1334,
-      "situacao": "Mérito Julgado",
+      "situacao": "Acórdão Publicado",
       "ramo": "Contribuição sobre a folha de salários",
       "assuntos": [
         "Contribuição sobre a folha de salários",
@@ -38258,12 +38292,12 @@
         "FGTS/Fundo de Garantia Por Tempo de Serviço"
       ],
       "questao": "Definir se o vale-transporte pago em pecúnia integra a base de cálculo da contribuição para o FGTS.",
-      "teseFirmada": "*Aguardando a publicação do acórdão do julgamento de mérito.",
+      "teseFirmada": "O vale-transporte pago em pecúnia integra, via de regra, a base de cálculo do Fundo de Garantia do Tempo de Serviço (FGTS).",
       "orgaoJulgador": "Primeira Seção",
       "processo": "REsp 2126604/SP",
       "relator": "MARCO AURÉLIO BELLIZZE",
       "dataAfetacao": "28/04/2025",
-      "dataJulgamento": "",
+      "dataJulgamento": "11/11/2026",
       "links": {
         "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1334&cod_tema_final=1334",
         "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222126604%22&O=JT",
@@ -38453,7 +38487,7 @@
     },
     "1341": {
       "numero": 1341,
-      "situacao": "Em Julgamento",
+      "situacao": "Mérito Julgado",
       "ramo": "Pensão por Morte (Art. 74/9)",
       "assuntos": [
         "Pensão por Morte (Art. 74/9)",
@@ -38461,12 +38495,12 @@
         "Pensão por Morte (Art. 74/9)"
       ],
       "questao": "Definir se o filho maior inválido com renda auferida da concessão de benefício previdenciário pode receber o benefício de pensão por morte.",
-      "teseFirmada": "",
+      "teseFirmada": "*Aguardando a publicação do acórdão do julgamento de mérito.",
       "orgaoJulgador": "Primeira Seção",
       "processo": "REsp 2168455/SP",
       "relator": "AFRÂNIO VILELA",
       "dataAfetacao": "07/05/2025",
-      "dataJulgamento": "",
+      "dataJulgamento": "09/12/2026",
       "links": {
         "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1341&cod_tema_final=1341",
         "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222168455%22&O=JT",
@@ -38570,7 +38604,7 @@
     },
     "1345": {
       "numero": 1345,
-      "situacao": "Afetado",
+      "situacao": "Em Julgamento",
       "ramo": "Serviços Hospitalares",
       "assuntos": [
         "Serviços Hospitalares"
@@ -38735,7 +38769,7 @@
     },
     "1351": {
       "numero": 1351,
-      "situacao": "Em Julgamento",
+      "situacao": "Mérito Julgado",
       "ramo": "Decorrente de Violência Doméstica",
       "assuntos": [
         "Decorrente de Violência Doméstica",
@@ -38744,12 +38778,12 @@
         "DIREITO PENAL"
       ],
       "questao": "Definir se a dosimetria da pena-base deve observar critérios determinados de exasperação da pena por circunstância judicial negativa ou se tal atividade insere-se no âmbito da discricionariedade vinculada do magistrado.",
-      "teseFirmada": "",
+      "teseFirmada": "*Aguardando a publicação do acórdão do julgamento de mérito.",
       "orgaoJulgador": "Terceira Seção",
       "processo": "REsp 2174222/AL",
       "relator": "JOEL ILAN PACIORNIK",
       "dataAfetacao": "02/06/2025",
-      "dataJulgamento": "",
+      "dataJulgamento": "09/12/2026",
       "links": {
         "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1351&cod_tema_final=1351",
         "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222174222%22&O=JT",
@@ -38964,18 +38998,18 @@
     },
     "1359": {
       "numero": 1359,
-      "situacao": "Em Julgamento",
+      "situacao": "Mérito Julgado",
       "ramo": "Ressarcimento do SUS",
       "assuntos": [
         "Ressarcimento do SUS"
       ],
       "questao": "À luz do disposto no art. 32, § 4º, I, da Lei n. 9.656/1998, definir o termo inicial da incidência de juros de mora sobre débito a ser pago por operadoras de plano de saúde ao Sistema Único de Saúde (SUS), quando presente a interposição de recurso administrativo.",
-      "teseFirmada": "",
+      "teseFirmada": "*Aguardando a publicação do acórdão do julgamento de mérito.",
       "orgaoJulgador": "Primeira Seção",
       "processo": "REsp 2150622/RS",
       "relator": "SÉRGIO KUKINA",
       "dataAfetacao": "12/06/2025",
-      "dataJulgamento": "",
+      "dataJulgamento": "09/12/2026",
       "links": {
         "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1359&cod_tema_final=1359",
         "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222150622%22&O=JT",
@@ -39048,7 +39082,7 @@
     },
     "1362": {
       "numero": 1362,
-      "situacao": "Afetado",
+      "situacao": "Mérito Julgado",
       "ramo": "IRPJ/Imposto de Renda de Pessoa Jurídica",
       "assuntos": [
         "IRPJ/Imposto de Renda de Pessoa Jurídica",
@@ -39059,12 +39093,12 @@
         "Compensação"
       ],
       "questao": "Definir o momento no qual é verificada a disponibilidade jurídica de renda em repetição de indébito tributário ou em reconhecimento do direito à compensação julgado procedente e já transitado em julgado, para a caracterização do fato gerador do IRPJ e da CSLL, na hipótese de créditos ilíquidos.",
-      "teseFirmada": "",
+      "teseFirmada": "*Aguardando a publicação do acórdão do julgamento de mérito.",
       "orgaoJulgador": "Primeira Seção",
       "processo": "REsp 2172434/SP",
       "relator": "TEODORO SILVA SANTOS",
       "dataAfetacao": "18/06/2025",
-      "dataJulgamento": "",
+      "dataJulgamento": "09/12/2026",
       "links": {
         "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1362&cod_tema_final=1362",
         "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222172434%22&O=JT",
@@ -39247,7 +39281,7 @@
     },
     "1369": {
       "numero": 1369,
-      "situacao": "Acórdão Publicado",
+      "situacao": "Acórdão Publicado - RE Pendente",
       "ramo": "ICMS/ Imposto sobre Circulação de Mercadorias",
       "assuntos": [
         "ICMS/ Imposto sobre Circulação de Mercadorias",
@@ -39276,18 +39310,18 @@
     },
     "1370": {
       "numero": 1370,
-      "situacao": "Em Julgamento",
+      "situacao": "Mérito Julgado",
       "ramo": "Reajustes e Revisões Específicos",
       "assuntos": [
         "Reajustes e Revisões Específicos"
       ],
       "questao": "Interpretação do art. 103, caput, I e II, da Lei n. 8.213/1991 à luz das redações introduzidas pela Lei n. 10.839/2004 e a Lei n. 13.846/2019, de modo a aferir a existência, ou não, de prazos de decadência distintos e autônomos para revisar (i) o ato de concessão e (ii) o ato de deferimento ou indeferimento de pedido administrativo de revisão de benefícios previdenciários.",
-      "teseFirmada": "",
+      "teseFirmada": "*Aguardando a publicação do acórdão do julgamento de mérito.",
       "orgaoJulgador": "Primeira Seção",
       "processo": "REsp 2205049/RS",
       "relator": "GURGEL DE FARIA",
       "dataAfetacao": "19/08/2025",
-      "dataJulgamento": "",
+      "dataJulgamento": "03/12/2026",
       "links": {
         "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1370&cod_tema_final=1370",
         "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222205049%22&O=JT",
@@ -39871,7 +39905,7 @@
     },
     "1391": {
       "numero": 1391,
-      "situacao": "Acórdão Publicado",
+      "situacao": "Trânsito em Julgado",
       "ramo": "Despesas Condominiais",
       "assuntos": [
         "Despesas Condominiais"
@@ -40303,7 +40337,7 @@
     },
     "1407": {
       "numero": 1407,
-      "situacao": "Afetado",
+      "situacao": "Em Julgamento",
       "ramo": "Roubo Majorado",
       "assuntos": [
         "Roubo Majorado"
@@ -40468,7 +40502,7 @@
     },
     "1415": {
       "numero": 1415,
-      "situacao": "Afetado",
+      "situacao": "Mérito Julgado",
       "ramo": "IRPJ/Imposto de Renda de Pessoa Jurídica",
       "assuntos": [
         "IRPJ/Imposto de Renda de Pessoa Jurídica",
@@ -40478,12 +40512,12 @@
         "IRPJ/Imposto de Renda de Pessoa Jurídica"
       ],
       "questao": "Definir se, na apuração do IRPJ e da CSLL pelas concessionárias do serviço de transmissão de energia elétrica, são aplicáveis de forma autônoma os coeficientes relativos às atividades de prestação de serviços de construção, recuperação, reforma, ampliação ou melhoramento de infraestrutura vinculados a contrato de concessão de serviço público (art. 15, § 1º, III, \"e\", introduzido pela Lei n. 12.973/2014; e art. 20, I, com redação dada pela Lei Complementar n. 167 /2019, da Lei n. 9.249/1995).",
-      "teseFirmada": "",
+      "teseFirmada": "*Aguardando a publicação do acórdão do julgamento de mérito.",
       "orgaoJulgador": "Primeira Seção",
       "processo": "REsp 2238885/SP",
       "relator": "MARIA THEREZA DE ASSIS MOURA",
       "dataAfetacao": "13/03/2026",
-      "dataJulgamento": "",
+      "dataJulgamento": "03/12/2026",
       "links": {
         "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1415&cod_tema_final=1415",
         "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222238885%22&O=JT",
@@ -40642,19 +40676,19 @@
     },
     "1423": {
       "numero": 1423,
-      "situacao": "Afetado",
+      "situacao": "Mérito Julgado",
       "ramo": "Empréstimo consignado",
       "assuntos": [
         "Empréstimo consignado",
         "Práticas Abusivas"
       ],
       "questao": "(In)admissibilidade de recurso especial interposto contra decisão monocrática de relator proferida em segunda instância.",
-      "teseFirmada": "",
+      "teseFirmada": "*Aguardando a publicação do acórdão do julgamento de mérito.",
       "orgaoJulgador": "Corte Especial",
       "processo": "REsp 2234706/PA",
       "relator": "SEBASTIÃO REIS JÚNIOR",
       "dataAfetacao": "07/04/2026",
-      "dataJulgamento": "",
+      "dataJulgamento": "25/11/2026",
       "links": {
         "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1423&cod_tema_final=1423",
         "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222234706%22&O=JT",
@@ -40703,18 +40737,18 @@
     },
     "1426": {
       "numero": 1426,
-      "situacao": "Mérito Julgado",
+      "situacao": "Acórdão Publicado",
       "ramo": "Auxílio-Doença Acidentário",
       "assuntos": [
         "Auxílio-Doença Acidentário"
       ],
       "questao": "Definir se há possibilidade de complementação de valores no cumprimento de sentença contra a Fazenda Pública, relativos à correção monetária, a partir do entendimento firmado pelo Supremo Tribunal Federal nos Temas 810, 1.170 e 1.361.",
-      "teseFirmada": "*Aguardando a publicação do acórdão do julgamento de mérito.",
+      "teseFirmada": "A solução da controvérsia sobre a possibilidade de complementação de cumprimento de sentença contra a Fazenda Pública, com base no entendimento do Supremo Tribunal Federal no Tema 810, pressupõe diferenciar as distintas situações processuais, conforme o estágio em que se encontrar o feito executivo, as quais são:(i) - Pedidos de execução complementar formulados fora do prazo prescricional quinquenal são inadmissíveis, ainda que fundados nos Temas 810, 1.170, 1.360 e 1.361 do STF;(ii) - A extinção do feito executivo pelo adimplemento, com trânsito em julgado, impede a execução complementar, ainda que fundada em alteração jurisprudencial superveniente, em respeito à coisa julgada processual (em relação à fase executiva), à preclusão e à segurança jurídica; e(iii) - A retomada do curso do processo é possível em casos de alteração normativa superveniente, resguardando o direito do credor à integral satisfação de seu crédito, desde que:(a) não tenha havido extinção do feito executivo pelo adimplemento da obrigação (art. 924, II, CPC) e(b) o pedido seja formulado dentro do prazo prescricional.",
       "orgaoJulgador": "Primeira Seção",
       "processo": "REsp 2258164/RS",
       "relator": "GURGEL DE FARIA",
       "dataAfetacao": "14/04/2026",
-      "dataJulgamento": "",
+      "dataJulgamento": "11/11/2026",
       "links": {
         "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1426&cod_tema_final=1426",
         "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222258164%22&O=JT",
@@ -40723,18 +40757,18 @@
     },
     "1427": {
       "numero": 1427,
-      "situacao": "Afetado",
+      "situacao": "Mérito Julgado",
       "ramo": "Redução de Alíquota IR/CSLL - Serviços Hospitalares",
       "assuntos": [
         "Redução de Alíquota IR/CSLL - Serviços Hospitalares"
       ],
       "questao": "Definir se os serviços odontológicos se enquadram, ou não, no conceito de \"serviços hospitalares\", para fins de aplicação dos percentuais reduzidos do art. 15, § 1º, III, a, e do art. 20, ambos da Lei n. 9.249/1995, na redação da Lei n. 11.727/2008.",
-      "teseFirmada": "",
+      "teseFirmada": "*Aguardando a publicação do acórdão do julgamento de mérito.",
       "orgaoJulgador": "Primeira Seção",
       "processo": "REsp 2223487/RS",
       "relator": "TEODORO SILVA SANTOS",
       "dataAfetacao": "17/04/2026",
-      "dataJulgamento": "",
+      "dataJulgamento": "09/12/2026",
       "links": {
         "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1427&cod_tema_final=1427",
         "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222223487%22&O=JT",
@@ -41178,7 +41212,7 @@
     },
     "1449": {
       "numero": 1449,
-      "situacao": "Afetado",
+      "situacao": "Cancelado",
       "ramo": "Cédula de Crédito Rural",
       "assuntos": [
         "Cédula de Crédito Rural"
@@ -41188,7 +41222,7 @@
       "orgaoJulgador": "Segunda Seção",
       "processo": "REsp 2252052/SC",
       "relator": "NANCY ANDRIGHI",
-      "dataAfetacao": "17/06/2026",
+      "dataAfetacao": "",
       "dataJulgamento": "",
       "links": {
         "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1449&cod_tema_final=1449",
@@ -41198,18 +41232,18 @@
     },
     "1450": {
       "numero": 1450,
-      "situacao": "Afetado",
+      "situacao": "Mérito Julgado",
       "ramo": "Direito de Imagem",
       "assuntos": [
         "Direito de Imagem"
       ],
       "questao": "Definir se a ausência de manifestação do Judiciário quanto ao pedido de gratuidade de justiça leva à conclusão de seu deferimento tácito.",
-      "teseFirmada": "",
+      "teseFirmada": "*Aguardando a publicação do acórdão do julgamento de mérito.",
       "orgaoJulgador": "Corte Especial",
       "processo": "REsp 2226538/PE",
       "relator": "NANCY ANDRIGHI",
       "dataAfetacao": "18/06/2026",
-      "dataJulgamento": "",
+      "dataJulgamento": "02/12/2026",
       "links": {
         "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1450&cod_tema_final=1450",
         "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222226538%22&O=JT",
@@ -41218,7 +41252,7 @@
     },
     "1451": {
       "numero": 1451,
-      "situacao": "Afetado",
+      "situacao": "Cancelado",
       "ramo": "Expurgos Inflacionários / Planos Econômicos",
       "assuntos": [
         "Expurgos Inflacionários / Planos Econômicos",
@@ -41229,7 +41263,7 @@
       "orgaoJulgador": "Corte Especial",
       "processo": "REsp 2255175/AL",
       "relator": "NANCY ANDRIGHI",
-      "dataAfetacao": "18/06/2026",
+      "dataAfetacao": "",
       "dataJulgamento": "",
       "links": {
         "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1451&cod_tema_final=1451",
@@ -41239,7 +41273,7 @@
     },
     "1452": {
       "numero": 1452,
-      "situacao": "Afetado",
+      "situacao": "Cancelado",
       "ramo": "Indenização por Dano Moral",
       "assuntos": [
         "Indenização por Dano Moral"
@@ -41249,7 +41283,7 @@
       "orgaoJulgador": "Corte Especial",
       "processo": "REsp 2231680/PE",
       "relator": "NANCY ANDRIGHI",
-      "dataAfetacao": "18/06/2026",
+      "dataAfetacao": "",
       "dataJulgamento": "",
       "links": {
         "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1452&cod_tema_final=1452",
@@ -41300,7 +41334,7 @@
     },
     "1455": {
       "numero": 1455,
-      "situacao": "Acórdão Publicado - RE Pendente",
+      "situacao": "Acórdão Publicado",
       "ramo": "Cofins",
       "assuntos": [
         "Cofins",
@@ -41467,7 +41501,7 @@
     },
     "1463": {
       "numero": 1463,
-      "situacao": "Afetado",
+      "situacao": "Em Julgamento",
       "ramo": "Tratamento médico-hospitalar",
       "assuntos": [
         "Tratamento médico-hospitalar"
@@ -41589,18 +41623,18 @@
     },
     "1469": {
       "numero": 1469,
-      "situacao": "Mérito Julgado",
+      "situacao": "Acórdão Publicado",
       "ramo": "Convênio",
       "assuntos": [
         "Convênio",
         "Nulidade de ato administrativo"
       ],
-      "questao": "i) definir os conceitos de ações de educação, de saúde ou de assistência social para incidência da exceção contemplada no art. 25, § 3º, da Lei Complementar n. 101/2000 às exigências de regularidade fiscal e financeira relativamente ao recebimento de transferências voluntárias por entes federativos; eii) possibilidade de aplicar, ao repasse de recursos estaduais, a regra prevista no art. 26 da Lei n. 10.522/2002, a qual dispensa as exigências da Lei de Responsabilidade Fiscal no tocante a transferências voluntárias de recursos federais a serem alocados em ações sociais ou ações em faixa de fronteira.",
-      "teseFirmada": "*Aguardando a publicação do acórdão do julgamento de mérito.",
+      "questao": "i) definir os conceitos de ações de educação, de saúde ou de assistência social para incidência da exceção contemplada no art. 25, § 3º, da Lei Complementar n. 101/2000 às exigências de regularidade fiscal e financeira relativamente ao recebimento de transferências voluntárias por entes federativos; e ii) possibilidade de aplicar, ao repasse de recursos estaduais, a regra prevista no art. 26 da Lei n. 10.522/2002, a qual dispensa as exigências da Lei de Responsabilidade Fiscal no tocante a transferências voluntárias de recursos federais a serem alocados em ações sociais ou ações em faixa de fronteira.",
+      "teseFirmada": "i) Nos termos do art. 25, § 1º, IV, e § 3º, da Lei Complementar n. 101/2000, a exigência de comprovação de regularidade fiscal e financeira para viabilizar o recebimento de transferências voluntárias constitui regra, a qual somente é afastada relativamente a repasses destinados a ações de educação, saúde e assistência social;ii) Os conceitos mencionados no art. 25, § 3º, da Lei de Responsabilidade Fiscal devem ser interpretados normativamente, em suas molduras constitucional e legal, compreendendo-se como:a) ações de educação as atividades voltadas ao desenvolvimento cognitivo da pessoa humana em suas mais diversas potencialidades, tanto na esfera técnico-científica como nas órbitas artística, moral e pessoal;b) ações de saúde aquelas destinadas à prevenção, proteção e recuperação da higidez humana, objetivando a redução do risco de doença e de outros agravos que impeçam o gozo de completo bem-estar físico-psíquico, nelas incluídas políticas públicas que, por força de lei, estejam articuladas ao Sistema Único de Saúde (SUS); ec) ações de assistência social a prestação de serviços básicos àqueles que, desprovidos de condições financeiras e independentemente de contribuição, necessitam de apoio estatal para manter padrão mínimo de dignidade em situações adversas, mediante concessão de benefícios ou prestação de serviços específicos, notadamente os ligados ao Sistema Único de Assistência Social (SUAS);iii) O regramento plasmado no art. 26 da Lei n. 10.522/2002, que suspende a restrição de repasse de recursos federais quando destinados a ações em faixa de fronteira e a outras espécies de ações sociais mencionadas no art. 6º da Constituição da República, não se aplica às transferências voluntárias de recursos estaduais, distritais ou municipais.",
       "orgaoJulgador": "Primeira Seção",
       "processo": "REsp 2242339/BA",
       "relator": "REGINA HELENA COSTA",
-      "dataAfetacao": "25/08/2026",
+      "dataAfetacao": "23/11/2026",
       "dataJulgamento": "11/11/2026",
       "links": {
         "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1469&cod_tema_final=1469",
@@ -41713,6 +41747,504 @@
         "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222252171%22&O=JT",
         "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202505061042"
       }
+    },
+    "1475": {
+      "numero": 1475,
+      "situacao": "Relevância reconhecida",
+      "ramo": "Aposentadoria Especial (Art. 57/8)",
+      "assuntos": [
+        "Aposentadoria Especial (Art. 57/8)"
+      ],
+      "questao": "Definir se a periculosidade decorrente da exposição ao agente físico eletricidade, após a supressão desse agente dos regulamentos previdenciários promovida pelo Decreto n. 2.172/1997, constitui fundamento juridicamente apto ao reconhecimento da especialidade do labor para fins dos arts. 57 e 58 da Lei n. 8.213/1991.",
+      "teseFirmada": "",
+      "orgaoJulgador": "Primeira Seção",
+      "processo": "REsp 2267903/DF",
+      "relator": "PRESIDENTE DA COMISSÃO GESTORA DE PRECEDENTES",
+      "dataAfetacao": "15/10/2026",
+      "dataJulgamento": "",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1475&cod_tema_final=1475",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222267903%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202600859606"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1476": {
+      "numero": 1476,
+      "situacao": "Não cabimento do recurso especial, com fixação de tese negativa",
+      "ramo": "Inscrição / Documentação",
+      "assuntos": [
+        "Inscrição / Documentação"
+      ],
+      "questao": "",
+      "teseFirmada": "É de direito local e depende de reexame de provas a controvérsia acerca do momento da comprovação da escolaridade para o Curso de Formação de Oficiais da Polícia Militar do Rio Grande do Norte (CFO/PMRN, aberto pelo Edital n. 02/2022 - PMRN - 1º de junho de 2022), de modo que não pode ser sindicada via recurso especial, aplicando-se os efeitos da ausência de relevância da questão federal infraconstitucional.",
+      "orgaoJulgador": "Primeira Seção",
+      "processo": "REsp 2230125/RN",
+      "relator": "MARIA THEREZA DE ASSIS MOURA",
+      "dataAfetacao": "15/10/2026",
+      "dataJulgamento": "15/10/2026",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1476&cod_tema_final=1476",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222230125%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202503232230"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1477": {
+      "numero": 1477,
+      "situacao": "Relevância reconhecida",
+      "ramo": "ICMS/ Imposto sobre Circulação de Mercadorias",
+      "assuntos": [
+        "ICMS/ Imposto sobre Circulação de Mercadorias"
+      ],
+      "questao": "1. Definir se o contribuinte que não tem o transporte de cargas como atividade-fim tem direito ao creditamento de ICMS, previsto nos arts. 19, 20 e § 1º da LC 87/1996, na aquisição de combustíveis, lubrificantes, pneus e peças de reposição utilizados em frota própria de veículos destinados ao transporte de mercadorias (frete ou distribuição próprios). 2. Estabelecer se os referidos bens adquiridos qualificam-se como insumos diretamente consumidos no processo produtivo/econômico ou como bens de uso e consumo, sujeitando-se à restrição temporal do art. 33, I, da LC 87/1996.",
+      "teseFirmada": "",
+      "orgaoJulgador": "Primeira Seção",
+      "processo": "REsp 2234803/SC",
+      "relator": "AFRÂNIO VILELA",
+      "dataAfetacao": "16/10/2026",
+      "dataJulgamento": "",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1477&cod_tema_final=1477",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222234803%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202503658520"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1478": {
+      "numero": 1478,
+      "situacao": "Relevância reconhecida",
+      "ramo": "CND/Certidão Negativa de Débito",
+      "assuntos": [
+        "CND/Certidão Negativa de Débito"
+      ],
+      "questao": "Saber se os honorários advocatícios contratuais despendidos pelo condomínio para o ajuizamento de ação judicial destinada à cobrança de cotas condominiais podem ser imputados ao condômino inadimplente, bem como se há distinção jurídica entre essa hipótese e aquela referente aos honorários decorrentes da atuação extrajudicial do advogado.",
+      "teseFirmada": "",
+      "orgaoJulgador": "Segunda Seção",
+      "processo": "REsp 2273471/SC",
+      "relator": "PRESIDENTE DA COMISSÃO GESTORA DE PRECEDENTES",
+      "dataAfetacao": "16/10/2026",
+      "dataJulgamento": "",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1478&cod_tema_final=1478",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222273471%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202601525811"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1479": {
+      "numero": 1479,
+      "situacao": "Trânsito em Julgado",
+      "ramo": "Abatimento proporcional do preço",
+      "assuntos": [
+        "Abatimento proporcional do preço"
+      ],
+      "questao": "",
+      "teseFirmada": "As operadoras de planos de saúde não estão obrigadas a custear medicamentos à base de canabidiol para uso domiciliar quando inexistir previsão legal ou contratual de cobertura, salvo nas hipóteses expressamente estabelecidas pela legislação de regência ou por normas regulatórias aplicáveis, não sendo a mera autorização de importação suficiente para ampliar o objeto do contrato ou afastar as limitações de cobertura legitimamente previstas.",
+      "orgaoJulgador": "Segunda Seção",
+      "processo": "REsp 2260165/RJ",
+      "relator": "PRESIDENTE DA COMISSÃO GESTORA DE PRECEDENTES",
+      "dataAfetacao": "20/10/2026",
+      "dataJulgamento": "14/10/2026",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1479&cod_tema_final=1479",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222260165%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202600645385"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1480": {
+      "numero": 1480,
+      "situacao": "Relevância reconhecida",
+      "ramo": "Crimes contra a Ordem Tributária",
+      "assuntos": [
+        "Crimes contra a Ordem Tributária"
+      ],
+      "questao": "Definir se é possível, no juízo criminal, a fixação de valor mínimo para reparação dos danos causados à Fazenda Pública por delitos contra a ordem tributária.",
+      "teseFirmada": "",
+      "orgaoJulgador": "Terceira Seção",
+      "processo": "REsp 2264193/SC",
+      "relator": "SEBASTIÃO REIS JÚNIOR",
+      "dataAfetacao": "26/10/2026",
+      "dataJulgamento": "",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1480&cod_tema_final=1480",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222264193%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202601040862"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1481": {
+      "numero": 1481,
+      "situacao": "Relevância reconhecida",
+      "ramo": "Homicídio Qualificado",
+      "assuntos": [
+        "Homicídio Qualificado"
+      ],
+      "questao": "Saber se, para a valoração negativa da circunstância judicial da personalidade do agente, prevista no art. 59, caput, do Código Penal, é indispensável laudo técnico elaborado por profissional habilitado, ou se o julgador pode fundamentar a vetorial em outros elementos concretos extraídos dos autos.",
+      "teseFirmada": "",
+      "orgaoJulgador": "Terceira Seção",
+      "processo": "REsp 2279795/MG",
+      "relator": "PRESIDENTE DA COMISSÃO GESTORA DE PRECEDENTES",
+      "dataAfetacao": "26/10/2026",
+      "dataJulgamento": "",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1481&cod_tema_final=1481",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222279795%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202602389098"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1482": {
+      "numero": 1482,
+      "situacao": "Relevância reconhecida com reafirmação de jurisprudência",
+      "ramo": "Cartão de Crédito",
+      "assuntos": [
+        "Cartão de Crédito"
+      ],
+      "questao": "",
+      "teseFirmada": "1) O reporte de dados feito pelas instituições financeiras ao Sistema de Informações de Crédito do Banco Central do Brasil (SCR) não exige a prévia notificação do consumidor para cada evento ocorrido durante a execução do contrato, sendo suficiente a inserção de cláusula contratual informativa de que todos os dados relativos às operações bancárias serão reportadas ao SCR, e 2) A simples ausência de notificação prévia não confere ao consumidor o direito de ter excluída a anotação que lhe diz respeito, tampouco de ser indenizado por danos morais, ressalvadas a hipótese de inclusão de registros de caráter negativo por dívida inexistente ou no caso de manutenção do registro \"negativo\" após o pagamento da dívida.",
+      "orgaoJulgador": "Segunda Seção",
+      "processo": "REsp 2276480/RS",
+      "relator": "RICARDO VILLAS BÔAS CUEVA",
+      "dataAfetacao": "27/10/2026",
+      "dataJulgamento": "21/10/2026",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1482&cod_tema_final=1482",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222276480%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202601895657"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1483": {
+      "numero": 1483,
+      "situacao": "Relevância reconhecida",
+      "ramo": "Compensação de Prejuízo",
+      "assuntos": [
+        "Compensação de Prejuízo"
+      ],
+      "questao": "Saber se o benefício fiscal instituído pelo art. 4º da Lei n. 14.148/2021 (PERSE), originalmente previsto pelo prazo de 60 meses, pode ser extinto antes desse termo em razão do atingimento do limite fiscal estabelecido pelo art. 4º-A da mesma lei, incluído pela Lei n. 14.859/2024, à luz do art. 178 do Código Tributário Nacional.",
+      "teseFirmada": "",
+      "orgaoJulgador": "Primeira Seção",
+      "processo": "REsp 2261411/PE",
+      "relator": "PRESIDENTE DA COMISSÃO GESTORA DE PRECEDENTES",
+      "dataAfetacao": "27/10/2026",
+      "dataJulgamento": "",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1483&cod_tema_final=1483",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222261411%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202600788272"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1484": {
+      "numero": 1484,
+      "situacao": "Relevância reconhecida",
+      "ramo": "Multas e demais Sanções",
+      "assuntos": [
+        "Multas e demais Sanções"
+      ],
+      "questao": "Definir se beneficia as pessoas jurídicas a impenhorabilidade da quantia de até 40 (quarenta) salários mínimos depositada em caderneta de poupança (art. 833, X, do CPC).",
+      "teseFirmada": "",
+      "orgaoJulgador": "Corte Especial",
+      "processo": "REsp 2263604/SP",
+      "relator": "MARIA THEREZA DE ASSIS MOURA",
+      "dataAfetacao": "03/11/2026",
+      "dataJulgamento": "",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1484&cod_tema_final=1484",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222263604%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202600492877"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1485": {
+      "numero": 1485,
+      "situacao": "Relevância reconhecida",
+      "ramo": "Direito de Imagem",
+      "assuntos": [
+        "Direito de Imagem",
+        "Direito de Imagem",
+        "Concessão"
+      ],
+      "questao": "Definir se a concessão da pensão por morte inaugura novo prazo decadencial para a Administração Pública, no exercício de seu poder de autotutela, para fins de revisão de ato administrativo praticado antes do óbito do instituidor.",
+      "teseFirmada": "",
+      "orgaoJulgador": "Primeira Seção",
+      "processo": "REsp 2270835/PE",
+      "relator": "PRESIDENTE DA COMISSÃO GESTORA DE PRECEDENTES",
+      "dataAfetacao": "05/11/2026",
+      "dataJulgamento": "",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1485&cod_tema_final=1485",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222270835%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202601750637"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1486": {
+      "numero": 1486,
+      "situacao": "Relevância reconhecida",
+      "ramo": "Contribuição sobre a folha de salários",
+      "assuntos": [
+        "Contribuição sobre a folha de salários",
+        "Suspensão da Exigibilidade",
+        "Salário-Educação",
+        "Contribuição INCRA",
+        "Contribuições para o SEBRAE",
+        "SESC",
+        "SENAC",
+        "SENAI e outros",
+        "Contribuições Previdenciárias",
+        "Compensação"
+      ],
+      "questao": "Definir se a Hora Repouso Alimentação (HRA), decorrente da supressão do intervalo intrajornada, possui natureza remuneratória ou indenizatória, após a vigência da Lei n. 13.467/2017, para fins de incidência da contribuição previdenciária patronal, do SAT/RAT e das contribuições destinadas a terceiros.",
+      "teseFirmada": "",
+      "orgaoJulgador": "Primeira Seção",
+      "processo": "REsp 2270193/SP",
+      "relator": "PRESIDENTE DA COMISSÃO GESTORA DE PRECEDENTES",
+      "dataAfetacao": "16/11/2026",
+      "dataJulgamento": "",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1486&cod_tema_final=1486",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222270193%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202601411650"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1487": {
+      "numero": 1487,
+      "situacao": "Relevância reconhecida",
+      "ramo": "Contribuição sobre a folha de salários",
+      "assuntos": [
+        "Contribuição sobre a folha de salários"
+      ],
+      "questao": "Definir se incide contribuição previdenciária patronal sobre os valores pagos aos profissionais da educação básica a título de rateio ordinário dos recursos do FUNDEB/FUNDEF, nos termos do art. 26 da Lei n. 14.113/2020.",
+      "teseFirmada": "",
+      "orgaoJulgador": "Primeira Seção",
+      "processo": "REsp 2270423/PE",
+      "relator": "PRESIDENTE DA COMISSÃO GESTORA DE PRECEDENTES",
+      "dataAfetacao": "16/11/2026",
+      "dataJulgamento": "",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1487&cod_tema_final=1487",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222270423%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202601703797"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1488": {
+      "numero": 1488,
+      "situacao": "Relevância reconhecida com reafirmação de jurisprudência",
+      "ramo": "Busca e Apreensão",
+      "assuntos": [
+        "Busca e Apreensão",
+        "Alienação Fiduciária",
+        "Alienação Fiduciária"
+      ],
+      "questao": "",
+      "teseFirmada": "1. A notificação extrajudicial por meio eletrônico é apta a comprovar a mora do devedor fiduciante, nos termos do art. 2º, § 2º, do Decreto-Lei n. 911/1969, desde que demonstrado o envio efetivo ao endereço eletrônico indicado pelo próprio devedor no contrato ou em atualização cadastral por ele promovida, dispensada a prova da ciência pessoal e da leitura.2. Considera-se efetivo o envio comprovado por registro técnico verificável de que a mensagem foi aceita pelo sistema de destino responsável pelo endereço indicado pelo devedor, independentemente de qualquer ato deste. Eventos posteriores à aceitação, como a não leitura, a classificação como mensagem indesejada ou a falta de acesso pelo titular, não afastam a comprovação da mora, salvo se imputáveis ao credor.3. Cabe ao devedor alegar e demonstrar vício concreto no envio ou no registro apresentado (art. 373, II, do CPC), ressalvada a distribuição diversa do ônus da prova nos termos do art. 373, § 1º, do CPC.",
+      "orgaoJulgador": "Segunda Seção",
+      "processo": "REsp 2162311/AL",
+      "relator": "JOÃO OTÁVIO DE NORONHA",
+      "dataAfetacao": "19/11/2026",
+      "dataJulgamento": "11/11/2026",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1488&cod_tema_final=1488",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222162311%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202402283616"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1489": {
+      "numero": 1489,
+      "situacao": "Relevância reconhecida",
+      "ramo": "Correção Monetária de Diferenças Pagas em Atraso",
+      "assuntos": [
+        "Correção Monetária de Diferenças Pagas em Atraso"
+      ],
+      "questao": "Definir se os servidores ocupantes de cargos de médico, submetidos à jornada de 40 horas semanais, correspondente a duas jornadas de 20 horas nos termos da Lei n. 9.436/1997, fazem jus ao recebimento da Gratificação de Desempenho de Atividades Médicas da Carreira da Previdência, da Saúde e do Trabalho (GDM-PST) calculada em relação a ambas as jornadas, à luz do art. 39 da Lei n. 12.702/2012.",
+      "teseFirmada": "",
+      "orgaoJulgador": "Primeira Seção",
+      "processo": "REsp 2271005/PE",
+      "relator": "PRESIDENTE DA COMISSÃO GESTORA DE PRECEDENTES",
+      "dataAfetacao": "24/11/2026",
+      "dataJulgamento": "",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1489&cod_tema_final=1489",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222271005%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202601750839"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1490": {
+      "numero": 1490,
+      "situacao": "Relevância reconhecida",
+      "ramo": "Bancários",
+      "assuntos": [
+        "Bancários"
+      ],
+      "questao": "Definir se o titular de conta-corrente pode revogar, unilateralmente, a autorização concedida à instituição financeira para débito automático, em sua conta-corrente, das parcelas de empréstimo bancário, à luz do art. 927, inciso III, do CPC, da Resolução CNM n. 4.790/2020, e do que decidido por esta Corte Superior no Tema n. 1.085/STJ.",
+      "teseFirmada": "",
+      "orgaoJulgador": "Segunda Seção",
+      "processo": "REsp 2280772/DF",
+      "relator": "RICARDO VILLAS BÔAS CUEVA",
+      "dataAfetacao": "26/11/2026",
+      "dataJulgamento": "",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1490&cod_tema_final=1490",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222280772%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202602502172"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1491": {
+      "numero": 1491,
+      "situacao": "Relevância reconhecida",
+      "ramo": "Patente",
+      "assuntos": [
+        "Patente"
+      ],
+      "questao": "Definir, com amparo no art. 313, V, \"a\" do Código de Processo Civil e na Lei n. 9.279/96, se a ação que versa sobre nulidade de patente, proposta na justiça federal, dada a necessária intervenção do Instituto Nacional da Propriedade Industrial (INPI), suspende automaticamente a ação perante a justiça estadual na qual se discute infração ou abstenção de uso de mesma patente.",
+      "teseFirmada": "",
+      "orgaoJulgador": "Segunda Seção",
+      "processo": "REsp 2216293/SP",
+      "relator": "RICARDO VILLAS BÔAS CUEVA",
+      "dataAfetacao": "27/11/2026",
+      "dataJulgamento": "",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1491&cod_tema_final=1491",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222216293%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202501957354"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1492": {
+      "numero": 1492,
+      "situacao": "Relevância reconhecida",
+      "ramo": "Incidência sobre Licença-Prêmio/Abono/Indenização",
+      "assuntos": [
+        "Incidência sobre Licença-Prêmio/Abono/Indenização"
+      ],
+      "questao": "Definir se a Hora Repouso Alimentação (HRA), decorrente da supressão do intervalo intrajornada, possui natureza remuneratória ou indenizatória após a Lei nº 13.467/2017, para fins de incidência de imposto de renda (IRRF).",
+      "teseFirmada": "",
+      "orgaoJulgador": "Primeira Seção",
+      "processo": "REsp 2278546/RS",
+      "relator": "PRESIDENTE DA COMISSÃO GESTORA DE PRECEDENTES",
+      "dataAfetacao": "30/11/2026",
+      "dataJulgamento": "",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1492&cod_tema_final=1492",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222278546%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202602266310"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1493": {
+      "numero": 1493,
+      "situacao": "Relevância reconhecida com reafirmação de jurisprudência",
+      "ramo": "Expurgos Inflacionários / Planos Econômicos",
+      "assuntos": [
+        "Expurgos Inflacionários / Planos Econômicos"
+      ],
+      "questao": "",
+      "teseFirmada": "No cumprimento ou na liquidação individual de sentença coletiva que reconheça responsabilidade solidária entre os réus, é incabível o chamamento ao processo dos demais devedores. Não figurando no polo passivo qualquer dos entes elencados no art. 109, I, da Constituição Federal, não há deslocamento da competência para a Justiça Federal, embora a sentença coletiva tenha sido proferida pela Justiça Federal.",
+      "orgaoJulgador": "Segunda Seção",
+      "processo": "REsp 2252492/PR",
+      "relator": "NANCY ANDRIGHI",
+      "dataAfetacao": "01/12/2026",
+      "dataJulgamento": "18/11/2026",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1493&cod_tema_final=1493",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222252492%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202504760799"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1494": {
+      "numero": 1494,
+      "situacao": "Relevância reconhecida com reafirmação de jurisprudência",
+      "ramo": "Indenização por Dano Moral",
+      "assuntos": [
+        "Indenização por Dano Moral"
+      ],
+      "questao": "",
+      "teseFirmada": "A concessão da gratuidade da justiça produz efeitos futuros (ex nunc) e, portanto, não alcança encargos fixados anteriormente ao requerimento do benefício.",
+      "orgaoJulgador": "Corte Especial",
+      "processo": "REsp 2231680/PE",
+      "relator": "NANCY ANDRIGHI",
+      "dataAfetacao": "04/12/2026",
+      "dataJulgamento": "18/11/2026",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1494&cod_tema_final=1494",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222231680%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202503303662"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1495": {
+      "numero": 1495,
+      "situacao": "Relevância reconhecida com reafirmação de jurisprudência",
+      "ramo": "Expurgos Inflacionários / Planos Econômicos",
+      "assuntos": [
+        "Expurgos Inflacionários / Planos Econômicos",
+        "Expurgos Inflacionários / Planos Econômicos"
+      ],
+      "questao": "",
+      "teseFirmada": "A competência para processar e julgar a ação individual de liquidação ou o cumprimento de sentença coletiva, ajuizada pelo Instituto Nacional de Investidores em Caderneta de Poupança e Previdência (“INCPP”), na qualidade de substituto processual, é do foro em que proferida a sentença coletiva ou do foro de domicílio dos beneficiários (ou de seus sucessores), enquanto substituídos.",
+      "orgaoJulgador": "Corte Especial",
+      "processo": "REsp 2231453/AL",
+      "relator": "NANCY ANDRIGHI",
+      "dataAfetacao": "04/12/2026",
+      "dataJulgamento": "18/11/2026",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1495&cod_tema_final=1495",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222231453%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202503420795"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1496": {
+      "numero": 1496,
+      "situacao": "Relevância reconhecida",
+      "ramo": "Inscrição / Documentação",
+      "assuntos": [
+        "Inscrição / Documentação"
+      ],
+      "questao": "Definir se a Lei 13.656/2018 exige, para fins de obtenção da isenção da taxa de inscrição em concursos públicos, a comprovação da efetiva doação de medula óssea; ou se basta a inscrição do candidato no Registro Nacional de Doadores Voluntários de Medula Óssea - REDOME.",
+      "teseFirmada": "",
+      "orgaoJulgador": "Primeira Seção",
+      "processo": "REsp 2271047/DF",
+      "relator": "AFRÂNIO VILELA",
+      "dataAfetacao": "10/12/2026",
+      "dataJulgamento": "",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1496&cod_tema_final=1496",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222271047%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202600297345"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1497": {
+      "numero": 1497,
+      "situacao": "Relevância reconhecida",
+      "ramo": "Execução Penal e de Medidas Alternativas",
+      "assuntos": [
+        "Execução Penal e de Medidas Alternativas",
+        "Acordo de Não Persecução Penal"
+      ],
+      "questao": "Definir o juízo competente para rescisão do acordo de não persecução penal.",
+      "teseFirmada": "",
+      "orgaoJulgador": "Terceira Seção",
+      "processo": "REsp 2052234/RS",
+      "relator": "MESSOD AZULAY NETO",
+      "dataAfetacao": "10/12/2026",
+      "dataJulgamento": "",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1497&cod_tema_final=1497",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222052234%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202300345008"
+      },
+      "tipoAusenteNaFonte": true
     }
   },
   "keywords": {

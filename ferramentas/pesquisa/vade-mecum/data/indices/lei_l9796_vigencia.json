@@ -23,15 +23,15 @@
     "fonte": {
       "arquivo": "lei_l9796.json",
       "colecao": "artigos",
-      "sha256": "1d6994004988973e0fecb6d14adfc9003a893a7e2d6d5ce462319f8fbdf71069",
+      "sha256": "008bdbceee1cff867a06d2211ca53f36628b4565eac279c1f87baaa9d15fa97e",
       "total_registros": 13,
-      "gerado_em": "2026-11-23T21:53:27+00:00"
+      "gerado_em": "2026-12-14T21:10:16+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
       "artigos_com_anotacao": 7,
-      "anotacoes": 17,
+      "anotacoes": 18,
       "anotacoes_sem_diploma_nomeado": 0
     }
   },
@@ -255,6 +255,17 @@
           },
           "trecho": "… Municípios fica limitada à dotação orçamentária para essa despesa na data de publicação de cada lei orçamentária anual.",
           "literal": "(Incluído pela Lei nº 15.265, de 2025)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "parágrafo único",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "239",
+            "ano": 2026
+          },
+          "trecho": "…lo crescimento anual do limite de despesa a que se refere o art. 3º da Lei Complementar nº 200, de 30 de agosto de 2023.",
+          "literal": "(Incluído pela Lei Complementar nº 239, de 2026)"
         }
       ]
     }

@@ -3,7 +3,7 @@
     "descricao": "Limitações declaradas da base, espelhando os itens abertos de base-juridica/BACKLOG.md. Serve à ferramenta cobertura_da_base: quem consulta precisa saber o que a base NÃO cobre antes de interpretar um resultado vazio como ausência de norma ou de precedente.",
     "fonte": "base-juridica/BACKLOG.md",
     "regra": "Todo item aberto do backlog precisa aparecer aqui, inclusive os que não afetam cobertura — nesse caso com afetaCobertura=false e a razão. O teste cobertura.test.ts recusa omissão silenciosa.",
-    "atualizado_em": "2026-10-18"
+    "atualizado_em": "2026-12-14"
   },
   "itens": [
     {
@@ -12,7 +12,7 @@
       "familias": [
         "temas_repetitivos_stj"
       ],
-      "resumo": "Os temas repetitivos 1406 a 1462 do STJ só são encontrados por número: a busca dessa família usa os índices legados, sem varredura textual. Consulta por palavras pode não alcançá-los."
+      "resumo": "Os temas do STJ acrescentados depois dos índices legados (1406 a 1497, em 14/12/2026) só são encontrados por número: a busca dessa família não tem varredura textual. Consulta por palavras pode não alcançá-los."
     },
     {
       "id": "BASE-022",
@@ -103,14 +103,6 @@
       "resumo": "Tema de repercussão geral que a exportação oficial do STF traz sem título (recém-reconhecido, \"Em julgamento\") fica fora da coleção até a fonte preenchê-lo; a lista dos omitidos aparece nesta cobertura, com o link oficial de cada um. Busca por esse número devolve vazio — confira a página do tema no STF."
     },
     {
-      "id": "BASE-049",
-      "afetaCobertura": true,
-      "familias": [
-        "legislacao"
-      ],
-      "resumo": "No CPC, a compilação do Planalto aplica o § 2º da Lei 15.484/2026 ao art. 1.041 em vez do art. 1.042 (conferido no texto da lei em 14/09/2026). A base espelha a compilação como está: o art. 1.041, § 2º, e o art. 1.042, § 2º, devolvem texto divergente da lei — confira na Lei 15.484/2026 antes de citar."
-    },
-    {
       "id": "BASE-051",
       "afetaCobertura": true,
       "familias": [
@@ -127,20 +119,31 @@
       "resumo": "Em consulta estreita, a busca completa a janela de resultados em vez de devolver menos: o artigo que responde vem em primeiro lugar, e os lugares seguintes podem trazer artigos sem relação com a pergunta. Confira a pertinência de cada artigo devolvido, do segundo em diante, antes de citar."
     },
     {
-      "id": "BASE-054",
-      "afetaCobertura": true,
-      "familias": [
-        "temas_repetitivos_stj"
-      ],
-      "resumo": "O Tema 1270 do STJ (remição da pena por aprovação parcial no Enem) veio na exportação oficial de 23/11/2026 sem o tipo de precedente preenchido. A base mantém o registro publicado antes, com a tese firmada; confira situação e tese no portal do STJ antes de citar."
-    },
-    {
       "id": "BASE-055",
       "afetaCobertura": true,
       "familias": [
         "informativo_stf"
       ],
       "resumo": "Na busca do Informativo STF, julgado em que o tributo pesquisado entra na base de outro (ex.: PIS/COFINS na base da CPRB) pode vir à frente do julgado sobre a base do próprio tributo pesquisado. Leia o título de cada julgado devolvido e, se faltar o caso que você procura, refine a consulta (ex.: \"ICMS na base de cálculo do PIS\")."
+    },
+    {
+      "id": "BASE-056",
+      "afetaCobertura": true,
+      "familias": [
+        "temas_repetitivos_stj"
+      ],
+      "resumo": "Os temas 1475 a 1497 do STJ vieram na exportação oficial de 14/12/2026 sem o tipo de precedente, vários com situação \"Relevância reconhecida\": a fonte não diz se são recursos repetitivos ou precedentes de relevância da questão de direito federal. A base os devolve com aviso de tipo não informado e sem atribuir efeito obrigatório; sete vêm só com a tese, sem a questão submetida. Confira a natureza e a situação na página oficial do tema antes de citar."
+    },
+    {
+      "id": "BASE-057",
+      "afetaCobertura": true,
+      "familias": [
+        "sumulas_stf",
+        "sumulas_vinculantes",
+        "temas_rg_stf",
+        "informativo_stf"
+      ],
+      "resumo": "Desde dezembro de 2026 o portal do STF recusa o coletor do projeto. Em 14/12/2026 os temas de repercussão geral e o Informativo foram atualizados a partir dos arquivos oficiais baixados à mão; as súmulas e as súmulas vinculantes do STF tiveram só os catálogos conferidos (mesmos verbetes e estados), sem recoleta dos enunciados desde 23/11/2026. Veja o \"conferido em\" de cada família e confira no STF o que for posterior."
     }
   ]
 }

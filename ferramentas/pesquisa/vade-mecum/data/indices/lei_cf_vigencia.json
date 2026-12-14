@@ -23,16 +23,16 @@
     "fonte": {
       "arquivo": "lei_cf.json",
       "colecao": "artigos",
-      "sha256": "2457cb798cb2481ef349361f55254f80b9483f24a25b44ca196cd0a6ec62ab56",
-      "total_registros": 276,
-      "gerado_em": "2026-11-12T19:40:57+00:00"
+      "sha256": "d366ec101c3d7cd7020d417dde1fa3f015cf03ad7a9389ecfaedace98c8621c8",
+      "total_registros": 283,
+      "gerado_em": "2026-12-14T21:10:00+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
-      "artigos_com_anotacao": 166,
-      "anotacoes": 1207,
-      "anotacoes_sem_diploma_nomeado": 34
+      "artigos_com_anotacao": 174,
+      "anotacoes": 1389,
+      "anotacoes_sem_diploma_nomeado": 36
     }
   },
   "vigencia": {
@@ -45,6 +45,94 @@
           "diploma": null,
           "trecho": "…delito ou desastre, ou para prestar socorro, ou, durante o dia, por determinação judicial; (Vide Lei nº 13.105, de 2015)",
           "literal": "(Vigência)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso XLVI",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…m especial contra a vida e a dignidade sexual de mulheres, crianças e adolescentes, no que couber, devendo dispor sobre:",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "alínea a",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…al estadual ou federal de segurança máxima ou de natureza especial e, se necessário, em regime disciplinar diferenciado;",
+          "literal": "(Incluída pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "alínea b",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…secução penal, quando cabível, em razão da ocorrência de reiteração delitiva e do perigo de manutenção de sua liberdade;",
+          "literal": "(Incluída pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "alínea c",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…ndicional da pena e de livramento condicional, quando for o caso, de remição da pena e de concessão de saída temporária;",
+          "literal": "(Incluída pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "alínea d",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "d) a imposição de medidas cautelares de natureza patrimonial;",
+          "literal": "(Incluída pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "alínea e",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…mico envolvido com as atividades criminosas, sem indenização, com destinação a fundo especial com finalidade específica;",
+          "literal": "(Incluída pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "alínea f",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…il, penal e administrativa de pessoa jurídica envolvida, sem prejuízo da responsabilidade individual de seus dirigentes;",
+          "literal": "(Incluída pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "alínea g",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "g) os meios, as ações e os programas para a proteção e compensação ao noticiante de atos ilícitos e aos seus familiares;",
+          "literal": "(Incluída pela Emenda Constitucional nº 142, de 2026)"
         },
         {
           "tipo": "inclusao",
@@ -67,6 +155,28 @@
           },
           "trecho": "LXXIX - é assegurado, nos termos da lei, o direito à proteção dos dados pessoais, inclusive nos meios digitais.",
           "literal": "(Incluído pela Emenda Constitucional nº 115, de 2022)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso LXXX",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…ação, à assistência, ao acesso à justiça e à participação no processo penal, especialmente às mulheres, na forma da lei;",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso LXXXI",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…ação de justiça à vítima, a reparação do dano causado e a proteção da sociedade, com vistas à prevenção de novo ilícito.",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
         },
         {
           "tipo": "inclusao",
@@ -408,6 +518,22 @@
         }
       ]
     },
+    "15": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "III-A - prisão provisória, durante o período de recolhimento;",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        }
+      ]
+    },
     "16": {
       "situacao": null,
       "eventos": [
@@ -525,6 +651,17 @@
           },
           "trecho": "…didaturas de pessoas pretas e pardas, nas circunscrições que melhor atendam aos interesses e às estratégias partidárias.",
           "literal": "(Incluído pela Emenda Constitucional nº 133, de 2024)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 10º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…ermitido, nos termos da lei, o financiamento de campanhas eleitorais por meio de doações de pessoas físicas e jurídicas.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
         }
       ]
     },
@@ -702,6 +839,17 @@
         },
         {
           "tipo": "redacao",
+          "unidade": "inciso XXII",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "XXII - competência da polícia federal e da polícia rodoviária federal;",
+          "literal": "(Redação dada pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "redacao",
           "unidade": "inciso XXVII",
           "diploma": {
             "especie": "Emenda Constitucional",
@@ -721,6 +869,17 @@
           },
           "trecho": "XXX - proteção e tratamento de dados pessoais.",
           "literal": "(Incluído pela Emenda Constitucional nº 115, de 2022)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso XXXI",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "XXXI - normas gerais da atividade de inteligência.",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
         }
       ]
     },
@@ -737,6 +896,39 @@
           },
           "trecho": "V - proporcionar os meios de acesso à cultura, à educação, à ciência, à tecnologia, à pesquisa e à inovação;",
           "literal": "(Redação dada pela Emenda Constitucional nº 85, de 2015)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso XIII",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "XIII - prover os meios necessários à manutenção da segurança pública e da defesa social;",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso XIV",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…uir os respectivos conselhos de segurança pública e defesa social, órgãos colegiados de caráter permanente e consultivo;",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso XV",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…lecer as respectivas políticas e planos de segurança pública e defesa social, ouvidos os conselhos de segurança pública.",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
         },
         {
           "tipo": "redacao",
@@ -764,6 +956,50 @@
           },
           "trecho": "IX - educação, cultura, ensino, desporto, ciência, tecnologia, pesquisa, desenvolvimento e inovação;",
           "literal": "(Redação dada pela Emenda Constitucional nº 85, de 2015)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso XVII",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "XVII - segurança pública e defesa social;",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso XVIII",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "XVIII - forças-tarefa intergovernamentais e interinstitucionais;",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso XIX",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…etros básicos de formação e treinamento continuado, garantias, direitos e deveres das polícias e das guardas municipais;",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso XX",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "XX - organização, garantias, direitos e deveres dos órgãos do sistema socioeducativo.",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
         }
       ]
     },
@@ -1636,6 +1872,17 @@
           "literal": "(Redação dada pela Emenda Constitucional nº 19, de 1998)"
         },
         {
+          "tipo": "inclusao",
+          "unidade": "inciso X",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "… em portal da transparência do respectivo ente federativo e em portal nacional de remunerações, a ser gerido pela União;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
           "tipo": "redacao",
           "unidade": "inciso XI",
           "diploma": {
@@ -1949,6 +2196,17 @@
           },
           "trecho": "… das políticas públicas, inclusive com divulgação do objeto a ser avaliado e dos resultados alcançados, na forma da lei.",
           "literal": "(Incluído pela Emenda Constitucional nº 109, de 2021)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 19º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…a cooperação interfederativa e entre Poderes, com vistas à obtenção de economia de escala e eficiência do gasto público.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
         }
       ]
     },
@@ -2289,11 +2547,11 @@
           "unidade": "§ 7º",
           "diploma": {
             "especie": "Emenda Constitucional",
-            "numero": "103",
-            "ano": 2019
+            "numero": "142",
+            "ano": 2026
           },
-          "trecho": "…ipótese de morte dos servidores de que trata o § 4º-B decorrente de agressão sofrida no exercício ou em razão da função.",
-          "literal": "(Redação dada pela Emenda Constitucional nº 103, de 2019)"
+          "trecho": "…hipótese de morte dos servidores de que trata o § 4º-B deste artigo, decorrente do exercício da função ou em razão dela.",
+          "literal": "(Redação dada pela Emenda Constitucional nº 142, de 2026)"
         },
         {
           "tipo": "redacao",
@@ -2790,6 +3048,17 @@
       "situacao": null,
       "eventos": [
         {
+          "tipo": "inclusao",
+          "unidade": "inciso V",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "… regulamentar em matéria de segurança pública, de direito penal, de direito processual penal e de direito penitenciário;",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
           "tipo": "redacao",
           "unidade": "inciso VII",
           "diploma": {
@@ -2810,6 +3079,17 @@
           },
           "trecho": "…pública e dos Ministros de Estado, observado o que dispõem os arts. 37, XI, 39, § 4º, 150, II, 153, III, e 153, § 2º, I;",
           "literal": "(Redação dada pela Emenda Constitucional nº 19, de 1998)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso X",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "X-A - fiscalizar e controlar a atividade de inteligência;",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
         },
         {
           "tipo": "inclusao",
@@ -3583,6 +3863,17 @@
           },
           "trecho": "…e calamidade pública de âmbito nacional previsto nos arts. 167-B, 167-C, 167-D, 167-E, 167-F e 167-G desta Constituição.",
           "literal": "(Incluído pela Emenda Constitucional nº 109, de 2021)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso XXIX",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "XXIX - fixar a Política Nacional de Inteligência.",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
         }
       ]
     },
@@ -4102,6 +4393,171 @@
           },
           "trecho": "…vereiro, fazendo-se o pagamento até o final do exercício seguinte, quando terão seus valores atualizados monetariamente.",
           "literal": "(Redação dada pela Emenda Constitucional nº 136, de 2025)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 5º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…ado específico no âmbito do Conselho Nacional de Justiça, garantida a participação do Poder Executivo em sua composição.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 5º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…r Judiciário do respectivo precatório ao Poder Executivo, nos termos do § 5º deste artigo, até a conclusão do incidente:",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "I – em caso de homologação, o precatório deve ser apresentado nos termos do § 5º deste artigo;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…identificação de vício de conformidade, o precatório deve ser remetido ao juízo de origem para verificação e saneamento.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 5º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…embro e o dia 1º de fevereiro, o precatório, caso apresentado, terá seu pagamento suspenso até a conclusão do incidente.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 5º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…etidos à câmara de conciliação, no âmbito do Poder Executivo, com vistas ao pagamento por acordo direto com os credores.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 5º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "§ 5º-E. O procedimento relativo à câmara de conciliação de que trata o § 5º-D deste artigo observará o seguinte:",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…a de valor e natureza do crédito, vedada a concessão de condições individuais mais favoráveis, permitido o parcelamento;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…data serão incluídos na proposta orçamentária encaminhada no exercício seguinte para pagamento no exercício subsequente;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…o específica, vedados a redução, a limitação de empenho e o remanejamento das dotações consignadas para essa finalidade;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso IV",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "… titular originário, e os honorários contratuais destacados somente serão alcançados com a adesão do respectivo titular;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso V",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "V – serão publicados o valor de face, o deságio e o valor pago de cada precatório;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso VI",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "VI – nenhum precatório será submetido ao procedimento de que trata este parágrafo mais de uma vez;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso VII",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…da câmara de conciliação serão definidas em lei, assegurada a representação do Poder Judiciário e do Ministério Público.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 5º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…mente serão incluídos no orçamento após o encerramento desse procedimento, observado o contraditório, nos termos da lei.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
         },
         {
           "tipo": "redacao",
@@ -5104,15 +5560,15 @@
           "literal": "(Incluído pela Emenda Constitucional nº 45, de 2004)"
         },
         {
-          "tipo": "inclusao",
+          "tipo": "redacao",
           "unidade": "inciso I",
           "diploma": {
             "especie": "Emenda Constitucional",
-            "numero": "45",
-            "ano": 2004
+            "numero": "142",
+            "ano": 2026
           },
-          "trecho": "…Estatuto da Magistratura, podendo expedir atos regulamentares, no âmbito de sua competência, ou recomendar providências;",
-          "literal": "(Incluído pela Emenda Constitucional nº 45, de 2004)"
+          "trecho": "… recomendar providências, vedada a adoção de quaisquer medidas que atentem contra as competências do Congresso Nacional;",
+          "literal": "(Redação dada pela Emenda Constitucional nº 142, de 2026)"
         },
         {
           "tipo": "inclusao",
@@ -5496,6 +5952,17 @@
           },
           "trecho": "V-A as causas relativas a direitos humanos a que se refere o § 5º deste artigo;",
           "literal": "(Incluído pela Emenda Constitucional nº 45, de 2004)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "§ 2º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…miciliado o autor, naquela onde houver ocorrido o ato ou o fato que deu origem à demanda ou onde esteja situada a coisa.",
+          "literal": "(Redação dada pela Emenda Constitucional nº 143, de 2026)"
         },
         {
           "tipo": "redacao",
@@ -6266,19 +6733,19 @@
           "literal": "(Incluído pela Emenda Constitucional nº 45, de 2004)"
         },
         {
-          "tipo": "inclusao",
-          "unidade": "§ 2º",
+          "tipo": "redacao",
+          "unidade": "inciso I",
           "diploma": {
             "especie": "Emenda Constitucional",
-            "numero": "45",
-            "ano": 2004
+            "numero": "142",
+            "ano": 2026
           },
-          "trecho": "…va do Ministério Público, podendo expedir atos regulamentares, no âmbito de sua competência, ou recomendar providências;",
-          "literal": "(Incluído pela Emenda Constitucional nº 45, de 2004)"
+          "trecho": "… recomendar providências, vedada a adoção de quaisquer medidas que atentem contra as competências do Congresso Nacional;",
+          "literal": "(Redação dada pela Emenda Constitucional nº 142, de 2026)"
         },
         {
           "tipo": "inclusao",
-          "unidade": "§ 2º",
+          "unidade": "inciso I",
           "diploma": {
             "especie": "Emenda Constitucional",
             "numero": "45",
@@ -6622,6 +7089,35 @@
       "eventos": [
         {
           "tipo": "redacao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…lica, da incolumidade das pessoas e do patrimônio, por meio da atuação integrada e descentralizada dos seguintes órgãos:",
+          "literal": "(Redação dada pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "revogacao",
+          "unidade": "inciso III",
+          "diploma": null,
+          "trecho": "III -",
+          "literal": "(revogado)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "III - (revogado);",
+          "literal": "(Redação dada pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "redacao",
           "unidade": "inciso VI",
           "diploma": {
             "especie": "Emenda Constitucional",
@@ -6630,6 +7126,17 @@
           },
           "trecho": "VI - polícias penais federal, estaduais e distrital.",
           "literal": "(Redação dada pela Emenda Constitucional nº 104, de 2019)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso VII",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "VII - polícias municipais.",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
         },
         {
           "tipo": "redacao",
@@ -6641,6 +7148,39 @@
           },
           "trecho": "…eral, instituída por lei como órgão permanente, organizado e mantido pela União e estruturado em carreira, destina-se a:",
           "literal": "(Redação dada pela Emenda Constitucional nº 19, de 1998)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "I - apurar infrações penais:",
+          "literal": "(Redação dada pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "alínea a",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…r, e sem prejuízo das atribuições das polícias previstas nos arts. 51, inciso IV, e 52, inciso XIII, desta Constituição;",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "alínea b",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…rganizações criminosas e milícias privadas, sem prejuízo das atribuições das polícias estaduais e do Ministério Público;",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
         },
         {
           "tipo": "redacao",
@@ -6658,44 +7198,205 @@
           "unidade": "§ 2º",
           "diploma": {
             "especie": "Emenda Constitucional",
-            "numero": "19",
-            "ano": 1998
+            "numero": "142",
+            "ano": 2026
           },
-          "trecho": "…ido pela União e estruturado em carreira, destina-se, na forma da lei, ao patrulhamento ostensivo das rodovias federais.",
-          "literal": "(Redação dada pela Emenda Constitucional nº 19, de 1998)"
+          "trecho": "…r o policiamento ostensivo das rodovias, ferrovias e hidrovias federais, ressalvadas as competências das Forças Armadas.",
+          "literal": "(Redação dada pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 2º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "… 2º-A. O emprego da polícia rodoviária federal poderá ser autorizado ou determinado pela União, nos termos da lei, para:",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…e bens, serviços e instalações federais e daqueles de interesse da União, ressalvados aqueles sob administração militar;",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "II - prestar auxílio aos órgãos de segurança pública estaduais ou distritais, quando requerido por seus Governadores;",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "… demais órgãos integrantes do Sistema Único de Segurança Pública em estado de calamidade pública ou em caso de desastre.",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "revogacao",
+          "unidade": "§ 3º",
+          "diploma": null,
+          "trecho": "§ 3º",
+          "literal": "(Revogado)"
         },
         {
           "tipo": "redacao",
           "unidade": "§ 3º",
           "diploma": {
             "especie": "Emenda Constitucional",
-            "numero": "19",
-            "ano": 1998
+            "numero": "142",
+            "ano": 2026
           },
-          "trecho": "…do pela União e estruturado em carreira, destina-se, na forma da lei, ao patrulhamento ostensivo das ferrovias federais.",
-          "literal": "(Redação dada pela Emenda Constitucional nº 19, de 1998)"
+          "trecho": "§ 3º (Revogado).",
+          "literal": "(Redação dada pela Emenda Constitucional nº 142, de 2026)"
         },
         {
           "tipo": "redacao",
           "unidade": "§ 5º",
           "diploma": {
             "especie": "Emenda Constitucional",
-            "numero": "104",
-            "ano": 2019
+            "numero": "142",
+            "ano": 2026
           },
-          "trecho": "…rgão administrador do sistema penal da unidade federativa a que pertencem, cabe a segurança dos estabelecimentos penais.",
-          "literal": "(Redação dada pela Emenda Constitucional nº 104, de 2019)"
+          "trecho": "…tiva a que pertencem, cabem a custódia, a ordem e disciplina e a segurança dos estabelecimentos penais, na forma da lei.",
+          "literal": "(Redação dada pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 5º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…s do sistema socioeducativo dos Estados e do Distrito Federal cabem a segurança e a gestão das unidades socioeducativas.",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
         },
         {
           "tipo": "redacao",
           "unidade": "§ 6º",
           "diploma": {
             "especie": "Emenda Constitucional",
-            "numero": "104",
-            "ano": 2019
+            "numero": "142",
+            "ano": 2026
           },
-          "trecho": "…s civis e as polícias penais estaduais e distrital, aos Governadores dos Estados, do Distrito Federal e dos Territórios.",
-          "literal": "(Redação dada pela Emenda Constitucional nº 104, de 2019)"
+          "trecho": "…os do sistema socioeducativo estaduais e distrital, aos Governadores dos Estados, do Distrito Federal e dos Territórios.",
+          "literal": "(Redação dada pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 8º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…ivil, organizadas em carreira, para a realização de ações de policiamento ostensivo e comunitário, obedecido o seguinte:",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…elho estadual de segurança pública e defesa social, em conformidade com a padronização nacional prevista em lei federal;",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "II - para a criação da polícia municipal, são elegíveis os Municípios que:",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "alínea a",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "a) demonstrem capacidade financeira, por meio de receita própria, compatível com a manutenção da corporação;",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "alínea b",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…em o cumprimento integral da legislação a que se refere o § 8º deste artigo, na hipótese de já existir guarda municipal;",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "alínea c",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "c) realizem a formação de acordo com os parâmetros nacionais básicos;",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "alínea d",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…ação, prevista no inciso I deste parágrafo, que assegure a integração das ações de policiamento ostensivo e comunitário;",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…edada a coexistência, no âmbito do mesmo Município, de órgão municipal de segurança pública com atribuições sobrepostas.",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 8º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "§ 8º-B. As guardas e as polícias municipais estão sujeitas ao controle externo pelo Ministério Público.",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
         },
         {
           "tipo": "inclusao",
@@ -6740,6 +7441,379 @@
           },
           "trecho": "…s, aos respectivos órgãos ou entidades executivos e seus agentes de trânsito, estruturados em Carreira, na forma da lei.",
           "literal": "(Incluído pela Emenda Constitucional nº 82, de 2014)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 11º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…os, o Distrito Federal e os Municípios, inclusive para fins de operações de garantia da lei e da ordem, na forma da lei.",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 12º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…os e ao Distrito Federal, a título de transferência obrigatória, independentemente de convênio ou instrumento congênere:",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "I - 50% (cinquenta por cento) dos recursos do Fundo Nacional de Segurança Pública, de que trata o § 11 deste artigo; e",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "… deste artigo, excluídas as despesas de custeio e de investimento do órgão executivo da política penitenciária nacional.",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 13º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…dotadas de autonomia para o exercício de suas competências, sem prejuízo do poder disciplinar hierárquico em cada órgão.",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 14º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…ia no exercício de suas competências, responsáveis pela promoção da transparência e do controle social, na forma da lei.",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 15º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "§ 15. São competências comuns, na forma da lei, de todos os órgãos de segurança pública:",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "… diretamente ao Poder Judiciário, sem prejuízo da prisão em flagrante ou da apuração pela polícia judiciária competente;",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…ade de polícia judiciária competente a pessoa presa em flagrante delito ou em razão de cumprimento de mandado de prisão;",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…mprimento de medida cautelar de natureza penal, protetiva, disciplinar, socioeducativa ou em cometimento de falta grave.",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        }
+      ]
+    },
+    "144-A": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "inclusao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…inado a assegurar a eficiência da prevenção, da persecução e da execução penal, sendo regido pelas seguintes diretrizes:",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…m força-tarefa intergovernamental ou interinstitucional, admitida a participação do Ministério Público, na forma da lei;",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "II - interoperabilidade de sistemas;",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "III - compartilhamento de informações;",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso IV",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…âmbio de provas e de informações de interesse da prevenção, da investigação ou da instrução criminal, nos termos da lei.",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 1º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "§ 1º Os atos funcionais praticados pelos integrantes de força-tarefa terão validade em todo o território de sua atuação.",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 2º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…nstituição disciplinará a organização e o funcionamento do Sistema Único de Segurança Pública, estabelecendo, no mínimo:",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "I - as diretrizes de planejamento pactuado e de atuação descentralizada;",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "II - o registro simplificado de infrações de menor potencial ofensivo;",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "III - as regras para aquisição de material de natureza militar;",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso IV",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "IV - o regime jurídico especial para:",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "alínea a",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…ratamento e o compartilhamento de dados, inclusive os sigilosos, assegurada a finalidade pública e a interoperabilidade;",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "alínea b",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "b) a regulação, a contratação e o desenvolvimento de tecnologias avançadas;",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "alínea c",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…nvolvidos no enfrentamento de organizações criminosas de alta periculosidade ou lesividade, extensiva a seus familiares.",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 3º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…ica e inteligência observará requisitos especiais, tais como a pesquisa social e o exame psicológico, nos termos da lei.",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 4º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "§ 4º É dever de todos cooperar, na forma da lei, com procedimentos preventivos e de fiscalização da segurança pública.",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 5º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…as por organizações criminosas de qualquer natureza ou por milícias privadas, e contra o meio ambiente, na forma da lei.",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        }
+      ]
+    },
+    "144-B": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "inclusao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "…da ente federativo, por meio da respectiva polícia penal, observado o disposto no § 5º-A do art. 144 desta Constituição:",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "I - alocar e transferir presos por critérios técnicos e legais;",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "II - exercer as funções de polícia administrativa no âmbito do Sistema de Execução Penal;",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "III - executar o regime disciplinar interno e aplicar sanções administrativas;",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso IV",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "IV - organizar visitas e o atendimento jurídico e escolar;",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso V",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "142",
+            "ano": 2026
+          },
+          "trecho": "V - operar tecnologias de segurança.",
+          "literal": "(Incluído pela Emenda Constitucional nº 142, de 2026)"
         }
       ]
     },
@@ -7067,6 +8141,17 @@
           },
           "trecho": "§ 4º A lei definirá as hipóteses em que as contribuições incidirão uma única vez.",
           "literal": "(Incluído pela Emenda Constitucional nº 33, de 2001)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 5º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "… observado o disposto no § 2º deste artigo e aplicando-se o disposto no inciso I do § 4º do art. 177 desta Constituição.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
         }
       ]
     },
@@ -9644,6 +10729,269 @@
         }
       ]
     },
+    "164-B": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "inclusao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…alteração, a gestão e a execução das políticas públicas de forma a preservar a sustentabilidade dos orçamentos públicos.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 1º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…, amplie ou prorrogue benefício fiscal ou incentivo tributário ou implique renúncia de receita deverá estar acompanhado:",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…do impacto orçamentário-financeiro no exercício em que deva iniciar sua vigência e nos 2 (dois) exercícios subsequentes;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "II – de medidas de compensação, no período referido no inciso I deste parágrafo.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 2º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…lementada prévia ou concomitantemente à aprovação de qualquer das medidas de que trata o § 1º deste artigo e consistirá:",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…, proveniente da elevação de alíquotas, ampliação da base de cálculo ou majoração ou criação de tributo ou contribuição;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…mpliação da base de cálculo, majoração ou criação de tributo ou contribuição, ou redução permanente de despesa primária.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 3º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "§ 3º Não será exigida a compensação de que trata o § 2º deste artigo:",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…se efetiva e que não afete as metas de resultados fiscais previstas no anexo próprio da lei de diretrizes orçamentárias;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "II – para renúncia de receita dispensada em lei complementar específica;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "III – na hipótese de despesas sujeitas ao art. 169 desta Constituição;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso IV",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…ento de despesa obrigatória de caráter continuado de valor irrelevante nos termos da lei de diretrizes orçamentárias; ou",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso V",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "V – caso o aumento de despesa decorra de:",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "alínea a",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "a) concessão de benefício a quem satisfaça as condições de habilitação previstas na legislação pertinente;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "alínea b",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "b) expansão quantitativa do atendimento e dos serviços prestados;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "alínea c",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "c) reajustamento de valor do benefício ou serviço, a fim de preservar o seu valor real.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 4º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…çamentária para atender obrigação decorrente de lei ou ato normativo editado em descumprimento ao disposto neste artigo.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        }
+      ]
+    },
+    "164-C": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "inclusao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…o dos benefícios sociais, assistenciais e previdenciários, em prol da justiça social e da sustentabilidade orçamentária.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 1º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "… e incentivos de natureza tributária previstos na legislação, inclusive em relação à previsão para pessoas jurídicas de:",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "I – prévia habilitação ou autorização administrativa para fruição do benefício ou incentivo;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "II – teto quantitativo global para a concessão do benefício ou incentivo;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "III – exigência de contrapartidas ao referido benefício ou incentivo.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 2º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "… do programa de que trata o caput deste artigo às estimativas de receitas primárias e às dotações de despesas primárias.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        }
+      ]
+    },
     "165": {
       "situacao": null,
       "eventos": [
@@ -9811,6 +11159,456 @@
           },
           "trecho": "…orçamentárias o valor excedente ao limite de que trata o art. 107-A do Ato das Disposições Constitucionais Transitórias.",
           "literal": "(Incluído pela Emenda Constitucional nº 136, de 2025)"
+        }
+      ]
+    },
+    "165-A": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "inclusao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…nio da União, com a finalidade de ampliar a taxa de investimento e aumentar a capacidade produtiva da economia nacional.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 1º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…esas primárias nela previsto, e não se aplicará o disposto no § 1º do art. 165 e no § 1º do art. 167 desta Constituição.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 2º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…ados exclusivamente em despesas de capital, ressalvado o disposto no inciso V do § 4º deste artigo, nos seguintes eixos:",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "I – desenvolvimento industrial e tecnológico;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "II – infraestrutura econômica e social;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "III – agricultura sustentável e digital e segurança alimentar;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso IV",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "IV – transição climática e energética e minerais; e",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso V",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "V – soberania digital, inteligência artificial e economia criativa.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 3º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "§ 3º Os recursos do fundo poderão ser aplicados nas seguintes modalidades:",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "I – financiamento não reembolsável;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "II – garantia a operações de crédito;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "… transferência a instituições financeiras federais com o objetivo de induzir ou apoiar investimentos, nos termos da lei;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso IV",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "… pela União, bem como por suas autarquias e fundações, relativos a contratos de concessão patrocinada ou administrativa.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 4º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "§ 4º A lei que instituir o fundo de que trata o caput deste artigo disporá, no mínimo, sobre:",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "I – a administração, a governança, a execução, a avaliação e a prestação de contas;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "II – a avaliação dos projetos financiados;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "III – a publicação de relatório anual de execução física e financeira dos projetos;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso IV",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "IV – regras prudenciais de aplicação dos recursos;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso V",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…ção do agente financeiro do fundo e das instituições financeiras habilitadas e as despesas com a administração do fundo.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 5º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…o sujeita-se à fiscalização do Tribunal de Contas da União, nos termos do parágrafo único do art. 70 desta Constituição.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 6º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…anentes de ambas as Casas do Congresso Nacional encaminharão ao Poder Executivo propostas de investimentos prioritários.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 7º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…timentos custeados pelo fundo de que trata este artigo obrigatoriamente observará os indicadores de atividade econômica.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        }
+      ]
+    },
+    "165-B": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "inclusao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…de Governança Fiscal, com o objetivo precípuo de zelar pelo equilíbrio fiscal do País, composto pelos seguintes membros:",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "I – Presidente da República;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "II – Presidente da Câmara dos Deputados;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "III – Presidente do Senado Federal;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso IV",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "IV – Presidente do Supremo Tribunal Federal;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso V",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "V – Presidente do Tribunal de Contas da União;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso VI",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "VI – Ministro de Estado da Fazenda;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso VII",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "VII – Ministro de Estado do Planejamento e Orçamento;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso VIII",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "VIII – Advogado-Geral da União;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso IX",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "IX – Procurador-Geral da República;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso X",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "X – Defensor Público-Geral federal.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 1º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "§ 1º Compete ao Conselho Federal de Governança Fiscal:",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "I – acompanhar e avaliar os resultados da política fiscal;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "II – estabelecer diretrizes de distribuição equânime de esforços e medidas de eficiência fiscal;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…a coordenação de ações entre os Poderes e órgãos representados por seus integrantes, no que se refere à gestão fiscal; e",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso IV",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…execução do gasto público, na arrecadação de receitas, no controle do endividamento e na transparência da gestão fiscal.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 2º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…co dos responsáveis pelos órgãos centrais de orçamento e finanças de cada Poder e órgão referidos no caput deste artigo.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 3º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "§ 3º Ato do Conselho disporá sobre a sua composição e forma de funcionamento.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
         }
       ]
     },
@@ -10038,6 +11836,127 @@
           },
           "trecho": "…everão ser objeto de emenda pela mesma bancada estadual, a cada exercício, até a conclusão da obra ou do empreendimento.",
           "literal": "(Incluído pela Emenda Constitucional nº 100, de 2019)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 21º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…tária anual, o referido projeto e a respectiva lei, inclusive seus créditos adicionais, observarão os seguintes limites:",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…setenta por cento) do valor global, para despesas de custeio administrativo, conforme a lei de diretrizes orçamentárias;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…, excetuadas, dentre as não impositivas, as que se enquadrem nas hipóteses previstas no inciso III do § 3º deste artigo;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…ativo de gastos tributários, nos termos de ato do Poder Executivo, excetuadas as hipóteses previstas nesta Constituição;",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso IV",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…al de Financiamento de Campanha, de que trata o art. 16-C da Lei nº 9.504, de 30 de setembro de 1997 (Lei das Eleições);",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso V",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…ituição, com créditos relativos a outros tributos administrados pela Secretaria Especial da Receita Federal do Brasil; e",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso VI",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…orça de sentença judicial e os montantes devidos em virtude de determinação legal anterior à vigência deste dispositivo.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 22º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…ata o art. 198 nem às despesas com manutenção e desenvolvimento do ensino a que se refere o art. 212 desta Constituição.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 23º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "§ 23. O disposto no § 21 deste artigo produzirá efeito a partir da lei orçamentária anual de 2027.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 24º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…refere o limite e será desconsiderada na apuração do valor global das emendas parlamentares nos exercícios subsequentes.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 25º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…ébitos da Contribuição Social sobre Bens e Serviços (CBS), prevista no inciso V do caput do art. 195 desta Constituição.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
         }
       ]
     },
@@ -11145,6 +13064,77 @@
         }
       ]
     },
+    "175-A": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "inclusao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "… pagas na forma e nos prazos estabelecidos no contrato, não se lhes aplicando o disposto no art. 100 desta Constituição.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 1º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…vidos a título de recomposição do equilíbrio econômico-financeiro e as indenizações decorrentes da extinção do contrato.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 2º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…a dotação necessária ao pagamento integral das obrigações vencidas e não pagas, com os acréscimos previstos no contrato.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 3º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…sição e, esgotado o prazo sem a efetiva recomposição, ocorrerá o sequestro da quantia necessária à satisfação do débito.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 4º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…. 167 desta Constituição ao pagamento das obrigações de que trata este artigo e à prestação de garantia desse pagamento.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 5º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…m ressalvadas de qualquer restrição a sua execução orçamentária e financeira prevista em legislação infraconstitucional.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        }
+      ]
+    },
     "176": {
       "situacao": null,
       "eventos": [
@@ -11850,28 +13840,6 @@
         },
         {
           "tipo": "inclusao",
-          "unidade": "§ 17º",
-          "diploma": {
-            "especie": "Emenda Constitucional",
-            "numero": "132",
-            "ano": 2023
-          },
-          "trecho": "…s. 153, VIII, 156-A e 195, I, \"b\", e IV, e da contribuição para o Programa de Integração Social de que trata o art. 239.",
-          "literal": "(Incluído pela Emenda Constitucional nº 132, de 2023)"
-        },
-        {
-          "tipo": "inclusao",
-          "unidade": "§ 18º",
-          "diploma": {
-            "especie": "Emenda Constitucional",
-            "numero": "132",
-            "ano": 2023
-          },
-          "trecho": "… a pessoas físicas, inclusive em relação a limites e beneficiários, com o objetivo de reduzir as desigualdades de renda.",
-          "literal": "(Incluído pela Emenda Constitucional nº 132, de 2023)"
-        },
-        {
-          "tipo": "inclusao",
           "unidade": "§ 19º",
           "diploma": {
             "especie": "Emenda Constitucional",
@@ -11880,6 +13848,72 @@
           },
           "trecho": "…ada na receita corrente líquida da União para os fins do disposto nos arts. 100, § 15, 166, §§ 9º, 12 e 17, e 198, § 2º.",
           "literal": "(Incluído pela Emenda Constitucional nº 132, de 2023)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 20º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "… concessão do benefício de que trata o inciso V do caput do art. 203 desta Constituição, exclusivamente na forma da lei.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 21º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…stenciais e previdenciários observará a data do requerimento administrativo para fins do início da percepção financeira.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 22º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…s, parâmetros técnicos e critérios de quesitação exigidos para a via administrativa em âmbito nacional, na forma da lei.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 23º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "…a expressa e específica, com a indicação pormenorizada das razões técnicas ou científicas que justifiquem a divergência.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 24º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "… análise administrativa ensejará suspensão processual imediata para reanálise administrativa, em até 60 (sessenta) dias.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 25º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "143",
+            "ano": 2026
+          },
+          "trecho": "§ 25. A expedição de requisições de pequeno valor ou precatórios observará o disposto nos §§ 20 a 24 deste artigo.",
+          "literal": "(Incluído pela Emenda Constitucional nº 143, de 2026)"
         }
       ]
     },
@@ -13203,15 +15237,15 @@
           "literal": "(Incluído pela Emenda Constitucional nº 135, de 2024)"
         },
         {
-          "tipo": "inclusao",
+          "tipo": "redacao",
           "unidade": "inciso XV",
           "diploma": {
             "especie": "Emenda Constitucional",
-            "numero": "135",
-            "ano": 2024
+            "numero": "143",
+            "ano": 2026
           },
           "trecho": "…s da Federação, até o atingimento das metas de educação em tempo integral estabelecidas pelo Plano Nacional de Educação.",
-          "literal": "(Incluído pela Emenda Constitucional nº 135, de 2024)"
+          "literal": "(Redação dada pela Emenda Constitucional nº 143, de 2026)"
         },
         {
           "tipo": "inclusao",

@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-14T21:16:12+00:00",
+  "gerado_em": "2026-12-14T21:39:34+00:00",
   "significado": "conferido_em é a última verificação da fonte oficial que respondeu; não é a data da última mudança promovida (essa está em snapshots.json). Situação sem_mudanca com conferido_em recente significa fonte estável, não base parada. metodo=sinal é o monitor barato, que não detecta alteração de enunciado; metodo=recoleta compara o conteúdo inteiro contra a fonte, e recoletado_em guarda a última vez que isso foi feito.",
   "conjuntos": {
     "espelhos_stj": {
@@ -180,8 +180,8 @@
     "sumulas_stf": {
       "situacao": "sem_mudanca",
       "fontes": 1,
-      "conferido_em": "2026-11-23T21:56:33+00:00",
-      "metodo": "recoleta",
+      "conferido_em": "2026-12-14T21:39:34+00:00",
+      "metodo": "sinal",
       "recoletado_em": "2026-11-23T21:56:33+00:00"
     },
     "sumulas_stj": {
@@ -194,8 +194,8 @@
     "sumulas_vinculantes": {
       "situacao": "sem_mudanca",
       "fontes": 1,
-      "conferido_em": "2026-11-23T21:56:33+00:00",
-      "metodo": "recoleta",
+      "conferido_em": "2026-12-14T21:39:34+00:00",
+      "metodo": "sinal",
       "recoletado_em": "2026-11-23T21:56:33+00:00"
     },
     "temas_repetitivos_stj": {

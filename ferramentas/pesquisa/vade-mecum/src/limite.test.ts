@@ -134,19 +134,24 @@ test("ataque prolongado: manter atores barrados vivos e criar outros não passa 
   const { l, avancar } = limite(2, 5, TETO);
   const esgotados: string[] = [];
   const motivos: Array<string | undefined> = [];
+  // O tamanho é conferido depois de cada requisição, e não só no fim de cada meio minuto.
+  const pedir = (s: string) => {
+    const veredito = l.conferir(comIdentificador(s), "203.0.113.7");
+    expect(l.chaves).toBeLessThanOrEqual(TETO);
+    motivos.push(veredito.motivo);
+    return veredito;
+  };
   for (let meioMinuto = 0; meioMinuto < 40; meioMinuto++) {
     for (const s of esgotados) {
-      for (let k = 0; k < 3; k++) motivos.push(l.conferir(comIdentificador(s), "203.0.113.7").motivo);
+      for (let k = 0; k < 3; k++) pedir(s);
     }
     if (meioMinuto % 2 === 0) {
       for (let i = 0; i < 2; i++) {
         const s = `m${meioMinuto}-a${i}`;
-        const vereditos = [1, 2, 3].map(() => l.conferir(comIdentificador(s), "203.0.113.7"));
-        vereditos.forEach((v) => motivos.push(v.motivo));
+        const vereditos = [1, 2, 3].map(() => pedir(s));
         if (vereditos[0]!.motivo !== "lotado") esgotados.push(s);
       }
     }
-    expect(l.chaves).toBeLessThanOrEqual(TETO);
     avancar(30_000);
   }
   // O teto do IP nunca encheu: o ataque passa por baixo dele.
@@ -183,4 +188,29 @@ test("recusa pelo teto do IP também ocupa lugar na janela do IP", () => {
   // As duas primeiras saíram da janela; a recusa de um segundo atrás ainda está nela.
   expect(l.conferir(comIdentificador("d"), "203.0.113.7").excedeu).toBe(false);
   expect(l.conferir(comIdentificador("e"), "203.0.113.7").motivo).toBe("origem");
+});
+
+test("teto zero, negativo ou que não é número é recusado na construção", () => {
+  for (const ruim of [0, -1, 1.5, Number.NaN, Number.POSITIVE_INFINITY]) {
+    expect(() => new LimiteDeTaxa(ruim, 10)).toThrow(RangeError);
+    expect(() => new LimiteDeTaxa(10, ruim)).toThrow(RangeError);
+    expect(() => new LimiteDeTaxa(10, 10, Date.now, ruim)).toThrow(RangeError);
+  }
+  expect(() => new LimiteDeTaxa(1, 1, Date.now, 2)).not.toThrow();
+});
+
+test("a limpeza tira a chave parada e deixa a que teve requisição na última janela", () => {
+  const { l, avancar } = limite(5, 50);
+  l.conferir(semIdentificador("192.0.2.1"), "192.0.2.1");
+  avancar(40_000);
+  l.conferir(semIdentificador("192.0.2.2"), "192.0.2.2");
+  l.conferir(comIdentificador("a"), "192.0.2.3");
+  expect(l.chaves).toBe(4);
+  avancar(30_000);
+  l.limpar();
+  // 192.0.2.1 parou há 70 s; as outras três chaves (um IP, um ator e a origem dele) há 30 s.
+  expect(l.chaves).toBe(3);
+  avancar(30_000);
+  l.limpar();
+  expect(l.chaves).toBe(0);
 });

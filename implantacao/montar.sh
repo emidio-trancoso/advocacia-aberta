@@ -76,23 +76,27 @@ if [ "${mem_mb:-0}" -lt 4000 ] && [ "${swap_mb:-0}" -lt 512 ]; then
   if grep -qx /swapfile <<<"$ligadas"; then
     echo "    /swapfile já ligado (${swap_mb} MB): fica como está"
   else
-    if [ ! -f /swapfile ]; then
+    if [ ! -e /swapfile ] && [ ! -L /swapfile ]; then
       echo "    RAM ${mem_mb} MB e sem troca: criando /swapfile de 2 GB"
-      fallocate -l 2G /swapfile 2>/dev/null || dd if=/dev/zero of=/swapfile bs=1M count=2048 status=none
+      # O arquivo nasce com outro nome e só vira /swapfile depois de formatado. Montagem
+      # interrompida no meio deixa o /swapfile.montando, que é desta rotina e some aqui;
+      # um /swapfile que já existe nunca é formatado de novo.
+      rm -f /swapfile.montando
+      install -m 600 /dev/null /swapfile.montando
+      fallocate -l 2G /swapfile.montando 2>/dev/null || dd if=/dev/zero of=/swapfile.montando bs=1M count=2048 status=none
+      mkswap /swapfile.montando >/dev/null
+      mv /swapfile.montando /swapfile
     else
-      echo "    RAM ${mem_mb} MB e /swapfile desligado: ligando"
-    fi
-    chmod 600 /swapfile
-    # Só formata o arquivo que comprovadamente não tem marca nenhuma: o novo, ou o que uma
-    # montagem interrompida deixou pela metade. O blkid sai com 0 quando acha uma marca e
-    # com 2 quando não acha; qualquer outra saída é erro de leitura, e o script para.
-    marca="" ; saida_blkid=0
-    marca="$(blkid -p -o value -s TYPE /swapfile)" || saida_blkid=$?
-    if [ "$saida_blkid" -eq 2 ]; then
-      mkswap /swapfile >/dev/null
-    elif [ "$saida_blkid" -ne 0 ] || [ "$marca" != "swap" ]; then
-      echo "    ERRO: /swapfile existe e não é área de troca (blkid saiu com $saida_blkid, marca '${marca}'). Veja o arquivo antes de rodar de novo." >&2
-      exit 1
+      echo "    RAM ${mem_mb} MB e /swapfile desligado: conferindo antes de ligar"
+      # Só liga o que o blkid reconhece como área de troca. Arquivo sem marca, com outra
+      # marca ou que não se deixa ler pede olho de gente: o script para sem tocar nele.
+      marca="" ; saida_blkid=0
+      marca="$(blkid -p -o value -s TYPE /swapfile)" || saida_blkid=$?
+      if [ "$saida_blkid" -ne 0 ] || [ "$marca" != "swap" ]; then
+        echo "    ERRO: /swapfile já existe e o blkid não o reconhece como área de troca (saída $saida_blkid, marca '${marca}'). Veja o arquivo; se for sobra, apague e rode de novo." >&2
+        exit 1
+      fi
+      chmod 600 /swapfile
     fi
     swapon /swapfile
   fi

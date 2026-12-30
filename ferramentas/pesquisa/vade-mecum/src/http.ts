@@ -33,8 +33,8 @@ instalarDescarga();
 
 const PORT = Number(process.env.PORT ?? 8080);
 const MCP_PATH = process.env.MCP_PATH ?? "/mcp";
-const RATE_LIMIT_RPM = Number(process.env.RATE_LIMIT_RPM ?? 60);
-const RATE_LIMIT_IP_RPM = Number(process.env.RATE_LIMIT_IP_RPM ?? RATE_LIMIT_RPM * 4);
+const RATE_LIMIT_RPM = cotaDoAmbiente("RATE_LIMIT_RPM", 60);
+const RATE_LIMIT_IP_RPM = cotaDoAmbiente("RATE_LIMIT_IP_RPM", RATE_LIMIT_RPM * 4);
 const SESSAO_OCIOSA_MIN = Number(process.env.SESSION_TTL_MIN ?? 30);
 const SESSAO_OCIOSA_MS = SESSAO_OCIOSA_MIN * 60_000;
 
@@ -53,6 +53,20 @@ const ultimaAtividade = new Map<string, number>();
 // ── Limite de taxa (duas janelas deslizantes em memória; ver limite.ts) ──────
 
 const limite = new LimiteDeTaxa(RATE_LIMIT_RPM, RATE_LIMIT_IP_RPM);
+
+/**
+ * Cota lida do ambiente: inteiro a partir de 1. Valor vazio, zero, negativo ou que não é
+ * número cai no padrão e avisa no registro, para um erro de digitação na unidade do
+ * serviço não desligar o limite nem impedir o serviço de subir.
+ */
+function cotaDoAmbiente(nome: string, padrao: number): number {
+  const bruto = process.env[nome];
+  if (bruto === undefined || bruto.trim() === "") return padrao;
+  const valor = Number(bruto);
+  if (Number.isInteger(valor) && valor >= 1) return valor;
+  console.error(`[vade-mecum-http] ${nome} precisa ser inteiro a partir de 1; valendo o padrão, ${padrao}`);
+  return padrao;
+}
 
 function clientIp(req: IncomingMessage): string {
   const xff = req.headers["x-forwarded-for"];

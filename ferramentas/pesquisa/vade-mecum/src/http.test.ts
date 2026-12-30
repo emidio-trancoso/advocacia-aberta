@@ -35,7 +35,9 @@ async function abrirSessao(sessaoAntiga?: string): Promise<string> {
   const resposta = await chamar(INITIALIZE, sessaoAntiga);
   expect(resposta.status).toBe(200);
   await resposta.text();
-  return resposta.headers.get("mcp-session-id")!;
+  const id = resposta.headers.get("mcp-session-id");
+  expect(id).toBeTruthy();
+  return id!;
 }
 
 beforeAll(async () => {
@@ -65,7 +67,8 @@ test("sessão encerrada responde 404 e o cliente consegue recomeçar", async () 
   expect(viva.status).toBe(200);
   await viva.text();
 
-  await chamar(undefined, antiga, "DELETE");
+  const encerrada = await chamar(undefined, antiga, "DELETE");
+  expect(encerrada.status).toBe(200);
 
   const vencida = await chamar(LISTAR, antiga);
   expect(vencida.status).toBe(404);
@@ -79,10 +82,30 @@ test("sessão encerrada responde 404 e o cliente consegue recomeçar", async () 
   expect(await depois.text()).toContain("buscar_legislacao");
 });
 
-test("GET e DELETE com sessão desconhecida respondem 404", async () => {
+test("GET e DELETE com sessão desconhecida respondem 404 com o código de sessão não encontrada", async () => {
   const id = crypto.randomUUID();
-  expect((await chamar(undefined, id, "GET")).status).toBe(404);
-  expect((await chamar(undefined, id, "DELETE")).status).toBe(404);
+  for (const metodo of ["GET", "DELETE"]) {
+    const resposta = await chamar(undefined, id, metodo);
+    expect(resposta.status).toBe(404);
+    expect((await resposta.json()).error.code).toBe(-32001);
+  }
+});
+
+test("GET e DELETE sem sessão nenhuma respondem 400", async () => {
+  for (const metodo of ["GET", "DELETE"]) {
+    const resposta = await chamar(undefined, undefined, metodo);
+    expect(resposta.status).toBe(400);
+    expect((await resposta.json()).error.code).toBe(-32000);
+  }
+});
+
+test("método que o transporte não atende responde 405, com ou sem sessão", async () => {
+  for (const sessao of [crypto.randomUUID(), undefined]) {
+    const resposta = await chamar(undefined, sessao, "PUT");
+    expect(resposta.status).toBe(405);
+    expect(resposta.headers.get("allow")).toBe("POST, GET, DELETE");
+    await resposta.text();
+  }
 });
 
 test("requisição sem sessão nenhuma continua 400", async () => {

@@ -13,12 +13,16 @@
 # Registro de acesso, base do relatório de uso (ferramentas/manutencao/relatorio_acesso.py).
 # O endereço fica sem a última parte, o corpo da requisição não é gravado e o identificador
 # da OpenAI vira resumo. A retenção é por tempo: 90 dias, o teto da página de privacidade.
-# `roll_keep` fica alto de propósito, para o limite de arquivos nunca vencer antes do prazo.
+# `roll_keep` é o teto de disco: 600 arquivos de 10 MiB são 6 GiB de registro bruto por
+# endereço, e os arquivos fechados ficam comprimidos. Em dezembro de 2026 o MCP enchia
+# perto de 25 MiB por dia; 90 dias cabem com folga de mais de duas vezes esse volume. Se
+# o tráfego passar disso, o limite de arquivos corta antes dos 90 dias: é a hora de
+# rever este número junto com o tamanho do disco.
 (registro) {
 	log {
 		output file /var/log/caddy/{args[0]}.log {
 			roll_size 10MiB
-			roll_keep 2000
+			roll_keep 600
 			roll_keep_for 2160h
 		}
 		format filter {

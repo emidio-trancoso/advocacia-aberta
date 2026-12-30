@@ -61,18 +61,26 @@ fi
 
 passo "1/11 Pacotes"
 export DEBIAN_FRONTEND=noninteractive
-apt-get update -qq
-apt-get install -y -qq curl ca-certificates gnupg unzip git rsync python3 openssh-client \
-  debian-keyring debian-archive-keyring apt-transport-https
+# Máquina recém-criada costuma estar com a atualização automática segurando a trava do
+# apt: espera por ela em vez de falhar.
+APT=(apt-get -o DPkg::Lock::Timeout=300)
+"${APT[@]}" update -qq
+"${APT[@]}" install -y -qq curl ca-certificates gnupg unzip git rsync python3 openssh-client \
+  sudo util-linux debian-keyring debian-archive-keyring apt-transport-https
 
 passo "2/11 Memória de troca (folga para o pico de carga do acervo)"
 mem_mb="$(free -m | awk '/^Mem:/{print $2}')"
 swap_mb="$(free -m | awk '/^Swap:/{print $2}')"
 if [ "${mem_mb:-0}" -lt 4000 ] && [ "${swap_mb:-0}" -lt 512 ]; then
-  echo "    RAM ${mem_mb} MB e sem troca: criando /swapfile de 2 GB"
-  fallocate -l 2G /swapfile 2>/dev/null || dd if=/dev/zero of=/swapfile bs=1M count=2048 status=none
-  chmod 600 /swapfile
-  mkswap /swapfile >/dev/null
+  if [ -f /swapfile ]; then
+    # Já existe e está desligado: liga o que está lá, sem recriar por cima.
+    echo "    RAM ${mem_mb} MB e /swapfile desligado: ligando"
+  else
+    echo "    RAM ${mem_mb} MB e sem troca: criando /swapfile de 2 GB"
+    fallocate -l 2G /swapfile 2>/dev/null || dd if=/dev/zero of=/swapfile bs=1M count=2048 status=none
+    chmod 600 /swapfile
+    mkswap /swapfile >/dev/null
+  fi
   swapon /swapfile
   grep -q '^/swapfile ' /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab
 else
@@ -123,10 +131,10 @@ fi
 
 passo "8/11 Caddy"
 if ! command -v caddy >/dev/null 2>&1; then
-  curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+  curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | gpg --batch --yes --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
   curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' > /etc/apt/sources.list.d/caddy-stable.list
-  apt-get update -qq
-  apt-get install -y -qq caddy
+  "${APT[@]}" update -qq
+  "${APT[@]}" install -y -qq caddy
 fi
 echo "    $(caddy version | cut -d' ' -f1)"
 install -d -m 755 /var/www/mcp/.well-known
@@ -186,20 +194,26 @@ como_usuario install -d -m 700 "$CASA/.ssh"
 if [ ! -f "$CASA/.ssh/site_ed25519" ]; then
   como_usuario ssh-keygen -q -t ed25519 -N '' -C "advocacia-aberta-site, leitura, $(hostname)" -f "$CASA/.ssh/site_ed25519"
 fi
-# A chave pública do GitHub vai fixada, para a máquina não confiar no primeiro que responder.
-# Impressão digital publicada pelo GitHub: SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU
+# A chave pública do GitHub vai fixada num arquivo só desta instalação, para a máquina
+# não confiar no primeiro que responder. Impressão digital publicada pelo GitHub:
+# SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU
 # https://docs.github.com/pt/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints
-como_usuario bash -c "cat > '$CASA/.ssh/known_hosts'" <<'CHAVE'
+como_usuario bash -c "cat > '$CASA/.ssh/site_known_hosts'" <<'CHAVE'
 github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
 CHAVE
-como_usuario bash -c "cat > '$CASA/.ssh/config'" <<'CONFIG'
+# O apelido entra no ~/.ssh/config uma vez; o que já estiver lá fica como está.
+if ! grep -qs '^Host github-site$' "$CASA/.ssh/config"; then
+  como_usuario bash -c "cat >> '$CASA/.ssh/config'" <<'CONFIG'
 Host github-site
   HostName github.com
   User git
   IdentityFile ~/.ssh/site_ed25519
   IdentitiesOnly yes
+  UserKnownHostsFile ~/.ssh/site_known_hosts
+  StrictHostKeyChecking yes
 CONFIG
-chmod 600 "$CASA/.ssh/config" "$CASA/.ssh/known_hosts"
+fi
+chmod 600 "$CASA/.ssh/config" "$CASA/.ssh/site_known_hosts"
 
 passo "11/11 Atualização automática do MCP e do site"
 for unidade in atualizar.service atualizar.timer atualizar-site.service atualizar-site.timer; do

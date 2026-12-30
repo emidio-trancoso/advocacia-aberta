@@ -25,9 +25,16 @@ TimeoutStopSec=30
 IPAddressDeny=any
 IPAddressAllow=localhost
 
-# Endurecimento básico (sem restringir a pasta do usuário, onde o Bun guarda o cache).
+# O servidor só lê: o acervo, o código e as dependências. O sistema de arquivos inteiro
+# fica somente leitura para ele (o /tmp é um particular), e ele não ganha privilégio por
+# sudo. Assim o processo que atende a internet não altera o clone, o Caddyfile nem os
+# scripts que o usuário `advocacia` roda pelos timers. O Bun fica sem o cache de
+# transpilação, que seria a única escrita dele.
 NoNewPrivileges=true
 PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+Environment=BUN_RUNTIME_TRANSPILER_CACHE_PATH=0
 
 [Install]
 WantedBy=multi-user.target

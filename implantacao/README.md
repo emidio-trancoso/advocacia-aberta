@@ -63,14 +63,22 @@ reinstala as dependências quando o `bun.lock` mudou, reinicia o serviço e roda
 `conferir.sh`. O reinício deixa o endereço fora do ar enquanto o acervo carrega (dezenas
 de segundos), e por isso vale juntar mudanças do motor num merge só.
 
-Se a conferência falha, o clone volta ao commit anterior, o serviço é reiniciado de novo e
-o commit que falhou fica anotado em `~/.atualizacao/recusado`: a máquina não tenta de novo
-até a `main` avançar. A rodada termina com erro, visível em
-`systemctl status atualizar.service` e em `journalctl -u atualizar.service`.
+Se qualquer passo depois do avanço falha (a instalação das dependências, o reinício, a
+conferência, ou o Caddy recusando o `Caddyfile` novo), o clone volta ao commit anterior, o
+serviço é reiniciado de novo e o commit que falhou fica anotado em
+`~/.atualizacao/recusado`: a máquina não tenta de novo até a `main` avançar. A rodada
+termina com erro, visível em `systemctl status atualizar.service` e em
+`journalctl -u atualizar.service`. Saída 1 quer dizer que a máquina voltou e atende;
+saída 2, que a volta não se completou e alguém precisa olhar.
+
+O `atualizar.sh` só avança um clone limpo e que esteja atrás da `main`. Arquivo versionado
+alterado na máquina, ou commit feito nela, param a rodada com erro e sem tocar em nada.
+Ajuste de configuração se faz na `main`, nunca no clone.
 
 **O `Caddyfile`.** O `/etc/caddy/Caddyfile` da máquina só importa o desta pasta. Quando ele
 muda na `main`, o `atualizar.sh` recarrega o Caddy; se o arquivo novo for inválido, o Caddy
-recusa e segue com a configuração anterior.
+segue com a configuração anterior e o commit é recusado, para o arquivo ruim não ficar no
+disco à espera do próximo reinício da máquina.
 
 **Unidades, versões e o `montar.sh`.** Não se aplicam sozinhos, porque pedem root. O
 `atualizar.sh` avisa no journal quando mudam, e alguém roda o `montar.sh`.
@@ -79,7 +87,19 @@ recusa e segue com a configuração anterior.
 versão nova para `/var/www/site/versoes/<commit>` e troca o atalho `/var/www/site/atual`
 com um rename. Quem pede uma página recebe a versão antiga inteira ou a nova inteira. A
 versão anterior fica guardada ao lado; arquivo que não mudou ocupa o disco uma vez só.
-Publicação sem `index.html` ou sem `/acervo` é recusada, e o site no ar não muda.
+Publicação com a capa cortada ou sem a página do acervo é recusada, e o site no ar não
+muda. A conferência é rasa: quem garante o conteúdo é a construção, no repositório do site.
+
+## Quem pode o quê na máquina
+
+O usuário `advocacia` é dono do clone e roda os dois timers. De root ele tem duas
+permissões, sem senha: reiniciar o serviço do MCP e recarregar o Caddy. Como o `Caddyfile`
+servido é o do clone, quem escreve na `main` deste repositório decide o que o Caddy serve;
+a fronteira da máquina é a proteção da `main` no GitHub.
+
+O processo do MCP, que é quem atende a internet, roda como o mesmo usuário e com menos do
+que ele: sistema de arquivos somente leitura, sem `sudo` e sem rede além da própria
+máquina (`vade-mecum-mcp.service`). Ele não altera o clone, o `Caddyfile` nem os scripts.
 
 ## Conferir
 
@@ -95,6 +115,8 @@ de uso como qualquer outra, com a origem `127.0.0.0/24` quando roda na máquina.
 
 O `Caddyfile` grava o registro de acesso com o endereço sem a última parte, sem o corpo
 da requisição e com o identificador da OpenAI resumido; os arquivos saem em até 90 dias.
+O teto de disco é de 600 arquivos de 10 MiB por endereço, folga de mais de duas vezes o
+volume de dezembro de 2026; tráfego acima disso corta o registro antes dos 90 dias.
 O servidor do MCP grava no journal a soma diária de uso, também limitada a 90 dias. A
 descrição completa, para quem usa, está em <https://advocaciaaberta.org/privacidade>.
 

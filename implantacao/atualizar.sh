@@ -6,8 +6,13 @@
 # rodada (atualizar.timer, 10 min) o script olha a main. Quando o motor ou os dados do
 # Vade Mecum mudaram, ele avança o clone, reinstala as dependências se o lockfile mudou,
 # reinicia o serviço e roda o implantacao/conferir.sh, que espera o /health e faz uma
-# busca real. Se a conferência falha, o clone volta ao commit anterior, o serviço é
-# reiniciado de novo e o commit que falhou fica recusado até a main avançar.
+# busca real. Se qualquer passo depois do avanço falha (o Caddy recusa o Caddyfile, a
+# instalação quebra, o serviço não reinicia, a conferência não passa), o clone volta ao
+# commit anterior, o serviço é reiniciado de novo e o commit que falhou fica recusado até
+# a main avançar.
+#
+# O script só avança um clone limpo e que esteja atrás da main: arquivo versionado
+# alterado na máquina, ou commit feito nela, param a rodada sem tocar em nada.
 #
 # Ambiente (os padrões são os da instalação do montar.sh):
 #   MCP_REPO     raiz do repositório na máquina   (padrão: $HOME/advocacia-aberta)
@@ -18,8 +23,8 @@
 #   MCP_ESPERA   segundos de espera pelo /health  (padrão: 120)
 #   MCP_ESTADO   onde fica o commit recusado      (padrão: $HOME/.atualizacao)
 #
-# Saídas: 0 sem novidade ou atualizado; 1 voltou atrás, ou o clone divergiu;
-#         2 nem a versão anterior respondeu.
+# Saídas: 0 sem novidade ou atualizado; 1 voltou atrás, ou o clone está sujo ou divergiu;
+#         2 a volta não se completou: o serviço precisa de alguém.
 
 set -euo pipefail
 
@@ -42,14 +47,85 @@ instalar_dependencias() {
 }
 
 reiniciar_e_conferir() {
-  sudo systemctl restart "$SERVICE"
-  "$REPO/$PASTA/conferir.sh" "$BASE" "$ESPERA"
+  # Cada passo devolve o próprio erro: dentro de um `if` o bash não para sozinho, e um
+  # reinício que falhou seria seguido pela conferência do processo antigo.
+  sudo systemctl restart "$SERVICE" || return 1
+  "$REPO/$PASTA/conferir.sh" "$BASE" "$ESPERA" || return 1
+}
+
+# O que mudou entre o commit no ar e o da main. Preenchidas em principal().
+local_sha="" remoto_sha=""
+mudou_motor="" mudou_deps="" mudou_caddy="" mudou_unidades=""
+
+# Põe a versão nova para atender. Devolve 1 na primeira coisa que falhar.
+aplicar() {
+  if [ -n "$mudou_caddy" ]; then
+    # O reload valida antes de aplicar: com Caddyfile inválido o Caddy segue na
+    # configuração anterior, e o commit é recusado para o arquivo ruim não ficar no disco.
+    if ! sudo systemctl reload caddy; then
+      log "ATENÇÃO: o Caddy recusou o Caddyfile de ${remoto_sha:0:8}." >&2
+      return 1
+    fi
+    log "Caddyfile novo aplicado"
+  fi
+  [ -n "$mudou_motor" ] || return 0
+  if [ -n "$mudou_deps" ]; then
+    log "dependências mudaram: bun install --frozen-lockfile"
+    if ! instalar_dependencias; then
+      log "ATENÇÃO: a instalação das dependências de ${remoto_sha:0:8} falhou." >&2
+      return 1
+    fi
+  fi
+  log "reiniciando $SERVICE"
+  if ! reiniciar_e_conferir; then
+    log "ATENÇÃO: ${remoto_sha:0:8} não passou na conferência." >&2
+    return 1
+  fi
+}
+
+# Volta ao commit que estava no ar. Nenhum passo interrompe os seguintes: cada falha é
+# anotada e a volta continua. Devolve 1 se o serviço voltou a atender, 2 se não.
+voltar() {
+  local completa="sim"
+  if ! { mkdir -p "$ESTADO" && echo "$remoto_sha" > "$ESTADO/recusado"; }; then
+    log "ATENÇÃO: não consegui anotar a recusa em $ESTADO/recusado; a próxima rodada tenta ${remoto_sha:0:8} de novo." >&2
+  fi
+  if ! git reset --quiet --hard "$local_sha"; then
+    log "ERRO: o clone não voltou para ${local_sha:0:8}." >&2
+    completa=""
+  fi
+  if [ -n "$mudou_caddy" ]; then
+    # O Caddyfile voltou junto com o clone: o Caddy relê o anterior.
+    sudo systemctl reload caddy || log "ATENÇÃO: o Caddy não recarregou o Caddyfile anterior." >&2
+  fi
+  if [ -n "$mudou_motor" ]; then
+    if [ -n "$mudou_deps" ] && ! instalar_dependencias; then
+      log "ATENÇÃO: a instalação das dependências de ${local_sha:0:8} falhou." >&2
+    fi
+    reiniciar_e_conferir || completa=""
+  fi
+  if [ -n "$completa" ]; then
+    log "voltou: $SERVICE atende em ${local_sha:0:8}. ${remoto_sha:0:8} fica recusado até a $BRANCH avançar." >&2
+    return 1
+  fi
+  log "ERRO: a volta para ${local_sha:0:8} não se completou. O serviço precisa de alguém agora." >&2
+  return 2
 }
 
 # O corpo fica numa função para o bash ler o arquivo inteiro antes de executar: o
 # próprio script pode ser trocado pelo avanço do clone no meio da rodada.
 principal() {
   cd "$REPO"
+
+  # Uma rodada por vez: a do timer e uma chamada à mão não se atropelam.
+  mkdir -p "$ESTADO"
+  if command -v flock >/dev/null 2>&1; then
+    exec 9> "$ESTADO/trava"
+    if ! flock -n 9; then
+      log "outra rodada em andamento: nada a fazer."
+      exit 0
+    fi
+  fi
 
   # Só age na branch publicada; nunca avança por cima de um checkout inesperado.
   local atual
@@ -60,7 +136,6 @@ principal() {
   fi
 
   git fetch --quiet origin "$BRANCH"
-  local local_sha remoto_sha
   local_sha="$(git rev-parse HEAD)"
   remoto_sha="$(git rev-parse FETCH_HEAD)"
 
@@ -72,9 +147,21 @@ principal() {
     exit 0
   fi
 
+  # Só avança clone limpo: a volta atrás usa `git reset --hard`, que apagaria uma
+  # alteração feita à mão num arquivo versionado. Arquivo não versionado não conta.
+  if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
+    log "ERRO: há arquivo versionado alterado no clone; nada foi feito." >&2
+    log "      veja 'git -C $REPO status' antes da próxima rodada." >&2
+    exit 1
+  fi
+  # E só avança clone que está atrás da main: commit local, ou história reescrita, param aqui.
+  if ! git merge-base --is-ancestor "$local_sha" "$remoto_sha"; then
+    log "ERRO: o clone (${local_sha:0:8}) não é ancestral de origin/$BRANCH (${remoto_sha:0:8}); nada foi feito." >&2
+    exit 1
+  fi
+
   log "$BRANCH avançou: ${local_sha:0:8} -> ${remoto_sha:0:8}"
 
-  local mudou_motor="" mudou_deps="" mudou_caddy="" mudou_unidades=""
   git diff --quiet "$local_sha" "$remoto_sha" -- "$VADE_PATH" || mudou_motor="sim"
   git diff --quiet "$local_sha" "$remoto_sha" -- "$VADE_PATH/bun.lock" "$VADE_PATH/package.json" || mudou_deps="sim"
   git diff --quiet "$local_sha" "$remoto_sha" -- "$PASTA/Caddyfile" || mudou_caddy="sim"
@@ -82,10 +169,9 @@ principal() {
   git diff --quiet "$local_sha" "$remoto_sha" -- "$PASTA/*.service" "$PASTA/*.timer" \
     "$PASTA/journald-retencao.conf" "$PASTA/versoes.env" "$PASTA/montar.sh" || mudou_unidades="sim"
 
-  # Só avanço direto: se o clone local divergiu, para sem sobrescrever nada.
   if ! git merge --ff-only FETCH_HEAD >/dev/null 2>&1; then
-    log "ERRO: o clone não avança direto para origin/$BRANCH (arquivo alterado ou commit local)."
-    log "      veja 'git -C $REPO status' antes da próxima rodada."
+    log "ERRO: o clone não avança direto para origin/$BRANCH (arquivo não versionado no caminho?)." >&2
+    log "      veja 'git -C $REPO status' antes da próxima rodada." >&2
     exit 1
   fi
   # A ponta da branch já não é o commit recusado: a anotação perde o sentido.
@@ -95,49 +181,19 @@ principal() {
     log "ATENÇÃO: unidades, versões ou o montar.sh mudaram. Só valem depois de: sudo bash $REPO/$PASTA/montar.sh"
   fi
 
-  if [ -n "$mudou_caddy" ]; then
-    # O reload valida antes de aplicar: Caddyfile inválido deixa o Caddy na configuração anterior.
-    if sudo systemctl reload caddy; then
-      log "Caddyfile novo aplicado"
+  if aplicar; then
+    if [ -n "$mudou_motor" ]; then
+      log "OK: $SERVICE atende em ${remoto_sha:0:8}"
     else
-      log "ATENÇÃO: o Caddy recusou o Caddyfile novo e segue com o anterior." >&2
+      log "clone avançou; motor e dados do Vade Mecum inalterados, sem reinício."
     fi
-  fi
-
-  if [ -z "$mudou_motor" ]; then
-    log "clone avançou; motor e dados do Vade Mecum inalterados, sem reinício."
     exit 0
   fi
 
-  if [ -n "$mudou_deps" ]; then
-    log "dependências mudaram: bun install --frozen-lockfile"
-    instalar_dependencias
-  fi
-
-  log "reiniciando $SERVICE"
-  if reiniciar_e_conferir; then
-    log "OK: $SERVICE atende em ${remoto_sha:0:8}"
-    exit 0
-  fi
-
-  # A versão nova não atende: volta ao commit que estava no ar.
-  log "ATENÇÃO: ${remoto_sha:0:8} não passou na conferência; voltando para ${local_sha:0:8}." >&2
-  mkdir -p "$ESTADO"
-  echo "$remoto_sha" > "$ESTADO/recusado"
-  git reset --quiet --hard "$local_sha"
-  if [ -n "$mudou_caddy" ]; then
-    # O Caddyfile voltou junto com o clone: o Caddy relê o anterior.
-    sudo systemctl reload caddy || log "ATENÇÃO: o Caddy não recarregou o Caddyfile anterior." >&2
-  fi
-  if [ -n "$mudou_deps" ]; then
-    instalar_dependencias
-  fi
-  if reiniciar_e_conferir; then
-    log "voltou: $SERVICE atende em ${local_sha:0:8}. ${remoto_sha:0:8} fica recusado até a $BRANCH avançar." >&2
-    exit 1
-  fi
-  log "ERRO: nem ${local_sha:0:8} respondeu depois da volta. O serviço precisa de alguém agora." >&2
-  exit 2
+  log "voltando para ${local_sha:0:8}." >&2
+  local saida=0
+  voltar || saida=$?
+  exit "$saida"
 }
 
 principal "$@"

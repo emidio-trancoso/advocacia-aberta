@@ -63,16 +63,21 @@ confere "unidades sem erro para o systemd" systemd-analyze verify /etc/systemd/s
 confere "journal limitado a 90 dias" bash -c "systemd-analyze cat-config systemd/journald.conf | grep -q '^MaxRetentionSec=90day'"
 confere "sudo do usuário do serviço: só as duas linhas" bash -c "[ \"\$(sudo -l -U advocacia | grep -c NOPASSWD)\" = 2 ]"
 confere "busca real pelo Caddy" bash "$RAIZ/implantacao/conferir.sh" http://mcp.localhost 30
+confere "o MCP roda com o sistema de arquivos somente leitura" test "$(systemctl show vade-mecum-mcp -p ProtectSystem --value)" = strict
 ip_da_rede="$(hostname -I | awk '{print $1}')"
 confere "o MCP responde na própria máquina (127.0.0.1:8080)" curl -fsS -m 5 http://127.0.0.1:8080/health
 confere "o MCP não responde pelo endereço de rede ($ip_da_rede:8080)" bash -c "! curl -fsS -m 5 http://$ip_da_rede:8080/health"
 
 titulo "3. rodar o montar.sh de novo não reinicia o que não mudou"
 antes="$(systemctl show vade-mecum-mcp -p ActiveEnterTimestampMonotonic --value)"
+printf 'Host posto-a-mao\n  HostName exemplo.invalid\n' >> /srv/advocacia/.ssh/config
 AA_ORIGEM="$ORIGEM" AA_BRANCH=ensaio \
   AA_NOME_MCP=http://mcp.localhost AA_NOME_SITE=http://site.localhost AA_NOME_WWW=http://www.localhost \
   bash "$RAIZ/implantacao/montar.sh" > /tmp/ensaio/segunda-montagem.txt 2>&1
 confere "o processo do MCP é o mesmo depois da segunda montagem" test "$antes" = "$(systemctl show vade-mecum-mcp -p ActiveEnterTimestampMonotonic --value)"
+
+confere "o que foi posto à mão no ~/.ssh/config continua lá" grep -q '^Host posto-a-mao$' /srv/advocacia/.ssh/config
+confere "o apelido do site aparece uma vez só no ~/.ssh/config" test "$(grep -c '^Host github-site$' /srv/advocacia/.ssh/config)" = 1
 
 titulo "4. atualizar.sh: sem novidade, só documentação, motor que funciona"
 inicial="$(no_ar)"
@@ -115,6 +120,78 @@ confere "conserto: clone na ponta da branch" test "$(no_ar)" = "$(git -C "$AUTOR
 confere "conserto: a anotação de recusado saiu" test ! -e /srv/advocacia/.atualizacao/recusado
 confere "conserto: o Caddy segue ativo com o Caddyfile novo" systemctl is-active --quiet caddy
 
+titulo "5b. atualizar.sh: instalação de dependências que falha volta atrás"
+bom="$(no_ar)"
+python3 - "$AUTOR/$VADE/package.json" <<'PYEOF'
+import json, sys
+caminho = sys.argv[1]
+pacote = json.load(open(caminho, encoding="utf-8"))
+pacote.setdefault("dependencies", {})["left-pad"] = "1.3.0"
+json.dump(pacote, open(caminho, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+PYEOF
+G commit -qam "dependência nova sem atualizar o bun.lock"; G push -q
+quebrado="$(git -C "$AUTOR" rev-parse HEAD)"
+saida=0; como "$CLONE/implantacao/atualizar.sh" || saida=$?
+confere "instalação que falha: o script sai com 1" test "$saida" = 1
+confere "instalação que falha: clone de volta em $bom" test "$(no_ar)" = "$bom"
+confere "instalação que falha: commit anotado como recusado" test "$(cat /srv/advocacia/.atualizacao/recusado)" = "$quebrado"
+confere "instalação que falha: clone limpo depois da volta" test -z "$(git -C "$CLONE" status --porcelain)"
+confere "instalação que falha: o serviço atende" bash "$RAIZ/implantacao/conferir.sh" http://mcp.localhost 30
+G revert -q --no-edit HEAD; G push -q
+como "$CLONE/implantacao/atualizar.sh"
+confere "depois do conserto: clone na ponta da branch" test "$(no_ar)" = "$(git -C "$AUTOR" rev-parse --short HEAD)"
+
+titulo "5c. atualizar.sh: Caddyfile que o Caddy recusa não fica no disco"
+bom="$(no_ar)"
+antes="$(systemctl show vade-mecum-mcp -p ActiveEnterTimestampMonotonic --value)"
+echo 'isto não é um Caddyfile {' >> "$AUTOR/implantacao/Caddyfile"
+G commit -qam "Caddyfile inválido"; G push -q
+quebrado="$(git -C "$AUTOR" rev-parse HEAD)"
+saida=0; como "$CLONE/implantacao/atualizar.sh" || saida=$?
+confere "Caddyfile inválido: o script sai com 1" test "$saida" = 1
+confere "Caddyfile inválido: clone de volta em $bom" test "$(no_ar)" = "$bom"
+confere "Caddyfile inválido: commit anotado como recusado" test "$(cat /srv/advocacia/.atualizacao/recusado)" = "$quebrado"
+confere "Caddyfile inválido: o MCP não foi reiniciado" test "$antes" = "$(systemctl show vade-mecum-mcp -p ActiveEnterTimestampMonotonic --value)"
+confere "Caddyfile inválido: o Caddy segue atendendo" bash "$RAIZ/implantacao/conferir.sh" http://mcp.localhost 30
+confere "Caddyfile inválido: o arquivo no disco passa na validação do Caddy" caddy adapt --config /etc/caddy/Caddyfile
+G revert -q --no-edit HEAD; G push -q
+como "$CLONE/implantacao/atualizar.sh"
+confere "depois do conserto: clone na ponta da branch" test "$(no_ar)" = "$(git -C "$AUTOR" rev-parse --short HEAD)"
+
+titulo "5d. atualizar.sh: clone alterado à mão, ou com commit local, não avança"
+bom="$(no_ar)"
+echo "nota de ensaio 2" >> "$AUTOR/CONTRIBUTING.md"; G commit -qam "docs: segunda nota"; G push -q
+como bash -c "echo 'mexida à mão' >> $CLONE/README.md"
+saida=0; como "$CLONE/implantacao/atualizar.sh" || saida=$?
+confere "clone alterado: o script sai com 1" test "$saida" = 1
+confere "clone alterado: não avançou" test "$(no_ar)" = "$bom"
+confere "clone alterado: a mexida à mão continua lá" grep -q 'mexida à mão' "$CLONE/README.md"
+como git -C "$CLONE" checkout -q -- README.md
+como git -C "$CLONE" -c user.name=ensaio -c user.email=ensaio@exemplo.invalid commit -q --allow-empty -m "commit feito na máquina"
+local_com_commit="$(no_ar)"
+saida=0; como "$CLONE/implantacao/atualizar.sh" || saida=$?
+confere "commit local: o script sai com 1" test "$saida" = 1
+confere "commit local: o clone ficou onde estava" test "$(no_ar)" = "$local_com_commit"
+como git -C "$CLONE" reset -q --hard "$bom"
+como "$CLONE/implantacao/atualizar.sh"
+confere "clone limpo de novo: avançou até a ponta" test "$(no_ar)" = "$(git -C "$AUTOR" rev-parse --short HEAD)"
+
+titulo "5e. atualizar.sh: reinício que falha não passa por sucesso"
+bom="$(no_ar)"
+antes="$(systemctl show vade-mecum-mcp -p ActiveEnterTimestampMonotonic --value)"
+mv /etc/sudoers.d/advocacia-aberta /tmp/ensaio/sudoers-guardado
+echo "// terceiro comentário de ensaio" >> "$AUTOR/$VADE/src/http.ts"; G commit -qam "motor: mudança boa, numa máquina sem a permissão de reiniciar"; G push -q
+sem_reinicio="$(git -C "$AUTOR" rev-parse HEAD)"
+saida=0; como "$CLONE/implantacao/atualizar.sh" < /dev/null || saida=$?
+confere "reinício que falha: o script sai com 2" test "$saida" = 2
+confere "reinício que falha: clone de volta em $bom" test "$(no_ar)" = "$bom"
+confere "reinício que falha: commit anotado como recusado" test "$(cat /srv/advocacia/.atualizacao/recusado)" = "$sem_reinicio"
+confere "reinício que falha: o processo antigo segue atendendo" bash -c "[ '$antes' = \"\$(systemctl show vade-mecum-mcp -p ActiveEnterTimestampMonotonic --value)\" ] && curl -fsS -m 5 http://127.0.0.1:8080/health"
+install -m 440 -o root -g root /tmp/ensaio/sudoers-guardado /etc/sudoers.d/advocacia-aberta
+echo "// quarto comentário de ensaio" >> "$AUTOR/$VADE/src/http.ts"; G commit -qam "motor: commit seguinte, com a permissão de volta"; G push -q
+como "$CLONE/implantacao/atualizar.sh"
+confere "com a permissão de volta: clone na ponta e serviço reiniciado" bash -c "[ \"\$(git -C $CLONE rev-parse HEAD)\" = \"\$(git -C $AUTOR rev-parse HEAD)\" ] && [ '$antes' != \"\$(systemctl show vade-mecum-mcp -p ActiveEnterTimestampMonotonic --value)\" ]"
+
 titulo "6. atualizar-site.sh: três publicações e uma quebrada"
 git init -q --bare "$SITE"; git init -q "$SITE_AUTOR"
 publicar() {
@@ -125,7 +202,8 @@ publicar() {
 }
 site() { ( cd /srv/advocacia && runuser -u advocacia -- env HOME=/srv/advocacia SITE_ORIGEM="$SITE" /srv/advocacia/advocacia-aberta/implantacao/atualizar-site.sh ); }
 mkdir -p "$SITE_AUTOR/acervo/sumulas/419" "$SITE_AUTOR/.well-known"
-echo '<p>início v1</p>' > "$SITE_AUTOR/index.html"
+echo '<html><p>início v1</p></html>' > "$SITE_AUTOR/index.html"
+echo '<html><p>acervo</p></html>' > "$SITE_AUTOR/acervo/index.html"
 echo '<p>súmula 419</p>' > "$SITE_AUTOR/acervo/sumulas/419/index.html"
 echo '# Súmula 419' > "$SITE_AUTOR/acervo/sumulas/419.md"
 echo 'prova de posse' > "$SITE_AUTOR/.well-known/mcp-registry-auth"
@@ -137,17 +215,18 @@ confere "cópia Markdown aponta a página canônica" bash -c "curl -fsSI http://
 confere "nenhum marcador dentro da pasta servida" bash -c "[ \"\$(curl -s -o /dev/null -w '%{http_code}' http://site.localhost/.publicado)\" = 404 ]"
 confere "www redireciona para o nome sem www" bash -c "curl -sI http://www.localhost/acervo/ | grep -qi '^location: .*site.localhost/acervo/'"
 
-echo '<p>início v2</p>' > "$SITE_AUTOR/index.html"; echo 'v2' > "$SITE_AUTOR/versao.txt"
+echo '<html><p>início v2</p></html>' > "$SITE_AUTOR/index.html"; echo 'v2' > "$SITE_AUTOR/versao.txt"
 publicar 2; site
 confere "segunda publicação no ar, com o versao.txt" bash -c "curl -fsS http://site.localhost/ | grep -q 'início v2' && curl -fsS http://site.localhost/versao.txt | grep -q v2"
 confere "a versão anterior ficou guardada" test "$(find /var/www/site/versoes -mindepth 1 -maxdepth 1 -type d ! -name vazio | wc -l)" = 2
 confere "arquivo igual ocupa o disco uma vez só" test "$(find /var/www/site/versoes -path '*/acervo/sumulas/419/index.html' -links 2 | wc -l)" = 2
 
-rm "$SITE_AUTOR/index.html"
+echo '<html><p>início v3, cortado no me' > "$SITE_AUTOR/index.html"
 publicar 3-quebrada
 saida=0; site || saida=$?
-confere "publicação sem index.html: recusada com saída 1" test "$saida" = 1
-confere "publicação sem index.html: o site no ar não mudou" bash -c "curl -fsS http://site.localhost/ | grep -q 'início v2'"
+confere "publicação com a capa cortada: recusada com saída 1" test "$saida" = 1
+confere "publicação com a capa cortada: o site no ar não mudou" bash -c "curl -fsS http://site.localhost/ | grep -q 'início v2'"
+confere "a pasta no ar continua no disco depois da limpeza" test -d "/var/www/site/$(readlink /var/www/site/atual)"
 
 titulo "7. o registro de acesso"
 sleep 1

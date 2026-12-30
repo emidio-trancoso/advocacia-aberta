@@ -32,6 +32,16 @@ ATALHO="$RAIZ/atual"
 log() { echo "[site] $*"; }
 
 principal() {
+  # Uma publicação por vez: a do timer e uma chamada à mão não se atropelam.
+  mkdir -p "$VERSOES"
+  if command -v flock >/dev/null 2>&1; then
+    exec 9> "$RAIZ/.trava"
+    if ! flock -n 9; then
+      log "outra publicação em andamento: nada a fazer."
+      exit 0
+    fi
+  fi
+
   if [ ! -d "$REPO/.git" ]; then
     log "clonando $BRANCH em $REPO"
     git clone --quiet --depth 1 --branch "$BRANCH" "$ORIGEM" "$REPO"
@@ -55,13 +65,14 @@ principal() {
   log "nova publicação: ${servido:0:8} -> ${novo:0:8}"
   git reset --quiet --hard FETCH_HEAD
 
-  # Recusa publicar um site vazio ou truncado: melhor manter o que está no ar.
-  if [ ! -s "$REPO/index.html" ] || [ ! -d "$REPO/acervo" ]; then
-    log "ERRO: a publicação veio sem index.html ou sem /acervo; nada foi trocado." >&2
+  # Recusa publicar um site vazio ou truncado: melhor manter o que está no ar. A
+  # conferência é rasa de propósito (a capa inteira e a página do acervo); quem garante
+  # o conteúdo é a construção do site, no repositório dele.
+  if ! grep -qi '</html>' "$REPO/index.html" 2>/dev/null || [ ! -s "$REPO/acervo/index.html" ]; then
+    log "ERRO: a publicação veio sem a capa inteira ou sem a página do acervo; nada foi trocado." >&2
     exit 1
   fi
 
-  mkdir -p "$VERSOES"
   local destino="$VERSOES/$novo"
   rm -rf "$destino.parcial"
   # --link-dest: arquivo igual ao da versão no ar vira um segundo nome para o mesmo
@@ -82,11 +93,13 @@ principal() {
   python3 -c 'import os, sys; os.replace(sys.argv[1], sys.argv[2])' "$ATALHO.novo" "$ATALHO"
   log "OK: site publicado em ${novo:0:8}"
 
-  # Limpeza: ficam a versão no ar e as $GUARDA anteriores mais recentes.
-  local i=0 pasta
+  # Limpeza: ficam a versão no ar e as $GUARDA anteriores mais recentes. O que está no
+  # ar é lido de novo do atalho, para a limpeza nunca apagar a pasta servida.
+  local i=0 pasta no_ar
+  no_ar="$(basename "$(readlink "$ATALHO")")"
   while IFS= read -r pasta; do
     case "$pasta" in
-      "$novo" | *.parcial | '') continue ;;
+      "$novo" | "$no_ar" | *.parcial | '') continue ;;
     esac
     i=$((i + 1))
     if [ "$i" -gt "$GUARDA" ]; then

@@ -1,8 +1,8 @@
 {
   "_meta": {
     "version": "2.0",
-    "generatedAt": "2026-12-14T21:13:19+00:00",
-    "totalTemas": 1497,
+    "generatedAt": "2026-12-30T23:24:41+00:00",
+    "totalTemas": 1513,
     "source": {
       "provenanceStatus": "reproducible_pipeline",
       "dataset": "Precedentes qualificados — Portal de Dados Abertos do STJ",
@@ -22,18 +22,22 @@
         }
       },
       "method": "Junção determinística de Temas.csv e Processos.csv por sequencialPrecedente; seleção preferencial do leading case.",
-      "metadata_sha256": "3cac9b5e77c8c6bfb1092dcc214d19c6e5897a7a9cc00fb591e1fb066a91252d",
-      "collectedAt": "2026-12-14T21:13:19+00:00"
+      "metadata_sha256": "a077dbb6072f917f1936f4353dbc72973aa62bf49d925e3a8cad04af854c5569",
+      "collectedAt": "2026-12-30T23:24:41+00:00"
     },
     "transformacao": "temas_stj_csv_v1",
     "semQuestaoNaFonte": [
+      "1471",
       "1476",
       "1479",
       "1482",
       "1488",
       "1493",
       "1494",
-      "1495"
+      "1495",
+      "1502",
+      "1507",
+      "1512"
     ],
     "semTipoNaFonte": {
       "temas": [
@@ -59,11 +63,29 @@
         "1494",
         "1495",
         "1496",
-        "1497"
+        "1497",
+        "1498",
+        "1499",
+        "1500",
+        "1501",
+        "1502",
+        "1503",
+        "1504",
+        "1505",
+        "1506",
+        "1507",
+        "1508",
+        "1509",
+        "1510",
+        "1511",
+        "1512",
+        "1513"
       ],
       "tipoConhecidoDeSnapshotAnterior": [
         "1270",
-        "1469"
+        "1403",
+        "1469",
+        "1471"
       ],
       "motivo": "linha do Temas.csv com a coluna tipoPrecedente vazia; incluída por trazer número de tema não ocupado por linha tipada. Em 'temas', a natureza do precedente (repetitivo ou relevância da questão federal) não é informada pela fonte: leia o campo situacao e confira a página oficial. Em 'tipoConhecidoDeSnapshotAnterior', o registro já fora publicado a partir de linha tipada 'Tema' (BASE-054)."
     }
@@ -1493,7 +1515,7 @@
     },
     "50": {
       "numero": 50,
-      "situacao": "Acórdão Publicado",
+      "situacao": "Trânsito em Julgado",
       "ramo": "Seguro",
       "assuntos": [
         "Seguro"
@@ -1520,7 +1542,7 @@
     },
     "51": {
       "numero": 51,
-      "situacao": "Acórdão Publicado",
+      "situacao": "Trânsito em Julgado",
       "ramo": "Seguro",
       "assuntos": [
         "Seguro"
@@ -27940,10 +27962,10 @@
       "ramo": "DIREITO PROCESSUAL CIVIL E DO TRABALHO",
       "assuntos": [
         "DIREITO PROCESSUAL CIVIL E DO TRABALHO",
-        "Partes e Procuradores",
         "Honorários Advocatícios",
-        "Honorários Advocatícios em Execução Contra a Fazenda Pública",
-        "Sucumbência"
+        "Partes e Procuradores",
+        "Sucumbência",
+        "Honorários Advocatícios em Execução Contra a Fazenda Pública"
       ],
       "questao": "Análise acerca da aplicabilidade da Súmula 345 do STJ diante da superveniência do art. 85, § 7º, do CPC/2015.",
       "teseFirmada": "O art. 85, § 7º, do CPC/2015 não afasta a aplicação do entendimento consolidado na Súmula 345 do STJ, de modo que são devidos honorários advocatícios nos procedimentos individuais de cumprimento de sentença decorrente de ação coletiva, ainda que não impugnados e promovidos em litisconsórcio.",
@@ -28001,8 +28023,8 @@
       "ramo": "DIREITO PREVIDENCIÁRIO",
       "assuntos": [
         "DIREITO PREVIDENCIÁRIO",
-        "Decadência/Prescrição",
-        "Aposentadoria por Tempo de Serviço (Art. 52/4)"
+        "Aposentadoria por Tempo de Serviço (Art. 52/4)",
+        "Decadência/Prescrição"
       ],
       "questao": "Questão atinente à incidência do prazo decadencial sobre o direito de revisão do ato de concessão de benefício previdenciário do regime geral (art. 103 da Lei 8.213/1991) nas hipóteses em que o ato administrativo da autarquia previdenciária não apreciou o mérito do objeto da revisão.",
       "teseFirmada": "Aplica-se o prazo decadencial de dez anos estabelecido no art. 103, caput, da Lei 8.213/1991 às hipóteses em que a questão controvertida não foi apreciada no ato administrativo de análise de concessão de benefício previdenciário.",
@@ -28621,8 +28643,8 @@
         "Obrigações",
         "Espécies de Contratos",
         "Compra e Venda",
-        "DIREITO CIVIL",
-        "Compromisso"
+        "Compromisso",
+        "DIREITO CIVIL"
       ],
       "questao": "Definir se:1.1) na aquisição de unidades autônomas futuras, financiadas na forma associativa, o contrato deverá estabelecer de forma expressa, clara e inteligível, o prazo certo para a formação do grupo de adquirentes e para a entrega do imóvel.1.2) o atraso da entrega do imóvel objeto de compromisso de compra e venda gera, para o promitente vendedor, a obrigação de indenizar o adquirente pela privação injusta do uso do bem, na forma de valor locatício, que pode ser calculado em percentual sobre o valor atualizado do contrato ou de mercado, correspondente ao que este deixou de receber, ou teve de pagar para fazer uso de imóvel semelhante, com termo final na data da disponibilização da posse direta da unidade autônoma já regularizada.1.3) é lícito o repasse dos \"juros de obra\", ou \"juros de evolução da obra\", ou \"taxa de evolução da obra\", ou outros encargos equivalentes, após o prazo ajustado no contrato para entrega das chaves da unidade autônoma, incluído o período de tolerância.1.4) o descumprimento do prazo de entrega de imóvel objeto de compromisso de venda e compra, computado o período de tolerância, faz cessar a incidência de correção monetária sobre o saldo devedor com base em indexador setorial, que reflete o custo da construção civil, o qual deverá ser substituído por indexador geral, salvo quando este último for mais gravoso ao consumidor.Será submetido à deliberação da Segunda Seção, por ocasião do julgamento do mérito do recurso especial, se apropriado atribuir tratamento distinto, a depender da origem e da finalidade do financiamento, na fixação e aplicação das teses firmadas, a saber: a) se alcançam apenas a aquisição de imóvel residencial ou também o comercial; e b) se a aquisição do imóvel se deu a título de investimento ou com o objetivo de moradia da família.",
       "teseFirmada": "As teses firmadas, para os fins do artigo 1.036 do CPC/2015, em contrato de promessa de compra e venda de imóvel na planta, no âmbito do Programa Minha Casa, Minha Vida, para os beneficiários das faixas de renda 1, 5, 2 e 3, foram as seguintes:1.1. Na aquisição de unidades autônomas em construção, o contrato deverá estabelecer, de forma clara, expressa e inteligível, o prazo certo para a entrega do imóvel, o qual não poderá estar vinculado à concessão do financiamento, ou a nenhum outro negócio jurídico, exceto o acréscimo do prazo de tolerância; 1.2. No caso de descumprimento do prazo para a entrega do imóvel, incluído o período de tolerância, o prejuízo do comprador é presumido, consistente na injusta privação do uso do bem, a ensejar o pagamento de indenização, na forma de aluguel mensal, com base no valor locatício de imóvel assemelhado, com termo final na data da disponibilização da posse direta ao adquirente da unidade autônoma. 1.3. É ilícito cobrar do adquirente juros de obra, ou outro encargo equivalente, após o prazo ajustado no contrato para a entrega das chaves da unidade autônoma, incluído o período de tolerância.1.4. O descumprimento do prazo de entrega do imóvel, computado o período de tolerância, faz cessar a incidência de correção monetária sobre o saldo devedor com base em indexador setorial, que reflete o custo da construção civil, o qual deverá ser substituído pelo IPCA, salvo quando este último for mais gravoso ao consumidor.",
@@ -33455,7 +33477,7 @@
       ],
       "questao": "Definir se é possível flexibilizar o critério econômico para deferimento do benefício de auxílio- reclusão, ainda que o salário-de-contribuição do segurado supere o valor legalmente fixado como critério de baixa renda.",
       "teseFirmada": "(i) No regime anterior à vigência da MP 871/2019, é possível a flexibilização do critério econômico para a concessão do auxílio-reclusão, ainda que a renda mensal do segurado preso, quando do recolhimento à prisão, supere o valor legalmente fixado como critério de baixa renda, desde que o exceda em percentual ínfimo. (ii) A partir da vigência da MP 871/2019, não é possível a flexibilização do limite máximo da renda bruta do segurado para a obtenção do benefício de auxílio-reclusão, calculado com base na média aritmética simples dos salários de contribuição apurados nos doze meses anteriores ao mês do recolhimento à prisão, exceto se o Executivo não promover a correção anual do seu valor pelos mesmos índices aplicados aos benefícios do Regime Geral de Previdência Social.MODULAÇÃO DOS EFEITOS - APENAS EM RELAÇÃO ÀS PRISÕES EFETIVADAS APÓS A MP 871/2019: (iii) Os efeitos desta decisão se aplicam a situações de recolhimento à prisão ocorridas a partir da data do início deste julgamento, ou seja, 27/11/2024; (iv) Não será determinada a devolução de valores pagos aos dependentes do segurado por decisões judiciais proferidas anteriormente ao início deste julgamento, ou seja, 27/11/2024.",
-      "orgaoJulgador": "Primeira Seção",
+      "orgaoJulgador": "Corte Especial",
       "processo": "REsp 1958361/SP",
       "relator": "ASSUSETE MAGALHÃES",
       "dataAfetacao": "01/09/2022",
@@ -33481,7 +33503,7 @@
         "DIREITO PROCESSUAL PENAL",
         "Busca e Apreensão de Bens"
       ],
-      "questao": "Saber se a simples fuga do réu para dentro da residência ao avistar os agentes estatais e/ou a mera existência de denúncia anônima acerca da possível prática de delito no interior do domicílio,desacompanhada de outros elementos preliminares indicativos de crime, constituem ou não, por si sós, fundadas razões (justa causa) a autorizar o ingresso dos policiais em seu domicílio, sem prévia autorização judicial e sem o consentimento válido do morador.",
+      "questao": "Saber se a simples fuga do réu para dentro da residência ao avistar os agentes estatais e/ou a mera existência de denúncia anônima acerca da possível prática de delito no interior do domicílio, desacompanhada de outros elementos preliminares indicativos de crime, constituem ou não, por si sós, fundadas razões (justa causa) a autorizar o ingresso dos policiais em seu domicílio, sem prévia autorização judicial e sem o consentimento válido do morador.",
       "teseFirmada": "",
       "orgaoJulgador": "Terceira Seção",
       "processo": "REsp 1990972/MG",
@@ -35310,7 +35332,7 @@
     },
     "1228": {
       "numero": 1228,
-      "situacao": "Acórdão Publicado",
+      "situacao": "Acórdão Publicado - RE Pendente",
       "ramo": "Salário-Educação",
       "assuntos": [
         "Salário-Educação",
@@ -35367,7 +35389,7 @@
     },
     "1230": {
       "numero": 1230,
-      "situacao": "Acórdão Publicado",
+      "situacao": "Acórdão Publicado - RE Pendente",
       "ramo": "Compromisso",
       "assuntos": [
         "Compromisso"
@@ -37351,7 +37373,7 @@
     },
     "1301": {
       "numero": 1301,
-      "situacao": "Afetado",
+      "situacao": "Em Julgamento",
       "ramo": "Vícios de Construção",
       "assuntos": [
         "Vícios de Construção",
@@ -38281,7 +38303,7 @@
     },
     "1334": {
       "numero": 1334,
-      "situacao": "Acórdão Publicado",
+      "situacao": "Trânsito em Julgado",
       "ramo": "Contribuição sobre a folha de salários",
       "assuntos": [
         "Contribuição sobre a folha de salários",
@@ -38431,7 +38453,7 @@
     },
     "1339": {
       "numero": 1339,
-      "situacao": "Acórdão Publicado",
+      "situacao": "Acórdão Publicado - RE Pendente",
       "ramo": "PIS",
       "assuntos": [
         "PIS",
@@ -39062,7 +39084,7 @@
       ],
       "questao": "Definir se, na apuração da prescrição da pretensão executória de Medida Socioeducativa, deve ser levado em consideração o prazo mínimo eventualmente explicitado na sentença e não o prazo máximo abstratamente possível, segundo as regras do Estatuto da Criança e do Adolescente.",
       "teseFirmada": "",
-      "orgaoJulgador": "Terceira Seção",
+      "orgaoJulgador": "Corte Especial",
       "processo": "REsp 2165459/RS",
       "relator": "ANTONIO SALDANHA PALHEIRO",
       "dataAfetacao": "",
@@ -39082,7 +39104,7 @@
     },
     "1362": {
       "numero": 1362,
-      "situacao": "Mérito Julgado",
+      "situacao": "Acórdão Publicado",
       "ramo": "IRPJ/Imposto de Renda de Pessoa Jurídica",
       "assuntos": [
         "IRPJ/Imposto de Renda de Pessoa Jurídica",
@@ -39093,7 +39115,7 @@
         "Compensação"
       ],
       "questao": "Definir o momento no qual é verificada a disponibilidade jurídica de renda em repetição de indébito tributário ou em reconhecimento do direito à compensação julgado procedente e já transitado em julgado, para a caracterização do fato gerador do IRPJ e da CSLL, na hipótese de créditos ilíquidos.",
-      "teseFirmada": "*Aguardando a publicação do acórdão do julgamento de mérito.",
+      "teseFirmada": "Em se tratando de crédito tributário ilíquido reconhecido judicialmente e submetido à compensação administrativa, a disponibilidade jurídica da renda, para fins de incidência do IRPJ e da CSLL, aperfeiçoa-se com o deferimento da habilitação do crédito perante a Receita Federal, independentemente da posterior apresentação de declaração de compensação ou de sua ulterior homologação.",
       "orgaoJulgador": "Primeira Seção",
       "processo": "REsp 2172434/SP",
       "relator": "TEODORO SILVA SANTOS",
@@ -39310,13 +39332,13 @@
     },
     "1370": {
       "numero": 1370,
-      "situacao": "Mérito Julgado",
+      "situacao": "Acórdão Publicado",
       "ramo": "Reajustes e Revisões Específicos",
       "assuntos": [
         "Reajustes e Revisões Específicos"
       ],
       "questao": "Interpretação do art. 103, caput, I e II, da Lei n. 8.213/1991 à luz das redações introduzidas pela Lei n. 10.839/2004 e a Lei n. 13.846/2019, de modo a aferir a existência, ou não, de prazos de decadência distintos e autônomos para revisar (i) o ato de concessão e (ii) o ato de deferimento ou indeferimento de pedido administrativo de revisão de benefícios previdenciários.",
-      "teseFirmada": "*Aguardando a publicação do acórdão do julgamento de mérito.",
+      "teseFirmada": "1. A redação vigente do art. 103 da Lei 8.213/1991 é a conferida pela Lei n. 10.839/2004, que disciplina exclusivamente a decadência do direito de revisar o ato de concessão de benefício previdenciário;2. O prazo decadencial para revisão do ato de concessão de benefício previdenciário é único, de 10 anos, contado do dia primeiro do mês seguinte ao do recebimento da primeira prestação, e não se suspende, não se interrompe, nem se renova pela formulação de pedido de revisão na via administrativa.",
       "orgaoJulgador": "Primeira Seção",
       "processo": "REsp 2205049/RS",
       "relator": "GURGEL DE FARIA",
@@ -40040,7 +40062,7 @@
     },
     "1396": {
       "numero": 1396,
-      "situacao": "Afetado",
+      "situacao": "Em Julgamento",
       "ramo": "Empréstimo consignado",
       "assuntos": [
         "Empréstimo consignado"
@@ -40149,7 +40171,7 @@
     },
     "1400": {
       "numero": 1400,
-      "situacao": "Acórdão Publicado",
+      "situacao": "Trânsito em Julgado",
       "ramo": "Indenização por Dano Moral",
       "assuntos": [
         "Indenização por Dano Moral",
@@ -40234,13 +40256,13 @@
     },
     "1403": {
       "numero": 1403,
-      "situacao": "Mérito Julgado",
+      "situacao": "Relevância reconhecida",
       "ramo": "DIREITO PENAL",
       "assuntos": [
         "DIREITO PENAL"
       ],
       "questao": "Definir o termo inicial da contagem do prazo para o Ministério Público impugnar decisão judicial proferida pelo Tribunal do Júri.",
-      "teseFirmada": "*Aguardando a publicação do acórdão do julgamento de mérito.",
+      "teseFirmada": "O termo inicial da contagem do prazo para impugnar decisão judicial proferida no Tribunal do Júri é, para o Ministério Público e para a Defensoria Pública, a data da entrega dos autos na repartição administrativa do órgão, sendo irrelevante que a intimação pessoal tenha se dado durante a sessão plenária, em cartório ou por mandado.",
       "orgaoJulgador": "Terceira Seção",
       "processo": "REsp 2225548/PA",
       "relator": "ROGERIO SCHIETTI",
@@ -40437,7 +40459,7 @@
     },
     "1412": {
       "numero": 1412,
-      "situacao": "Mérito Julgado",
+      "situacao": "Acórdão Publicado",
       "ramo": "Bancários",
       "assuntos": [
         "Bancários",
@@ -40446,12 +40468,12 @@
         "Empréstimo consignado"
       ],
       "questao": "Definir se as bonificações/descontos compõem a base de cálculo do PIS/COFINS, nos termos do art. 1º, § 3º, V, a, das Leis 10.637/2002 e 10.833/2003.",
-      "teseFirmada": "*Aguardando a publicação do acórdão do julgamento de mérito.",
+      "teseFirmada": "Descontos e bonificações concedidos pelo fornecedor ao varejista, vinculados à operação de compra e venda e, ainda que condicionados a contrapartidas comerciais inerentes à formação do preço, constituem parcelas redutoras do custo de aquisição, não compondo a base de cálculo do PIS e da Cofins devidas pelo adquirente; ressalvam-se, exclusivamente, as bonificações em dinheiro efetivamente percebidas como ingresso patrimonial novo, positivo e definitivo.",
       "orgaoJulgador": "Primeira Seção",
       "processo": "REsp 2221794/RS",
       "relator": "AFRÂNIO VILELA",
       "dataAfetacao": "03/03/2026",
-      "dataJulgamento": "",
+      "dataJulgamento": "11/11/2026",
       "links": {
         "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1412&cod_tema_final=1412",
         "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222221794%22&O=JT",
@@ -40676,14 +40698,14 @@
     },
     "1423": {
       "numero": 1423,
-      "situacao": "Mérito Julgado",
+      "situacao": "Acórdão Publicado",
       "ramo": "Empréstimo consignado",
       "assuntos": [
         "Empréstimo consignado",
         "Práticas Abusivas"
       ],
       "questao": "(In)admissibilidade de recurso especial interposto contra decisão monocrática de relator proferida em segunda instância.",
-      "teseFirmada": "*Aguardando a publicação do acórdão do julgamento de mérito.",
+      "teseFirmada": "É inadmissível recurso especial interposto diretamente contra decisão monocrática de relator proferida em segunda instância, por ausência de exaurimento da instância ordinária.",
       "orgaoJulgador": "Corte Especial",
       "processo": "REsp 2234706/PA",
       "relator": "SEBASTIÃO REIS JÚNIOR",
@@ -40757,13 +40779,13 @@
     },
     "1427": {
       "numero": 1427,
-      "situacao": "Mérito Julgado",
+      "situacao": "Acórdão Publicado",
       "ramo": "Redução de Alíquota IR/CSLL - Serviços Hospitalares",
       "assuntos": [
         "Redução de Alíquota IR/CSLL - Serviços Hospitalares"
       ],
       "questao": "Definir se os serviços odontológicos se enquadram, ou não, no conceito de \"serviços hospitalares\", para fins de aplicação dos percentuais reduzidos do art. 15, § 1º, III, a, e do art. 20, ambos da Lei n. 9.249/1995, na redação da Lei n. 11.727/2008.",
-      "teseFirmada": "*Aguardando a publicação do acórdão do julgamento de mérito.",
+      "teseFirmada": "Os serviços odontológicos que envolvam procedimento cirúrgico enquadram-se no conceito de 'serviços hospitalares', para fins de aplicação dos percentuais reduzidos do art. 15, § 1º, III, 'a', e do art. 20, ambos da Lei n. 9.249/1995, na redação da Lei n. 11.727/2008, desde que a prestadora esteja organizada sob a forma de sociedade empresária e atenda às normas da Agência Nacional de Vigilância Sanitária.",
       "orgaoJulgador": "Primeira Seção",
       "processo": "REsp 2223487/RS",
       "relator": "TEODORO SILVA SANTOS",
@@ -40841,19 +40863,19 @@
     },
     "1431": {
       "numero": 1431,
-      "situacao": "Mérito Julgado",
+      "situacao": "Acórdão Publicado",
       "ramo": "Tráfico de Drogas e Condutas Afins",
       "assuntos": [
         "Tráfico de Drogas e Condutas Afins",
         "Tráfico Ilícito de Drogas praticado por Funcionário Público"
       ],
       "questao": "Definir se a solicitação, sem a efetiva entrega do entorpecente ao destinatário no estabelecimento prisional, caracteriza ato preparatório, impunível em razão da atipicidade da conduta, ou se configura conduta típica de tráfico de drogas pela aplicação do art. 29 do Código Penal.",
-      "teseFirmada": "",
+      "teseFirmada": "Configura o delito de tráfico de drogas, por coautoria ou participação, prevista no art. 29 do Código Penal c/c art. 33, caput, da Lei n. 11.343/2006, a conduta daquele que, comprovadamente, solicita ou ajusta com terceiro para introduzir ou entregar substância entorpecente em estabelecimento prisional, caso a conduta do executor material se amolde a quaisquer dos verbos nucleares do tipo penal do crime de tráfico de drogas, sendo irrelevante para a tipicidade da conduta que a droga não alcance o destinatário final em razão de apreensão anterior.",
       "orgaoJulgador": "Terceira Seção",
       "processo": "REsp 2238193/MT",
-      "relator": "",
-      "dataAfetacao": "",
-      "dataJulgamento": "",
+      "relator": "MARIA MARLUCE CALDAS",
+      "dataAfetacao": "05/05/2026",
+      "dataJulgamento": "11/11/2026",
       "links": {
         "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1431&cod_tema_final=1431",
         "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222238193%22&O=JT",
@@ -41232,18 +41254,18 @@
     },
     "1450": {
       "numero": 1450,
-      "situacao": "Mérito Julgado",
+      "situacao": "Cancelado",
       "ramo": "Direito de Imagem",
       "assuntos": [
         "Direito de Imagem"
       ],
       "questao": "Definir se a ausência de manifestação do Judiciário quanto ao pedido de gratuidade de justiça leva à conclusão de seu deferimento tácito.",
-      "teseFirmada": "*Aguardando a publicação do acórdão do julgamento de mérito.",
+      "teseFirmada": "",
       "orgaoJulgador": "Corte Especial",
       "processo": "REsp 2226538/PE",
       "relator": "NANCY ANDRIGHI",
-      "dataAfetacao": "18/06/2026",
-      "dataJulgamento": "02/12/2026",
+      "dataAfetacao": "",
+      "dataJulgamento": "",
       "links": {
         "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1450&cod_tema_final=1450",
         "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222226538%22&O=JT",
@@ -41665,18 +41687,18 @@
     },
     "1471": {
       "numero": 1471,
-      "situacao": "Afetado",
+      "situacao": "Relevância reconhecida com reafirmação de jurisprudência",
       "ramo": "Interpretação / Revisão de Contrato",
       "assuntos": [
         "Interpretação / Revisão de Contrato"
       ],
-      "questao": "Definir o termo inicial do prazo prescricional da pretensão do mutuário associado de revisão de cláusulas de contrato de empréstimo pessoal firmado com entidade de previdência privada fechada.",
-      "teseFirmada": "",
+      "questao": "",
+      "teseFirmada": "O prazo prescricional da pretensão de revisão de cláusulas contratuais reputadas abusivas em contratos de empréstimo pessoal celebrados com entidade fechada de previdência complementar tem início na data da celebração de cada contrato que contém a estipulação impugnada, não sendo as posteriores renovações, renegociações ou repactuações aptas, por si sós, a reabrir ou postergar o prazo prescricional relativo aos ajustes anteriores.",
       "orgaoJulgador": "Segunda Seção",
       "processo": "REsp 1980730/RS",
       "relator": "RAUL ARAÚJO",
-      "dataAfetacao": "27/08/2026",
-      "dataJulgamento": "",
+      "dataAfetacao": "21/12/2026",
+      "dataJulgamento": "16/12/2026",
       "links": {
         "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1471&cod_tema_final=1471",
         "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%221980730%22&O=JT",
@@ -41903,7 +41925,7 @@
         "Cartão de Crédito"
       ],
       "questao": "",
-      "teseFirmada": "1) O reporte de dados feito pelas instituições financeiras ao Sistema de Informações de Crédito do Banco Central do Brasil (SCR) não exige a prévia notificação do consumidor para cada evento ocorrido durante a execução do contrato, sendo suficiente a inserção de cláusula contratual informativa de que todos os dados relativos às operações bancárias serão reportadas ao SCR, e 2) A simples ausência de notificação prévia não confere ao consumidor o direito de ter excluída a anotação que lhe diz respeito, tampouco de ser indenizado por danos morais, ressalvadas a hipótese de inclusão de registros de caráter negativo por dívida inexistente ou no caso de manutenção do registro \"negativo\" após o pagamento da dívida.",
+      "teseFirmada": "1) O reporte de dados feito pelas instituições financeiras ao Sistema de Informações de Crédito do Banco Central do Brasil (SCR) não exige a prévia notificação do consumidor para cada evento ocorrido durante a execução do contrato, sendo suficiente a inserção de cláusula contratual informativa de que todos os dados relativos às operações bancárias serão reportadas ao SCR, e2) A simples ausência de notificação prévia não confere ao consumidor o direito de ter excluída a anotação que lhe diz respeito, tampouco de ser indenizado por danos morais, ressalvadas a hipótese de inclusão de registros de caráter negativo por dívida inexistente ou no caso de manutenção do registro \"negativo\" após o pagamento da dívida.",
       "orgaoJulgador": "Segunda Seção",
       "processo": "REsp 2276480/RS",
       "relator": "RICARDO VILLAS BÔAS CUEVA",
@@ -42034,7 +42056,7 @@
     },
     "1488": {
       "numero": 1488,
-      "situacao": "Relevância reconhecida com reafirmação de jurisprudência",
+      "situacao": "Trânsito em Julgado",
       "ramo": "Busca e Apreensão",
       "assuntos": [
         "Busca e Apreensão",
@@ -42104,12 +42126,12 @@
       "assuntos": [
         "Patente"
       ],
-      "questao": "Definir, com amparo no art. 313, V, \"a\" do Código de Processo Civil e na Lei n. 9.279/96, se a ação que versa sobre nulidade de patente, proposta na justiça federal, dada a necessária intervenção do Instituto Nacional da Propriedade Industrial (INPI), suspende automaticamente a ação perante a justiça estadual na qual se discute infração ou abstenção de uso de mesma patente.",
+      "questao": "Definir, com amparo no art. 313, V, \"a\" do Código de Processo Civil e na Lei n. 9.279/96, se a ação de nulidade de patente, proposta na justiça federal, dada a necessária intervenção do Instituto Nacional da Propriedade Industrial (\"INPI\"), suspende automaticamente a ação perante a justiça estadual na qual se discute infração ou abstenção de uso da mesma patente.",
       "teseFirmada": "",
       "orgaoJulgador": "Segunda Seção",
       "processo": "REsp 2216293/SP",
       "relator": "RICARDO VILLAS BÔAS CUEVA",
-      "dataAfetacao": "27/11/2026",
+      "dataAfetacao": "10/12/2026",
       "dataJulgamento": "",
       "links": {
         "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1491&cod_tema_final=1491",
@@ -42243,6 +42265,362 @@
         "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1497&cod_tema_final=1497",
         "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222052234%22&O=JT",
         "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202300345008"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1498": {
+      "numero": 1498,
+      "situacao": "Relevância reconhecida",
+      "ramo": "Contra a Mulher",
+      "assuntos": [
+        "Contra a Mulher"
+      ],
+      "questao": "Definir se a incidência da agravante prevista no art. 61, II, \"f\", do Código Penal configura ou não bis in idem em relação ao crime de lesão corporal praticado contra a mulher por razões da condição do sexo feminino (art.129, § 13, do Código Penal), à vista de eventual distinção em relação ao Tema n. 1.197 do STJ.",
+      "teseFirmada": "",
+      "orgaoJulgador": "Terceira Seção",
+      "processo": "REsp 2285395/MT",
+      "relator": "ROGERIO SCHIETTI",
+      "dataAfetacao": "14/12/2026",
+      "dataJulgamento": "",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1498&cod_tema_final=1498",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222285395%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202603114900"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1499": {
+      "numero": 1499,
+      "situacao": "Relevância reconhecida",
+      "ramo": "Pena Privativa de Liberdade",
+      "assuntos": [
+        "Pena Privativa de Liberdade",
+        "Indulto"
+      ],
+      "questao": "Definir se, para a concessão do indulto previsto no art. 9º, XV, dos Decretos n. 12.338/2024 e 12.790/2025 a pessoa condenada por crime contra o patrimônio cometido sem violência ou grave ameaça, a presunção de incapacidade econômica decorrente da representação pela Defensoria Pública (art. 12, § 2º, I, dos mesmos decretos) dispensa, por si só, a reparação do dano, ou se essa presunção tem natureza relativa e não afasta a necessidade de demonstração concreta da incapacidade econômica, do arrependimento e da vontade de reparar o dano.",
+      "teseFirmada": "",
+      "orgaoJulgador": "Terceira Seção",
+      "processo": "REsp 2276177/RO",
+      "relator": "ROGERIO SCHIETTI",
+      "dataAfetacao": "14/12/2026",
+      "dataJulgamento": "",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1499&cod_tema_final=1499",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222276177%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202601825858"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1500": {
+      "numero": 1500,
+      "situacao": "Relevância reconhecida",
+      "ramo": "Acordo de Não Persecução Penal",
+      "assuntos": [
+        "Acordo de Não Persecução Penal",
+        "Legitimidade Ativa e Passiva",
+        "Receptação"
+      ],
+      "questao": "Definir se a vítima tem legitimidade para recorrer da decisão que homologa acordo de não persecução penal, notadamente quando o ajuste não contempla a reparação do dano ou a restituição da coisa ao ofendido (art. 28-A, I, do CPP).",
+      "teseFirmada": "",
+      "orgaoJulgador": "Terceira Seção",
+      "processo": "AREsp 2750089/CE",
+      "relator": "ROGERIO SCHIETTI",
+      "dataAfetacao": "14/12/2026",
+      "dataJulgamento": "",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1500&cod_tema_final=1500",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222750089%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202403541437"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1501": {
+      "numero": 1501,
+      "situacao": "Relevância reconhecida",
+      "ramo": "Violação dos Princípios Administrativos",
+      "assuntos": [
+        "Violação dos Princípios Administrativos",
+        "Dano Ambiental",
+        "Ausência de Legitimidade para a Causa"
+      ],
+      "questao": "Definir o cabimento da condenação em danos morais em ação de improbidade, com ou sem pedido cumulativo formulado na inicial.",
+      "teseFirmada": "",
+      "orgaoJulgador": "Primeira Seção",
+      "processo": "REsp 2225747/SP",
+      "relator": "AFRÂNIO VILELA",
+      "dataAfetacao": "15/12/2026",
+      "dataJulgamento": "",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1501&cod_tema_final=1501",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222225747%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202403105637"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1502": {
+      "numero": 1502,
+      "situacao": "Relevância reconhecida com reafirmação de jurisprudência",
+      "ramo": "Tráfico de Drogas e Condutas Afins",
+      "assuntos": [
+        "Tráfico de Drogas e Condutas Afins"
+      ],
+      "questao": "",
+      "teseFirmada": "Para a aplicação do art. 33, § 4º, da Lei n. 11.343/2006, os requisitos do tráfico privilegiado devem ser aferidos à luz da situação jurídico-penal do acusado ao tempo da prolação da sentença, de modo que o trânsito em julgado posterior de condenação por fato anterior não é apto a afastar ou modificar a causa de diminuição já reconhecida.",
+      "orgaoJulgador": "Terceira Seção",
+      "processo": "AREsp 3180738/PR",
+      "relator": "JOEL ILAN PACIORNIK",
+      "dataAfetacao": "16/12/2026",
+      "dataJulgamento": "11/11/2026",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1502&cod_tema_final=1502",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%223180738%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202600604416"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1503": {
+      "numero": 1503,
+      "situacao": "Relevância reconhecida",
+      "ramo": "Contra a Mulher",
+      "assuntos": [
+        "Contra a Mulher",
+        "Violência Psicológica contra a Mulher",
+        "Dano"
+      ],
+      "questao": "Definir se a agravante prevista no art. 61, II, \"f\", do Código Penal, referente ao prevalecimento de relações domésticas, é aplicável ao crime de violência psicológica contra a mulher, tipificado no art. 147-B do mesmo diploma legal, ou se sua incidência configura bis in idem.",
+      "teseFirmada": "",
+      "orgaoJulgador": "Terceira Seção",
+      "processo": "REsp 2240804/SC",
+      "relator": "ROGERIO SCHIETTI",
+      "dataAfetacao": "21/12/2026",
+      "dataJulgamento": "",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1503&cod_tema_final=1503",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222240804%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202504169895"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1504": {
+      "numero": 1504,
+      "situacao": "Relevância reconhecida",
+      "ramo": "Direito de Imagem",
+      "assuntos": [
+        "Direito de Imagem"
+      ],
+      "questao": "Definir se a ausência de manifestação do Judiciário quanto ao pedido de gratuidade de justiça leva à conclusão de seu deferimento tácito.",
+      "teseFirmada": "",
+      "orgaoJulgador": "Corte Especial",
+      "processo": "REsp 2226538/PE",
+      "relator": "NANCY ANDRIGHI",
+      "dataAfetacao": "21/12/2026",
+      "dataJulgamento": "",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1504&cod_tema_final=1504",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222226538%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202502975181"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1505": {
+      "numero": 1505,
+      "situacao": "Relevância reconhecida",
+      "ramo": "Estupro",
+      "assuntos": [
+        "Estupro",
+        "Estupro"
+      ],
+      "questao": "Definir se a condenação definitiva por crime anterior, com trânsito em julgado posterior à prática do delito em apuração, ainda que não caracterize reincidência, pode ensejar a valoração negativa dos maus antecedentes na primeira fase da dosimetria da pena.",
+      "teseFirmada": "",
+      "orgaoJulgador": "Terceira Seção",
+      "processo": "REsp 2280580/MG",
+      "relator": "ROGERIO SCHIETTI CRUZ - INTEGRANTE DA COGEPAC",
+      "dataAfetacao": "21/12/2026",
+      "dataJulgamento": "",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1505&cod_tema_final=1505",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222280580%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202602465315"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1506": {
+      "numero": 1506,
+      "situacao": "Relevância reconhecida",
+      "ramo": "Pena Privativa de Liberdade",
+      "assuntos": [
+        "Pena Privativa de Liberdade",
+        "Furto"
+      ],
+      "questao": "Definir se o tempo de prisão domiciliar deve ser computado como pena cumprida quando o (a) apenado(a) descumpre as condições impostas, ainda que não tenha havido decisão expressa de suspensão ou revogação do benefício.",
+      "teseFirmada": "",
+      "orgaoJulgador": "Terceira Seção",
+      "processo": "REsp 2279996/MG",
+      "relator": "ROGERIO SCHIETTI CRUZ - INTEGRANTE DA COGEPAC",
+      "dataAfetacao": "21/12/2026",
+      "dataJulgamento": "",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1506&cod_tema_final=1506",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222279996%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202602421630"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1507": {
+      "numero": 1507,
+      "situacao": "Relevância reconhecida com reafirmação de jurisprudência",
+      "ramo": "Hora Extra",
+      "assuntos": [
+        "Hora Extra",
+        "Suspensão da Exigibilidade",
+        "Base de Cálculo",
+        "Compensação",
+        "Seguro Acidentes do Trabalho",
+        "Contribuições Previdenciárias",
+        "Contribuição sobre a folha de salários"
+      ],
+      "questao": "",
+      "teseFirmada": "A Lei n. 13.485/2017 não alterou, para as empresas privadas, a natureza remuneratória das horas extras e de seu respectivo adicional, permanecendo essas verbas sujeitas à incidência de contribuição previdenciária, nos termos da orientação firmada no Tema 687/STJ.",
+      "orgaoJulgador": "Primeira Seção",
+      "processo": "REsp 2273095/SP",
+      "relator": "PRESIDENTE DA COMISSÃO GESTORA DE PRECEDENTES",
+      "dataAfetacao": "21/12/2026",
+      "dataJulgamento": "16/12/2026",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1507&cod_tema_final=1507",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222273095%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202601629858"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1508": {
+      "numero": 1508,
+      "situacao": "Relevância reconhecida",
+      "ramo": "Tráfico de Drogas e Condutas Afins",
+      "assuntos": [
+        "Tráfico de Drogas e Condutas Afins",
+        "Crimes do Sistema Nacional de Armas"
+      ],
+      "questao": "Definir se a condenação pelo delito de associação para o tráfico de drogas (art. 35 da Lei n. 11.343/2006) evidencia, por si só, a dedicação a atividades criminosas apta a afastar a incidência da causa especial de diminuição de pena prevista no art. 33, § 4º, da mesma lei.",
+      "teseFirmada": "",
+      "orgaoJulgador": "Terceira Seção",
+      "processo": "REsp 2272176/SC",
+      "relator": "ROGERIO SCHIETTI CRUZ - INTEGRANTE DA COGEPAC",
+      "dataAfetacao": "21/12/2026",
+      "dataJulgamento": "",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1508&cod_tema_final=1508",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222272176%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202601882061"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1509": {
+      "numero": 1509,
+      "situacao": "Relevância reconhecida",
+      "ramo": "De Tráfico Ilícito e Uso Indevido de Drogas",
+      "assuntos": [
+        "De Tráfico Ilícito e Uso Indevido de Drogas",
+        "Associação para a Produção e Tráfico e Condutas Afins"
+      ],
+      "questao": "Definir se é possível a aplicação da técnica de julgamento ampliado, prevista no artigo 942 do Código de Processo Civil, aos procedimentos infracionais submetidos ao Estatuto da Criança e do Adolescente.",
+      "teseFirmada": "",
+      "orgaoJulgador": "Terceira Seção",
+      "processo": "REsp 2292290/RS",
+      "relator": "MESSOD AZULAY NETO",
+      "dataAfetacao": "21/12/2026",
+      "dataJulgamento": "",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1509&cod_tema_final=1509",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222292290%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202603569179"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1510": {
+      "numero": 1510,
+      "situacao": "Relevância reconhecida",
+      "ramo": "Ineficácia de atos em relação à massa",
+      "assuntos": [
+        "Ineficácia de atos em relação à massa"
+      ],
+      "questao": "Saber se os créditos garantidos por alienação fiduciária de veículos estão excluídos dos efeitos do processo de recuperação judicial, independentemente do registro da garantia no órgão de trânsito competente.",
+      "teseFirmada": "",
+      "orgaoJulgador": "Segunda Seção",
+      "processo": "REsp 2284957/CE",
+      "relator": "RICARDO VILLAS BÔAS CUEVA - INTEGRANTE DA COGEPAC",
+      "dataAfetacao": "21/12/2026",
+      "dataJulgamento": "",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1510&cod_tema_final=1510",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222284957%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202602916421"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1511": {
+      "numero": 1511,
+      "situacao": "Relevância reconhecida",
+      "ramo": "Alienação Fiduciária",
+      "assuntos": [
+        "Alienação Fiduciária",
+        "Busca e Apreensão"
+      ],
+      "questao": "Definir se a devolução do Aviso de Recebimento (AR) com a anotação \"não procurado\" é eficaz para comprovar a mora do devedor em contratos de alienação fiduciária, especialmente à luz da orientação firmada no Tema 1.132 do Superior Tribunal de Justiça.",
+      "teseFirmada": "",
+      "orgaoJulgador": "Segunda Seção",
+      "processo": "REsp 2267340/BA",
+      "relator": "RICARDO VILLAS BÔAS CUEVA - INTEGRANTE DA COGEPAC",
+      "dataAfetacao": "21/12/2026",
+      "dataJulgamento": "",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1511&cod_tema_final=1511",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222267340%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202601079340"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1512": {
+      "numero": 1512,
+      "situacao": "Relevância reconhecida com reafirmação de jurisprudência",
+      "ramo": "Espécies de Contratos",
+      "assuntos": [
+        "Espécies de Contratos",
+        "Efeito Suspensivo / Impugnação / Embargos à Execução",
+        "Causas Supervenientes à Sentença"
+      ],
+      "questao": "",
+      "teseFirmada": "A inclusão de restrição na Central Nacional de Indisponibilidade de Bens (CNIB) constitui medida executiva atípica admissível nas execuções cíveis, desde que adotada em caráter subsidiário e observados os requisitos definidos no Tema Repetitivo n. 1.137.",
+      "orgaoJulgador": "Segunda Seção",
+      "processo": "REsp 2281774/MG",
+      "relator": "RICARDO VILLAS BÔAS CUEVA - INTEGRANTE DA COGEPAC",
+      "dataAfetacao": "21/12/2026",
+      "dataJulgamento": "16/12/2026",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1512&cod_tema_final=1512",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222281774%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202602509714"
+      },
+      "tipoAusenteNaFonte": true
+    },
+    "1513": {
+      "numero": 1513,
+      "situacao": "Relevância reconhecida",
+      "ramo": "Fornecimento de medicamentos",
+      "assuntos": [
+        "Fornecimento de medicamentos"
+      ],
+      "questao": "Definir a obrigatoriedade da cobertura pelos planos de saúde do sensor de monitoramento contínuo de glicose e dos demais dispositivos e insumos destinados ao controle do diabetes mellitus tipo 1 (insulina, dispositivo de infusão subcutânea, fitas para glicosímetro e agulhas para canetas de insulina).",
+      "teseFirmada": "",
+      "orgaoJulgador": "Segunda Seção",
+      "processo": "REsp 2262576/CE",
+      "relator": "RICARDO VILLAS BÔAS CUEVA",
+      "dataAfetacao": "22/12/2026",
+      "dataJulgamento": "",
+      "links": {
+        "paginaTema": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1513&cod_tema_final=1513",
+        "scon": "https://scon.stj.jus.br/SCON/pesquisar.jsp?b=ACOR&livre=%40num%3D%222262576%22&O=JT",
+        "consultaProcessual": "https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaNumeroRegistro&termo=202600751880"
       },
       "tipoAusenteNaFonte": true
     }

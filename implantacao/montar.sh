@@ -72,19 +72,21 @@ passo "2/11 Memória de troca (folga para o pico de carga do acervo)"
 mem_mb="$(free -m | awk '/^Mem:/{print $2}')"
 swap_mb="$(free -m | awk '/^Swap:/{print $2}')"
 if [ "${mem_mb:-0}" -lt 4000 ] && [ "${swap_mb:-0}" -lt 512 ]; then
-  if [ -f /swapfile ]; then
-    # Já existe e está desligado: liga o que está lá, sem recriar por cima.
-    echo "    RAM ${mem_mb} MB e /swapfile desligado: ligando"
+  if grep -qx /swapfile < <(swapon --show=NAME --noheadings 2>/dev/null); then
+    echo "    /swapfile já ligado (${swap_mb} MB): fica como está"
   else
-    echo "    RAM ${mem_mb} MB e sem troca: criando /swapfile de 2 GB"
-    fallocate -l 2G /swapfile 2>/dev/null || dd if=/dev/zero of=/swapfile bs=1M count=2048 status=none
+    if [ ! -f /swapfile ]; then
+      echo "    RAM ${mem_mb} MB e sem troca: criando /swapfile de 2 GB"
+      fallocate -l 2G /swapfile 2>/dev/null || dd if=/dev/zero of=/swapfile bs=1M count=2048 status=none
+    else
+      echo "    RAM ${mem_mb} MB e /swapfile desligado: ligando"
+    fi
     chmod 600 /swapfile
-    mkswap /swapfile >/dev/null
-  fi
-  if ! swapon /swapfile 2>/dev/null; then
-    # Arquivo que ficou pela metade numa montagem interrompida: formata de novo e liga.
-    chmod 600 /swapfile
-    mkswap /swapfile >/dev/null
+    # Arquivo novo, ou deixado pela metade por uma montagem interrompida: ainda sem a
+    # marca de área de troca. Um arquivo já formatado não é formatado de novo.
+    if [ "$(blkid -p -o value -s TYPE /swapfile 2>/dev/null || true)" != "swap" ]; then
+      mkswap /swapfile >/dev/null
+    fi
     swapon /swapfile
   fi
   grep -q '^/swapfile ' /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab

@@ -1,4 +1,8 @@
-import { afterAll, beforeAll, expect, test } from "bun:test";
+import { afterAll, beforeAll, expect, setDefaultTimeout, test } from "bun:test";
+
+// O Bun 1.3.0 (o da CI) recusa o tempo como segundo argumento do beforeAll; o limite vale
+// para o arquivo inteiro, porque o servidor carrega o acervo antes de ouvir.
+setDefaultTimeout(90_000);
 
 // Sessão vencida tem de responder 404 (spec MCP, Streamable HTTP): é o 404 que faz o
 // cliente abrir uma sessão nova. Com 400, o connector fica preso ao id morto.
@@ -48,13 +52,14 @@ beforeAll(async () => {
     stderr: "inherit",
   });
   // O acervo carrega no import; "está ouvindo" já quer dizer "está pronto".
-  for (let i = 0; i < 200; i++) {
+  for (let i = 0; i < 600; i++) {
+    if (processo.exitCode !== null) throw new Error(`o servidor HTTP saiu com código ${processo.exitCode}`);
     const ok = await fetch(`http://127.0.0.1:${PORTA}/health`).then((r) => r.ok, () => false);
     if (ok) return;
     await Bun.sleep(100);
   }
-  throw new Error("o servidor HTTP não subiu");
-}, 30_000);
+  throw new Error("o servidor HTTP não subiu em 60 s");
+});
 
 afterAll(async () => {
   processo.kill();
@@ -101,11 +106,26 @@ test("GET e DELETE sem sessão nenhuma respondem 400", async () => {
 
 test("método que o transporte não atende responde 405, com ou sem sessão", async () => {
   for (const sessao of [crypto.randomUUID(), undefined]) {
-    const resposta = await chamar(undefined, sessao, "PUT");
+    for (const metodo of ["PUT", "PATCH"]) {
+      const resposta = await chamar(undefined, sessao, metodo);
+      expect(resposta.status).toBe(405);
+      expect(resposta.headers.get("allow")).toBe("POST, GET, DELETE");
+      await resposta.text();
+    }
+  }
+});
+
+test("método que o transporte não atende, com a sessão viva, responde 405 e a sessão continua", async () => {
+  const sessao = await abrirSessao();
+  for (const metodo of ["PUT", "PATCH"]) {
+    const resposta = await chamar(undefined, sessao, metodo);
     expect(resposta.status).toBe(405);
-    expect(resposta.headers.get("allow")).toBe("POST, GET, DELETE");
+    expect(resposta.headers.get("allow")).toContain("POST");
     await resposta.text();
   }
+  const depois = await chamar(LISTAR, sessao);
+  expect(depois.status).toBe(200);
+  expect(await depois.text()).toContain("buscar_legislacao");
 });
 
 test("requisição sem sessão nenhuma continua 400", async () => {

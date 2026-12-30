@@ -48,7 +48,7 @@ No acervo atual:
 | `NÃO VINCULANTE POR SI SÓ` | súmula comum ou compilação institucional; os julgados subjacentes podem ter relevância própria |
 | `A CONFIRMAR` | texto normativo cuja vigência, redação e aplicabilidade devem ser verificadas na fonte oficial |
 | `CANCELADA`, `SUPERADA`, `SUSPENSA`, `INATIVA` ou `ALTERADA` | estado não ativo ou modificado de enunciado sumular; impede que o motor presuma vigência |
-| `SEM TESE FIRMADA NESTE SNAPSHOT` | tema cujo registro local não contém tese; não se presume efeito obrigatório |
+| `SEM TESE FIRMADA NESTE REGISTRO` | tema cujo registro local não contém tese; não se presume efeito obrigatório |
 | `TEMA CANCELADO` | tema cancelado; não se apresenta a tese como vigente |
 | `TESE EM POSSÍVEL REVISÃO` | estado que exige conferência da tramitação e dos acórdãos antes do uso |
 | `SITUAÇÃO EXIGE CONFERÊNCIA` | há tese no registro, mas o estado não autoriza o motor a presumir estabilidade |

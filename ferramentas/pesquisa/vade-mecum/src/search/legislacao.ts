@@ -1386,7 +1386,7 @@ export function formatArtigo(
 ): string {
   const proveniencia = artigo.url
     ? `\n**Proveniência:** ${FONTE_OFICIAL} — texto compilado no Planalto\n**Consulta oficial:** ${artigo.url}\n`
-    : `\n**Proveniência:** link oficial indisponível neste snapshot\n`;
+    : `\n**Proveniência:** link oficial indisponível no acervo\n`;
   // O bloco temporal é vazio para a maioria dos artigos, porque a maioria não
   // tem anotação de alteração na fonte (BASE-043). O `A CONFIRMAR` abaixo não
   // muda quando ele existe: o índice diz o que o Planalto anotou até a data do

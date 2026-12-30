@@ -415,7 +415,7 @@ describe("cobertura e limitações chegam a quem consulta", () => {
     expect(relatorio).toContain("não é prova de");
   });
 
-  test("o rodapé de proveniência traz a data do snapshot consultado", () => {
+  test("o rodapé de proveniência traz a data da captura consultada", () => {
     const rodape = rodapeSnapshot("temas_rg_stf");
     const rg = listarFamilias().find((item) => item.chave === "temas_rg_stf")!;
     expect(rodape).toContain(rg.geradoEm);

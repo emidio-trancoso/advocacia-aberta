@@ -52,7 +52,7 @@ export function descreverEfeitoTema(
   }
 
   if (!teseFirmada?.trim()) {
-    return "SEM TESE FIRMADA NESTE SNAPSHOT — não atribuir efeito obrigatório ao tema";
+    return "SEM TESE FIRMADA NESTE REGISTRO — não atribuir efeito obrigatório ao tema";
   }
 
   const situacoesComTesePublicada = [
@@ -65,7 +65,7 @@ export function descreverEfeitoTema(
     return "OBSERVÂNCIA OBRIGATÓRIA QUANDO APLICÁVEL — tese de recurso repetitivo (art. 927, III, CPC); confira o acórdão e a situação atual";
   }
 
-  return "SITUAÇÃO EXIGE CONFERÊNCIA — há tese no snapshot, mas o estado do tema não autoriza presumir estabilidade";
+  return "SITUAÇÃO EXIGE CONFERÊNCIA — há tese no registro, mas o estado do tema não autoriza presumir estabilidade";
 }
 
 // Repercussão geral só produz observância obrigatória quando o mérito foi
@@ -89,12 +89,12 @@ export function descreverEfeitoTemaRG(situacao: string, tese?: string): string {
   }
 
   if (!tese?.trim()) {
-    return "SEM TESE FIRMADA NESTE SNAPSHOT — não atribuir efeito obrigatório ao tema";
+    return "SEM TESE FIRMADA NESTE REGISTRO — não atribuir efeito obrigatório ao tema";
   }
 
   if (SITUACOES_MERITO_DECIDIDO_RG.includes(normalizada)) {
     return "OBSERVÂNCIA OBRIGATÓRIA QUANDO APLICÁVEL — tese de repercussão geral com mérito julgado (art. 927, III, do CPC); confira o acórdão e a situação atual";
   }
 
-  return "SITUAÇÃO EXIGE CONFERÊNCIA — há tese no snapshot, mas o estado do tema não autoriza presumir estabilidade";
+  return "SITUAÇÃO EXIGE CONFERÊNCIA — há tese no registro, mas o estado do tema não autoriza presumir estabilidade";
 }

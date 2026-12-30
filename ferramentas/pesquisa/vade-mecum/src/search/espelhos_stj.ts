@@ -133,7 +133,7 @@ export function formatEspelho(item: EspelhoAcordao): string {
     .join("\n");
   const fonte = links
     ? `\n**Proveniência:** ${FONTE_OFICIAL} — STJ\n${links}\n`
-    : "\n**Proveniência:** links oficiais não disponíveis neste snapshot.\n";
+    : "\n**Proveniência:** links oficiais não disponíveis no acervo.\n";
 
   return `## 📋 ${NATUREZAS_DOCUMENTAIS.espelhoDeAcordao} | STJ — ${item.orgao}
 

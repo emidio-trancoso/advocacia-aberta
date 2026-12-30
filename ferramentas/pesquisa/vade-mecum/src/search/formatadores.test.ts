@@ -146,7 +146,7 @@ describe("taxonomia documental e de efeito jurídico", () => {
       descreverEfeitoTema("Afetado - Possível Revisão de Tese", "tese anterior"),
     ).toStartWith("TESE EM POSSÍVEL REVISÃO");
     expect(descreverEfeitoTema("Afetado")).toStartWith(
-      "SEM TESE FIRMADA NESTE SNAPSHOT",
+      "SEM TESE FIRMADA NESTE REGISTRO",
     );
     expect(descreverEfeitoTema("Trânsito em Julgado", "tese firmada")).toStartWith(
       "OBSERVÂNCIA OBRIGATÓRIA QUANDO APLICÁVEL",
@@ -161,7 +161,7 @@ describe("taxonomia documental e de efeito jurídico", () => {
       "TEMA CANCELADO",
     );
     expect(descreverEfeitoTemaRG("Trânsito em Julgado")).toStartWith(
-      "SEM TESE FIRMADA NESTE SNAPSHOT",
+      "SEM TESE FIRMADA NESTE REGISTRO",
     );
     expect(
       descreverEfeitoTemaRG("Trânsito em Julgado", "tese firmada"),
@@ -190,7 +190,7 @@ describe("taxonomia documental e de efeito jurídico", () => {
   test("tema cancelado sem tese não é descrito como pendente", () => {
     const cancelado = formatTema(buscarTemas("tema 56", 1)[0]);
     expect(cancelado).toContain("TEMA CANCELADO");
-    expect(cancelado).toContain("não registrada neste snapshot");
+    expect(cancelado).toContain("não registrada no acervo");
     expect(cancelado).not.toContain("Pendente de julgamento");
   });
 });
@@ -283,7 +283,7 @@ describe("datas declaram qual evento processual representam", () => {
 
   test("declara a ausência da data da tese quando o mérito já foi decidido", () => {
     const formatado = formatTemaRG(buscarTemasRG("tema 314", 1)[0]);
-    expect(formatado).toContain("**Tese fixada em:** não registrada neste snapshot");
+    expect(formatado).toContain("**Tese fixada em:** não registrada no acervo");
   });
 
   test("não anuncia data de tese em tema sem mérito decidido", () => {

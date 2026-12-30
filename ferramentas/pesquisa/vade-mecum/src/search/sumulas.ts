@@ -291,7 +291,7 @@ export function buscarSumulas(
 function formatFonteOficial(url: string | null): string {
   return url
     ? `\n**Proveniência:** ${FONTE_OFICIAL} — ${url}\n`
-    : "\n**Proveniência:** link oficial não disponível neste snapshot.\n";
+    : "\n**Proveniência:** link oficial não disponível no acervo.\n";
 }
 
 export type ResultadoSumula = {

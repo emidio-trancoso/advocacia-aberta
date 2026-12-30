@@ -384,7 +384,7 @@ Use para verificar o texto exato de um dispositivo legal antes de citar.`,
         {
           name: "cobertura_da_base",
           title: "Ver o que o acervo cobre e de quando é",
-          description: `Declara o que este acervo cobre e o que não cobre: famílias disponíveis, quantos registros, a data em que cada snapshot foi capturado e as limitações conhecidas.
+          description: `Declara o que este acervo cobre e o que não cobre: famílias disponíveis, quantos registros, a data em que cada coleção foi capturada e as limitações conhecidas.
 
 Use antes de concluir que algo "não existe": resultado vazio pode ser lacuna de cobertura, não ausência de norma ou de precedente. Use também quando precisar dizer ao usuário de quando é o dado que sustenta a resposta.`,
           annotations: { ...ANOTACOES_LEITURA, title: "Ver o que o acervo cobre e de quando é" },

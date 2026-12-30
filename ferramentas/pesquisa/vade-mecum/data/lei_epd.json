@@ -4,9 +4,9 @@
     "nome": "Estatuto da Pessoa com Deficiência",
     "lei": "Lei 13.146/2015",
     "url_base": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm",
-    "total_artigos": 130,
+    "total_artigos": 131,
     "version": "2.0",
-    "gerado_em": "2026-11-12T19:41:43+00:00",
+    "gerado_em": "2026-12-30T19:53:19+00:00",
     "transformacao": "planalto_html_v1",
     "registros_retidos_sem_correspondencia": []
   },
@@ -185,6 +185,22 @@
         "section_name": null
       },
       "prev": "9",
+      "next": "10-A"
+    },
+    "10-A": {
+      "numero": "10-A",
+      "texto": "Art. 10-A. A investigação do desaparecimento da pessoa com deficiência será realizada imediatamente após notificação aos órgãos competentes, que deverão comunicar o fato aos portos, aeroportos, Polícia Rodoviária e companhias de transporte interestaduais e internacionais, fornecendo-lhes todos os dados necessários à identificação da pessoa com deficiência. (Incluído pela Lei nº 15.619, de 2026)\n\nParágrafo único. A notificação de que trata o caput deste artigo deverá ser repassada também às empresas de telefonia móvel, que enviarão alerta imediato e gratuito aos usuários da região do desaparecimento, nos termos da Lei nº 13.812, de 16 de março de 2019. (Incluído pela Lei nº 15.619, de 2026)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm#:~:text=Art.%2010-A.%20A%20investiga%C3%A7%C3%A3o%20do%20desaparecimento%20da%20pessoa%20com%20defici%C3%AAncia%20ser%C3%A1%20realizada%20imediatamente%20ap%C3%B3s%20notifica%C3%A7%C3%A3o%20aos%20%C3%B3rg%C3%A3os%20competentes%2C%20que%20dever%C3%A3o%20comunicar%20o",
+      "keywords": [],
+      "hierarchy": {
+        "title": "II",
+        "title_name": "DOS DIREITOS FUNDAMENTAIS",
+        "chapter": "I",
+        "chapter_name": "DO DIREITO À VIDA",
+        "section": null,
+        "section_name": null
+      },
+      "prev": "10",
       "next": "11"
     },
     "11": {
@@ -200,7 +216,7 @@
         "section": null,
         "section_name": null
       },
-      "prev": "10",
+      "prev": "10-A",
       "next": "12"
     },
     "12": {
@@ -301,7 +317,7 @@
     },
     "18": {
       "numero": "18",
-      "texto": "Art. 18. É assegurada atenção integral à saúde da pessoa com deficiência em todos os níveis de complexidade, por intermédio do SUS, garantido acesso universal e igualitário.\n\n§ 1º É assegurada a participação da pessoa com deficiência na elaboração das políticas de saúde a ela destinadas.\n\n§ 2º É assegurado atendimento segundo normas éticas e técnicas, que regulamentarão a atuação dos profissionais de saúde e contemplarão aspectos relacionados aos direitos e às especificidades da pessoa com deficiência, incluindo temas como sua dignidade e autonomia.\n\n§ 3º Aos profissionais que prestam assistência à pessoa com deficiência, especialmente em serviços de habilitação e de reabilitação, deve ser garantida capacitação inicial e continuada.\n\n§ 4º As ações e os serviços de saúde pública destinados à pessoa com deficiência devem assegurar:\n\nI - diagnóstico e intervenção precoces, realizados por equipe multidisciplinar;\n\nII - serviços de habilitação e de reabilitação sempre que necessários, para qualquer tipo de deficiência, inclusive para a manutenção da melhor condição de saúde e qualidade de vida;\n\nIII - atendimento domiciliar multidisciplinar, tratamento ambulatorial e internação;\n\nIV - campanhas de vacinação;\n\nV – atendimento psicológico, inclusive para seus familiares e atendentes pessoais, especialmente em caso de vitimização em crime contra a dignidade sexual; (Redação dada pela Lei nº 15.280, de 2025)\n\nVI - respeito à especificidade, à identidade de gênero e à orientação sexual da pessoa com deficiência;\n\nVII - atenção sexual e reprodutiva, incluindo o direito à fertilização assistida;\n\nVIII - informação adequada e acessível à pessoa com deficiência e a seus familiares sobre sua condição de saúde;\n\nIX - serviços projetados para prevenir a ocorrência e o desenvolvimento de deficiências e agravos adicionais;\n\nX - promoção de estratégias de capacitação permanente das equipes que atuam no SUS, em todos os níveis de atenção, no atendimento à pessoa com deficiência, bem como orientação a seus atendentes pessoais;\n\nXI - oferta de órteses, próteses, meios auxiliares de locomoção, medicamentos, insumos e fórmulas nutricionais, conforme as normas vigentes do Ministério da Saúde.\n\n§ 5º As diretrizes deste artigo aplicam-se também às instituições privadas que participem de forma complementar do SUS ou que recebam recursos públicos para sua manutenção.",
+      "texto": "Art. 18. É assegurada atenção integral à saúde da pessoa com deficiência em todos os níveis de complexidade, por intermédio do SUS, garantido acesso universal e igualitário.\n\n§ 1º É assegurada a participação da pessoa com deficiência na elaboração das políticas de saúde a ela destinadas.\n\n§ 2º É assegurado atendimento segundo normas éticas e técnicas, que regulamentarão a atuação dos profissionais de saúde e contemplarão aspectos relacionados aos direitos e às especificidades da pessoa com deficiência, incluindo temas como sua dignidade e autonomia.\n\n§ 3º Aos profissionais que prestam assistência à pessoa com deficiência, especialmente em serviços de habilitação e de reabilitação, deve ser garantida capacitação inicial e continuada.\n\n§ 4º As ações e os serviços de saúde pública destinados à pessoa com deficiência devem assegurar:\n\nI - diagnóstico e intervenção precoces, realizados por equipe multidisciplinar;\n\nII - serviços de habilitação e de reabilitação sempre que necessários, para qualquer tipo de deficiência, inclusive para a manutenção da melhor condição de saúde e qualidade de vida;\n\nIII - atendimento domiciliar multidisciplinar, tratamento ambulatorial e internação;\n\nIV - campanhas de vacinação;\n\nV – atendimento psicológico, inclusive para seus familiares e atendentes pessoais, especialmente em caso de vitimização em crime contra a dignidade sexual; (Redação dada pela Lei nº 15.280, de 2025)\n\nVI - respeito à especificidade, à identidade de gênero e à orientação sexual da pessoa com deficiência;\n\nVII - atenção sexual e reprodutiva, incluindo o direito à fertilização assistida;\n\nVIII - informação adequada e acessível à pessoa com deficiência e a seus familiares sobre sua condição de saúde;\n\nIX - serviços projetados para prevenir a ocorrência e o desenvolvimento de deficiências e agravos adicionais;\n\nX - promoção de estratégias de capacitação permanente das equipes que atuam no SUS, em todos os níveis de atenção, no atendimento à pessoa com deficiência, bem como orientação a seus atendentes pessoais;\n\nXI – oferta de órteses, próteses, meios auxiliares de locomoção, medicamentos, insumos, fórmulas nutricionais e cordão de fita com desenhos de girassóis para a identificação de pessoas com deficiências ocultas, conforme as normas vigentes do Ministério da Saúde. (Redação dada pela Lei nº 15.602, de 2026)\n\n§ 5º As diretrizes deste artigo aplicam-se também às instituições privadas que participem de forma complementar do SUS ou que recebam recursos públicos para sua manutenção.",
       "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm#:~:text=Art.%2018.%20%C3%89%20assegurada%20aten%C3%A7%C3%A3o%20integral%20%C3%A0%20sa%C3%BAde%20da%20pessoa%20com%20defici%C3%AAncia%20em%20todos%20os%20n%C3%ADveis%20de%20complexidade%2C%20por%20interm%C3%A9dio%20do%20SUS%2C",
       "keywords": [],
       "hierarchy": {

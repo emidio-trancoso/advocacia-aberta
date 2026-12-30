@@ -23,15 +23,15 @@
     "fonte": {
       "arquivo": "lei_clt.json",
       "colecao": "artigos",
-      "sha256": "6bbd3d6cfe036172bacfb50cba0a5c858a3c5e5da883bd02e5760c96072eb9c1",
-      "total_registros": 1027,
-      "gerado_em": "2026-12-14T21:10:01+00:00"
+      "sha256": "a437674ff1c01033d475c7828a3605151b36bc9af45d95b87cbd5a3691f6d1c3",
+      "total_registros": 1040,
+      "gerado_em": "2026-12-30T19:51:49+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
-      "artigos_com_anotacao": 601,
-      "anotacoes": 2076,
+      "artigos_com_anotacao": 614,
+      "anotacoes": 2113,
       "anotacoes_sem_diploma_nomeado": 194
     }
   },
@@ -10691,6 +10691,478 @@
           },
           "trecho": "Art. 441 - O quadro a que se refere o item I do art. 405 será revisto bienalmente.",
           "literal": "(Redação dada pelo Decreto-lei nº 229, de 28.2.1967)"
+        }
+      ]
+    },
+    "441-A": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "inclusao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "…emprego pessoa com idade entre 18 (dezoito) e 29 (vinte e nove) anos que não tenha vínculo formal de emprego anterior e:",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "…te matriculada em curso de educação superior, de educação profissional e tecnológica ou de educação de jovens e adultos;",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "II – tenha concluído o ensino superior ou a educação profissional e tecnológica; ou",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "III – não tenha concluído o ensino superior ou a educação profissional e tecnológica e esteja fora da sala de aula.",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 1º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "…trícula escolar e retornar efetivamente à escola, sob pena de a empresa perder os benefícios de que trata este Capítulo.",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 2º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "… de caracterização do vínculo formal de emprego, não serão considerados os vínculos laborais estabelecidos nos casos de:",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "I – contrato de experiência;",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "II – trabalho intermitente; e",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "III – trabalho avulso.",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        }
+      ]
+    },
+    "441-B": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "inclusao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "… registrados na folha de pagamento entre os meses de janeiro e dezembro do ano imediatamente anterior ao da contratação.",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 1º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "… 1º A média prevista no caput deste artigo não considerará o número de empregados contratados nos termos deste Capítulo.",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 2º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "…ncontrada na forma prevista no caput deste artigo deverá ser mantida durante o ano civil seguinte ao da base de cálculo.",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        }
+      ]
+    },
+    "441-C": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "inclusao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "… registrados na folha de pagamento entre os meses de janeiro e dezembro do ano imediatamente anterior ao da contratação.",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 1º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "…presas com até 10 (dez) empregados ficam autorizadas a contratar até 1 (um) empregado na modalidade de primeiro emprego.",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 2º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "… (onze) a 20 (vinte) empregados ficam autorizadas a contratar até 2 (dois) empregados na modalidade de primeiro emprego.",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 3º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "…ser computada como unidade a fração igual ou superior a 0,5 (cinco décimos) e desprezada a fração inferior a esse valor.",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        }
+      ]
+    },
+    "441-D": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "inclusao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "…prego é contrato por prazo determinado, com vigência mínima de 6 (seis) meses e máxima de até 24 (vinte e quatro) meses.",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 1º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "…o até 3 (três) vezes, observado o limite máximo de vigência previsto no caput deste artigo para a soma das contratações.",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 2º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "…, após o mútuo consentimento do empregado, converter o contrato de primeiro emprego em contrato por prazo indeterminado.",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 3º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "…sta no § 2º deste artigo não ensejará qualquer devolução dos valores referentes aos benefícios previstos neste Capítulo.",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        }
+      ]
+    },
+    "441-E": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "inclusao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "…tro) horas semanais, admitida a redução em acordo individual ou coletivo de trabalho ou em razão de legislação especial.",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 1º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "…2 (duas) horas diárias, desde que estabelecido por acordo individual, convenção coletiva ou acordo coletivo de trabalho.",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 2º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "…o coletiva ou acordo coletivo de trabalho, conforme disposto no inciso XIII do caput do art. 7º da Constituição Federal.",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 3º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "§ 3º A compensação no regime de banco de horas deverá ocorrer no período máximo de 6 (seis) meses.",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        }
+      ]
+    },
+    "441-F": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "inclusao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "…1-F. A alíquota do depósito do Fundo de Garantia do Tempo de Serviço (FGTS) para o contrato de primeiro emprego será de:",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "I – 2% (dois por cento), para microempresa;",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "…r cento), para empresa de pequeno porte, entidade sem fins lucrativos, entidade filantrópica, associação ou sindicato; e",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "III – 6% (seis por cento), para as demais empresas.",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        }
+      ]
+    },
+    "441-G": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "inclusao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "…0% (dez por cento), nos termos do art. 23-A da Lei nº 8.212, de 24 de julho de 1991 (Lei Orgânica da Seguridade Social).",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "parágrafo único",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "…rte (Simples Nacional) não estarão sujeitos à redução de alíquota da contribuição social prevista no caput deste artigo.",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        }
+      ]
+    },
+    "441-H": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "inclusao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "…o devidas a indenização sobre o saldo do FGTS e demais verbas trabalhistas, calculadas na forma da legislação aplicável.",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "parágrafo único",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "…se em que se aplicará a cláusula assecuratória do direito recíproco de rescisão prevista no art. 481 desta Consolidação.",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        }
+      ]
+    },
+    "441-I": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "inclusao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "… outro curso em até 2 (dois) meses, observada a duração máxima do contrato, nos termos do art. 441-D desta Consolidação.",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        }
+      ]
+    },
+    "441-J": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "inclusao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "…ente, falta disciplinar grave e ausência injustificada aos cursos de que trata o caput do art. 441-A desta Consolidação.",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        }
+      ]
+    },
+    "441-K": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "inclusao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "…ego não poderá ser acordado para a prestação de trabalho intermitente previsto nos arts. 443 e 452-A desta Consolidação.",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        }
+      ]
+    },
+    "441-L": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "inclusao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "…lhadores de que trata o art. 7º desta Consolidação não poderão ser contratados por meio do contrato de primeiro emprego.",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        }
+      ]
+    },
+    "441-M": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "inclusao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "…enar, executar, monitorar, fiscalizar, avaliar e editar normas complementares relativas ao contrato de primeiro emprego.",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
         }
       ]
     },

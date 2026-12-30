@@ -23,16 +23,16 @@
     "fonte": {
       "arquivo": "lei_cpp.json",
       "colecao": "artigos",
-      "sha256": "c7f585d0bea86edc8dde95864f8c011896726d2b7ef66575bf656a9be02113bf",
+      "sha256": "bb5b99dcf17d209a489779f0d161c359869c501b7ef965fc45dc3a45e77c4de5",
       "total_registros": 849,
-      "gerado_em": "2026-12-14T21:10:02+00:00"
+      "gerado_em": "2026-12-30T19:52:00+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
-      "artigos_com_anotacao": 320,
-      "anotacoes": 1079,
-      "anotacoes_sem_diploma_nomeado": 114
+      "artigos_com_anotacao": 321,
+      "anotacoes": 1084,
+      "anotacoes_sem_diploma_nomeado": 115
     }
   },
   "vigencia": {
@@ -12412,6 +12412,62 @@
           },
           "trecho": "…inária ou recursal, ainda que não conhecidos a ação ou o recurso em que veiculado o pedido de cessação de coação ilegal.",
           "literal": "(Incluído pela Lei nº 14.836, de 2024)"
+        }
+      ]
+    },
+    "664": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "revogacao",
+          "unidade": "parágrafo único",
+          "diploma": null,
+          "trecho": "Parágrafo único.",
+          "literal": "(Revogado)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "parágrafo único",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.605",
+            "ano": 2026
+          },
+          "trecho": "Parágrafo único. (Revogado).",
+          "literal": "(Redação dada pela Lei nº 15.605, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 1º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.605",
+            "ano": 2026
+          },
+          "trecho": "…er na impetração, será intimado da data do julgamento do habeas corpus, no qual ser-lhe-á assegurada a sustentação oral.",
+          "literal": "(Incluído pela Lei nº 15.605, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 2º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.605",
+            "ano": 2026
+          },
+          "trecho": "…uir o habeas corpus ou lhe negar seguimento, ainda que tenha sido analisada a hipótese do § 2º do art. 654 deste Código.",
+          "literal": "(Incluído pela Lei nº 15.605, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 3º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.605",
+            "ano": 2026
+          },
+          "trecho": "…guir ou lhe negar seguimento o previsto no art. 937 da Lei nº 13.105, de 16 de março de 2015 (Código de Processo Civil).",
+          "literal": "(Incluído pela Lei nº 15.605, de 2026)"
         }
       ]
     },

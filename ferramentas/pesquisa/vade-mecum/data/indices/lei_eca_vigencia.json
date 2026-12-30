@@ -23,15 +23,15 @@
     "fonte": {
       "arquivo": "lei_eca.json",
       "colecao": "artigos",
-      "sha256": "447681f033066b4f08921f4c9c9aa1d7df96bc95559e4daccff763e03112c42c",
+      "sha256": "260c43302b718d8a278d8ff69d5ab7c50898d5db757cb979be0d80f0847ecb38",
       "total_registros": 329,
-      "gerado_em": "2026-12-14T21:10:02+00:00"
+      "gerado_em": "2026-12-30T19:52:03+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
       "artigos_com_anotacao": 144,
-      "anotacoes": 670,
+      "anotacoes": 672,
       "anotacoes_sem_diploma_nomeado": 13
     }
   },
@@ -836,6 +836,17 @@
           "diploma": null,
           "trecho": "…trica de acompanhamento da criança, de risco para o seu desenvolvimento psíquico. (Incluído pela Lei nº 13.438, de 2017)",
           "literal": "(Vigência)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 6º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.450",
+            "ano": 2026
+          },
+          "trecho": "…lescentes inclui-se entre os temas a serem tratados nas campanhas de educação sanitária previstas no caput deste artigo.",
+          "literal": "(Incluído pela Lei nº 15.450, de 2026)"
         }
       ]
     },
@@ -5996,6 +6007,17 @@
           },
           "trecho": "…astro Nacional de Crianças e Adolescentes Desaparecidos, que deverão ser prontamente atualizados a cada nova informação.",
           "literal": "(Incluído pela Lei nº 14.548, de 2023)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 4º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.619",
+            "ano": 2026
+          },
+          "trecho": "…erta imediato e gratuito aos usuários da região do desaparecimento, nos termos da Lei nº 13.812, de 16 de março de 2019.",
+          "literal": "(Incluído pela Lei nº 15.619, de 2026)"
         }
       ]
     },

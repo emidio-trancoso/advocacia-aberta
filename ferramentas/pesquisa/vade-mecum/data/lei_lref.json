@@ -6,7 +6,7 @@
     "url_base": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11101compilado.htm",
     "total_artigos": 261,
     "version": "2.0",
-    "gerado_em": "2026-11-12T19:41:38+00:00",
+    "gerado_em": "2026-12-30T19:52:38+00:00",
     "transformacao": "planalto_html_v1",
     "registros_retidos_sem_correspondencia": []
   },
@@ -405,7 +405,7 @@
         "title_name": null,
         "chapter": "II",
         "chapter_name": "DISPOSIÇÕES COMUNS À RECUPERAÇÃO JUDICIAL E À FALÊNCIA",
-        "section": "II",
+        "section": "II-A",
         "section_name": "Das Conciliações e das Mediações Antecedentes ou Incidentais aos Processos de Recuperação Judicial’"
       },
       "prev": "20",
@@ -421,7 +421,7 @@
         "title_name": null,
         "chapter": "II",
         "chapter_name": "DISPOSIÇÕES COMUNS À RECUPERAÇÃO JUDICIAL E À FALÊNCIA",
-        "section": "II",
+        "section": "II-A",
         "section_name": "Das Conciliações e das Mediações Antecedentes ou Incidentais aos Processos de Recuperação Judicial’"
       },
       "prev": "20-A",
@@ -437,7 +437,7 @@
         "title_name": null,
         "chapter": "II",
         "chapter_name": "DISPOSIÇÕES COMUNS À RECUPERAÇÃO JUDICIAL E À FALÊNCIA",
-        "section": "II",
+        "section": "II-A",
         "section_name": "Das Conciliações e das Mediações Antecedentes ou Incidentais aos Processos de Recuperação Judicial’"
       },
       "prev": "20-B",
@@ -453,7 +453,7 @@
         "title_name": null,
         "chapter": "II",
         "chapter_name": "DISPOSIÇÕES COMUNS À RECUPERAÇÃO JUDICIAL E À FALÊNCIA",
-        "section": "II",
+        "section": "II-A",
         "section_name": "Das Conciliações e das Mediações Antecedentes ou Incidentais aos Processos de Recuperação Judicial’"
       },
       "prev": "20-C",
@@ -3219,7 +3219,7 @@
       "hierarchy": {
         "title": null,
         "title_name": null,
-        "chapter": "VI",
+        "chapter": "VI-A",
         "chapter_name": "DA INSOLVÊNCIA TRANSNACIONAL",
         "section": null,
         "section_name": null
@@ -3235,7 +3235,7 @@
       "hierarchy": {
         "title": null,
         "title_name": null,
-        "chapter": "VI",
+        "chapter": "VI-A",
         "chapter_name": "DA INSOLVÊNCIA TRANSNACIONAL",
         "section": null,
         "section_name": null
@@ -3251,7 +3251,7 @@
       "hierarchy": {
         "title": null,
         "title_name": null,
-        "chapter": "VI",
+        "chapter": "VI-A",
         "chapter_name": "DA INSOLVÊNCIA TRANSNACIONAL",
         "section": null,
         "section_name": null
@@ -3267,7 +3267,7 @@
       "hierarchy": {
         "title": null,
         "title_name": null,
-        "chapter": "VI",
+        "chapter": "VI-A",
         "chapter_name": "DA INSOLVÊNCIA TRANSNACIONAL",
         "section": null,
         "section_name": null
@@ -3283,7 +3283,7 @@
       "hierarchy": {
         "title": null,
         "title_name": null,
-        "chapter": "VI",
+        "chapter": "VI-A",
         "chapter_name": "DA INSOLVÊNCIA TRANSNACIONAL",
         "section": null,
         "section_name": null
@@ -3299,7 +3299,7 @@
       "hierarchy": {
         "title": null,
         "title_name": null,
-        "chapter": "VI",
+        "chapter": "VI-A",
         "chapter_name": "DA INSOLVÊNCIA TRANSNACIONAL",
         "section": null,
         "section_name": null
@@ -3315,7 +3315,7 @@
       "hierarchy": {
         "title": null,
         "title_name": null,
-        "chapter": "VI",
+        "chapter": "VI-A",
         "chapter_name": "DA INSOLVÊNCIA TRANSNACIONAL",
         "section": null,
         "section_name": null
@@ -3331,7 +3331,7 @@
       "hierarchy": {
         "title": null,
         "title_name": null,
-        "chapter": "VI",
+        "chapter": "VI-A",
         "chapter_name": "DA INSOLVÊNCIA TRANSNACIONAL",
         "section": null,
         "section_name": null
@@ -3347,7 +3347,7 @@
       "hierarchy": {
         "title": null,
         "title_name": null,
-        "chapter": "VI",
+        "chapter": "VI-A",
         "chapter_name": "DA INSOLVÊNCIA TRANSNACIONAL",
         "section": null,
         "section_name": null
@@ -3363,7 +3363,7 @@
       "hierarchy": {
         "title": null,
         "title_name": null,
-        "chapter": "VI",
+        "chapter": "VI-A",
         "chapter_name": "DA INSOLVÊNCIA TRANSNACIONAL",
         "section": null,
         "section_name": null
@@ -3379,7 +3379,7 @@
       "hierarchy": {
         "title": null,
         "title_name": null,
-        "chapter": "VI",
+        "chapter": "VI-A",
         "chapter_name": "DA INSOLVÊNCIA TRANSNACIONAL",
         "section": null,
         "section_name": null
@@ -3395,7 +3395,7 @@
       "hierarchy": {
         "title": null,
         "title_name": null,
-        "chapter": "VI",
+        "chapter": "VI-A",
         "chapter_name": "DA INSOLVÊNCIA TRANSNACIONAL",
         "section": null,
         "section_name": null
@@ -3411,7 +3411,7 @@
       "hierarchy": {
         "title": null,
         "title_name": null,
-        "chapter": "VI",
+        "chapter": "VI-A",
         "chapter_name": "DA INSOLVÊNCIA TRANSNACIONAL",
         "section": null,
         "section_name": null
@@ -3427,7 +3427,7 @@
       "hierarchy": {
         "title": null,
         "title_name": null,
-        "chapter": "VI",
+        "chapter": "VI-A",
         "chapter_name": "DA INSOLVÊNCIA TRANSNACIONAL",
         "section": null,
         "section_name": null
@@ -3443,7 +3443,7 @@
       "hierarchy": {
         "title": null,
         "title_name": null,
-        "chapter": "VI",
+        "chapter": "VI-A",
         "chapter_name": "DA INSOLVÊNCIA TRANSNACIONAL",
         "section": null,
         "section_name": null
@@ -3459,7 +3459,7 @@
       "hierarchy": {
         "title": null,
         "title_name": null,
-        "chapter": "VI",
+        "chapter": "VI-A",
         "chapter_name": "DA INSOLVÊNCIA TRANSNACIONAL",
         "section": null,
         "section_name": null
@@ -3475,7 +3475,7 @@
       "hierarchy": {
         "title": null,
         "title_name": null,
-        "chapter": "VI",
+        "chapter": "VI-A",
         "chapter_name": "DA INSOLVÊNCIA TRANSNACIONAL",
         "section": null,
         "section_name": null
@@ -3491,7 +3491,7 @@
       "hierarchy": {
         "title": null,
         "title_name": null,
-        "chapter": "VI",
+        "chapter": "VI-A",
         "chapter_name": "DA INSOLVÊNCIA TRANSNACIONAL",
         "section": null,
         "section_name": null
@@ -3507,7 +3507,7 @@
       "hierarchy": {
         "title": null,
         "title_name": null,
-        "chapter": "VI",
+        "chapter": "VI-A",
         "chapter_name": "DA INSOLVÊNCIA TRANSNACIONAL",
         "section": null,
         "section_name": null
@@ -3523,7 +3523,7 @@
       "hierarchy": {
         "title": null,
         "title_name": null,
-        "chapter": "VI",
+        "chapter": "VI-A",
         "chapter_name": "DA INSOLVÊNCIA TRANSNACIONAL",
         "section": null,
         "section_name": null
@@ -3539,7 +3539,7 @@
       "hierarchy": {
         "title": null,
         "title_name": null,
-        "chapter": "VI",
+        "chapter": "VI-A",
         "chapter_name": "DA INSOLVÊNCIA TRANSNACIONAL",
         "section": null,
         "section_name": null
@@ -3555,7 +3555,7 @@
       "hierarchy": {
         "title": null,
         "title_name": null,
-        "chapter": "VI",
+        "chapter": "VI-A",
         "chapter_name": "DA INSOLVÊNCIA TRANSNACIONAL",
         "section": null,
         "section_name": null
@@ -3571,7 +3571,7 @@
       "hierarchy": {
         "title": null,
         "title_name": null,
-        "chapter": "VI",
+        "chapter": "VI-A",
         "chapter_name": "DA INSOLVÊNCIA TRANSNACIONAL",
         "section": null,
         "section_name": null
@@ -3587,7 +3587,7 @@
       "hierarchy": {
         "title": null,
         "title_name": null,
-        "chapter": "VI",
+        "chapter": "VI-A",
         "chapter_name": "DA INSOLVÊNCIA TRANSNACIONAL",
         "section": null,
         "section_name": null
@@ -3603,7 +3603,7 @@
       "hierarchy": {
         "title": null,
         "title_name": null,
-        "chapter": "VI",
+        "chapter": "VI-A",
         "chapter_name": "DA INSOLVÊNCIA TRANSNACIONAL",
         "section": null,
         "section_name": null

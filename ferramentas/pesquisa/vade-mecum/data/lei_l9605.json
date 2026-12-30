@@ -4,9 +4,9 @@
     "nome": "Crimes Ambientais",
     "lei": "Lei 9.605/1998",
     "url_base": "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm",
-    "total_artigos": 87,
+    "total_artigos": 88,
     "version": "2.0",
-    "gerado_em": "2026-10-18T12:49:53+00:00",
+    "gerado_em": "2026-12-30T19:52:48+00:00",
     "transformacao": "planalto_html_v1",
     "registros_retidos_sem_correspondencia": []
   },
@@ -461,7 +461,7 @@
     },
     "29": {
       "numero": "29",
-      "texto": "Art. 29. Matar, perseguir, caçar, apanhar, utilizar espécimes da fauna silvestre, nativos ou em rota migratória, sem a devida permissão, licença ou autorização da autoridade competente, ou em desacordo com a obtida:\n\nPena - detenção de seis meses a um ano, e multa.\n\n§ 1º Incorre nas mesmas penas:\n\nI - quem impede a procriação da fauna, sem licença, autorização ou em desacordo com a obtida;\n\nII - quem modifica, danifica ou destrói ninho, abrigo ou criadouro natural;\n\nIII - quem vende, expõe à venda, exporta ou adquire, guarda, tem em cativeiro ou depósito, utiliza ou transporta ovos, larvas ou espécimes da fauna silvestre, nativa ou em rota migratória, bem como produtos e objetos dela oriundos, provenientes de criadouros não autorizados ou sem a devida permissão, licença ou autorização da autoridade competente.\n\n§ 2º No caso de guarda doméstica de espécie silvestre não considerada ameaçada de extinção, pode o juiz, considerando as circunstâncias, deixar de aplicar a pena.\n\n§ 3° São espécimes da fauna silvestre todos aqueles pertencentes às espécies nativas, migratórias e quaisquer outras, aquáticas ou terrestres, que tenham todo ou parte de seu ciclo de vida ocorrendo dentro dos limites do território brasileiro, ou águas jurisdicionais brasileiras.\n\n§ 4º A pena é aumentada de metade, se o crime é praticado:\n\nI - contra espécie rara ou considerada ameaçada de extinção, ainda que somente no local da infração;\n\nII - em período proibido à caça;\n\nIII - durante a noite;\n\nIV - com abuso de licença;\n\nV - em unidade de conservação;\n\nVI - com emprego de métodos ou instrumentos capazes de provocar destruição em massa.\n\n§ 5º A pena é aumentada até o triplo, se o crime decorre do exercício de caça profissional.\n\n§ 6º As disposições deste artigo não se aplicam aos atos de pesca.",
+      "texto": "Art. 29. Matar, perseguir, caçar, apanhar, utilizar espécimes da fauna silvestre, nativos ou em rota migratória, sem a devida permissão, licença ou autorização da autoridade competente, ou em desacordo com a obtida:\n\nPena - reclusão, de 2 (dois) a 5 (cinco) anos, e multa. (Redação dada pela Lei nº 15.587, de 2026)\n\n§ 1º Incorre nas mesmas penas:\n\nI - quem impede a procriação da fauna, sem licença, autorização ou em desacordo com a obtida;\n\nII - quem modifica, danifica ou destrói ninho, abrigo ou criadouro natural;\n\nIII - quem vende, expõe à venda, exporta ou adquire, guarda, tem em cativeiro ou depósito, utiliza ou transporta ovos, larvas ou espécimes da fauna silvestre, nativa ou em rota migratória, bem como produtos e objetos dela oriundos, provenientes de criadouros não autorizados ou sem a devida permissão, licença ou autorização da autoridade competente. (Revogado pela Lei nº 15.587, de 2026)\n\nIII - (revogado). (Redação dada pela Lei nº 15.587, de 2026)\n\n§ 2º No caso de guarda doméstica de espécie silvestre não considerada ameaçada de extinção, pode o juiz, considerando as circunstâncias, deixar de aplicar a pena. (Revogado pela Lei nº 15.587, de 2026)\n\n§ 2º (Revogado). (Redação dada pela Lei nº 15.587, de 2026)\n\n§ 3° São espécimes da fauna silvestre todos aqueles pertencentes às espécies nativas, migratórias e quaisquer outras, aquáticas ou terrestres, que tenham todo ou parte de seu ciclo de vida ocorrendo dentro dos limites do território brasileiro, ou águas jurisdicionais brasileiras.\n\n§ 4º A pena é aumentada de metade, se o crime é praticado:\n\nI - contra espécie rara ou considerada ameaçada de extinção, ainda que somente no local da infração;\n\nII - em período proibido à caça;\n\nIII - durante a noite;\n\nIV - com abuso de licença;\n\nV - em unidade de conservação;\n\nVI - com emprego de métodos ou instrumentos capazes de provocar destruição em massa.\n\n§ 5º A pena é aumentada até o triplo, se o crime decorre do exercício de caça profissional.\n\n§ 6º As disposições deste artigo não se aplicam aos atos de pesca.\n\n§ 7º As disposições deste artigo não se aplicam ao manejo e ao controle da fauna exótica invasora nociva realizados conforme legislação vigente. (Incluído pela Lei nº 15.587, de 2026)",
       "url": "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm#:~:text=Art.%2029.%20Matar%2C%20perseguir%2C%20ca%C3%A7ar%2C%20apanhar%2C%20utilizar%20esp%C3%A9cimes%20da%20fauna%20silvestre%2C%20nativos%20ou%20em%20rota%20migrat%C3%B3ria%2C%20sem%20a%20devida%20permiss%C3%A3o%2C%20licen%C3%A7a%20ou",
       "keywords": [],
       "hierarchy": {
@@ -473,12 +473,12 @@
         "section_name": "Dos Crimes contra a Fauna"
       },
       "prev": "28",
-      "next": "30"
+      "next": "29-A"
     },
-    "30": {
-      "numero": "30",
-      "texto": "Art. 30. Exportar para o exterior peles e couros de anfíbios e répteis em bruto, sem a autorização da autoridade ambiental competente:\n\nPena - reclusão, de um a três anos, e multa.",
-      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm#:~:text=Art.%2030.%20Exportar%20para%20o%20exterior%20peles%20e%20couros%20de%20anf%C3%ADbios%20e%20r%C3%A9pteis%20em%20bruto%2C%20sem%20a%20autoriza%C3%A7%C3%A3o%20da%20autoridade%20ambiental%20competente%3A",
+    "29-A": {
+      "numero": "29-A",
+      "texto": "Art. 29-A. Vender, expor ou anunciar à venda, oferecer, permutar, exportar, importar ou introduzir no País, adquirir, receber, trazer consigo, guardar, ter em cativeiro ou em depósito, utilizar, fornecer, remeter ou transportar, ainda que gratuitamente, ovos, larvas ou espécimes da fauna exótica ou silvestre, inclusive aquática, nativa ou em rota migratória, bem como produtos e objetos dela oriundos, sem a devida permissão, licença ou autorização da autoridade competente ou em desacordo com aquela obtida: (Incluído pela Lei nº 15.587, de 2026)\n\nPena – reclusão de 2 (dois) a 5 (cinco) anos, e multa. (Incluído pela Lei nº 15.587, de 2026)\n\n§ 1º Incorre nas mesmas penas quem vender, expor ou anunciar à venda, oferecer, permutar, exportar, importar ou introduzir no País, adquirir, receber, trazer consigo, guardar, ter em depósito, utilizar, fornecer, remeter ou transportar, ainda que gratuitamente, substância, princípio ativo ou patrimônio genético derivados da fauna silvestre, inclusive aquática, nativa, exótica ou em rota migratória, em desacordo com as normas vigentes. (Incluído pela Lei nº 15.587, de 2026)\n\n§ 2º Se o crime previsto no caput ou no § 1º deste artigo é praticado: (Incluído pela Lei nº 15.587, de 2026)\n\nI – contra espécie rara, endêmica de bioma brasileiro ou considerada ameaçada de extinção, ainda que somente no local da infração, ou contra animais oriundos de unidades de conservação; (Incluído pela Lei nº 15.587, de 2026)\n\nII – com o agente prevalecendo-se de função pública ou no desempenho de atividade de guarda, vigilância, proteção ou criação de animais; (Incluído pela Lei nº 15.587, de 2026)\n\nIII – com violência ou grave ameaça à pessoa ou com emprego de arma de fogo; (Incluído pela Lei nº 15.587, de 2026)\n\nIV – com o uso de gaiola, mala, caixa, saco ou recipiente similar que submeta o animal a maus-tratos, bem como com armazenamento ou transporte do animal em condição que o submeta a essa mesma situação; (Incluído pela Lei nº 15.587, de 2026)\n\nV – com a modificação física do animal por meio de processos como depenagem, pintura, tatuagem, mutilação ou qualquer outro que implique alteração das características originais ou típicas do animal; (Incluído pela Lei nº 15.587, de 2026)\n\nVI – com o fim de extrair pele, penas, dentes, patas ou outras partes do animal para a confecção de produtos de vestuário ou de decoração, remédios populares, artefatos artísticos ou similares, ressalvado o disposto no § 1º do art. 215 da Constituição Federal; (Incluído pela Lei nº 15.587, de 2026)\n\nVII – entre Estados da Federação ou entre estes e o Distrito Federal; (Incluído pela Lei nº 15.587, de 2026)\n\nVIII – para obtenção de lucro ou de vantagem pecuniária; (Incluído pela Lei nº 15.587, de 2026)\n\nIX – com o resultado morte do animal; (Incluído pela Lei nº 15.587, de 2026)\n\nX – com evidências de transnacionalidade do delito, em razão de sua natureza, da procedência do animal apreendido e das circunstâncias do fato. (Incluído pela Lei nº 15.587, de 2026)\n\nPena – reclusão de 3 (três) a 8 (oito) anos, e multa. (Incluído pela Lei nº 15.587, de 2026)\n\n§ 3º As disposições deste artigo não se aplicam ao manejo e ao controle da fauna exótica invasora nociva realizados conforme legislação vigente. (Incluído pela Lei nº 15.587, de 2026)\n\n§ 4º (VETADO). (Incluído pela Lei nº 15.587, de 2026)",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm#:~:text=Art.%2029-A.%20Vender%2C%20expor%20ou%20anunciar%20%C3%A0%20venda%2C%20oferecer%2C%20permutar%2C%20exportar%2C%20importar%20ou%20introduzir%20no%20Pa%C3%ADs%2C%20adquirir%2C%20receber%2C%20trazer%20consigo%2C%20guardar%2C%20ter",
       "keywords": [],
       "hierarchy": {
         "title": null,
@@ -489,11 +489,27 @@
         "section_name": "Dos Crimes contra a Fauna"
       },
       "prev": "29",
+      "next": "30"
+    },
+    "30": {
+      "numero": "30",
+      "texto": "Art. 30. Exportar para o exterior peles e couros de anfíbios e répteis em bruto, sem a autorização da autoridade ambiental competente:\n\nPena - reclusão, de 2 (dois) a 5 (cinco) anos, e multa. (Redação dada pela Lei nº 15.587, de 2026)",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm#:~:text=Art.%2030.%20Exportar%20para%20o%20exterior%20peles%20e%20couros%20de%20anf%C3%ADbios%20e%20r%C3%A9pteis%20em%20bruto%2C%20sem%20a%20autoriza%C3%A7%C3%A3o%20da%20autoridade%20ambiental%20competente%3A",
+      "keywords": [],
+      "hierarchy": {
+        "title": null,
+        "title_name": null,
+        "chapter": "V",
+        "chapter_name": "DOS CRIMES CONTRA O MEIO AMBIENTE",
+        "section": "I",
+        "section_name": "Dos Crimes contra a Fauna"
+      },
+      "prev": "29-A",
       "next": "31"
     },
     "31": {
       "numero": "31",
-      "texto": "Art. 31. Introduzir espécime animal no País, sem parecer técnico oficial favorável e licença expedida por autoridade competente:\n\nPena - detenção, de três meses a um ano, e multa.",
+      "texto": "Art. 31. Introduzir espécime animal no País, sem parecer técnico oficial favorável e licença expedida por autoridade competente: (Revogado pela Lei nº 15.587, de 2026)\n\nPena - detenção, de três meses a um ano, e multa. (Revogado pela Lei nº 15.587, de 2026)",
       "url": "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm#:~:text=Art.%2031.%20Introduzir%20esp%C3%A9cime%20animal%20no%20Pa%C3%ADs%2C%20sem%20parecer%20t%C3%A9cnico%20oficial%20favor%C3%A1vel%20e%20licen%C3%A7a%20expedida%20por%20autoridade%20competente%3A",
       "keywords": [],
       "hierarchy": {
@@ -509,7 +525,7 @@
     },
     "32": {
       "numero": "32",
-      "texto": "Art. 32. Praticar ato de abuso, maus-tratos, ferir ou mutilar animais silvestres, domésticos ou domesticados, nativos ou exóticos: (Vide ADPF 640)\n\nPena - detenção, de três meses a um ano, e multa.\n\n§ 1º Incorre nas mesmas penas quem realiza experiência dolorosa ou cruel em animal vivo, ainda que para fins didáticos ou científicos, quando existirem recursos alternativos. (Vide ADPF 640)\n\n§ 1º-A Quando se tratar de cão ou gato, a pena para as condutas descritas no caput deste artigo será de reclusão, de 2 (dois) a 5 (cinco) anos, multa e proibição da guarda. (Incluído pela Lei nº 14.064, de 2020)\n\n§ 1º-B. Incorre nas mesmas penas quem realiza ou permite a realização de tatuagens e a colocação de piercings em cães e gatos, com fins estéticos. (Incluído pela Lei nº 15.150, de 2025)\n\n§ 1º-C. Incorre nas mesmas penas quem provoca desastre ambiental que prejudique a vida, a integridade física ou o bem-estar de animais silvestres ou domésticos. (Incluído pela Lei nº 15.355, de 2026)\n\n§ 2º A pena é aumentada de um sexto a um terço, se ocorre morte do animal. (Vide ADPF 640)",
+      "texto": "Art. 32. Praticar ato de abuso, maus-tratos, ferir ou mutilar animais silvestres, domésticos ou domesticados, nativos ou exóticos: (Vide ADPF 640)\n\nPena - detenção, de três meses a um ano, e multa.\n\n§ 1º Incorre nas mesmas penas quem realiza experiência dolorosa ou cruel em animal vivo, ainda que para fins didáticos ou científicos, quando existirem recursos alternativos. (Vide ADPF 640)\n\n§ 1º-A Quando se tratar de cão ou gato, a pena para as condutas descritas no caput deste artigo será de reclusão, de 2 (dois) a 5 (cinco) anos, multa e proibição da guarda. (Incluído pela Lei nº 14.064, de 2020)\n\n§ 1º-B. Incorre nas mesmas penas quem realiza ou permite a realização de tatuagens e a colocação de piercings em cães e gatos, com fins estéticos. (Incluído pela Lei nº 15.150, de 2025)\n\n§ 1º-C. Incorre nas mesmas penas quem provoca desastre ambiental que prejudique a vida, a integridade física ou o bem-estar de animais silvestres ou domésticos. (Incluído pela Lei nº 15.355, de 2026)\n\n§ 1º-D. Quando se tratar de animais silvestres nativos ou em rota migratória, a pena para as condutas descritas no caput deste artigo será de reclusão, de 2 (dois) a 5 (cinco) anos, e multa. (Incluído pela Lei nº 15.587, de 2026)\n\n§ 1º-E. Quando se tratar de equídeos, a pena para as condutas descritas no caput deste artigo será de reclusão, de 2 (dois) a 5 (cinco) anos, multa e proibição da guarda. (Incluído pela Lei nº 15.587, de 2026)\n\n§ 2º A pena é aumentada de um sexto a um terço, se ocorre morte do animal. (Vide ADPF 640)\n\n§ 3º As condutas necessárias ao manejo e ao controle da fauna exótica invasora nociva não configuram o crime previsto no caput deste artigo, nos termos do art. 37 desta Lei, vedados os maus-tratos. (Incluído pela Lei nº 15.587, de 2026)\n\n§ 4º (VETADO). (Incluído pela Lei nº 15.587, de 2026)",
       "url": "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm#:~:text=Art.%2032.%20Praticar%20ato%20de%20abuso%2C%20maus-tratos%2C%20ferir%20ou%20mutilar%20animais%20silvestres%2C%20dom%C3%A9sticos%20ou%20domesticados%2C%20nativos%20ou%20ex%C3%B3ticos%3A%20%28Vide%20ADPF%20640%29",
       "keywords": [],
       "hierarchy": {

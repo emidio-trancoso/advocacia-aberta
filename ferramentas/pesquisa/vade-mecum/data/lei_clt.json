@@ -4,9 +4,9 @@
     "nome": "Consolidação das Leis do Trabalho",
     "lei": "Decreto-Lei 5.452/1943",
     "url_base": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-    "total_artigos": 1027,
+    "total_artigos": 1040,
     "version": "2.0",
-    "gerado_em": "2026-12-14T21:10:01+00:00",
+    "gerado_em": "2026-12-30T19:51:49+00:00",
     "transformacao": "planalto_html_v1",
     "registros_retidos_sem_correspondencia": [
       "154",
@@ -1750,7 +1750,7 @@
       "hierarchy": {
         "title": "II",
         "title_name": "DAS NORMAS GERAIS DE TUTELA DO TRABALHO",
-        "chapter": "II",
+        "chapter": "II-A",
         "chapter_name": "DO TELETRABALHO",
         "section": null,
         "section_name": null
@@ -1774,7 +1774,7 @@
       "hierarchy": {
         "title": "II",
         "title_name": "DAS NORMAS GERAIS DE TUTELA DO TRABALHO",
-        "chapter": "II",
+        "chapter": "II-A",
         "chapter_name": "DO TELETRABALHO",
         "section": null,
         "section_name": null
@@ -1799,7 +1799,7 @@
       "hierarchy": {
         "title": "II",
         "title_name": "DAS NORMAS GERAIS DE TUTELA DO TRABALHO",
-        "chapter": "II",
+        "chapter": "II-A",
         "chapter_name": "DO TELETRABALHO",
         "section": null,
         "section_name": null
@@ -1824,7 +1824,7 @@
       "hierarchy": {
         "title": "II",
         "title_name": "DAS NORMAS GERAIS DE TUTELA DO TRABALHO",
-        "chapter": "II",
+        "chapter": "II-A",
         "chapter_name": "DO TELETRABALHO",
         "section": null,
         "section_name": null
@@ -1847,7 +1847,7 @@
       "hierarchy": {
         "title": "II",
         "title_name": "DAS NORMAS GERAIS DE TUTELA DO TRABALHO",
-        "chapter": "II",
+        "chapter": "II-A",
         "chapter_name": "DO TELETRABALHO",
         "section": null,
         "section_name": null
@@ -1870,7 +1870,7 @@
       "hierarchy": {
         "title": "II",
         "title_name": "DAS NORMAS GERAIS DE TUTELA DO TRABALHO",
-        "chapter": "II",
+        "chapter": "II-A",
         "chapter_name": "DO TELETRABALHO",
         "section": null,
         "section_name": null
@@ -4906,7 +4906,7 @@
         "danos morais trabalho"
       ],
       "hierarchy": {
-        "title": "II",
+        "title": "II-A",
         "title_name": "DO DANO EXTRAPATRIMONIAL",
         "chapter": null,
         "chapter_name": null,
@@ -4931,7 +4931,7 @@
         "acao ou omissao"
       ],
       "hierarchy": {
-        "title": "II",
+        "title": "II-A",
         "title_name": "DO DANO EXTRAPATRIMONIAL",
         "chapter": null,
         "chapter_name": null,
@@ -4955,7 +4955,7 @@
         "autoestima sexualidade"
       ],
       "hierarchy": {
-        "title": "II",
+        "title": "II-A",
         "title_name": "DO DANO EXTRAPATRIMONIAL",
         "chapter": null,
         "chapter_name": null,
@@ -4978,7 +4978,7 @@
         "bens juridicamente tutelados"
       ],
       "hierarchy": {
-        "title": "II",
+        "title": "II-A",
         "title_name": "DO DANO EXTRAPATRIMONIAL",
         "chapter": null,
         "chapter_name": null,
@@ -5000,7 +5000,7 @@
         "acao ou omissao"
       ],
       "hierarchy": {
-        "title": "II",
+        "title": "II-A",
         "title_name": "DO DANO EXTRAPATRIMONIAL",
         "chapter": null,
         "chapter_name": null,
@@ -5024,7 +5024,7 @@
         "reparacao danos"
       ],
       "hierarchy": {
-        "title": "II",
+        "title": "II-A",
         "title_name": "DO DANO EXTRAPATRIMONIAL",
         "chapter": null,
         "chapter_name": null,
@@ -5049,7 +5049,7 @@
         "publicidade ofensa"
       ],
       "hierarchy": {
-        "title": "II",
+        "title": "II-A",
         "title_name": "DO DANO EXTRAPATRIMONIAL",
         "chapter": null,
         "chapter_name": null,
@@ -5367,7 +5367,7 @@
         "title_name": "DAS NORMAS ESPECIAIS DE TUTELA DO TRABALHO",
         "chapter": "I",
         "chapter_name": "DAS DISPOSIÇÕES ESPECIAIS SOBRE DURAÇÃO E CONDIÇÕES DE TRABALHO",
-        "section": "IV",
+        "section": "IV-A",
         "section_name": "Do Serviço do Motorista Profissional Empregado"
       },
       "prev": "235",
@@ -5391,7 +5391,7 @@
         "title_name": "DAS NORMAS ESPECIAIS DE TUTELA DO TRABALHO",
         "chapter": "I",
         "chapter_name": "DAS DISPOSIÇÕES ESPECIAIS SOBRE DURAÇÃO E CONDIÇÕES DE TRABALHO",
-        "section": "IV",
+        "section": "IV-A",
         "section_name": "Do Serviço do Motorista Profissional Empregado"
       },
       "prev": "235-A",
@@ -5415,7 +5415,7 @@
         "title_name": "DAS NORMAS ESPECIAIS DE TUTELA DO TRABALHO",
         "chapter": "I",
         "chapter_name": "DAS DISPOSIÇÕES ESPECIAIS SOBRE DURAÇÃO E CONDIÇÕES DE TRABALHO",
-        "section": "IV",
+        "section": "IV-A",
         "section_name": "Do Serviço do Motorista Profissional Empregado"
       },
       "prev": "235-B",
@@ -5431,7 +5431,7 @@
         "title_name": "DAS NORMAS ESPECIAIS DE TUTELA DO TRABALHO",
         "chapter": "I",
         "chapter_name": "DAS DISPOSIÇÕES ESPECIAIS SOBRE DURAÇÃO E CONDIÇÕES DE TRABALHO",
-        "section": "IV",
+        "section": "IV-A",
         "section_name": "Do Serviço do Motorista Profissional Empregado"
       },
       "prev": "235-C",
@@ -5447,7 +5447,7 @@
         "title_name": "DAS NORMAS ESPECIAIS DE TUTELA DO TRABALHO",
         "chapter": "I",
         "chapter_name": "DAS DISPOSIÇÕES ESPECIAIS SOBRE DURAÇÃO E CONDIÇÕES DE TRABALHO",
-        "section": "IV",
+        "section": "IV-A",
         "section_name": "Do Serviço do Motorista Profissional Empregado"
       },
       "prev": "235-D",
@@ -5469,7 +5469,7 @@
         "title_name": "DAS NORMAS ESPECIAIS DE TUTELA DO TRABALHO",
         "chapter": "I",
         "chapter_name": "DAS DISPOSIÇÕES ESPECIAIS SOBRE DURAÇÃO E CONDIÇÕES DE TRABALHO",
-        "section": "IV",
+        "section": "IV-A",
         "section_name": "Do Serviço do Motorista Profissional Empregado"
       },
       "prev": "235-E",
@@ -5493,7 +5493,7 @@
         "title_name": "DAS NORMAS ESPECIAIS DE TUTELA DO TRABALHO",
         "chapter": "I",
         "chapter_name": "DAS DISPOSIÇÕES ESPECIAIS SOBRE DURAÇÃO E CONDIÇÕES DE TRABALHO",
-        "section": "IV",
+        "section": "IV-A",
         "section_name": "Do Serviço do Motorista Profissional Empregado"
       },
       "prev": "235-F",
@@ -5509,7 +5509,7 @@
         "title_name": "DAS NORMAS ESPECIAIS DE TUTELA DO TRABALHO",
         "chapter": "I",
         "chapter_name": "DAS DISPOSIÇÕES ESPECIAIS SOBRE DURAÇÃO E CONDIÇÕES DE TRABALHO",
-        "section": "IV",
+        "section": "IV-A",
         "section_name": "Do Serviço do Motorista Profissional Empregado"
       },
       "prev": "235-G",
@@ -10160,6 +10160,214 @@
         "section_name": "DISPOSIÇÕES FINAIS"
       },
       "prev": "440",
+      "next": "441-A"
+    },
+    "441-A": {
+      "numero": "441-A",
+      "texto": "Art. 441-A. Poderá ser contratada por meio do contrato de primeiro emprego pessoa com idade entre 18 (dezoito) e 29 (vinte e nove) anos que não tenha vínculo formal de emprego anterior e: (Incluído pela Lei nº 15.601, de 2026)\n\nI – esteja regularmente matriculada em curso de educação superior, de educação profissional e tecnológica ou de educação de jovens e adultos; (Incluído pela Lei nº 15.601, de 2026)\n\nII – tenha concluído o ensino superior ou a educação profissional e tecnológica; ou (Incluído pela Lei nº 15.601, de 2026)\n\nIII – não tenha concluído o ensino superior ou a educação profissional e tecnológica e esteja fora da sala de aula. (Incluído pela Lei nº 15.601, de 2026)\n\n§ 1º Na hipótese prevista no inciso III do caput deste artigo, após obter o primeiro emprego, o trabalhador terá o prazo de 2 (dois) meses para apresentar a matrícula escolar e retornar efetivamente à escola, sob pena de a empresa perder os benefícios de que trata este Capítulo. (Incluído pela Lei nº 15.601, de 2026)\n\n§ 2º Para fins de caracterização do vínculo formal de emprego, não serão considerados os vínculos laborais estabelecidos nos casos de: (Incluído pela Lei nº 15.601, de 2026)\n\nI – contrato de experiência; (Incluído pela Lei nº 15.601, de 2026)\n\nII – trabalho intermitente; e (Incluído pela Lei nº 15.601, de 2026)\n\nIII – trabalho avulso. (Incluído pela Lei nº 15.601, de 2026)",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%20441-A.%20Poder%C3%A1%20ser%20contratada%20por%20meio%20do%20contrato%20de%20primeiro%20emprego%20pessoa%20com%20idade%20entre%2018%20%28dezoito%29%20e%2029%20%28vinte%20e",
+      "keywords": [],
+      "hierarchy": {
+        "title": "III",
+        "title_name": "DAS NORMAS ESPECIAIS DE TUTELA DO TRABALHO",
+        "chapter": "V",
+        "chapter_name": "DO CONTRATO DE PRIMEIRO EMPREGO",
+        "section": null,
+        "section_name": null
+      },
+      "prev": "441",
+      "next": "441-B"
+    },
+    "441-B": {
+      "numero": "441-B",
+      "texto": "Art. 441-B. A contratação de trabalhadores na modalidade de contrato de primeiro emprego deverá ser realizada exclusivamente para novos postos de trabalho e ter como referência a média de empregados registrados na folha de pagamento entre os meses de janeiro e dezembro do ano imediatamente anterior ao da contratação. (Incluído pela Lei nº 15.601, de 2026)\n\n§ 1º A média prevista no caput deste artigo não considerará o número de empregados contratados nos termos deste Capítulo. (Incluído pela Lei nº 15.601, de 2026)\n\n§ 2º A média de empregados encontrada na forma prevista no caput deste artigo deverá ser mantida durante o ano civil seguinte ao da base de cálculo. (Incluído pela Lei nº 15.601, de 2026)",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%20441-B.%20A%20contrata%C3%A7%C3%A3o%20de%20trabalhadores%20na%20modalidade%20de%20contrato%20de%20primeiro%20emprego%20dever%C3%A1%20ser%20realizada%20exclusivamente%20para%20novos%20postos%20de%20trabalho",
+      "keywords": [],
+      "hierarchy": {
+        "title": "III",
+        "title_name": "DAS NORMAS ESPECIAIS DE TUTELA DO TRABALHO",
+        "chapter": "V",
+        "chapter_name": "DO CONTRATO DE PRIMEIRO EMPREGO",
+        "section": null,
+        "section_name": null
+      },
+      "prev": "441-A",
+      "next": "441-C"
+    },
+    "441-C": {
+      "numero": "441-C",
+      "texto": "Art. 441-C. A contratação total de trabalhadores na modalidade de primeiro emprego fica limitada a 10% (dez por cento) do total de empregados da empresa, considerada a média do total de empregados registrados na folha de pagamento entre os meses de janeiro e dezembro do ano imediatamente anterior ao da contratação. (Incluído pela Lei nº 15.601, de 2026)\n\n§ 1º As empresas com até 10 (dez) empregados ficam autorizadas a contratar até 1 (um) empregado na modalidade de primeiro emprego. (Incluído pela Lei nº 15.601, de 2026)\n\n§ 2º As empresas com 11 (onze) a 20 (vinte) empregados ficam autorizadas a contratar até 2 (dois) empregados na modalidade de primeiro emprego. (Incluído pela Lei nº 15.601, de 2026)\n\n§ 3º Para verificação do limite de contratações na modalidade de primeiro emprego previsto no caput deste artigo, deve ser computada como unidade a fração igual ou superior a 0,5 (cinco décimos) e desprezada a fração inferior a esse valor. (Incluído pela Lei nº 15.601, de 2026)",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%20441-C.%20A%20contrata%C3%A7%C3%A3o%20total%20de%20trabalhadores%20na%20modalidade%20de%20primeiro%20emprego%20fica%20limitada%20a%2010%25%20%28dez%20por%20cento%29%20do%20total%20de",
+      "keywords": [],
+      "hierarchy": {
+        "title": "III",
+        "title_name": "DAS NORMAS ESPECIAIS DE TUTELA DO TRABALHO",
+        "chapter": "V",
+        "chapter_name": "DO CONTRATO DE PRIMEIRO EMPREGO",
+        "section": null,
+        "section_name": null
+      },
+      "prev": "441-B",
+      "next": "441-D"
+    },
+    "441-D": {
+      "numero": "441-D",
+      "texto": "Art. 441-D. O contrato de primeiro emprego é contrato por prazo determinado, com vigência mínima de 6 (seis) meses e máxima de até 24 (vinte e quatro) meses. (Incluído pela Lei nº 15.601, de 2026)\n\n§ 1º O contrato de primeiro emprego poderá ser renovado até 3 (três) vezes, observado o limite máximo de vigência previsto no caput deste artigo para a soma das contratações. (Incluído pela Lei nº 15.601, de 2026)\n\n§ 2º Ao final do prazo previsto no caput deste artigo, ou a qualquer momento durante a vigência do contrato, o empregador poderá, após o mútuo consentimento do empregado, converter o contrato de primeiro emprego em contrato por prazo indeterminado. (Incluído pela Lei nº 15.601, de 2026)\n\n§ 3º A conversão em contrato por prazo indeterminado prevista no § 2º deste artigo não ensejará qualquer devolução dos valores referentes aos benefícios previstos neste Capítulo. (Incluído pela Lei nº 15.601, de 2026)",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%20441-D.%20O%20contrato%20de%20primeiro%20emprego%20%C3%A9%20contrato%20por%20prazo%20determinado%2C%20com%20vig%C3%AAncia%20m%C3%ADnima%20de%206%20%28seis%29%20meses%20e%20m%C3%A1xima%20de",
+      "keywords": [],
+      "hierarchy": {
+        "title": "III",
+        "title_name": "DAS NORMAS ESPECIAIS DE TUTELA DO TRABALHO",
+        "chapter": "V",
+        "chapter_name": "DO CONTRATO DE PRIMEIRO EMPREGO",
+        "section": null,
+        "section_name": null
+      },
+      "prev": "441-C",
+      "next": "441-E"
+    },
+    "441-E": {
+      "numero": "441-E",
+      "texto": "Art. 441-E. A duração da jornada de trabalho para os contratos previstos neste Capítulo será de, no máximo, 8 (oito) horas diárias e 44 (quarenta e quatro) horas semanais, admitida a redução em acordo individual ou coletivo de trabalho ou em razão de legislação especial. (Incluído pela Lei nº 15.601, de 2026)\n\n§ 1º A jornada de trabalho prevista no caput deste artigo poderá ser acrescida de horas extras, não superiores a 2 (duas) horas diárias, desde que estabelecido por acordo individual, convenção coletiva ou acordo coletivo de trabalho. (Incluído pela Lei nº 15.601, de 2026)\n\n§ 2º Poderá ser adotado o regime de compensação de jornada por convenção coletiva ou acordo coletivo de trabalho, conforme disposto no inciso XIII do caput do art. 7º da Constituição Federal. (Incluído pela Lei nº 15.601, de 2026)\n\n§ 3º A compensação no regime de banco de horas deverá ocorrer no período máximo de 6 (seis) meses. (Incluído pela Lei nº 15.601, de 2026)",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%20441-E.%20A%20dura%C3%A7%C3%A3o%20da%20jornada%20de%20trabalho%20para%20os%20contratos%20previstos%20neste%20Cap%C3%ADtulo%20ser%C3%A1%20de%2C%20no%20m%C3%A1ximo%2C%208%20%28oito%29%20horas%20di%C3%A1rias",
+      "keywords": [],
+      "hierarchy": {
+        "title": "III",
+        "title_name": "DAS NORMAS ESPECIAIS DE TUTELA DO TRABALHO",
+        "chapter": "V",
+        "chapter_name": "DO CONTRATO DE PRIMEIRO EMPREGO",
+        "section": null,
+        "section_name": null
+      },
+      "prev": "441-D",
+      "next": "441-F"
+    },
+    "441-F": {
+      "numero": "441-F",
+      "texto": "Art. 441-F. A alíquota do depósito do Fundo de Garantia do Tempo de Serviço (FGTS) para o contrato de primeiro emprego será de: (Incluído pela Lei nº 15.601, de 2026)\n\nI – 2% (dois por cento), para microempresa; (Incluído pela Lei nº 15.601, de 2026)\n\nII – 4% (quatro por cento), para empresa de pequeno porte, entidade sem fins lucrativos, entidade filantrópica, associação ou sindicato; e (Incluído pela Lei nº 15.601, de 2026)\n\nIII – 6% (seis por cento), para as demais empresas. (Incluído pela Lei nº 15.601, de 2026)",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%20441-F.%20A%20al%C3%ADquota%20do%20dep%C3%B3sito%20do%20Fundo%20de%20Garantia%20do%20Tempo%20de%20Servi%C3%A7o%20%28FGTS%29%20para%20o%20contrato%20de%20primeiro%20emprego%20ser%C3%A1",
+      "keywords": [],
+      "hierarchy": {
+        "title": "III",
+        "title_name": "DAS NORMAS ESPECIAIS DE TUTELA DO TRABALHO",
+        "chapter": "V",
+        "chapter_name": "DO CONTRATO DE PRIMEIRO EMPREGO",
+        "section": null,
+        "section_name": null
+      },
+      "prev": "441-E",
+      "next": "441-G"
+    },
+    "441-G": {
+      "numero": "441-G",
+      "texto": "Art. 441-G. A contribuição social a cargo da empresa destinada à seguridade social será diferenciada para o empregador do contrato de primeiro emprego, conforme disposto no § 9º do art. 195 da Constituição Federal, e deverá ser equivalente a 10% (dez por cento), nos termos do art. 23-A da Lei nº 8.212, de 24 de julho de 1991 (Lei Orgânica da Seguridade Social). (Incluído pela Lei nº 15.601, de 2026)\n\nParágrafo único. Os microempreendedores individuais e as empresas optantes pelo Regime Especial Unificado de Arrecadação de Tributos e Contribuições devidos pelas Microempresas e Empresas de Pequeno Porte (Simples Nacional) não estarão sujeitos à redução de alíquota da contribuição social prevista no caput deste artigo. (Incluído pela Lei nº 15.601, de 2026)",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%20441-G.%20A%20contribui%C3%A7%C3%A3o%20social%20a%20cargo%20da%20empresa%20destinada%20%C3%A0%20seguridade%20social%20ser%C3%A1%20diferenciada%20para%20o%20empregador%20do%20contrato%20de%20primeiro",
+      "keywords": [],
+      "hierarchy": {
+        "title": "III",
+        "title_name": "DAS NORMAS ESPECIAIS DE TUTELA DO TRABALHO",
+        "chapter": "V",
+        "chapter_name": "DO CONTRATO DE PRIMEIRO EMPREGO",
+        "section": null,
+        "section_name": null
+      },
+      "prev": "441-F",
+      "next": "441-H"
+    },
+    "441-H": {
+      "numero": "441-H",
+      "texto": "Art. 441-H. Na hipótese de extinção do contrato de primeiro emprego, serão devidas a indenização sobre o saldo do FGTS e demais verbas trabalhistas, calculadas na forma da legislação aplicável. (Incluído pela Lei nº 15.601, de 2026)\n\nParágrafo único. Não se aplicará aos contratos de primeiro emprego a indenização prevista no art. 479, hipótese em que se aplicará a cláusula assecuratória do direito recíproco de rescisão prevista no art. 481 desta Consolidação. (Incluído pela Lei nº 15.601, de 2026)",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%20441-H.%20Na%20hip%C3%B3tese%20de%20extin%C3%A7%C3%A3o%20do%20contrato%20de%20primeiro%20emprego%2C%20ser%C3%A3o%20devidas%20a%20indeniza%C3%A7%C3%A3o%20sobre%20o%20saldo%20do%20FGTS%20e%20demais",
+      "keywords": [],
+      "hierarchy": {
+        "title": "III",
+        "title_name": "DAS NORMAS ESPECIAIS DE TUTELA DO TRABALHO",
+        "chapter": "V",
+        "chapter_name": "DO CONTRATO DE PRIMEIRO EMPREGO",
+        "section": null,
+        "section_name": null
+      },
+      "prev": "441-G",
+      "next": "441-I"
+    },
+    "441-I": {
+      "numero": "441-I",
+      "texto": "Art. 441-I. O contrato de primeiro emprego não deverá ser rescindido caso a interrupção do curso seja seguida de imediata matrícula em outro curso em até 2 (dois) meses, observada a duração máxima do contrato, nos termos do art. 441-D desta Consolidação. (Incluído pela Lei nº 15.601, de 2026)",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%20441-I.%20O%20contrato%20de%20primeiro%20emprego%20n%C3%A3o%20dever%C3%A1%20ser%20rescindido%20caso%20a%20interrup%C3%A7%C3%A3o%20do%20curso%20seja%20seguida%20de%20imediata%20matr%C3%ADcula%20em",
+      "keywords": [],
+      "hierarchy": {
+        "title": "III",
+        "title_name": "DAS NORMAS ESPECIAIS DE TUTELA DO TRABALHO",
+        "chapter": "V",
+        "chapter_name": "DO CONTRATO DE PRIMEIRO EMPREGO",
+        "section": null,
+        "section_name": null
+      },
+      "prev": "441-H",
+      "next": "441-J"
+    },
+    "441-J": {
+      "numero": "441-J",
+      "texto": "Art. 441-J. Ato do Poder Executivo disciplinará outras hipóteses de rescisão do contrato de primeiro emprego por desempenho insuficiente, falta disciplinar grave e ausência injustificada aos cursos de que trata o caput do art. 441-A desta Consolidação. (Incluído pela Lei nº 15.601, de 2026)",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%20441-J.%20Ato%20do%20Poder%20Executivo%20disciplinar%C3%A1%20outras%20hip%C3%B3teses%20de%20rescis%C3%A3o%20do%20contrato%20de%20primeiro%20emprego%20por%20desempenho%20insuficiente%2C%20falta%20disciplinar%20grave",
+      "keywords": [],
+      "hierarchy": {
+        "title": "III",
+        "title_name": "DAS NORMAS ESPECIAIS DE TUTELA DO TRABALHO",
+        "chapter": "V",
+        "chapter_name": "DO CONTRATO DE PRIMEIRO EMPREGO",
+        "section": null,
+        "section_name": null
+      },
+      "prev": "441-I",
+      "next": "441-K"
+    },
+    "441-K": {
+      "numero": "441-K",
+      "texto": "Art. 441-K. O contrato de primeiro emprego não poderá ser acordado para a prestação de trabalho intermitente previsto nos arts. 443 e 452-A desta Consolidação. (Incluído pela Lei nº 15.601, de 2026)",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%20441-K.%20O%20contrato%20de%20primeiro%20emprego%20n%C3%A3o%20poder%C3%A1%20ser%20acordado%20para%20a%20presta%C3%A7%C3%A3o%20de%20trabalho%20intermitente%20previsto%20nos%20arts.%20443%20e",
+      "keywords": [],
+      "hierarchy": {
+        "title": "III",
+        "title_name": "DAS NORMAS ESPECIAIS DE TUTELA DO TRABALHO",
+        "chapter": "V",
+        "chapter_name": "DO CONTRATO DE PRIMEIRO EMPREGO",
+        "section": null,
+        "section_name": null
+      },
+      "prev": "441-J",
+      "next": "441-L"
+    },
+    "441-L": {
+      "numero": "441-L",
+      "texto": "Art. 441-L. Os trabalhadores de que trata o art. 7º desta Consolidação não poderão ser contratados por meio do contrato de primeiro emprego. (Incluído pela Lei nº 15.601, de 2026)",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%20441-L.%20Os%20trabalhadores%20de%20que%20trata%20o%20art.%207%C2%BA%20desta%20Consolida%C3%A7%C3%A3o%20n%C3%A3o%20poder%C3%A3o%20ser%20contratados%20por%20meio%20do%20contrato%20de%20primeiro",
+      "keywords": [],
+      "hierarchy": {
+        "title": "III",
+        "title_name": "DAS NORMAS ESPECIAIS DE TUTELA DO TRABALHO",
+        "chapter": "V",
+        "chapter_name": "DO CONTRATO DE PRIMEIRO EMPREGO",
+        "section": null,
+        "section_name": null
+      },
+      "prev": "441-K",
+      "next": "441-M"
+    },
+    "441-M": {
+      "numero": "441-M",
+      "texto": "Art. 441-M. Compete ao Ministério do Trabalho e Emprego coordenar, executar, monitorar, fiscalizar, avaliar e editar normas complementares relativas ao contrato de primeiro emprego. (Incluído pela Lei nº 15.601, de 2026)",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%20441-M.%20Compete%20ao%20Minist%C3%A9rio%20do%20Trabalho%20e%20Emprego%20coordenar%2C%20executar%2C%20monitorar%2C%20fiscalizar%2C%20avaliar%20e%20editar%20normas%20complementares%20relativas%20ao%20contrato%20de",
+      "keywords": [],
+      "hierarchy": {
+        "title": "III",
+        "title_name": "DAS NORMAS ESPECIAIS DE TUTELA DO TRABALHO",
+        "chapter": "V",
+        "chapter_name": "DO CONTRATO DE PRIMEIRO EMPREGO",
+        "section": null,
+        "section_name": null
+      },
+      "prev": "441-L",
       "next": "442"
     },
     "442": {
@@ -10185,7 +10393,7 @@
         "section": null,
         "section_name": null
       },
-      "prev": "441",
+      "prev": "441-M",
       "next": "442-A"
     },
     "442-A": {
@@ -12033,7 +12241,7 @@
         "distrito federal empregados"
       ],
       "hierarchy": {
-        "title": "IV",
+        "title": "IV-A",
         "title_name": "DA REPRESENTAÇÃO DOS EMPREGADOS",
         "chapter": null,
         "chapter_name": null,
@@ -12059,7 +12267,7 @@
         "boa-fe respeito mutuo"
       ],
       "hierarchy": {
-        "title": "IV",
+        "title": "IV-A",
         "title_name": "DA REPRESENTAÇÃO DOS EMPREGADOS",
         "chapter": null,
         "chapter_name": null,
@@ -12084,7 +12292,7 @@
         "contrato prazo determinado"
       ],
       "hierarchy": {
-        "title": "IV",
+        "title": "IV-A",
         "title_name": "DA REPRESENTAÇÃO DOS EMPREGADOS",
         "chapter": null,
         "chapter_name": null,
@@ -12107,7 +12315,7 @@
         "contrato trabalho"
       ],
       "hierarchy": {
-        "title": "IV",
+        "title": "IV-A",
         "title_name": "DA REPRESENTAÇÃO DOS EMPREGADOS",
         "chapter": null,
         "chapter_name": null,
@@ -14824,7 +15032,7 @@
         "dissidio individual"
       ],
       "hierarchy": {
-        "title": "VI",
+        "title": "VI-A",
         "title_name": "DA COMISSÕES DE CONCILIAÇÃO PRÉVIA",
         "chapter": null,
         "chapter_name": null,
@@ -14850,7 +15058,7 @@
         "conciliacao previa empresa"
       ],
       "hierarchy": {
-        "title": "VI",
+        "title": "VI-A",
         "title_name": "DA COMISSÕES DE CONCILIAÇÃO PRÉVIA",
         "chapter": null,
         "chapter_name": null,
@@ -14872,7 +15080,7 @@
         "normas funcionamento"
       ],
       "hierarchy": {
-        "title": "VI",
+        "title": "VI-A",
         "title_name": "DA COMISSÕES DE CONCILIAÇÃO PRÉVIA",
         "chapter": null,
         "chapter_name": null,
@@ -14896,7 +15104,7 @@
         "prestacao servicos"
       ],
       "hierarchy": {
-        "title": "VI",
+        "title": "VI-A",
         "title_name": "DA COMISSÕES DE CONCILIAÇÃO PRÉVIA",
         "chapter": null,
         "chapter_name": null,
@@ -14921,7 +15129,7 @@
         "rescisao contrato trabalho"
       ],
       "hierarchy": {
-        "title": "VI",
+        "title": "VI-A",
         "title_name": "DA COMISSÕES DE CONCILIAÇÃO PRÉVIA",
         "chapter": null,
         "chapter_name": null,
@@ -14943,7 +15151,7 @@
         "provocacao interessado"
       ],
       "hierarchy": {
-        "title": "VI",
+        "title": "VI-A",
         "title_name": "DA COMISSÕES DE CONCILIAÇÃO PRÉVIA",
         "chapter": null,
         "chapter_name": null,
@@ -14965,7 +15173,7 @@
         "conciliacao trabalhista"
       ],
       "hierarchy": {
-        "title": "VI",
+        "title": "VI-A",
         "title_name": "DA COMISSÕES DE CONCILIAÇÃO PRÉVIA",
         "chapter": null,
         "chapter_name": null,
@@ -14989,7 +15197,7 @@
         "imposicao multas"
       ],
       "hierarchy": {
-        "title": "VI",
+        "title": "VI-A",
         "title_name": "DA COMISSÕES DE CONCILIAÇÃO PRÉVIA",
         "chapter": null,
         "chapter_name": null,
@@ -15463,7 +15671,7 @@
         "justica trabalho"
       ],
       "hierarchy": {
-        "title": "VII",
+        "title": "VII-A",
         "title_name": "DA PROVA DE INEXISTÊNCIA DE DÉBITOS TRABALHISTAS",
         "chapter": null,
         "chapter_name": null,
@@ -19081,7 +19289,7 @@
         "title_name": "DO PROCESSO JUDICIÁRIO DO TRABALHO",
         "chapter": "II",
         "chapter_name": "DO PROCESSO EM GERAL",
-        "section": "IV",
+        "section": "IV-A",
         "section_name": "Da Responsabilidade por Dano Processual"
       },
       "prev": "793",
@@ -19105,7 +19313,7 @@
         "title_name": "DO PROCESSO JUDICIÁRIO DO TRABALHO",
         "chapter": "II",
         "chapter_name": "DO PROCESSO EM GERAL",
-        "section": "IV",
+        "section": "IV-A",
         "section_name": "Da Responsabilidade por Dano Processual"
       },
       "prev": "793-A",
@@ -19130,7 +19338,7 @@
         "title_name": "DO PROCESSO JUDICIÁRIO DO TRABALHO",
         "chapter": "II",
         "chapter_name": "DO PROCESSO EM GERAL",
-        "section": "IV",
+        "section": "IV-A",
         "section_name": "Da Responsabilidade por Dano Processual"
       },
       "prev": "793-B",
@@ -19153,7 +19361,7 @@
         "title_name": "DO PROCESSO JUDICIÁRIO DO TRABALHO",
         "chapter": "II",
         "chapter_name": "DO PROCESSO EM GERAL",
-        "section": "IV",
+        "section": "IV-A",
         "section_name": "Da Responsabilidade por Dano Processual"
       },
       "prev": "793-C",
@@ -20549,7 +20757,7 @@
         "title_name": "DO PROCESSO JUDICIÁRIO DO TRABALHO",
         "chapter": "III",
         "chapter_name": "DOS DISSÍDIOS INDIVIDUAIS",
-        "section": "II",
+        "section": "II-A",
         "section_name": "Do Procedimento Sumaríssimo"
       },
       "prev": "852",
@@ -20573,7 +20781,7 @@
         "title_name": "DO PROCESSO JUDICIÁRIO DO TRABALHO",
         "chapter": "III",
         "chapter_name": "DOS DISSÍDIOS INDIVIDUAIS",
-        "section": "II",
+        "section": "II-A",
         "section_name": "Do Procedimento Sumaríssimo"
       },
       "prev": "852-A",
@@ -20596,7 +20804,7 @@
         "title_name": "DO PROCESSO JUDICIÁRIO DO TRABALHO",
         "chapter": "III",
         "chapter_name": "DOS DISSÍDIOS INDIVIDUAIS",
-        "section": "II",
+        "section": "II-A",
         "section_name": "Do Procedimento Sumaríssimo"
       },
       "prev": "852-B",
@@ -20619,7 +20827,7 @@
         "title_name": "DO PROCESSO JUDICIÁRIO DO TRABALHO",
         "chapter": "III",
         "chapter_name": "DOS DISSÍDIOS INDIVIDUAIS",
-        "section": "II",
+        "section": "II-A",
         "section_name": "Do Procedimento Sumaríssimo"
       },
       "prev": "852-C",
@@ -20642,7 +20850,7 @@
         "title_name": "DO PROCESSO JUDICIÁRIO DO TRABALHO",
         "chapter": "III",
         "chapter_name": "DOS DISSÍDIOS INDIVIDUAIS",
-        "section": "II",
+        "section": "II-A",
         "section_name": "Do Procedimento Sumaríssimo"
       },
       "prev": "852-D",
@@ -20665,7 +20873,7 @@
         "title_name": "DO PROCESSO JUDICIÁRIO DO TRABALHO",
         "chapter": "III",
         "chapter_name": "DOS DISSÍDIOS INDIVIDUAIS",
-        "section": "II",
+        "section": "II-A",
         "section_name": "Do Procedimento Sumaríssimo"
       },
       "prev": "852-E",
@@ -20689,7 +20897,7 @@
         "title_name": "DO PROCESSO JUDICIÁRIO DO TRABALHO",
         "chapter": "III",
         "chapter_name": "DOS DISSÍDIOS INDIVIDUAIS",
-        "section": "II",
+        "section": "II-A",
         "section_name": "Do Procedimento Sumaríssimo"
       },
       "prev": "852-F",
@@ -20714,7 +20922,7 @@
         "title_name": "DO PROCESSO JUDICIÁRIO DO TRABALHO",
         "chapter": "III",
         "chapter_name": "DOS DISSÍDIOS INDIVIDUAIS",
-        "section": "II",
+        "section": "II-A",
         "section_name": "Do Procedimento Sumaríssimo"
       },
       "prev": "852-G",
@@ -20738,7 +20946,7 @@
         "title_name": "DO PROCESSO JUDICIÁRIO DO TRABALHO",
         "chapter": "III",
         "chapter_name": "DOS DISSÍDIOS INDIVIDUAIS",
-        "section": "II",
+        "section": "II-A",
         "section_name": "Do Procedimento Sumaríssimo"
       },
       "prev": "852-H",
@@ -20855,7 +21063,7 @@
       "hierarchy": {
         "title": "X",
         "title_name": "DO PROCESSO JUDICIÁRIO DO TRABALHO",
-        "chapter": "III",
+        "chapter": "III-A",
         "chapter_name": "DO PROCESSO DE JURISDIÇÃO VOLUNTÁRIA",
         "section": null,
         "section_name": null
@@ -20879,7 +21087,7 @@
       "hierarchy": {
         "title": "X",
         "title_name": "DO PROCESSO JUDICIÁRIO DO TRABALHO",
-        "chapter": "III",
+        "chapter": "III-A",
         "chapter_name": "DO PROCESSO DE JURISDIÇÃO VOLUNTÁRIA",
         "section": null,
         "section_name": null
@@ -20903,7 +21111,7 @@
       "hierarchy": {
         "title": "X",
         "title_name": "DO PROCESSO JUDICIÁRIO DO TRABALHO",
-        "chapter": "III",
+        "chapter": "III-A",
         "chapter_name": "DO PROCESSO DE JURISDIÇÃO VOLUNTÁRIA",
         "section": null,
         "section_name": null
@@ -20926,7 +21134,7 @@
       "hierarchy": {
         "title": "X",
         "title_name": "DO PROCESSO JUDICIÁRIO DO TRABALHO",
-        "chapter": "III",
+        "chapter": "III-A",
         "chapter_name": "DO PROCESSO DE JURISDIÇÃO VOLUNTÁRIA",
         "section": null,
         "section_name": null

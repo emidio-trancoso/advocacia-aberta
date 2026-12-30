@@ -4,9 +4,9 @@
     "nome": "Estatuto da Pessoa Idosa",
     "lei": "Lei 10.741/2003",
     "url_base": "https://www.planalto.gov.br/ccivil_03/leis/2003/l10.741compilado.htm",
-    "total_artigos": 118,
+    "total_artigos": 119,
     "version": "2.0",
-    "gerado_em": "2026-11-12T19:41:43+00:00",
+    "gerado_em": "2026-12-30T19:53:15+00:00",
     "transformacao": "planalto_html_v1",
     "registros_retidos_sem_correspondencia": []
   },
@@ -745,6 +745,22 @@
         "section_name": null
       },
       "prev": "45",
+      "next": "46-A"
+    },
+    "46-A": {
+      "numero": "46-A",
+      "texto": "Art. 46-A. A investigação do desaparecimento de pessoa idosa será realizada imediatamente após notificação aos órgãos competentes, que deverão comunicar o fato aos portos, aeroportos, Polícia Rodoviária e companhias de transporte interestaduais e internacionais, fornecendo-lhes todos os dados necessários à identificação da pessoa idosa desaparecida. (Incluído pela Lei nº 15.619, de 2026)\n\nParágrafo único. A notificação de que trata o caput deste artigo deverá ser repassada também às empresas de telefonia móvel, que enviarão alerta imediato e gratuito aos usuários da região do desaparecimento, nos termos da Lei nº 13.812, de 16 de março de 2019. (Incluído pela Lei nº 15.619, de 2026)",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/2003/l10.741compilado.htm#:~:text=Art.%2046-A.%20A%20investiga%C3%A7%C3%A3o%20do%20desaparecimento%20de%20pessoa%20idosa%20ser%C3%A1%20realizada%20imediatamente%20ap%C3%B3s%20notifica%C3%A7%C3%A3o%20aos%20%C3%B3rg%C3%A3os%20competentes%2C%20que%20dever%C3%A3o%20comunicar%20o%20fato",
+      "keywords": [],
+      "hierarchy": {
+        "title": "IV",
+        "title_name": "Da Política de Atendimento ao Idoso",
+        "chapter": "I",
+        "chapter_name": "Disposições Gerais",
+        "section": null,
+        "section_name": null
+      },
+      "prev": "46",
       "next": "47"
     },
     "47": {
@@ -760,7 +776,7 @@
         "section": null,
         "section_name": null
       },
-      "prev": "46",
+      "prev": "46-A",
       "next": "48"
     },
     "48": {

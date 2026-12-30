@@ -23,15 +23,15 @@
     "fonte": {
       "arquivo": "lei_epd.json",
       "colecao": "artigos",
-      "sha256": "92d2c5f99a87c484091f9bb962096fea735ab6b6675c9a754b9e62d52fd5d407",
-      "total_registros": 130,
-      "gerado_em": "2026-11-12T19:41:43+00:00"
+      "sha256": "50e90b9872e16abf4dff8f47d5df33ad875bc4e461d10bca9d5844ea546ed9f3",
+      "total_registros": 131,
+      "gerado_em": "2026-12-30T19:53:19+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
-      "artigos_com_anotacao": 26,
-      "anotacoes": 56,
+      "artigos_com_anotacao": 27,
+      "anotacoes": 59,
       "anotacoes_sem_diploma_nomeado": 33
     }
   },
@@ -113,6 +113,33 @@
         }
       ]
     },
+    "10-A": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "inclusao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.619",
+            "ano": 2026
+          },
+          "trecho": "…e interestaduais e internacionais, fornecendo-lhes todos os dados necessários à identificação da pessoa com deficiência.",
+          "literal": "(Incluído pela Lei nº 15.619, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "parágrafo único",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.619",
+            "ano": 2026
+          },
+          "trecho": "…erta imediato e gratuito aos usuários da região do desaparecimento, nos termos da Lei nº 13.812, de 16 de março de 2019.",
+          "literal": "(Incluído pela Lei nº 15.619, de 2026)"
+        }
+      ]
+    },
     "18": {
       "situacao": null,
       "eventos": [
@@ -126,6 +153,17 @@
           },
           "trecho": "…ive para seus familiares e atendentes pessoais, especialmente em caso de vitimização em crime contra a dignidade sexual;",
           "literal": "(Redação dada pela Lei nº 15.280, de 2025)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "inciso XI",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.602",
+            "ano": 2026
+          },
+          "trecho": "… girassóis para a identificação de pessoas com deficiências ocultas, conforme as normas vigentes do Ministério da Saúde.",
+          "literal": "(Redação dada pela Lei nº 15.602, de 2026)"
         }
       ]
     },

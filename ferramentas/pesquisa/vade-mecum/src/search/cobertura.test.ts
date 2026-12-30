@@ -329,7 +329,7 @@ describe("cobertura declarada pelo motor", () => {
     const legislacoes = listarLegislacaoDisponivel();
     expect(legislacoes).toHaveLength(277);
     expect(legislacoes.reduce((total, item) => total + item.registros, 0)).toBe(
-      23105,
+      23123,
     );
     for (const item of legislacoes) {
       expect(item.registros).toBeGreaterThan(0);

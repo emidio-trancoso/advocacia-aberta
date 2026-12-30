@@ -800,9 +800,20 @@ def transformar_legislacao(
             # As formas sem acento (TITULO, CAPITULO) e a grafia antiga SECÇÃO
             # aparecem em páginas com a ortografia da época (ex.: o Decreto
             # 2.044/1908 usa "TITULO I", "CAPITULO XII" e "SECÇÃO I").
-            match_titulo = re.match(r"^T[ÍI]TULO\s+([IVXLCDM]+|ÚNICO)\b", simples, re.I)
-            match_capitulo = re.match(r"^CAP[ÍI]TULO\s+([IVXLCDM]+|ÚNICO)\b", simples, re.I)
-            match_secao = re.match(r"^SEC?ÇÃO\s+([IVXLCDM]+|ÚNICA)\b", simples, re.I)
+            # O sufixo de letra das divisões incluídas por lei posterior faz
+            # parte do número: "CAPÍTULO VI-A" é o capítulo VI-A, não o VI. Sem
+            # ele, dois capítulos diferentes saíam com o mesmo número (no CDC, a
+            # proteção contratual e o superendividamento eram ambos "VI").
+            sufixo = r"(?:-[A-Z](?=\s|$|\())?"
+            match_titulo = re.match(
+                rf"^T[ÍI]TULO\s+((?:[IVXLCDM]+|ÚNICO){sufixo})(?![\w])", simples, re.I
+            )
+            match_capitulo = re.match(
+                rf"^CAP[ÍI]TULO\s+((?:[IVXLCDM]+|ÚNICO){sufixo})(?![\w])", simples, re.I
+            )
+            match_secao = re.match(
+                rf"^SEC?ÇÃO\s+((?:[IVXLCDM]+|ÚNICA){sufixo})(?![\w])", simples, re.I
+            )
             if match_titulo:
                 titulo = match_titulo.group(1)
                 titulo_nome = nome_da_divisao(simples, paragrafos, indice)

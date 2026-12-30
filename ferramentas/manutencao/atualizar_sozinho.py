@@ -1,0 +1,219 @@
+#!/usr/bin/env python3
+"""Atualiza a base do começo ao fim, sem ninguém no meio.
+
+Confere as fontes; recoleta os conjuntos em que há sinal novo; promove o que mudou,
+inclusive remoção e mudança em massa; regenera índices, manifesto e novidades; e,
+com --publicar, grava na main. Um conjunto que falha não segura os outros.
+
+Decisão do mantenedor em 30/12/2026: a cada 2 horas, sem aprovação por mudança. Para
+desfazer uma promoção: `git revert <commit>`.
+
+    python3 ferramentas/manutencao/atualizar_sozinho.py                   # tudo
+    python3 ferramentas/manutencao/atualizar_sozinho.py --conjunto sumulas_stj --publicar
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import atualizar_base_juridica as base  # noqa: E402
+import novidades  # noqa: E402
+
+ROOT = base.ROOT
+MANUTENCAO = ROOT / "ferramentas" / "manutencao"
+ESPERA = 60  # segundos antes de insistir com a fonte que não respondeu
+
+
+def data_do_sinal(item: dict[str, Any]) -> datetime | None:
+    """Quando a fonte diz ter mudado: Last-Modified ou a data ISO do detalhe."""
+    if item.get("last_modified"):
+        try:
+            return parsedate_to_datetime(item["last_modified"])
+        except (TypeError, ValueError):
+            return None
+    achado = re.search(r"atualizado em (\d{4}-\d\d-\d\dT[\d:]+(?:\+\d\d:\d\d)?)", item["detalhe"])
+    return base.instante_utc(achado.group(1)) if achado else None
+
+
+def precisa_recoletar(itens: list[dict[str, Any]], recoletado_em: str | None) -> bool:
+    """Sinal já coberto por recoleta posterior não baixa tudo de novo a cada 2 horas."""
+    visto = base.instante_utc(recoletado_em or "")
+    for item in itens:
+        if item["situacao"] != "mudou":
+            continue
+        quando = data_do_sinal(item)
+        if visto is None or quando is None or quando > visto:
+            return True
+    return False
+
+
+def conferir(dados: dict[str, Any], ids: list[str], publicados: Path) -> dict[str, Any]:
+    """Pergunta às fontes o que mudou; quem não respondeu ganha uma segunda chance."""
+    sinais = base.monitorar_conjuntos(dados, ids, publicados)
+    mudos = [c for c in ids if base.situacao_do_conjunto(sinais["conjuntos"][c]) == "erro"]
+    if mudos:
+        time.sleep(ESPERA)
+        de_novo = base.monitorar_conjuntos(dados, mudos, publicados)
+        sinais["conjuntos"].update(de_novo["conjuntos"])
+    return sinais
+
+
+def vale_gravar(alvos: list[str], conferido_antes: str | None, agora: datetime) -> bool:
+    """Conferência sem novidade entra no histórico uma vez por dia, não doze."""
+    antes = base.instante_utc(conferido_antes or "")
+    return bool(alvos) or antes is None or antes.date() != agora.date()
+
+
+def rodar(*argumentos: str) -> None:
+    subprocess.run([sys.executable, *argumentos], cwd=ROOT, check=True)
+
+
+def atualizar(conjunto: str, execucao: str, dados: dict[str, Any], publicados: Path) -> bool:
+    """Recoleta um conjunto e promove se o conteúdo mudou."""
+    rodar(
+        str(MANUTENCAO / "atualizar_base_juridica.py"), "executar",
+        "--execucao", execucao, "--conjunto", conjunto, "--registrar",
+    )
+    pasta = base.caminho_execucao(base.AREA_PADRAO, execucao)
+    relatorio = json.loads((pasta / "relatorios" / "diferencas.json").read_text(encoding="utf-8"))
+    mudou = any(
+        item["adicionados"] or item["removidos"] or item["alterados"]
+        for item in relatorio["conjuntos"][conjunto]
+    )
+    if mudou:
+        base.promover(
+            dados, [conjunto], pasta, publicados, "PROMOVER",
+            aceitar_remocoes=True, aceitar_mudanca_volumosa=True,
+        )
+    return mudou
+
+
+def publicar(mensagem: str) -> None:
+    def git(*args: str, **kw: Any) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(["git", *args], cwd=ROOT, check=kw.pop("check", True), text=True, **kw)
+
+    git("add", "base-juridica", "ferramentas/pesquisa/vade-mecum/data")
+    if git("diff", "--cached", "--quiet", check=False).returncode == 0:
+        print("nada a gravar")
+        return
+    git("commit", "-q", "-m", mensagem)
+    for _ in range(4):
+        if git("push", "origin", "HEAD:main", check=False).returncode == 0:
+            return
+        # Outra máquina gravou no meio: a nossa conferência é a mais nova.
+        git("pull", "--rebase", "-X", "theirs", "origin", "main")
+    raise RuntimeError("não consegui gravar na main depois de quatro tentativas")
+
+
+def mensagem_do_commit(lotes: list[dict[str, Any]], promovidos: list[str], falhas: dict[str, str]) -> str:
+    if lotes:
+        nomes = [lote["nome"] for lote in lotes]
+        titulo = "base: " + ", ".join(nomes[:3]) + (f" e mais {len(nomes) - 3}" if len(nomes) > 3 else "")
+    elif promovidos:
+        titulo = "base: atualiza " + ", ".join(promovidos)
+    else:
+        titulo = "chore(base): registra a conferência das fontes"
+    linhas = [titulo, ""]
+    for lote in lotes:
+        linhas.append(
+            f"- {lote['nome']}: {lote['incluidos']} incluído(s), {lote['alterados']} "
+            f"alterado(s), {lote['retirados']} retirado(s)"
+        )
+    linhas += [f"- sem resposta nesta rodada: {c}" for c in falhas]
+    linhas += ["", "Gravado por ferramentas/manutencao/atualizar_sozinho.py. O antes e o depois",
+               "de cada mudança estão em base-juridica/novidades.json."]
+    return "\n".join(linhas)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--conjunto", default="todos")
+    parser.add_argument("--excluir", default="")
+    parser.add_argument("--recoletar", action="store_true", help="recoleta mesmo sem sinal")
+    parser.add_argument("--publicar", action="store_true", help="grava e envia para a main")
+    parser.add_argument("--relato", type=Path, help="JSON com o que entrou e o que não respondeu")
+    args = parser.parse_args()
+
+    dados = base.manifesto(base.MANIFESTO_PADRAO)
+    publicados = ROOT / dados["diretorio_publicado"]
+    fora = {c.strip() for c in args.excluir.split(",") if c.strip()}
+    ids = [c for c in base.ids_selecionados(dados, args.conjunto) if c not in fora]
+
+    registro = json.loads(base.VERIFICACOES_PADRAO.read_text(encoding="utf-8"))["conjuntos"]
+    conferido_antes = min((registro.get(c) or {}).get("conferido_em") or "" for c in ids)
+    sinais = conferir(dados, ids, publicados)
+    base.imprimir_monitoramento(sinais)
+    alvos = [
+        c for c in ids
+        if args.recoletar
+        or precisa_recoletar(sinais["conjuntos"][c], (registro.get(c) or {}).get("recoletado_em"))
+    ]
+    # Sinal já coberto por recoleta conta como conferido e sem mudança.
+    for conjunto in set(ids) - set(alvos):
+        for item in sinais["conjuntos"][conjunto]:
+            if item["situacao"] == "mudou":
+                item["situacao"] = "sem_mudanca"
+    base.registrar_verificacao(sinais, base.VERIFICACOES_PADRAO)
+    # Os acórdãos são centenas de arquivos: vão por último para não atrasar o resto.
+    alvos.sort(key=lambda c: c == "espelhos_stj")
+    print(f"a recoletar: {', '.join(alvos) or 'nada'}", flush=True)
+
+    agora = datetime.now(timezone.utc)
+    promovidos: list[str] = []
+    falhas = {
+        c: itens[0]["detalhe"] for c, itens in sinais["conjuntos"].items()
+        if base.situacao_do_conjunto(itens) == "erro"
+    }
+    with tempfile.TemporaryDirectory() as temp:
+        antes = Path(temp)
+        for arquivo in {a for c, a, _ in novidades.arquivos_por_conjunto() if c in alvos}:
+            shutil.copy2(publicados / arquivo, antes / arquivo)
+        for tentativa in (1, 2):
+            pendentes = alvos if tentativa == 1 else [c for c in alvos if c in falhas]
+            if tentativa == 2 and pendentes:
+                time.sleep(ESPERA)
+            for conjunto in pendentes:
+                execucao = f"auto-{agora:%Y%m%dT%H%M%S}-{conjunto}-{tentativa}"
+                try:
+                    if atualizar(conjunto, execucao, dados, publicados):
+                        promovidos.append(conjunto)
+                    falhas.pop(conjunto, None)
+                except (OSError, ValueError, KeyError, RuntimeError, subprocess.CalledProcessError) as erro:
+                    falhas[conjunto] = str(erro)
+                    print(f"{conjunto}: falhou na tentativa {tentativa}: {erro}", file=sys.stderr)
+        lotes: list[dict[str, Any]] = []
+        if promovidos:
+            def ler(pasta: Path):
+                return lambda nome: novidades.carregar(pasta / nome) if (antes / nome).exists() else None
+
+            lotes = novidades.gerar_lotes(ler(antes), ler(publicados), agora.isoformat(timespec="seconds"))
+            novidades.gravar(lotes)
+            rodar(str(MANUTENCAO / "gerar_indices_derivados.py"), "--escrever")
+            rodar(str(MANUTENCAO / "gerar_indice_vigencia.py"), "--escrever")
+            rodar(str(MANUTENCAO / "gerar_snapshots.py"), "--escrever")
+
+    print(f"promovidos: {', '.join(promovidos) or 'nenhum'}; falhas: {json.dumps(falhas, ensure_ascii=False)}")
+    if args.relato:
+        args.relato.write_text(
+            json.dumps({"promovidos": promovidos, "falhas": falhas}, ensure_ascii=False), encoding="utf-8"
+        )
+    if args.publicar and vale_gravar(alvos, conferido_antes, agora):
+        publicar(mensagem_do_commit(lotes, promovidos, falhas))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

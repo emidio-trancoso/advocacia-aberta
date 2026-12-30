@@ -106,12 +106,12 @@ test("MCP anuncia cobertura e contagens derivadas dos dados", async () => {
   expect(temasRG?.description).toContain("art. 927, III, do CPC");
 
   const informativo = tools!.find((tool) => tool.name === "buscar_informativo");
-  expect(informativo?.description).toContain("11.669 julgados");
+  expect(informativo?.description).toMatch(/\d{2}\.\d{3} julgados/);
   expect(informativo?.description).toContain("compilação institucional");
   expect(informativo?.description).toContain("não é vinculante por si só");
 
   const espelho = tools!.find((tool) => tool.name === "buscar_espelho");
-  expect(espelho?.description).toContain("15.797 acórdãos");
+  expect(espelho?.description).toMatch(/\d{2}\.\d{3} acórdãos/);
   expect(espelho?.description).toContain("Secretaria de Jurisprudência do STJ");
   expect(espelho?.description).toContain("não é vinculante por si só");
 

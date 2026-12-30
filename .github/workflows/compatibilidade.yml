@@ -3,6 +3,12 @@ name: Validação do projeto
 on:
   push:
   pull_request:
+  # Chamada por atualizar-base.yml depois de cada mudança gravada na main.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
 
 jobs:
   validar:
@@ -45,3 +51,11 @@ jobs:
           bun run typecheck
           bun test
           bun run avaliar
+
+      - name: Avisar que uma atualização automática não passou na validação
+        if: failure() && github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "Validação falhou depois de uma atualização automática" \
+            --body "Commit \`$(git rev-parse --short HEAD)\`: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

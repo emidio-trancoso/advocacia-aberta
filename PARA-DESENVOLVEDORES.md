@@ -18,7 +18,8 @@ de um harness que continua legível por pessoas.
   MRR por família) que quebra o CI ao regredir. Busca jurídica com teste, não no escuro.
 - **Dados que se corrigem em público.** Cada correção tem um
   [relatório](base-juridica/verificacoes/) com fonte, mudança e teste; um
-  [workflow](.github/workflows/monitorar-base.yml) vigia as fontes oficiais e abre issue quando mudam.
+  [workflow](.github/workflows/atualizar-base.yml) relê as fontes oficiais a cada 2 horas, grava o que
+  mudou e registra o [antes e o depois](base-juridica/novidades.json).
 - **Engenharia de contexto explícita.** O [protocolo de contexto](GERENCIAR-CONTEXTO.md) e os
   protocolos mostram como delimitar, tornar legível, persistir e declarar lacunas — o harness, não o
   prompt.

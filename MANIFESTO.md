@@ -39,10 +39,9 @@ Isto não fica na palavra. Toda mudança no acervo passa por uma régua fixa: **
 julgadas uma a uma à mão, medem se a busca ainda devolve o que deveria — e uma mudança que piora
 esse resultado é barrada antes de entrar (ver a
 [avaliação de recuperação](base-juridica/AVALIACAO-RECUPERACAO.md)). Cada correção fica
-[registrada em público](base-juridica/verificacoes/), com a fonte oficial que a motivou. Todo começo
-de semana, um [monitor agendado](.github/workflows/monitorar-base.yml) relê Planalto, STF e STJ e
-abre uma issue quando uma lei muda ou uma súmula cai — mas quem decide o que entra continua sendo uma
-pessoa. São **~52.795 registros**, cada um com link para a fonte oficial. E o método inteiro pode ser
+[registrada em público](base-juridica/verificacoes/), com a fonte oficial que a motivou. A cada
+2 horas, uma [rotina automática](.github/workflows/atualizar-base.yml) relê o Planalto e o STJ, grava
+o que mudou e [mostra o antes e o depois](base-juridica/novidades.json). São **~52.795 registros**, cada um com link para a fonte oficial. E o método inteiro pode ser
 visto rodando num [caso completo](casos/exemplo-trafico-sintetico/) — do primeiro documento à peça
 pronta.
 

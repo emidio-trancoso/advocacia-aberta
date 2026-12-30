@@ -307,6 +307,13 @@ const CODIGOS_ESPERADOS: CodigoCodigo[] = [
   "MCI",
 ];
 
+// A base se atualiza sozinha a cada 2 horas: a contagem esperada vem do manifesto
+// publicado, e não de um número escrito aqui.
+const SNAPSHOTS = (await Bun.file(
+  new URL("../../../../../base-juridica/snapshots.json", import.meta.url).pathname,
+).json()) as { arquivos: Record<string, { registros: number }> };
+const publicados = (arquivo: string) => SNAPSHOTS.arquivos[arquivo]!.registros;
+
 describe("cobertura declarada pelo motor", () => {
   test("expõe exatamente os 277 diplomas que possuem arquivo", () => {
     expect([...CODIGOS_DISPONIVEIS].sort()).toEqual(CODIGOS_ESPERADOS);
@@ -329,7 +336,9 @@ describe("cobertura declarada pelo motor", () => {
     const legislacoes = listarLegislacaoDisponivel();
     expect(legislacoes).toHaveLength(277);
     expect(legislacoes.reduce((total, item) => total + item.registros, 0)).toBe(
-      23123,
+      Object.entries(SNAPSHOTS.arquivos)
+        .filter(([arquivo]) => arquivo.startsWith("lei_"))
+        .reduce((total, [, item]) => total + item.registros, 0),
     );
     for (const item of legislacoes) {
       expect(item.registros).toBeGreaterThan(0);
@@ -339,17 +348,17 @@ describe("cobertura declarada pelo motor", () => {
 
   test("deriva as quantidades das bases carregadas", () => {
     expect(TOTAIS_SUMULAS).toEqual({
-      STJ: 676,
-      STF: 736,
-      vinculantes: 63,
+      STJ: publicados("sumulas_stj.json"),
+      STF: publicados("sumulas_stf.json"),
+      vinculantes: publicados("sumulas_vinculantes.json"),
     });
-    expect(TOTAL_TESES_STJ).toBe(3526);
-    expect(TOTAL_EDICOES_JT).toBe(284);
-    expect(TOTAL_TEMAS_STJ).toBe(1497);
-    expect(TOTAL_TEMAS_RG_STF).toBe(1507);
-    expect(TOTAL_INFORMATIVOS_STF).toBe(11669);
-    expect(TOTAL_EDICOES_INFORMATIVO).toBe(1229);
-    expect(TOTAL_ESPELHOS_STJ).toBe(15797);
+    expect(TOTAL_TESES_STJ).toBe(publicados("jt_stj.json"));
+    expect(TOTAL_EDICOES_JT).toBeGreaterThanOrEqual(284);
+    expect(TOTAL_TEMAS_STJ).toBe(publicados("flash_temas_stj.json"));
+    expect(TOTAL_TEMAS_RG_STF).toBe(publicados("temas_rg_stf.json"));
+    expect(TOTAL_INFORMATIVOS_STF).toBe(publicados("informativo_stf.json"));
+    expect(TOTAL_EDICOES_INFORMATIVO).toBeGreaterThanOrEqual(1229);
+    expect(TOTAL_ESPELHOS_STJ).toBe(publicados("espelhos_stj.json"));
     expect(TOTAL_ORGAOS_ESPELHOS).toBe(4);
   });
 });

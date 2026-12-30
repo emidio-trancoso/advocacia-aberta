@@ -137,7 +137,7 @@ confere "instalação que falha: clone de volta em $bom" test "$(no_ar)" = "$bom
 confere "instalação que falha: commit anotado como recusado" test "$(cat /srv/advocacia/.atualizacao/recusado)" = "$quebrado"
 confere "instalação que falha: clone limpo depois da volta" test -z "$(git -C "$CLONE" status --porcelain)"
 confere "instalação que falha: o serviço atende" bash "$RAIZ/implantacao/conferir.sh" http://mcp.localhost 30
-G revert -q --no-edit HEAD; G push -q
+G revert --no-edit HEAD >/dev/null; G push -q
 como "$CLONE/implantacao/atualizar.sh"
 confere "depois do conserto: clone na ponta da branch" test "$(no_ar)" = "$(git -C "$AUTOR" rev-parse --short HEAD)"
 
@@ -154,7 +154,7 @@ confere "Caddyfile inválido: commit anotado como recusado" test "$(cat /srv/adv
 confere "Caddyfile inválido: o MCP não foi reiniciado" test "$antes" = "$(systemctl show vade-mecum-mcp -p ActiveEnterTimestampMonotonic --value)"
 confere "Caddyfile inválido: o Caddy segue atendendo" bash "$RAIZ/implantacao/conferir.sh" http://mcp.localhost 30
 confere "Caddyfile inválido: o arquivo no disco passa na validação do Caddy" caddy adapt --config /etc/caddy/Caddyfile
-G revert -q --no-edit HEAD; G push -q
+G revert --no-edit HEAD >/dev/null; G push -q
 como "$CLONE/implantacao/atualizar.sh"
 confere "depois do conserto: clone na ponta da branch" test "$(no_ar)" = "$(git -C "$AUTOR" rev-parse --short HEAD)"
 

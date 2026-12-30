@@ -72,7 +72,8 @@ passo "2/11 Memória de troca (folga para o pico de carga do acervo)"
 mem_mb="$(free -m | awk '/^Mem:/{print $2}')"
 swap_mb="$(free -m | awk '/^Swap:/{print $2}')"
 if [ "${mem_mb:-0}" -lt 4000 ] && [ "${swap_mb:-0}" -lt 512 ]; then
-  if grep -qx /swapfile < <(swapon --show=NAME --noheadings 2>/dev/null); then
+  ligadas="$(swapon --show=NAME --noheadings)"
+  if grep -qx /swapfile <<<"$ligadas"; then
     echo "    /swapfile já ligado (${swap_mb} MB): fica como está"
   else
     if [ ! -f /swapfile ]; then
@@ -82,10 +83,16 @@ if [ "${mem_mb:-0}" -lt 4000 ] && [ "${swap_mb:-0}" -lt 512 ]; then
       echo "    RAM ${mem_mb} MB e /swapfile desligado: ligando"
     fi
     chmod 600 /swapfile
-    # Arquivo novo, ou deixado pela metade por uma montagem interrompida: ainda sem a
-    # marca de área de troca. Um arquivo já formatado não é formatado de novo.
-    if [ "$(blkid -p -o value -s TYPE /swapfile 2>/dev/null || true)" != "swap" ]; then
+    # Só formata o arquivo que comprovadamente não tem marca nenhuma: o novo, ou o que uma
+    # montagem interrompida deixou pela metade. O blkid sai com 0 quando acha uma marca e
+    # com 2 quando não acha; qualquer outra saída é erro de leitura, e o script para.
+    marca="" ; saida_blkid=0
+    marca="$(blkid -p -o value -s TYPE /swapfile)" || saida_blkid=$?
+    if [ "$saida_blkid" -eq 2 ]; then
       mkswap /swapfile >/dev/null
+    elif [ "$saida_blkid" -ne 0 ] || [ "$marca" != "swap" ]; then
+      echo "    ERRO: /swapfile existe e não é área de troca (blkid saiu com $saida_blkid, marca '${marca}'). Veja o arquivo antes de rodar de novo." >&2
+      exit 1
     fi
     swapon /swapfile
   fi

@@ -168,9 +168,9 @@ const httpServer = createServer(async (req, res) => {
   const ator = identificarAtor(req, ip);
   const veredito = limite.conferir(ator, ip);
   if (veredito.excedeu) {
-    // Barrado pelo teto do IP: quem excedeu foi a origem de rede, não a pessoa que o
-    // cabeçalho diz ser.
-    const daOrigem = veredito.motivo === "origem";
+    // Barrado pelo teto do IP, ou pelo teto de chaves: quem conta é a origem de rede, não
+    // a pessoa que o cabeçalho diz ser.
+    const daOrigem = veredito.motivo !== "ator";
     contador.registrarBloqueio({
       ator: daOrigem ? `ip:${ip}` : ator.chave,
       cliente: ator.cliente,

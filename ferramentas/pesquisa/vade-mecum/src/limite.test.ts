@@ -15,9 +15,9 @@ const semIdentificador = (ip: string): Ator => ({
   identificaPessoa: false,
 });
 
-function limite(porAtor: number, porOrigem: number) {
+function limite(porAtor: number, porOrigem: number, maxChaves?: number) {
   let agora = 1_000_000;
-  const l = new LimiteDeTaxa(porAtor, porOrigem, () => agora);
+  const l = new LimiteDeTaxa(porAtor, porOrigem, () => agora, maxChaves);
   return { l, avancar: (ms: number) => (agora += ms) };
 }
 
@@ -123,4 +123,64 @@ test("identificador enorme conta como qualquer outro", () => {
   expect(vereditos.map((v) => v.excedeu)).toEqual([false, false, true]);
   // Outro identificador enorme, diferente no fim, é outro ator.
   expect(l.conferir(comIdentificador(`${enorme}y`), "203.0.113.7").excedeu).toBe(false);
+});
+
+test("ataque prolongado: manter atores barrados vivos e criar outros não passa do teto de chaves", () => {
+  // Cota de 2 por ator e teto de 5 por IP. A cada minuto o atacante esgota dois atores
+  // novos, gastando 4 das 5 vagas do IP, e a cada 30 s insiste três vezes em cada ator já
+  // esgotado: a recusa pelo ator não gasta o teto do IP, e a janela do ator nunca esvazia.
+  // Sem teto de chaves, seriam duas chaves a mais por minuto, para sempre.
+  const TETO = 10;
+  const { l, avancar } = limite(2, 5, TETO);
+  const esgotados: string[] = [];
+  const motivos: Array<string | undefined> = [];
+  for (let meioMinuto = 0; meioMinuto < 40; meioMinuto++) {
+    for (const s of esgotados) {
+      for (let k = 0; k < 3; k++) motivos.push(l.conferir(comIdentificador(s), "203.0.113.7").motivo);
+    }
+    if (meioMinuto % 2 === 0) {
+      for (let i = 0; i < 2; i++) {
+        const s = `m${meioMinuto}-a${i}`;
+        const vereditos = [1, 2, 3].map(() => l.conferir(comIdentificador(s), "203.0.113.7"));
+        vereditos.forEach((v) => motivos.push(v.motivo));
+        if (vereditos[0]!.motivo !== "lotado") esgotados.push(s);
+      }
+    }
+    expect(l.chaves).toBeLessThanOrEqual(TETO);
+    avancar(30_000);
+  }
+  // O teto do IP nunca encheu: o ataque passa por baixo dele.
+  expect(motivos).not.toContain("origem");
+  // Quem segurou foi o teto de chaves.
+  expect(motivos).toContain("lotado");
+  expect(esgotados.length).toBe(TETO - 1);
+  // Cada chave guarda no máximo o teto dela mais um.
+  expect(l.instantes).toBeLessThanOrEqual(TETO * 6);
+});
+
+test("com o teto de chaves cheio, quem já está sendo contado segue atendido e quem é novo recebe recusa", () => {
+  const { l, avancar } = limite(5, 50, 4);
+  expect(l.conferir(semIdentificador("192.0.2.1"), "192.0.2.1").excedeu).toBe(false);
+  expect(l.conferir(semIdentificador("192.0.2.2"), "192.0.2.2").excedeu).toBe(false);
+  expect(l.conferir(semIdentificador("192.0.2.3"), "192.0.2.3").excedeu).toBe(false);
+  expect(l.conferir(semIdentificador("192.0.2.4"), "192.0.2.4").excedeu).toBe(false);
+  const novo = l.conferir(semIdentificador("192.0.2.5"), "192.0.2.5");
+  expect(novo).toEqual({ excedeu: true, motivo: "lotado" });
+  expect(l.conferir(semIdentificador("192.0.2.1"), "192.0.2.1").excedeu).toBe(false);
+  // Passado um minuto, as chaves paradas saem e o novo entra.
+  avancar(JANELA_MS + 1);
+  expect(l.conferir(semIdentificador("192.0.2.5"), "192.0.2.5").excedeu).toBe(false);
+  expect(l.chaves).toBe(1);
+});
+
+test("recusa pelo teto do IP também ocupa lugar na janela do IP", () => {
+  const { l, avancar } = limite(5, 2);
+  l.conferir(comIdentificador("a"), "203.0.113.7");
+  l.conferir(comIdentificador("b"), "203.0.113.7");
+  avancar(59_000);
+  expect(l.conferir(comIdentificador("c"), "203.0.113.7").motivo).toBe("origem");
+  avancar(1_000);
+  // As duas primeiras saíram da janela; a recusa de um segundo atrás ainda está nela.
+  expect(l.conferir(comIdentificador("d"), "203.0.113.7").excedeu).toBe(false);
+  expect(l.conferir(comIdentificador("e"), "203.0.113.7").motivo).toBe("origem");
 });

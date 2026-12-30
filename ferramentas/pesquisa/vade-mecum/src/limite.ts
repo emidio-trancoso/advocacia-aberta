@@ -14,10 +14,16 @@
  * Um mesmo IP ainda soma as duas cotas se alternar entre mandar e não mandar o
  * identificador: o teto de origem mais a cota do IP sem identificador.
  *
- * Memória sob ataque. Cada chave guarda no máximo o teto mais um instante, os mais
- * recentes: é o que basta para saber se a janela está cheia, e insistir depois de barrado
- * mantém a janela cheia sem fazer a lista crescer. O teto do IP é conferido antes de a
- * chave do ator existir, então identificador forjado além do teto não cria chave. E chave
+ * Requisição recusada também ocupa lugar na janela da contagem que a recusou: insistir
+ * depois de barrado mantém a janela cheia, no ator e no IP.
+ *
+ * Memória sob ataque, em três travas. Cada chave guarda no máximo o teto mais um
+ * instante, os mais recentes: é o que basta para saber se a janela está cheia, e a lista
+ * não cresce com a insistência. O teto do IP é conferido antes de a chave do ator existir,
+ * então identificador forjado além do teto não cria chave. E o número de chaves tem teto
+ * (MAX_CHAVES): com ele cheio, quem já está sendo contado segue sendo atendido e quem
+ * precisaria de uma chave nova recebe 429 até as paradas saírem. Sem esse teto, manter
+ * atores barrados vivos enquanto se criam outros acumularia chaves sem fim. Chave
  * comprida vira resumo, para um cabeçalho enorme não ocupar memória pelo tamanho.
  */
 
@@ -26,10 +32,17 @@ import type { Ator } from "./identidade.js";
 
 export const JANELA_MS = 60_000;
 
+/**
+ * Teto de chaves contadas ao mesmo tempo. No pior caso cada chave de ator guarda 121
+ * instantes (com a cota de 120): 20 mil chaves ficam na casa de 20 a 30 MB. O tráfego
+ * de dezembro de 2026 mantinha algumas centenas de chaves vivas.
+ */
+export const MAX_CHAVES = 20_000;
+
 export interface Veredito {
   readonly excedeu: boolean;
   /** Qual contagem recusou, para a telemetria saber o que somar. */
-  readonly motivo?: "ator" | "origem";
+  readonly motivo?: "ator" | "origem" | "lotado";
 }
 
 export class LimiteDeTaxa {
@@ -39,7 +52,10 @@ export class LimiteDeTaxa {
     private readonly porAtor: number,
     private readonly porOrigem: number,
     private readonly relogio: () => number = Date.now,
+    private readonly maxChaves: number = MAX_CHAVES,
   ) {}
+
+  private ultimaLimpeza = 0;
 
   /** Conta a requisição e diz se ela passa. */
   conferir(ator: Ator, ip: string): Veredito {
@@ -53,8 +69,16 @@ export class LimiteDeTaxa {
       this.contar(origem, agora, this.porOrigem);
       return { excedeu: true, motivo: "origem" };
     }
+    const chaveAtor = chaveCurta(ator.chave);
+    // Teto de chaves: só quem precisaria de chave nova é recusado. A conta é refeita
+    // depois da limpeza, que pode ter levado a chave do IP junto com as paradas.
+    const novas = () => (this.acessos.has(chaveAtor) ? 0 : 1) + (origem && !this.acessos.has(origem) ? 1 : 0);
+    if (this.acessos.size + novas() > this.maxChaves) {
+      if (agora - this.ultimaLimpeza >= 1000) this.limpar();
+      if (this.acessos.size + novas() > this.maxChaves) return { excedeu: true, motivo: "lotado" };
+    }
     // Quem estoura a própria cota não gasta o teto do IP, que é de todos que chegam por ele.
-    if (this.contar(chaveCurta(ator.chave), agora, this.porAtor) > this.porAtor) {
+    if (this.contar(chaveAtor, agora, this.porAtor) > this.porAtor) {
       return { excedeu: true, motivo: "ator" };
     }
     if (origem) this.contar(origem, agora, this.porOrigem);
@@ -64,6 +88,7 @@ export class LimiteDeTaxa {
   /** Esquece as chaves sem requisição na última janela. */
   limpar(): void {
     const agora = this.relogio();
+    this.ultimaLimpeza = agora;
     for (const [chave, historico] of this.acessos) {
       const vivos = historico.filter((t) => agora - t < JANELA_MS);
       if (vivos.length === 0) this.acessos.delete(chave);

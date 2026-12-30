@@ -720,16 +720,90 @@ def nome_da_divisao(rotulo: str, paragrafos: list[Elemento], indice: int) -> str
     resto = limpar_nome_divisao(resto)
     if resto and len(resto) > 1:
         return resto
-    for seguinte in paragrafos[indice + 1 : indice + 4]:
-        texto = limpar_nome_divisao(texto_elemento(seguinte))
+    for posicao in range(indice + 1, min(indice + 4, len(paragrafos))):
+        texto = limpar_nome_divisao(texto_elemento(paragrafos[posicao]))
         if not texto:
             continue
         if ARTIGO.match(texto) or ESTRUTURA_RE.match(texto) or len(texto) > 120:
             break
+        # Nome partido em dois parágrafos: a segunda linha começa em minúscula
+        # ("Do Tribunal Superior do Trabalho, dos Tribunais Regionais" / "do
+        # Trabalho e dos Juízes do Trabalho", na Constituição). Rubrica de
+        # artigo e novo marcador começam em maiúscula e ficam de fora.
+        if posicao + 1 < len(paragrafos):
+            continuacao = limpar_nome_divisao(texto_elemento(paragrafos[posicao + 1]))
+            if (
+                continuacao
+                and continuacao[0].islower()
+                and len(continuacao) <= 120
+                # "eção I": marcador de seção com a inicial perdida na fonte.
+                and not re.match(r"^\S+\s+[IVXLCDM]+$", continuacao)
+                and not ARTIGO.match(continuacao)
+            ):
+                texto = f"{texto} {continuacao}"
         return texto
     # Sem nome identificável (ex.: divisão revogada, cujo nome a lei posterior
     # substituiu pela remissão): devolve o rótulo limpo, sem a remissão.
     return limpar_nome_divisao(rotulo) or rotulo
+
+
+CAMPOS_DA_HIERARQUIA = (
+    ("part", "parte"),
+    ("book", "livro"),
+    ("title", "titulo"),
+    ("subtitle", "subtitulo"),
+    ("chapter", "capitulo"),
+    ("section", "secao"),
+)
+
+
+def hierarquia_do_retido(
+    antiga: dict[str, Any] | None,
+    anterior: dict[str, Any] | None,
+    seguinte: dict[str, Any] | None,
+) -> dict[str, Any]:
+    """Hierarquia de um artigo retido, no contrato atual.
+
+    Artigo retido é o que a página não devolve mais como dispositivo (em geral
+    revogado em bloco, "Arts. 187 a 191"), preservado da base anterior. Ele
+    ficava com a hierarquia na forma antiga, em outro esquema e com os nomes
+    grafados de outro jeito — no site, quebrava o capítulo em dois.
+
+    O lugar dele na lei vem dos vizinhos lidos da fonte: entre dois artigos da
+    mesma divisão, está nessa divisão. Na fronteira entre duas, fica com a do
+    vizinho cujos números de título, capítulo e seção conferem com os que ele
+    já trazia. Sem vizinho que confira, mantém os próprios valores, só
+    convertidos para as chaves atuais — não se atribui divisão por palpite.
+    """
+    antiga = antiga or {}
+
+    def valor(campo: str, legado: str, sufixo: str = "") -> Any:
+        atual = antiga.get(campo + sufixo)
+        return atual if atual is not None else antiga.get(legado + sufixo)
+
+    propria = {}
+    for campo, legado in CAMPOS_DA_HIERARQUIA:
+        propria[campo] = valor(campo, legado)
+        propria[f"{campo}_name"] = valor(campo, legado, "_name")
+
+    def confere(vizinho: dict[str, Any] | None) -> bool:
+        if vizinho is None:
+            return False
+        dele = vizinho["hierarchy"]
+        return all(
+            str(propria[campo] or "").upper() == str(dele.get(campo) or "").upper()
+            for campo in ("title", "chapter", "section")
+        )
+
+    hierarquia_anterior = anterior["hierarchy"] if anterior else None
+    hierarquia_seguinte = seguinte["hierarchy"] if seguinte else None
+    if hierarquia_anterior is not None and hierarquia_anterior == hierarquia_seguinte:
+        return dict(hierarquia_anterior)
+    if confere(anterior):
+        return dict(hierarquia_anterior)
+    if confere(seguinte):
+        return dict(hierarquia_seguinte)
+    return propria
 
 
 def transformar_legislacao(
@@ -830,6 +904,7 @@ def transformar_legislacao(
         titulo_nome = capitulo_nome = secao_nome = None
         parte = livro = subtitulo = None
         parte_nome = livro_nome = subtitulo_nome = None
+        indice_livro_sem_nome = -2
         ocorrencias: dict[str, tuple[bool, dict[str, Any]]] = {}
 
         for indice, paragrafo in enumerate(paragrafos):
@@ -881,6 +956,14 @@ def transformar_legislacao(
                 r"^\.{3,}", seguinte_simples
             ):
                 continue
+            if match_parte and indice_livro_sem_nome == indice - 1:
+                # "LIVRO II" e, na linha seguinte, "PARTE ESPECIAL" (Estatuto da
+                # Pessoa com Deficiência): a parte é o nome do livro, e o livro
+                # continua valendo — sem isto ele era apagado pela parte.
+                parte = match_parte.group(1)
+                parte_nome = simples[: match_parte.end()].strip()
+                livro_nome = parte_nome
+                continue
             if match_parte:
                 parte = match_parte.group(1)
                 livro = livro_nome = titulo = titulo_nome = None
@@ -902,6 +985,8 @@ def transformar_legislacao(
             if match_livro:
                 livro = match_livro.group(1)
                 livro_nome = nome_da_divisao(simples, paragrafos, indice)
+                if not simples[match_livro.end() :].strip(" -–—.:"):
+                    indice_livro_sem_nome = indice
                 titulo = titulo_nome = subtitulo = subtitulo_nome = None
                 capitulo = capitulo_nome = secao = secao_nome = None
                 continue
@@ -1043,6 +1128,21 @@ def transformar_legislacao(
             )
         }
         numeros = list(artigos)
+        for indice, numero in enumerate(numeros):
+            if numero in artigos_extraidos:
+                continue
+            anterior_lido = next(
+                (artigos[n] for n in reversed(numeros[:indice]) if n in artigos_extraidos), None
+            )
+            seguinte_lido = next(
+                (artigos[n] for n in numeros[indice + 1 :] if n in artigos_extraidos), None
+            )
+            artigos[numero] = {
+                **artigos[numero],
+                "hierarchy": hierarquia_do_retido(
+                    artigos[numero].get("hierarchy"), anterior_lido, seguinte_lido
+                ),
+            }
         for indice, numero in enumerate(numeros):
             artigos[numero]["prev"] = numeros[indice - 1] if indice else None
             artigos[numero]["next"] = numeros[indice + 1] if indice + 1 < len(numeros) else None

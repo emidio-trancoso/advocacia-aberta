@@ -642,6 +642,88 @@ class PipelineBaseJuridicaTest(unittest.TestCase):
         self.assertIsNone(h4["title"])
         self.assertIsNone(h4["chapter"])
 
+    def test_sobras_da_hierarquia(self) -> None:
+        # Três casos medidos ao fechar o BASE-059: nome de divisão partido em
+        # dois parágrafos (Constituição, art. 111); "LIVRO II" seguido de
+        # "PARTE ESPECIAL", em que a parte é o nome do livro (Estatuto da Pessoa
+        # com Deficiência); e artigo retido, que a página não devolve mais e
+        # ganha a divisão dos vizinhos lidos da fonte.
+        html = """
+        <html><body>
+        <p>LIVRO II</p>
+        <p>PARTE ESPECIAL</p>
+        <p>TÍTULO I</p>
+        <p>Do Acesso à Justiça</p>
+        <p>SEÇÃO V</p>
+        <p>Do Tribunal Superior do Trabalho, dos Tribunais Regionais</p>
+        <p>do Trabalho e dos Juízes do Trabalho</p>
+        <p>Art. 1º Primeiro artigo.</p>
+        <p>Art. 3º Terceiro artigo.</p>
+        <p>CAPÍTULO II</p>
+        <p>Das Entidades</p>
+        <p>eção I</p>
+        <p>Art. 4º Quarto artigo.</p>
+        </body></html>
+        """
+        config = {
+            "fontes": [
+                {
+                    "codigo": "XX",
+                    "url": "https://www.planalto.gov.br/teste",
+                    "arquivo_bruto": "xx.html",
+                    "destino": "lei_xx.json",
+                }
+            ]
+        }
+        retido = {
+            "numero": "2",
+            "texto": "Art. 2º (Revogado)",
+            "url": "https://www.planalto.gov.br/teste",
+            "keywords": [],
+            "hierarchy": {"titulo": "I", "titulo_name": "Do acesso à justiça"},
+        }
+        with tempfile.TemporaryDirectory() as temp:
+            raiz = Path(temp)
+            bruto = raiz / "bruto"
+            publicados = raiz / "publicados"
+            bruto.mkdir()
+            publicados.mkdir()
+            (bruto / "xx.html").write_text(html, encoding="utf-8")
+            (publicados / "lei_xx.json").write_text(
+                json.dumps({"_meta": {}, "artigos": {"2": retido}}), encoding="utf-8"
+            )
+            [saida] = pipeline.transformar_legislacao(
+                config, bruto, publicados, raiz / "candidatos"
+            )
+            objeto = json.loads(saida.read_text())
+        arts = objeto["artigos"]
+        h1 = arts["1"]["hierarchy"]
+        self.assertEqual((h1["part"], h1["book"], h1["book_name"]), ("ESPECIAL", "II", "PARTE ESPECIAL"))
+        self.assertEqual(
+            h1["section_name"],
+            "Do Tribunal Superior do Trabalho, dos Tribunais Regionais do Trabalho e dos Juízes do Trabalho",
+        )
+        self.assertEqual(objeto["_meta"]["registros_retidos_sem_correspondencia"], ["2"])
+        self.assertEqual(arts["2"]["hierarchy"], h1)
+        self.assertEqual(arts["2"]["texto"], "Art. 2º (Revogado)")
+        # Marcador com a inicial perdida na fonte não vira continuação do nome.
+        self.assertEqual(arts["4"]["hierarchy"]["chapter_name"], "Das Entidades")
+
+    def test_retido_na_fronteira_fica_com_o_vizinho_que_confere(self) -> None:
+        anterior = {"hierarchy": {"title": "III", "chapter": None, "section": None, "title_name": "A"}}
+        seguinte = {"hierarchy": {"title": "IV", "chapter": None, "section": None, "title_name": "B"}}
+        self.assertEqual(
+            pipeline.hierarquia_do_retido({"titulo": "iv"}, anterior, seguinte),
+            seguinte["hierarchy"],
+        )
+        # Sem vizinho que confira, não se atribui divisão: ficam os valores
+        # próprios, só convertidos para as chaves atuais.
+        propria = pipeline.hierarquia_do_retido(
+            {"titulo": "V", "titulo_name": "C", "livro": "I"}, anterior, seguinte
+        )
+        self.assertEqual((propria["title"], propria["title_name"], propria["book"]), ("V", "C", "I"))
+        self.assertIn("subtitle", propria)
+
     def test_nome_de_divisao_descarta_remissao_entre_parenteses(self) -> None:
         # A remissão da lei que incluiu ou revogou a divisão gruda no nome
         # ("DA LAJE (Incluído pela Lei ...)"), fica sozinha na linha do marcador

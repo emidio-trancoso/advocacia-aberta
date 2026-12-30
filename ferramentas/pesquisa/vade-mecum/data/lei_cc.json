@@ -6,7 +6,7 @@
     "url_base": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
     "total_artigos": 2084,
     "version": "2.0",
-    "gerado_em": "2026-12-30T20:46:44+00:00",
+    "gerado_em": "2026-12-30T21:32:44+00:00",
     "transformacao": "planalto_html_v1",
     "registros_retidos_sem_correspondencia": [
       "69-A"
@@ -2127,15 +2127,18 @@
         "pessoas juridicas"
       ],
       "hierarchy": {
-        "parte": "GERAL",
-        "livro": "I",
-        "livro_name": "DAS PESSOAS",
-        "titulo": "II",
-        "titulo_name": "DAS PESSOAS JURÍDICAS",
-        "capitulo": "III",
-        "capitulo_name": "DAS FUNDAÇÕES",
-        "secao": null,
-        "secao_name": null
+        "part": null,
+        "part_name": null,
+        "book": "I",
+        "book_name": "DAS PESSOAS",
+        "title": "II",
+        "title_name": "DAS PESSOAS JURÍDICAS",
+        "subtitle": null,
+        "subtitle_name": null,
+        "chapter": "III",
+        "chapter_name": "DAS FUNDAÇÕES",
+        "section": null,
+        "section_name": null
       },
       "prev": "69",
       "next": "70"

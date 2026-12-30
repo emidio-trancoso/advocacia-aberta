@@ -6,7 +6,7 @@
     "url_base": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm",
     "total_artigos": 849,
     "version": "2.0",
-    "gerado_em": "2026-12-30T20:46:52+00:00",
+    "gerado_em": "2026-12-30T21:32:50+00:00",
     "transformacao": "planalto_html_v1",
     "registros_retidos_sem_correspondencia": [
       "194",
@@ -6555,14 +6555,18 @@
         "lei revogadora cpp"
       ],
       "hierarchy": {
-        "livro": "I",
-        "livro_name": "DO PROCESSO EM GERAL",
-        "titulo": "VII",
-        "titulo_name": "DA PROVA",
-        "capitulo": "III",
-        "capitulo_name": "DO INTERROGATÓRIO DO ACUSADO",
-        "secao": null,
-        "secao_name": null
+        "part": null,
+        "part_name": null,
+        "book": "I",
+        "book_name": "DO PROCESSO EM GERAL",
+        "title": "VII",
+        "title_name": "DA PROVA",
+        "subtitle": null,
+        "subtitle_name": null,
+        "chapter": "III",
+        "chapter_name": "DO INTERROGATÓRIO DO ACUSADO",
+        "section": null,
+        "section_name": null
       },
       "prev": "193",
       "next": "195"
@@ -17883,14 +17887,18 @@
         "acordo nao persecucao penal"
       ],
       "hierarchy": {
-        "livro": "III",
-        "livro_name": "DAS NULIDADES E DOS RECURSOS EM GERAL",
-        "titulo": "I",
-        "titulo_name": "DAS NULIDADES",
-        "capitulo": null,
-        "capitulo_name": null,
-        "secao": null,
-        "secao_name": null
+        "part": null,
+        "part_name": null,
+        "book": "III",
+        "book_name": "DAS NULIDADES E DOS RECURSOS EM GERAL",
+        "title": "I",
+        "title_name": "DAS NULIDADES",
+        "subtitle": null,
+        "subtitle_name": null,
+        "chapter": null,
+        "chapter_name": null,
+        "section": null,
+        "section_name": null
       },
       "prev": "561",
       "next": "563"
@@ -19327,14 +19335,18 @@
         "recursos codigo penal"
       ],
       "hierarchy": {
-        "livro": "III",
-        "livro_name": "DAS NULIDADES E DOS RECURSOS EM GERAL",
-        "titulo": "II",
-        "titulo_name": "DOS RECURSOS EM GERAL",
-        "capitulo": "V",
-        "capitulo_name": "DO PROCESSO E JULGAMENTO DOS RECURSOS",
-        "secao": null,
-        "secao_name": null
+        "part": null,
+        "part_name": null,
+        "book": "III",
+        "book_name": "DAS NULIDADES E DOS RECURSOS EM GERAL",
+        "title": "II",
+        "title_name": "DOS RECURSOS EM GERAL",
+        "subtitle": null,
+        "subtitle_name": null,
+        "chapter": "V",
+        "chapter_name": "DO PROCESSO E DO JULGAMENTO DOS RECURSOS EM SENTIDO ESTRITO",
+        "section": null,
+        "section_name": null
       },
       "prev": "610",
       "next": "612"

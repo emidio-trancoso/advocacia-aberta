@@ -72,16 +72,38 @@ passo "2/11 Memória de troca (folga para o pico de carga do acervo)"
 mem_mb="$(free -m | awk '/^Mem:/{print $2}')"
 swap_mb="$(free -m | awk '/^Swap:/{print $2}')"
 if [ "${mem_mb:-0}" -lt 4000 ] && [ "${swap_mb:-0}" -lt 512 ]; then
-  if [ -f /swapfile ]; then
-    # Já existe e está desligado: liga o que está lá, sem recriar por cima.
-    echo "    RAM ${mem_mb} MB e /swapfile desligado: ligando"
+  ligadas="$(swapon --show=NAME --noheadings)"
+  if grep -qx /swapfile <<<"$ligadas"; then
+    echo "    /swapfile já ligado (${swap_mb} MB): fica como está"
   else
-    echo "    RAM ${mem_mb} MB e sem troca: criando /swapfile de 2 GB"
-    fallocate -l 2G /swapfile 2>/dev/null || dd if=/dev/zero of=/swapfile bs=1M count=2048 status=none
-    chmod 600 /swapfile
-    mkswap /swapfile >/dev/null
+    if [ ! -e /swapfile ] && [ ! -L /swapfile ]; then
+      echo "    RAM ${mem_mb} MB e sem troca: criando /swapfile de 2 GB"
+      # O arquivo nasce com um nome só dele e só vira /swapfile depois de formatado, por um
+      # link que não sobrescreve: se um /swapfile aparecer no meio, o ln falha e o script
+      # para. Montagem interrompida deixa um /swapfile.montando.XXXXXX de 2 GB, que esta
+      # rotina não apaga sozinha, porque não tem como provar que é dela.
+      sobras="$(find / -maxdepth 1 -name 'swapfile.montando.*' 2>/dev/null)"
+      if [ -n "$sobras" ]; then
+        echo "    aviso: sobra de montagem interrompida, pode apagar à mão: $(tr '\n' ' ' <<<"$sobras")"
+      fi
+      novo="$(mktemp /swapfile.montando.XXXXXX)"
+      fallocate -l 2G "$novo" 2>/dev/null || dd if=/dev/zero of="$novo" bs=1M count=2048 status=none
+      mkswap "$novo" >/dev/null
+      ln -T -- "$novo" /swapfile
+      rm -- "$novo"
+    else
+      echo "    RAM ${mem_mb} MB e /swapfile desligado: conferindo antes de ligar"
+      # Só liga o que o blkid reconhece como área de troca. Arquivo sem marca, com outra
+      # marca ou que não se deixa ler pede olho de gente: o script para sem tocar nele.
+      marca="" ; saida_blkid=0
+      marca="$(blkid -p -o value -s TYPE /swapfile)" || saida_blkid=$?
+      if [ "$saida_blkid" -ne 0 ] || [ "$marca" != "swap" ]; then
+        echo "    ERRO: /swapfile já existe e o blkid não o reconhece como área de troca (saída $saida_blkid, marca '${marca}'). Veja o arquivo; se for sobra, apague e rode de novo." >&2
+        exit 1
+      fi
+    fi
+    swapon /swapfile
   fi
-  swapon /swapfile
   grep -q '^/swapfile ' /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab
 else
   echo "    ok (RAM ${mem_mb} MB, troca ${swap_mb} MB)"

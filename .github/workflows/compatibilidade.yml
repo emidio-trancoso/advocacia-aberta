@@ -11,10 +11,17 @@ jobs:
       - name: Baixar o repositório
         uses: actions/checkout@v4
 
+      # A CI testa com o mesmo Bun que a máquina de produção instala (implantacao/versoes.env).
+      - name: Ler a versão do Bun da máquina
+        id: bun
+        run: |
+          . implantacao/versoes.env
+          echo "versao=$BUN_VERSAO" >> "$GITHUB_OUTPUT"
+
       - name: Preparar Bun
         uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.3.0
+          bun-version: ${{ steps.bun.outputs.versao }}
 
       - name: Validar Agent Skills e espelho do Claude Code
         run: python3 ferramentas/manutencao/verificar_compatibilidade.py

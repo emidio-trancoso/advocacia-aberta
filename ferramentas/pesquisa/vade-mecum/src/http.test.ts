@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, expect, setDefaultTimeout, test } from "bun:test";
 import { createServer, type AddressInfo } from "node:net";
 
-// O Bun 1.3.0 (o da CI) recusa o tempo como segundo argumento do beforeAll; o limite vale
+// O Bun 1.3.0 recusa o tempo como segundo argumento do beforeAll; o limite vale
 // para o arquivo inteiro, porque o servidor carrega o acervo antes de ouvir.
 setDefaultTimeout(90_000);
 
@@ -63,7 +63,8 @@ beforeAll(async () => {
   URL_MCP = `http://127.0.0.1:${PORTA}/mcp`;
   processo = Bun.spawn(["bun", "run", "src/http.ts"], {
     cwd: new URL("..", import.meta.url).pathname,
-    env: { ...process.env, PORT: String(PORTA), MCP_PATH: "/mcp" },
+    // O teto por IP baixo só alcança quem manda X-Openai-Subject: os outros testes não mandam.
+    env: { ...process.env, PORT: String(PORTA), MCP_PATH: "/mcp", RATE_LIMIT_RPM: "60", RATE_LIMIT_IP_RPM: "6" },
     stdout: "ignore",
     stderr: "inherit",
   });
@@ -148,4 +149,29 @@ test("requisição sem sessão nenhuma continua 400", async () => {
   const resposta = await chamar(LISTAR);
   expect(resposta.status).toBe(400);
   expect((await resposta.json()).error.code).toBe(-32000);
+});
+
+test("trocar o X-Openai-Subject a cada chamada esbarra no teto do IP", async () => {
+  const estados: number[] = [];
+  for (let i = 0; i < 9; i++) {
+    const resposta = await fetch(URL_MCP, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        accept: "application/json, text/event-stream",
+        "user-agent": "openai-mcp/1.0.0",
+        "x-openai-subject": `v1/rotativo-${i}`,
+      },
+      body: JSON.stringify(INITIALIZE),
+    });
+    estados.push(resposta.status);
+    await resposta.text();
+  }
+  expect(estados.slice(0, 6)).toEqual([200, 200, 200, 200, 200, 200]);
+  expect(estados.slice(6)).toEqual([429, 429, 429]);
+
+  // Quem não manda o identificador segue na cota própria.
+  const semIdentificador = await chamar(INITIALIZE);
+  expect(semIdentificador.status).toBe(200);
+  await semIdentificador.text();
 });

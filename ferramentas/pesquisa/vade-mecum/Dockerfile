@@ -5,7 +5,7 @@
 #
 #   docker build -t advocacia-aberta-mcp:<tag> ferramentas/pesquisa/vade-mecum
 #
-# Isto NÃO substitui a execução por systemd na VM (deploy/vade-mecum-mcp.service),
+# Isto NÃO substitui a execução por systemd na VM (implantacao/vade-mecum-mcp.service),
 # que continua sendo a produção de mcp.advocaciaaberta.org. É um segundo modo de
 # execução, para o mesmo código, em cluster.
 #

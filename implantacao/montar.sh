@@ -81,7 +81,12 @@ if [ "${mem_mb:-0}" -lt 4000 ] && [ "${swap_mb:-0}" -lt 512 ]; then
     chmod 600 /swapfile
     mkswap /swapfile >/dev/null
   fi
-  swapon /swapfile
+  if ! swapon /swapfile 2>/dev/null; then
+    # Arquivo que ficou pela metade numa montagem interrompida: formata de novo e liga.
+    chmod 600 /swapfile
+    mkswap /swapfile >/dev/null
+    swapon /swapfile
+  fi
   grep -q '^/swapfile ' /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab
 else
   echo "    ok (RAM ${mem_mb} MB, troca ${swap_mb} MB)"

@@ -5,14 +5,18 @@
  * (connector remoto) e Codex/OpenAI: o cliente faz `initialize`, recebe um `mcp-session-id`
  * e o reutiliza nas chamadas seguintes. As sessões vivem em memória (single-instance).
  *
- * Acesso aberto — o conteúdo é público e as ferramentas são só de leitura — com rate limit
- * por IP. HTTPS e o /.well-known/openai-apps-challenge ficam a cargo do reverse proxy
- * (Caddy); ver deploy/.
+ * Acesso aberto — o conteúdo é público e as ferramentas são só de leitura — com limite de
+ * taxa por ator e por origem de rede (limite.ts). HTTPS e o
+ * /.well-known/openai-apps-challenge ficam a cargo do reverse proxy (Caddy); ver
+ * implantacao/, na raiz do repositório.
  *
  * Variáveis de ambiente:
  *   PORT             porta HTTP (default 8080)
  *   MCP_PATH         caminho do endpoint MCP (default "/mcp")
- *   RATE_LIMIT_RPM   requisições por minuto por IP (default 60)
+ *   RATE_LIMIT_RPM     requisições por minuto por ator: a pessoa, quando o cliente a
+ *                      identifica, ou o IP (default 60)
+ *   RATE_LIMIT_IP_RPM  teto por minuto de um mesmo IP somando todos os identificadores
+ *                      que chegam por ele (default 4 × RATE_LIMIT_RPM)
  *   SESSION_TTL_MIN  minutos sem requisição até a sessão ser encerrada (default 30)
  */
 
@@ -22,6 +26,7 @@ import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/
 import { isInitializeRequest } from "@modelcontextprotocol/sdk/types.js";
 import { buildServer } from "./server.js";
 import { identificarAtor } from "./identidade.js";
+import { JANELA_MS, LimiteDeTaxa } from "./limite.js";
 import { contador, instalarDescarga } from "./telemetria.js";
 
 instalarDescarga();
@@ -29,7 +34,7 @@ instalarDescarga();
 const PORT = Number(process.env.PORT ?? 8080);
 const MCP_PATH = process.env.MCP_PATH ?? "/mcp";
 const RATE_LIMIT_RPM = Number(process.env.RATE_LIMIT_RPM ?? 60);
-const JANELA_MS = 60_000;
+const RATE_LIMIT_IP_RPM = Number(process.env.RATE_LIMIT_IP_RPM ?? RATE_LIMIT_RPM * 4);
 const SESSAO_OCIOSA_MIN = Number(process.env.SESSION_TTL_MIN ?? 30);
 const SESSAO_OCIOSA_MS = SESSAO_OCIOSA_MIN * 60_000;
 
@@ -45,31 +50,14 @@ const transportes = new Map<string, StreamableHTTPServerTransport>();
 // tempo até a máquina entrar em swap.
 const ultimaAtividade = new Map<string, number>();
 
-// ── Rate limit por IP (janela deslizante em memória) ─────────────────────────
+// ── Limite de taxa (duas janelas deslizantes em memória; ver limite.ts) ──────
 
-const acessos = new Map<string, number[]>();
+const limite = new LimiteDeTaxa(RATE_LIMIT_RPM, RATE_LIMIT_IP_RPM);
 
 function clientIp(req: IncomingMessage): string {
   const xff = req.headers["x-forwarded-for"];
   if (typeof xff === "string" && xff.length > 0) return xff.split(",")[0]!.trim();
   return req.socket.remoteAddress ?? "desconhecido";
-}
-
-/**
- * Conta requisições por ATOR, não por IP.
- *
- * Por IP, todos os usuários do claude.ai caem no mesmo balde — eles chegam pelo mesmo
- * endereço da Anthropic. Um único usuário pesado consumia a cota de todos os outros, e
- * barrá-lo significava barrar todo mundo junto. Quando o cliente identifica o usuário
- * (hoje só o ChatGPT/Codex, via X-Openai-Subject), o limite passa a valer por pessoa;
- * nos demais casos a chave continua sendo o IP, como antes.
- */
-function excedeuLimite(chave: string): boolean {
-  const agora = Date.now();
-  const historico = (acessos.get(chave) ?? []).filter((t) => agora - t < JANELA_MS);
-  historico.push(agora);
-  acessos.set(chave, historico);
-  return historico.length > RATE_LIMIT_RPM;
 }
 
 // ── Encerramento de sessões ociosas ──────────────────────────────────────────
@@ -90,14 +78,10 @@ function encerrarSessoesOciosas(agora: number): number {
   return encerradas;
 }
 
-// Limpeza periódica: IPs inativos do rate limit e sessões abandonadas.
+// Limpeza periódica: chaves paradas do limite de taxa e sessões abandonadas.
 const limpeza = setInterval(() => {
   const agora = Date.now();
-  for (const [ip, historico] of acessos) {
-    const vivos = historico.filter((t) => agora - t < JANELA_MS);
-    if (vivos.length === 0) acessos.delete(ip);
-    else acessos.set(ip, vivos);
-  }
+  limite.limpar();
 
   const encerradas = encerrarSessoesOciosas(agora);
   if (encerradas > 0) {
@@ -182,8 +166,16 @@ const httpServer = createServer(async (req, res) => {
 
   const ip = clientIp(req);
   const ator = identificarAtor(req, ip);
-  if (excedeuLimite(ator.chave)) {
-    contador.registrarBloqueio({ ator: ator.chave, cliente: ator.cliente, identificaPessoa: ator.identificaPessoa });
+  const veredito = limite.conferir(ator, ip);
+  if (veredito.excedeu) {
+    // Barrado pelo teto do IP: quem excedeu foi a origem de rede, não a pessoa que o
+    // cabeçalho diz ser.
+    const daOrigem = veredito.motivo === "origem";
+    contador.registrarBloqueio({
+      ator: daOrigem ? `ip:${ip}` : ator.chave,
+      cliente: ator.cliente,
+      identificaPessoa: daOrigem ? false : ator.identificaPessoa,
+    });
     return responderJson(res, 429, erroRpc("Limite de requisições excedido. Tente novamente em instantes."));
   }
 
@@ -236,6 +228,6 @@ const httpServer = createServer(async (req, res) => {
 
 httpServer.listen(PORT, () => {
   console.log(
-    `Vade Mecum MCP (HTTP) ouvindo em :${PORT}${MCP_PATH} — rate limit ${RATE_LIMIT_RPM} req/min/IP`,
+    `Vade Mecum MCP (HTTP) ouvindo em :${PORT}${MCP_PATH} — limite ${RATE_LIMIT_RPM} req/min por ator, ${RATE_LIMIT_IP_RPM} por IP`,
   );
 });

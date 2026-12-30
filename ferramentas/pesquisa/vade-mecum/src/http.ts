@@ -138,6 +138,31 @@ function erroRpc(mensagem: string, code = -32000): unknown {
   return { jsonrpc: "2.0", error: { code, message: mensagem }, id: null };
 }
 
+/**
+ * Resposta a quem chega sem sessão viva.
+ *
+ * Com `mcp-session-id` que não conhecemos (venceu por ociosidade ou o processo reiniciou),
+ * a spec do Streamable HTTP exige 404: é o sinal para o cliente refazer o `initialize`.
+ * Com 400 ele não refaz, e o connector fica preso ao id morto. O código -32001 é o mesmo
+ * que o SDK usa para sessão não encontrada. Sem o cabeçalho, o erro é do pedido: 400.
+ *
+ * Método que o transporte não atende (PUT, PATCH…) é 405 com ou sem sessão: o 404 fica
+ * reservado ao caso em que refazer o `initialize` resolve.
+ */
+const METODOS_MCP = new Set(["POST", "GET", "DELETE"]);
+
+function responderSemSessao(res: ServerResponse, metodo: string | undefined, sessionId: string | undefined): void {
+  if (!metodo || !METODOS_MCP.has(metodo)) {
+    res.writeHead(405, { "content-type": "application/json", allow: "POST, GET, DELETE" });
+    res.end(JSON.stringify(erroRpc("Método não permitido.")));
+    return;
+  }
+  if (sessionId) {
+    return responderJson(res, 404, erroRpc("Session not found: sessão expirada. Envie 'initialize' novamente.", -32001));
+  }
+  return responderJson(res, 400, erroRpc("Sem sessão MCP válida. Envie 'initialize' primeiro."));
+}
+
 // ── Servidor HTTP ────────────────────────────────────────────────────────────
 
 const httpServer = createServer(async (req, res) => {
@@ -204,11 +229,9 @@ const httpServer = createServer(async (req, res) => {
         await transport.handleRequest(req, res, corpo);
         return;
       }
-      return responderJson(res, 400, erroRpc("Sem sessão MCP válida. Envie 'initialize' primeiro."));
     }
 
-    // GET/DELETE sem sessão válida.
-    return responderJson(res, 400, erroRpc("Sessão MCP inválida ou ausente."));
+    return responderSemSessao(res, req.method, sessionId);
   } catch {
     if (!res.headersSent) {
       responderJson(res, 500, erroRpc("Erro interno do servidor.", -32603));

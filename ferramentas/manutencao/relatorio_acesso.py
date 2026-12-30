@@ -221,10 +221,13 @@ def carregar(caminho: Path, corte: datetime | None) -> tuple[list[dict], list[di
             momento = momento_do_registro(registro)
             if momento is None:
                 continue
-            # A soma diária não tem hora: entra inteira se o dia dela alcança o corte.
-            fim = momento + timedelta(days=1) if registro.get("evento") == "uso_diario" else momento
-            if corte and fim <= corte:
-                continue
+            if corte:
+                # A soma diária não tem hora: entra inteira se o dia dela alcança o corte.
+                if registro.get("evento") == "uso_diario":
+                    if momento + timedelta(days=1) <= corte:
+                        continue
+                elif momento < corte:
+                    continue
             registro["_momento"] = momento
             (acessos if eh_acesso else usos).append(registro)
     finally:
@@ -261,6 +264,11 @@ def chamadas_do_registro(uso: dict) -> int:
     if uso.get("evento") == "uso_diario":
         return int(uso.get("chamadas", 0) or 0)
     return 1
+
+
+# Rótulo que o servidor dá às chamadas contadas depois do teto diário de somas
+# (telemetria.ts): juntam origens e programas diferentes, e não são do claude.ai.
+DEMAIS_ORIGENS = "(demais origens)"
 
 
 def bloqueios_do_registro(uso: dict) -> int:
@@ -314,7 +322,10 @@ def relatorio_de_consumo(usos: list[dict]) -> None:
     for chave, registro in ordenados[:15]:
         # O identificador da OpenAI é longo; o começo já basta para distinguir e agir.
         rotulo = chave if len(chave) <= 32 else f"{chave[:29]}…"
-        marca = "" if registro["pessoa"] else "  (origem compartilhada)"
+        if chave == DEMAIS_ORIGENS:
+            marca = "  (origens somadas acima do teto diário)"
+        else:
+            marca = "" if registro["pessoa"] else "  (origem compartilhada)"
         print(
             f"  {rotulo:<34} {registro['chamadas']:>8} "
             f"{formatar_bytes(registro['bytes']):>10} "
@@ -342,7 +353,9 @@ def relatorio_de_consumo(usos: list[dict]) -> None:
     if bloqueios:
         print(f"\n  Recusas por limite de taxa (somas diárias): {bloqueios}")
 
-    compartilhado = sum(r["chamadas"] for _, r in ordenados if not r["pessoa"])
+    compartilhado = sum(
+        r["chamadas"] for k, r in ordenados if not r["pessoa"] and k != DEMAIS_ORIGENS
+    )
     if compartilhado:
         print(f"\n  {compartilhado} chamada(s) vieram de origem compartilhada (claude.ai):")
         print("  o protocolo não expõe o usuário final, então esse consumo é atribuível")

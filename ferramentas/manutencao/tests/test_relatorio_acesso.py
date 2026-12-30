@@ -72,6 +72,20 @@ class RelatorioDeAcesso(unittest.TestCase):
         dia_seguinte = datetime(2026, 12, 31, 3, 0, tzinfo=timezone.utc)
         self.assertEqual(_carregar([ANTIGA, DIARIA], dia_seguinte), [])
 
+    def test_registro_pontual_no_instante_do_corte_continua_entrando(self) -> None:
+        no_instante = datetime(2026, 12, 29, 14, 0, tzinfo=timezone.utc)
+        self.assertEqual(len(_carregar([ANTIGA], no_instante)), 1)
+
+    def test_somas_acima_do_teto_nao_sao_atribuidas_ao_claude_ai(self) -> None:
+        sobra = {
+            "evento": "uso_diario", "dia": "2026-12-30", "tool": "buscar_sumula",
+            "ator": "(demais origens)", "chamadas": 9, "com_resultado": 9, "sem_resultado": 0,
+            "falhas": 0, "bloqueios": 0, "ms": 90, "bytes": 900,
+        }
+        texto = _saida(ra.relatorio_de_consumo, _carregar([DIARIA, sobra]))
+        self.assertIn("(origens somadas acima do teto diário)", texto)
+        self.assertNotIn("origem compartilhada", texto)
+
 
 if __name__ == "__main__":
     unittest.main()

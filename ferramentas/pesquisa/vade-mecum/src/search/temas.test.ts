@@ -75,7 +75,7 @@ describe("tema sem tipo informado pela fonte (BASE-056)", () => {
     expect(saida).toContain("TIPO DO PRECEDENTE NÃO INFORMADO PELA FONTE");
     expect(saida).not.toContain("TEMA REPETITIVO STJ");
     expect(saida).not.toContain("OBSERVÂNCIA OBRIGATÓRIA");
-    expect(saida).toContain("não informada pela fonte neste snapshot");
+    expect(saida).toContain("não informada pela fonte na data da captura");
   });
 
   test("tema já publicado como tipado mantém o tratamento de repetitivo", () => {

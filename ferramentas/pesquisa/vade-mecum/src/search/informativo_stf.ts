@@ -130,7 +130,7 @@ export function formatInformativo(item: InformativoJulgado): string {
     : "";
   const fonte = item.links.edicao
     ? `\n**Proveniência:** ${FONTE_OFICIAL} — STF\n- Edição ${item.edicao} do Informativo: ${item.links.edicao}\n`
-    : "\n**Proveniência:** links oficiais não disponíveis neste snapshot.\n";
+    : "\n**Proveniência:** links oficiais não disponíveis no acervo.\n";
 
   return `## 📋 ${NATUREZAS_DOCUMENTAIS.compilacaoInstitucional} | INFORMATIVO STF
 

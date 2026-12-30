@@ -187,7 +187,7 @@ export function listarFamilias(): FamiliaCobertura[] {
 // ── Rodapé de proveniência ─────────────────────────────────────────────────
 
 const AVISO_RODAPE =
-  "Cobertura e limitações: ferramenta `cobertura_da_base`. A data do snapshot não confirma vigência hoje — conferir na fonte oficial.";
+  "Cobertura e limitações: ferramenta `cobertura_da_base`. A data da captura não confirma vigência hoje — conferir na fonte oficial.";
 
 /**
  * Linha que acompanha cada resposta de busca: de quando é o snapshot que
@@ -202,8 +202,8 @@ export function rodapeSnapshot(chaves: string | readonly string[]): string {
     .map((item) => `${item.rotulo} em ${item.geradoEm}`);
   const origem =
     trechos.length > 0
-      ? `Snapshot local: ${trechos.join("; ")}`
-      : "Snapshot local";
+      ? `Captura local: ${trechos.join("; ")}`
+      : "Captura local";
   return `---\n_${origem}. ${AVISO_RODAPE}_`;
 }
 
@@ -215,7 +215,7 @@ export function rodapeSnapshotLegislacao(codigos: readonly CodigoCodigo[]): stri
   const origem =
     trechos.length > 0
       ? `Compilação capturada do Planalto: ${trechos.join("; ")}`
-      : "Snapshot local da legislação";
+      : "Captura local da legislação";
   return `---\n_${origem}. ${AVISO_RODAPE}_`;
 }
 
@@ -236,7 +236,7 @@ export function formatCobertura(): string {
 
   return `## 📋 COBERTURA DECLARADA DA BASE
 
-Snapshot local de fontes oficiais. As datas abaixo dizem **quando o dado foi capturado**,
+Captura local de fontes oficiais. As datas abaixo dizem **quando o dado foi capturado**,
 não que ele continue vigente hoje.
 
 | Acervo | Ferramenta | Registros | Detalhe | Capturado em |

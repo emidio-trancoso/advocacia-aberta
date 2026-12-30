@@ -112,7 +112,7 @@ export function buscarTemasAmpliado(query: string, limit = 5): BuscaAmpliada<Tem
 export function formatTema(tema: TemaData): string {
   const tese = tema.teseFirmada
     ? `\n**Tese firmada:**\n> ${tema.teseFirmada}\n`
-    : "\n**Tese firmada:** não registrada neste snapshot\n";
+    : "\n**Tese firmada:** não registrada no acervo\n";
   const links = [
     ["Página do tema", tema.links.paginaTema],
     ["Jurisprudência do STJ", tema.links.scon],
@@ -123,7 +123,7 @@ export function formatTema(tema: TemaData): string {
     .join("\n");
   const fontes = links
     ? `\n**Proveniência:** ${FONTE_OFICIAL}\n${links}\n`
-    : "\n**Proveniência:** links oficiais não disponíveis neste snapshot.\n";
+    : "\n**Proveniência:** links oficiais não disponíveis no acervo.\n";
   // Sem o tipo informado pela fonte, afirmar "recurso repetitivo" e o art. 927,
   // III, do CPC seria emprestar ao registro uma natureza que ninguém conferiu.
   const efeito = tema.tipoAusenteNaFonte
@@ -134,7 +134,7 @@ export function formatTema(tema: TemaData): string {
     : "TEMA REPETITIVO STJ";
   const questao = tema.questao?.trim()
     ? tema.questao
-    : "não informada pela fonte neste snapshot";
+    : "não informada pela fonte na data da captura";
 
   return `## 📋 ${NATUREZAS_DOCUMENTAIS.registroPrecedenteQualificado} | ${rotulo}
 

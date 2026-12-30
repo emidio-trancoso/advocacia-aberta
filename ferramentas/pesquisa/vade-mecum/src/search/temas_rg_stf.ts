@@ -133,7 +133,7 @@ export function buscarTemasRGAmpliado(
 export function formatTemaRG(tema: TemaRGData): string {
   const tese = tema.tese?.trim()
     ? `\n**Tese firmada:**\n> ${tema.tese}\n`
-    : "\n**Tese firmada:** não registrada neste snapshot\n";
+    : "\n**Tese firmada:** não registrada no acervo\n";
   const links = [
     ["Página do tema", tema.links.paginaTema],
     ["Detalhamento do processo", tema.links.detalhamento],
@@ -150,7 +150,7 @@ export function formatTemaRG(tema: TemaRGData): string {
   ]);
   const fontes = links
     ? `\n**Proveniência:** ${FONTE_OFICIAL} — STF\n${links}\n${aviso}`
-    : "\n**Proveniência:** links oficiais não disponíveis neste snapshot.\n";
+    : "\n**Proveniência:** links oficiais não disponíveis no acervo.\n";
   const efeito = descreverEfeitoTemaRG(tema.situacao, tema.tese);
 
   // A exportação do STF traz duas datas com significados distintos: a coluna
@@ -167,7 +167,7 @@ export function formatTemaRG(tema: TemaRGData): string {
   if (tema.dataTese?.trim()) {
     datas.push(`**Tese fixada em:** ${tema.dataTese}`);
   } else if (meritoDecididoRG(tema.situacao)) {
-    datas.push("**Tese fixada em:** não registrada neste snapshot");
+    datas.push("**Tese fixada em:** não registrada no acervo");
   }
   const linhaDatas = datas.length > 0 ? `\n${datas.join(" | ")}` : "";
 

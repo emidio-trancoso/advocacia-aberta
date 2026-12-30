@@ -72,6 +72,8 @@ const formatarNumero = new Intl.NumberFormat("pt-BR").format;
 
 // Todas as ferramentas são de leitura sobre um snapshot curado local: não alteram estado,
 // são idempotentes e não consultam a web aberta.
+// Cada ferramenta leva também um `title`, o nome que o assistente mostra à pessoa quando pede
+// licença para chamá-la. Os diretórios de conectores recusam ferramenta sem título.
 const ANOTACOES_LEITURA = {
   readOnlyHint: true,
   destructiveHint: false,
@@ -167,6 +169,7 @@ export function buildServer(contexto?: ContextoDeUso): Server {
       tools: [
         {
           name: "buscar_sumula",
+          title: "Buscar súmulas do STJ, do STF e vinculantes",
           description: `Busca enunciados sumulares do STJ, STF e Súmulas Vinculantes STF em publicações oficiais curadas (${formatarNumero(TOTAIS_SUMULAS.STJ)} STJ + ${formatarNumero(TOTAIS_SUMULAS.STF)} STF + ${formatarNumero(TOTAIS_SUMULAS.vinculantes)} vinculantes).
 
 Aceita busca por número ("365") ou por palavras-chave ("dano moral cadastro crédito").
@@ -202,6 +205,7 @@ Use quando o usuário mencionar número de súmula, ou quando a questão jurídi
         },
         {
           name: "buscar_tese",
+          title: "Buscar na Jurisprudência em Teses do STJ",
           description: `Busca jurisprudência em teses do STJ (${formatarNumero(TOTAL_TESES_STJ)} teses de ${formatarNumero(TOTAL_EDICOES_JT)} edições).
 
 Jurisprudência em Teses é uma compilação institucional do STJ que reúne teses e os julgados que as sustentam.
@@ -229,6 +233,7 @@ Use para localizar uma síntese institucional e partir dela para os julgados cor
         },
         {
           name: "buscar_tema",
+          title: "Buscar temas repetitivos do STJ",
           description: `Busca temas repetitivos do STJ (${formatarNumero(TOTAL_TEMAS_STJ)} temas).
 
 O registro informa a situação de temas submetidos ao rito dos recursos repetitivos.
@@ -257,6 +262,7 @@ Use quando a questão puder ser objeto de recurso repetitivo, para verificar se 
         },
         {
           name: "buscar_tema_rg",
+          title: "Buscar temas de repercussão geral do STF",
           description: `Busca temas de repercussão geral do STF (${formatarNumero(TOTAL_TEMAS_RG_STF)} temas).
 
 O registro informa a situação de temas submetidos ao regime da repercussão geral do STF (o par vinculante dos temas repetitivos do STJ).
@@ -284,6 +290,7 @@ Use quando a questão constitucional puder ser objeto de repercussão geral, par
         },
         {
           name: "buscar_informativo",
+          title: "Buscar no Informativo do STF",
           description: `Busca julgados resumidos no Informativo STF (${formatarNumero(TOTAL_INFORMATIVOS_STF)} julgados de ${formatarNumero(TOTAL_EDICOES_INFORMATIVO)} edições).
 
 O Informativo STF é uma compilação institucional que resume julgados relevantes do Tribunal.
@@ -311,6 +318,7 @@ Use para localizar um julgado do STF por tema e chegar ao texto oficial da ediç
         },
         {
           name: "buscar_espelho",
+          title: "Buscar espelhos de acórdãos do STJ",
           description: `Busca espelhos de acórdãos do STJ (${formatarNumero(TOTAL_ESPELHOS_STJ)} acórdãos de ${formatarNumero(TOTAL_ORGAOS_ESPELHOS)} órgãos, desde 2022).
 
 Espelhos são fichas de acórdãos selecionados pela Secretaria de Jurisprudência do STJ por trazerem novidades quanto a teses jurídicas.
@@ -338,6 +346,7 @@ Use para localizar precedentes recentes do STJ por tema e chegar ao acórdão of
         },
         {
           name: "buscar_legislacao",
+          title: "Buscar legislação federal por artigo",
           description: `Busca artigos em ${legislacoes.length} diplomas da legislação brasileira.
 
 Aceita busca por número de artigo ("art. 702", "artigo 186") ou por palavras-chave.
@@ -372,6 +381,7 @@ Use para verificar o texto exato de um dispositivo legal antes de citar.`,
         },
         {
           name: "cobertura_da_base",
+          title: "Ver o que o acervo cobre e de quando é",
           description: `Declara o que este acervo cobre e o que não cobre: famílias disponíveis, quantos registros, a data em que cada snapshot foi capturado e as limitações conhecidas.
 
 Use antes de concluir que algo "não existe": resultado vazio pode ser lacuna de cobertura, não ausência de norma ou de precedente. Use também quando precisar dizer ao usuário de quando é o dado que sustenta a resposta.`,

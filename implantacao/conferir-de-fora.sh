@@ -68,13 +68,13 @@ ok() { echo "  ok     $*"; }
 falha() { echo "  FALHA  $*"; falhas=$((falhas + 1)); }
 aviso() { echo "  aviso  $*"; }
 
-# Com --ip, cada nome é resolvido para o IP dado, nas portas 80 e 443, e nenhum proxy do
-# ambiente entra no caminho: com proxy, o curl ignoraria o IP pedido.
-RESOLVER=()
+# Toda requisição vai em conexão direta: proxy do ambiente é ignorado, porque com proxy o
+# curl não iria ao IP pedido e o IP que atendeu seria o do proxy. Com --ip, cada nome é
+# resolvido para o IP dado, nas portas 80 e 443.
+RESOLVER=(--noproxy '*')
 IP_NA_URL="$IP"
 case "$IP" in *:*) IP_NA_URL="[$IP]" ;; esac   # IPv6 vai entre colchetes
 if [ -n "$IP" ]; then
-  RESOLVER+=(--noproxy '*')
   for nome in "$MCP" "$SITE" "$WWW"; do
     RESOLVER+=(--resolve "$nome:443:$IP_NA_URL" --resolve "$nome:80:$IP_NA_URL")
   done
@@ -106,22 +106,27 @@ redireciona() {
   falha "$de respondeu $codigo ${destino:-sem destino}; esperado $1"
 }
 # Pedido à máquina de referência: nomes de produção, pelo DNS ou presos ao IP dela.
-REF=()
+REF=(--noproxy '*')
 case "$REFERENCIA" in
   ""|dns) ;;
   *:*) REF=(--noproxy '*' --resolve "$MCP_DE_PRODUCAO:443:[$REFERENCIA]" --resolve "$SITE_DE_PRODUCAO:443:[$REFERENCIA]") ;;
   *) REF=(--noproxy '*' --resolve "$MCP_DE_PRODUCAO:443:$REFERENCIA" --resolve "$SITE_DE_PRODUCAO:443:$REFERENCIA") ;;
 esac
 pedir_referencia() { curl -sS -m 20 ${REF[@]+"${REF[@]}"} "$@"; }
-# Compara um arquivo já baixado com o mesmo caminho na referência. Diz "igual", "diferente"
-# ou "sem-referencia" (a referência não respondeu 200).
+# Compara um arquivo já baixado com o mesmo caminho na referência. Diz "igual" ou
+# "diferente" quando a referência responde 200, "ausente" quando ela responde 404, e
+# "erro" em qualquer outro caso (fora do ar, 5xx): sem resposta não há comparação.
 contra_referencia() {
   local arquivo="$1" url="$2" codigo
   : >"$tmp/ref"
   if ! codigo="$(pedir_referencia -o "$tmp/ref" -w '%{http_code}' "$url" 2>/dev/null)"; then codigo=000; fi
-  if [ "$codigo" != "200" ]; then echo "sem-referencia"; return; fi
-  if cmp -s "$arquivo" "$tmp/ref"; then echo "igual"; else echo "diferente"; fi
+  case "$codigo" in
+    200) if cmp -s "$arquivo" "$tmp/ref"; then echo "igual"; else echo "diferente"; fi ;;
+    404) echo "ausente" ;;
+    *) echo "erro" ;;
+  esac
 }
+entre_colchetes() { case "$1" in *:*) echo "[$1]" ;; *) echo "$1" ;; esac; }   # IPv6
 resumo() {
   if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1" | cut -c1-12; else shasum -a 256 "$1" | cut -c1-12; fi
 }
@@ -129,8 +134,14 @@ resumo() {
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 
+ip_do_mcp=""
 echo "Conferência de fora em $(date -u +%Y-%m-%dT%H:%M:%SZ)${IP:+, com os nomes presos ao IP $IP}"
 echo "  MCP $MCP · site $SITE · www $WWW"
+if [ -n "$REFERENCIA" ]; then
+  echo "  conteúdo comparado com a referência: $REFERENCIA"
+else
+  echo "  sem --referencia: o conteúdo dos arquivos não é comparado, só se existem e não estão vazios"
+fi
 
 echo
 echo "1. Certificados"
@@ -139,8 +150,9 @@ for nome in "$MCP" "$SITE" "$WWW"; do
     falha "$nome: o HTTPS não fechou ($(head -1 "$tmp/erro" | cut -c1-120))"
     continue
   fi
+  [ "$nome" = "$MCP" ] && ip_do_mcp="$atendeu"
   # A validade é lida numa segunda conexão, direta ao mesmo IP que acabou de atender.
-  case "$atendeu" in *:*) destino_tls="[$atendeu]" ;; *) destino_tls="$atendeu" ;; esac
+  destino_tls="$(entre_colchetes "$atendeu")"
   : >"$tmp/cert.pem"
   openssl s_client -connect "${destino_tls:-$nome}:443" -servername "$nome" </dev/null 2>/dev/null |
     openssl x509 -outform PEM >"$tmp/cert.pem" 2>/dev/null || true
@@ -164,29 +176,39 @@ if [ "$codigo" = "200" ]; then ok "/health 200"; else falha "/health respondeu $
 
 redireciona "http://$MCP/health" "https://$MCP/health"
 
+# A prova de posse da OpenAI. Com referência, vale o que a referência tem: idêntica quando
+# ela tem, ausente quando ela não tem, e falha quando ela não responde. --exige-desafio
+# faz da ausência uma falha, com ou sem referência.
+DESAFIO="/.well-known/openai-apps-challenge"
 : >"$tmp/corpo"
-codigo="$(codigo_de "https://$MCP/.well-known/openai-apps-challenge" "$tmp/corpo")"
-igual=""
-[ -n "$REFERENCIA" ] && igual="$(contra_referencia "$tmp/corpo" "https://$MCP_DE_PRODUCAO/.well-known/openai-apps-challenge")"
-if [ "$igual" = "sem-referencia" ] && [ "$codigo" != "200" ]; then
-  aviso "/.well-known/openai-apps-challenge respondeu $codigo, e a referência também não respondeu 200 nesse caminho"
-elif [ "$igual" = "sem-referencia" ]; then
-  aviso "/.well-known/openai-apps-challenge 200, e a referência não respondeu 200 nesse caminho: conteúdo não comparado"
-elif [ "$igual" = "igual" ] && [ "$codigo" = "200" ]; then
-  ok "/.well-known/openai-apps-challenge 200, idêntico ao da referência"
-elif [ -n "$igual" ]; then
-  falha "/.well-known/openai-apps-challenge respondeu $codigo e não é idêntico ao da referência"
-elif [ "$codigo" = "200" ] && [ -s "$tmp/corpo" ]; then
-  ok "/.well-known/openai-apps-challenge 200 (conteúdo não comparado: sem --referencia)"
-elif [ "$EXIGE_DESAFIO" = 1 ]; then
-  falha "/.well-known/openai-apps-challenge respondeu $codigo"
-else
-  aviso "/.well-known/openai-apps-challenge respondeu $codigo: o arquivo fica fora do repositório, em /var/www/mcp/.well-known/"
-fi
+codigo="$(codigo_de "https://$MCP$DESAFIO" "$tmp/corpo")"
+la="sem"
+[ -n "$REFERENCIA" ] && la="$(contra_referencia "$tmp/corpo" "https://$MCP_DE_PRODUCAO$DESAFIO")"
+case "$codigo/$la" in
+  */erro) falha "$DESAFIO: a referência não respondeu 200 nem 404, e não houve comparação (aqui: $codigo)" ;;
+  200/igual) ok "$DESAFIO 200, idêntico ao da referência" ;;
+  200/diferente) falha "$DESAFIO 200, diferente do da referência" ;;
+  200/ausente) falha "$DESAFIO 200 aqui e 404 na referência" ;;
+  200/sem)
+    if [ -s "$tmp/corpo" ]; then
+      ok "$DESAFIO 200 (conteúdo não comparado: sem --referencia)"
+    else
+      falha "$DESAFIO 200 com conteúdo vazio"
+    fi ;;
+  404/ausente|404/sem)
+    if [ "$EXIGE_DESAFIO" = 1 ]; then
+      falha "$DESAFIO respondeu 404"
+    else
+      aviso "$DESAFIO respondeu 404${REFERENCIA:+, como na referência}: o arquivo fica fora do repositório, em /var/www/mcp/.well-known/"
+    fi ;;
+  404/*) falha "$DESAFIO respondeu 404 aqui e a referência tem o arquivo" ;;
+  *) falha "$DESAFIO respondeu $codigo" ;;
+esac
 
 if [ "$BUSCA" = 1 ]; then
+  # A busca vai ao mesmo IP que atendeu o MCP na primeira seção, em conexão direta.
   resolver_do_mcp=""
-  [ -n "$IP" ] && resolver_do_mcp="$MCP:443:$IP_NA_URL"
+  [ -n "$ip_do_mcp" ] && resolver_do_mcp="$MCP:443:$(entre_colchetes "$ip_do_mcp")"
   if AA_RESOLVER="$resolver_do_mcp" bash "$AQUI/conferir.sh" "https://$MCP" 30 >"$tmp/busca" 2>&1; then
     ok "busca real: $(tail -1 "$tmp/busca" | sed 's/^\[conferir\] //')"
   else
@@ -220,10 +242,11 @@ for caminho in "${RAIZ[@]}"; do
     case "$(contra_referencia "$tmp/corpo" "https://$SITE_DE_PRODUCAO$caminho")" in
       igual) ok "$caminho 200 $(resumo "$tmp/corpo"), idêntico ao da referência" ;;
       diferente) falha "$caminho 200 $(resumo "$tmp/corpo"), diferente do da referência" ;;
-      *) falha "$caminho 200 aqui, e a referência não respondeu 200" ;;
+      ausente) falha "$caminho 200 aqui e 404 na referência" ;;
+      *) falha "$caminho 200 aqui, e a referência não respondeu: sem comparação" ;;
     esac
   else
-    ok "$caminho 200 $(resumo "$tmp/corpo") ($(wc -c <"$tmp/corpo" | tr -d ' ') bytes)"
+    ok "$caminho 200 $(resumo "$tmp/corpo") ($(wc -c <"$tmp/corpo" | tr -d ' ') bytes, conteúdo não comparado)"
   fi
 done
 : >"$tmp/corpo"

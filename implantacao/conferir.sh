@@ -22,7 +22,8 @@ URL="${BASE%/}/mcp"
 log() { echo "[conferir] $*"; }
 
 RESOLVER=()
-[ -n "${AA_RESOLVER:-}" ] && RESOLVER=(--resolve "$AA_RESOLVER")
+# Com o IP fixado, nenhum proxy do ambiente entra no caminho: com proxy, o curl ignoraria o IP.
+[ -n "${AA_RESOLVER:-}" ] && RESOLVER=(--resolve "$AA_RESOLVER" --noproxy '*')
 # Todo pedido passa por aqui. A expansão com "+" aguenta a lista vazia no bash 3.2 do macOS.
 pedir() { curl ${RESOLVER[@]+"${RESOLVER[@]}"} "$@"; }
 

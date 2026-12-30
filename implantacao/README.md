@@ -121,13 +121,19 @@ bash implantacao/conferir-de-fora.sh --mcp mcp.203-0-113-10.sslip.io \
   --site site.203-0-113-10.sslip.io --www www.203-0-113-10.sslip.io   # endereço de teste
 ```
 
-Ele confere os três certificados (com pelo menos 15 dias de validade), o `/health` e uma
-busca real no MCP, os arquivos da raiz do site (`/versao.txt`, `/paginas.json`,
-`/llms.txt`, `/robots.txt`, `/sitemap-index.xml`, `/.well-known/mcp-registry-auth`, e os
-que forem passados com `--raiz`), o tipo e o `Link` canônico de uma cópia Markdown do
-acervo, e os redirecionamentos do `www` e do `http://`. Sai com 1 se alguma conferência
-falha. O `--ip` serve na troca de máquina: enquanto o DNS aponta duas, cada uma é
-conferida pelo próprio IP, com os nomes de produção.
+Ele confere os três certificados (com pelo menos 15 dias de validade) e diz qual IP
+atendeu cada nome, o `/health` e uma busca real no MCP, os arquivos da raiz do site
+(`/versao.txt`, `/paginas.json`, `/llms.txt`, `/robots.txt`, `/sitemap-index.xml`,
+`/.well-known/mcp-registry-auth`, e os que forem passados com `--raiz`), o tipo e o `Link`
+canônico de uma cópia Markdown do acervo, e os redirecionamentos do `www` e do `http://`,
+com caminho e consulta preservados. Sai com 1 se alguma conferência falha.
+
+Na troca de máquina, enquanto o DNS aponta duas, cada uma é conferida pelo próprio IP com
+`--ip`, usando os nomes de produção. Cada arquivo da raiz sai com o começo do sha256 do
+conteúdo, e as duas saídas se comparam com um `diff`. `--versao TEXTO` exige que o
+`/versao.txt` diga exatamente isso, e `--exige-desafio` faz da prova de posse da OpenAI
+(`/.well-known/openai-apps-challenge`, arquivo que fica fora do repositório) uma falha em
+vez de um aviso.
 
 ## O que a máquina registra
 

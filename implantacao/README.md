@@ -128,12 +128,22 @@ atendeu cada nome, o `/health` e uma busca real no MCP, os arquivos da raiz do s
 canônico de uma cópia Markdown do acervo, e os redirecionamentos do `www` e do `http://`,
 com caminho e consulta preservados. Sai com 1 se alguma conferência falha.
 
-Na troca de máquina, enquanto o DNS aponta duas, cada uma é conferida pelo próprio IP com
-`--ip`, usando os nomes de produção. Cada arquivo da raiz sai com o começo do sha256 do
-conteúdo, e as duas saídas se comparam com um `diff`. `--versao TEXTO` exige que o
-`/versao.txt` diga exatamente isso, e `--exige-desafio` faz da prova de posse da OpenAI
-(`/.well-known/openai-apps-challenge`, arquivo que fica fora do repositório) uma falha em
-vez de um aviso.
+Sozinho, o roteiro confere que cada arquivo existe e não está vazio; um arquivo errado
+que responde 200 passa. Para conferir o conteúdo, `--referencia` compara com uma máquina
+que já está certa: cada arquivo da raiz do site e a prova de posse da OpenAI precisam ser
+idênticos aos dela, e as duas precisam publicar a mesma versão do site.
+
+```bash
+# a máquina nova, no endereço de teste, contra a produção de hoje
+bash implantacao/conferir-de-fora.sh --referencia dns --mcp mcp.203-0-113-10.sslip.io \
+  --site site.203-0-113-10.sslip.io --www www.203-0-113-10.sslip.io
+# na virada: a máquina nova pelo IP dela, contra a antiga pelo IP dela
+bash implantacao/conferir-de-fora.sh --ip 203.0.113.10 --referencia 198.51.100.20
+```
+
+`--versao TEXTO` exige que o `/versao.txt` diga exatamente isso, e `--exige-desafio` faz
+da prova de posse da OpenAI (`/.well-known/openai-apps-challenge`, arquivo que fica fora
+do repositório) uma falha em vez de um aviso, mesmo sem referência.
 
 ## O que a máquina registra
 

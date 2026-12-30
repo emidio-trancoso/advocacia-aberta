@@ -12,14 +12,19 @@
 #
 #   --ip IP          manda todas as requisições para este IP, sem passar pelo DNS. Serve
 #                    na virada, enquanto o DNS aponta duas máquinas: confere cada uma.
+#   --referencia R   compara o conteúdo com o de uma máquina que já está certa: cada
+#                    arquivo da raiz do site e a prova de posse da OpenAI precisam ser
+#                    idênticos aos dela. R é "dns" (os nomes de produção, pelo DNS) ou o
+#                    IP da máquina de referência. Sem isso, um arquivo errado que responde
+#                    200 passa: o roteiro só confere que ele existe e não está vazio.
 #   --raiz /caminho  mais um arquivo que precisa responder 200 na raiz do site (repetível).
 #   --versao TEXTO   o /versao.txt precisa dizer exatamente isto.
 #   --exige-desafio  a prova de posse da OpenAI no endereço do MCP passa de aviso a falha.
 #   --sem-busca      pula a busca real no MCP.
 #
-# Cada arquivo da raiz sai com o começo do sha256 do conteúdo: duas rodadas, uma por
-# máquina, se comparam com um diff. A primeira seção diz qual IP atendeu cada nome: depois
-# da virada, é onde se vê se o DNS ainda entrega a máquina antiga.
+# Cada arquivo da raiz sai com o começo do sha256 do conteúdo. A primeira seção diz qual
+# IP atendeu cada nome: depois da virada, é onde se vê se o DNS ainda entrega a máquina
+# antiga.
 #
 # Sai com 0 quando nada falha, e com 1 quando ao menos uma conferência falha. "aviso" não
 # muda a saída: marca o que depende de arquivo posto à mão na máquina.
@@ -33,6 +38,10 @@ IP=""
 BUSCA=1
 VERSAO=""
 EXIGE_DESAFIO=0
+REFERENCIA=""
+# A máquina de referência atende pelos nomes de produção.
+MCP_DE_PRODUCAO="mcp.advocaciaaberta.org"
+SITE_DE_PRODUCAO="advocaciaaberta.org"
 # O Caddyfile escreve o endereço canônico com o nome de produção, em qualquer máquina.
 CANONICO="https://advocaciaaberta.org"
 RAIZ=(/ /acervo/ /versao.txt /paginas.json /llms.txt /robots.txt /sitemap-index.xml /.well-known/mcp-registry-auth)
@@ -45,9 +54,10 @@ while [ $# -gt 0 ]; do
     --ip) IP="$2"; shift 2 ;;
     --raiz) RAIZ+=("/${2#/}"); shift 2 ;;
     --versao) VERSAO="$2"; shift 2 ;;
+    --referencia) REFERENCIA="$2"; shift 2 ;;
     --exige-desafio) EXIGE_DESAFIO=1; shift ;;
     --sem-busca) BUSCA=0; shift ;;
-    -h|--help) sed -n '2,25p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,30p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "opção desconhecida: $1" >&2; exit 2 ;;
   esac
 done
@@ -95,6 +105,23 @@ redireciona() {
   esac
   falha "$de respondeu $codigo ${destino:-sem destino}; esperado $1"
 }
+# Pedido à máquina de referência: nomes de produção, pelo DNS ou presos ao IP dela.
+REF=()
+case "$REFERENCIA" in
+  ""|dns) ;;
+  *:*) REF=(--noproxy '*' --resolve "$MCP_DE_PRODUCAO:443:[$REFERENCIA]" --resolve "$SITE_DE_PRODUCAO:443:[$REFERENCIA]") ;;
+  *) REF=(--noproxy '*' --resolve "$MCP_DE_PRODUCAO:443:$REFERENCIA" --resolve "$SITE_DE_PRODUCAO:443:$REFERENCIA") ;;
+esac
+pedir_referencia() { curl -sS -m 20 ${REF[@]+"${REF[@]}"} "$@"; }
+# Compara um arquivo já baixado com o mesmo caminho na referência. Diz "igual", "diferente"
+# ou "sem-referencia" (a referência não respondeu 200).
+contra_referencia() {
+  local arquivo="$1" url="$2" codigo
+  : >"$tmp/ref"
+  if ! codigo="$(pedir_referencia -o "$tmp/ref" -w '%{http_code}' "$url" 2>/dev/null)"; then codigo=000; fi
+  if [ "$codigo" != "200" ]; then echo "sem-referencia"; return; fi
+  if cmp -s "$arquivo" "$tmp/ref"; then echo "igual"; else echo "diferente"; fi
+}
 resumo() {
   if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1" | cut -c1-12; else shasum -a 256 "$1" | cut -c1-12; fi
 }
@@ -112,10 +139,10 @@ for nome in "$MCP" "$SITE" "$WWW"; do
     falha "$nome: o HTTPS não fechou ($(head -1 "$tmp/erro" | cut -c1-120))"
     continue
   fi
-  # A validade é lida numa segunda conexão, direta. Com --ip ela vai ao mesmo IP; sem
-  # --ip e com o DNS apontando duas máquinas, pode cair na outra: na virada, use --ip.
+  # A validade é lida numa segunda conexão, direta ao mesmo IP que acabou de atender.
+  case "$atendeu" in *:*) destino_tls="[$atendeu]" ;; *) destino_tls="$atendeu" ;; esac
   : >"$tmp/cert.pem"
-  openssl s_client -connect "${IP_NA_URL:-$nome}:443" -servername "$nome" </dev/null 2>/dev/null |
+  openssl s_client -connect "${destino_tls:-$nome}:443" -servername "$nome" </dev/null 2>/dev/null |
     openssl x509 -outform PEM >"$tmp/cert.pem" 2>/dev/null || true
   if [ ! -s "$tmp/cert.pem" ]; then
     falha "$nome: o HTTPS fechou, mas o openssl não leu o certificado para conferir a validade"
@@ -137,9 +164,20 @@ if [ "$codigo" = "200" ]; then ok "/health 200"; else falha "/health respondeu $
 
 redireciona "http://$MCP/health" "https://$MCP/health"
 
-codigo="$(codigo_de "https://$MCP/.well-known/openai-apps-challenge")"
-if [ "$codigo" = "200" ]; then
-  ok "/.well-known/openai-apps-challenge 200"
+: >"$tmp/corpo"
+codigo="$(codigo_de "https://$MCP/.well-known/openai-apps-challenge" "$tmp/corpo")"
+igual=""
+[ -n "$REFERENCIA" ] && igual="$(contra_referencia "$tmp/corpo" "https://$MCP_DE_PRODUCAO/.well-known/openai-apps-challenge")"
+if [ "$igual" = "sem-referencia" ] && [ "$codigo" != "200" ]; then
+  aviso "/.well-known/openai-apps-challenge respondeu $codigo, e a referência também não respondeu 200 nesse caminho"
+elif [ "$igual" = "sem-referencia" ]; then
+  aviso "/.well-known/openai-apps-challenge 200, e a referência não respondeu 200 nesse caminho: conteúdo não comparado"
+elif [ "$igual" = "igual" ] && [ "$codigo" = "200" ]; then
+  ok "/.well-known/openai-apps-challenge 200, idêntico ao da referência"
+elif [ -n "$igual" ]; then
+  falha "/.well-known/openai-apps-challenge respondeu $codigo e não é idêntico ao da referência"
+elif [ "$codigo" = "200" ] && [ -s "$tmp/corpo" ]; then
+  ok "/.well-known/openai-apps-challenge 200 (conteúdo não comparado: sem --referencia)"
 elif [ "$EXIGE_DESAFIO" = 1 ]; then
   falha "/.well-known/openai-apps-challenge respondeu $codigo"
 else
@@ -160,6 +198,17 @@ fi
 
 echo
 echo "3. Arquivos da raiz do site (com o começo do sha256 do conteúdo)"
+# Com referência, as duas máquinas precisam publicar a mesma versão do site: cada uma
+# busca a publicação pelo próprio timer, e por alguns minutos podem diferir.
+mesma_versao=1
+if [ -n "$REFERENCIA" ]; then
+  : >"$tmp/corpo"
+  codigo="$(codigo_de "https://$SITE/versao.txt" "$tmp/corpo")"
+  if [ "$codigo" != "200" ] || [ "$(contra_referencia "$tmp/corpo" "https://$SITE_DE_PRODUCAO/versao.txt")" != "igual" ]; then
+    mesma_versao=0
+    falha "o /versao.txt não é o da referência: as duas máquinas publicam versões diferentes do site, ou uma não respondeu. Espere o timer do site e rode de novo; o conteúdo abaixo não foi comparado"
+  fi
+fi
 for caminho in "${RAIZ[@]}"; do
   : >"$tmp/corpo"
   read -r codigo destino <<<"$(codigo_e_destino "https://$SITE$caminho" "$tmp/corpo")"
@@ -167,18 +216,25 @@ for caminho in "${RAIZ[@]}"; do
     falha "$caminho respondeu $codigo${destino:+ e mandou para $destino}"
   elif [ ! -s "$tmp/corpo" ]; then
     falha "$caminho respondeu 200 com conteúdo vazio"
+  elif [ -n "$REFERENCIA" ] && [ "$mesma_versao" = 1 ]; then
+    case "$(contra_referencia "$tmp/corpo" "https://$SITE_DE_PRODUCAO$caminho")" in
+      igual) ok "$caminho 200 $(resumo "$tmp/corpo"), idêntico ao da referência" ;;
+      diferente) falha "$caminho 200 $(resumo "$tmp/corpo"), diferente do da referência" ;;
+      *) falha "$caminho 200 aqui, e a referência não respondeu 200" ;;
+    esac
   else
     ok "$caminho 200 $(resumo "$tmp/corpo") ($(wc -c <"$tmp/corpo" | tr -d ' ') bytes)"
   fi
 done
 : >"$tmp/corpo"
 codigo="$(codigo_de "https://$SITE/versao.txt" "$tmp/corpo")"
-versao="$(head -c 200 "$tmp/corpo" | tr -d '\r\n')"
+# O conteúdo inteiro, sem as quebras de linha do fim.
+versao="$(cat "$tmp/corpo")"
 if [ "$codigo" != "200" ]; then
   versao=""
 fi
 if [ -z "$VERSAO" ]; then
-  echo "         /versao.txt diz: ${versao:-(vazio)}"
+  echo "         /versao.txt diz: $(printf '%s' "${versao:-(vazio)}" | head -c 200 | tr '\r\n' '  ')"
 elif [ "$versao" = "$VERSAO" ]; then
   ok "/versao.txt diz o esperado: $versao"
 else

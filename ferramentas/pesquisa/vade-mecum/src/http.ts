@@ -138,6 +138,21 @@ function erroRpc(mensagem: string, code = -32000): unknown {
   return { jsonrpc: "2.0", error: { code, message: mensagem }, id: null };
 }
 
+/**
+ * Resposta a quem chega sem sessão viva.
+ *
+ * Com `mcp-session-id` que não conhecemos (venceu por ociosidade ou o processo reiniciou),
+ * a spec do Streamable HTTP exige 404: é o sinal para o cliente refazer o `initialize`.
+ * Com 400 ele não refaz, e o connector fica preso ao id morto. O código -32001 é o mesmo
+ * que o SDK usa para sessão não encontrada. Sem o cabeçalho, o erro é do pedido: 400.
+ */
+function responderSemSessao(res: ServerResponse, sessionId: string | undefined): void {
+  if (sessionId) {
+    return responderJson(res, 404, erroRpc("Session not found: sessão expirada. Envie 'initialize' novamente.", -32001));
+  }
+  return responderJson(res, 400, erroRpc("Sem sessão MCP válida. Envie 'initialize' primeiro."));
+}
+
 // ── Servidor HTTP ────────────────────────────────────────────────────────────
 
 const httpServer = createServer(async (req, res) => {
@@ -204,11 +219,9 @@ const httpServer = createServer(async (req, res) => {
         await transport.handleRequest(req, res, corpo);
         return;
       }
-      return responderJson(res, 400, erroRpc("Sem sessão MCP válida. Envie 'initialize' primeiro."));
     }
 
-    // GET/DELETE sem sessão válida.
-    return responderJson(res, 400, erroRpc("Sessão MCP inválida ou ausente."));
+    return responderSemSessao(res, sessionId);
   } catch {
     if (!res.headersSent) {
       responderJson(res, 500, erroRpc("Erro interno do servidor.", -32603));

@@ -6,7 +6,7 @@
     "url_base": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm",
     "total_artigos": 131,
     "version": "2.0",
-    "gerado_em": "2026-12-30T20:46:44+00:00",
+    "gerado_em": "2026-12-30T21:32:44+00:00",
     "transformacao": "planalto_html_v1",
     "registros_retidos_sem_correspondencia": [
       "11-A"
@@ -371,12 +371,18 @@
       "texto": "Art. 11-A. (VETADO na Lei nº 13.425, de 30/3/2017) \n\nDa Responsabilidade pelo Fato do Produto e do Serviço",
       "url": "https://www.planalto.gov.br/ccivil_03/leis/L8078compilado.htm#:~:text=Art.%2011-A.",
       "hierarchy": {
-        "titulo": "I",
-        "titulo_name": "Dos Direitos do Consumidor",
-        "capitulo": "IV",
-        "capitulo_name": "Da Qualidade de Produtos e Serviços, da Prevenção e da Reparação dos Danos",
-        "secao": "I",
-        "secao_name": "Da Proteção à Saúde e Segurança"
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
+        "title": "I",
+        "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
+        "chapter": "IV",
+        "chapter_name": "Da Qualidade de Produtos e Serviços, da Prevenção e da Reparação dos Danos",
+        "section": "I",
+        "section_name": "Da Proteção à Saúde e Segurança"
       },
       "keywords": [
         "fato do produto",

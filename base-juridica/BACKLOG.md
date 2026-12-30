@@ -111,6 +111,9 @@ dados não jurídicos, não por dificuldade técnica:
   128 deixaram de terminar com o marcador da divisão seguinte;
 - restam 2 grupos em que a compilação oficial repete o número do
   capítulo (Código Brasileiro de Aeronáutica e Código de Mineração).
+- complemento do mesmo dia: nome de divisão partido em dois parágrafos
+  (Constituição, art. 111), livro do Estatuto da Pessoa com Deficiência e os 35
+  artigos retidos, que passaram ao contrato atual com a divisão dos vizinhos.
 
 
 ### `BASE-058` — o sufixo de letra faz parte do número da divisão

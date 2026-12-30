@@ -88,12 +88,37 @@ Nos dois a compilação do Planalto mantém, sem riscar, o cabeçalho antigo e o
 novo com o mesmo número (capítulo suprimido ou com redação nova). O registro
 reproduz a fonte.
 
-Limite conhecido: no Estatuto da Pessoa com Deficiência a página escreve
-"LIVRO II" e, na linha seguinte, "PARTE ESPECIAL"; o registro guarda a parte e
-não o livro.
+## Complemento do mesmo dia — três sobras resolvidas
+
+Reprocessamento das mesmas páginas (execução `2026-12-30-sobras`); nenhum
+dispositivo entrou ou saiu e nenhum texto mudou.
+
+- **Nome de divisão partido em dois parágrafos.** Na Constituição, a seção do
+  art. 111 ficava "Do Tribunal Superior do Trabalho, dos Tribunais Regionais";
+  agora traz também "do Trabalho e dos Juízes do Trabalho". A segunda linha só é
+  juntada quando começa em minúscula. Mudou em 8 dispositivos da Constituição e
+  em 1 da Lei 9.478 ("Da Importação e Exportação de Petróleo, seus Derivados e
+  Gás Natural").
+- **Estatuto da Pessoa com Deficiência.** A página escreve "LIVRO I" e, na linha
+  seguinte, "PARTE GERAL" (idem "LIVRO II" / "PARTE ESPECIAL"). O registro
+  guardava a parte e apagava o livro; agora guarda os dois, com a parte como
+  nome do livro. 131 dispositivos.
+- **Artigos retidos.** Os 35 artigos que a página não devolve mais como
+  dispositivo (revogados em bloco, na maioria) estavam com a hierarquia na forma
+  antiga, em outras chaves e com outra grafia dos nomes. Passam ao contrato
+  atual, com a divisão dos vizinhos lidos da fonte: 34 ficaram com a divisão de
+  um vizinho; o art. 154 da CLT, sem vizinho que confira, manteve os valores
+  que já trazia. Diplomas: `CC` (1), `CDC` (1), `CE` (5), `CLT` (15), `CP` (10),
+  `CPP` (3).
+
+Sobre os dois grupos da seção anterior (`CBA` e `CMIN`): conferidos de novo na
+página. Em ambos o primeiro capítulo é o revogado ou suprimido, que a
+compilação mantém sem riscar, e o segundo é o vigente, com o mesmo número. São
+dois capítulos de nomes diferentes na fonte; o registro os reproduz e não há o
+que corrigir.
 
 ## Validação
 
 - `auditar_base_juridica.py --strict`: nenhuma inconsistência estrutural;
-- testes de manutenção (160) e do motor (126) passando;
+- testes de manutenção (162) e do motor (126) passando;
 - conferência registrada em `verificacoes.json`.

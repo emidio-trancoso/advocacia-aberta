@@ -4,9 +4,9 @@
     "nome": "Código de Trânsito Brasileiro",
     "lei": "Lei 9.503/1997",
     "url_base": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
-    "total_artigos": 391,
+    "total_artigos": 392,
     "version": "2.0",
-    "gerado_em": "2026-12-14T21:10:02+00:00",
+    "gerado_em": "2026-12-30T19:52:02+00:00",
     "ultima_correcao_pontual_em": "2026-07-17",
     "correcoes": [
       {
@@ -1842,7 +1842,7 @@
       "hierarchy": {
         "title": null,
         "title_name": null,
-        "chapter": "III",
+        "chapter": "III-A",
         "chapter_name": "DA CONDUÇÃO DE VEÍCULOS POR MOTORISTAS PROFISSIONAIS",
         "section": null,
         "section_name": null
@@ -1868,7 +1868,7 @@
       "hierarchy": {
         "title": null,
         "title_name": null,
-        "chapter": "III",
+        "chapter": "III-A",
         "chapter_name": "DA CONDUÇÃO DE VEÍCULOS POR MOTORISTAS PROFISSIONAIS",
         "section": null,
         "section_name": null
@@ -1892,7 +1892,7 @@
       "hierarchy": {
         "title": null,
         "title_name": null,
-        "chapter": "III",
+        "chapter": "III-A",
         "chapter_name": "DA CONDUÇÃO DE VEÍCULOS POR MOTORISTAS PROFISSIONAIS",
         "section": null,
         "section_name": null
@@ -1917,7 +1917,7 @@
       "hierarchy": {
         "title": null,
         "title_name": null,
-        "chapter": "III",
+        "chapter": "III-A",
         "chapter_name": "DA CONDUÇÃO DE VEÍCULOS POR MOTORISTAS PROFISSIONAIS",
         "section": null,
         "section_name": null
@@ -1944,12 +1944,28 @@
       "hierarchy": {
         "title": null,
         "title_name": null,
-        "chapter": "III",
+        "chapter": "III-A",
         "chapter_name": "DA CONDUÇÃO DE VEÍCULOS POR MOTORISTAS PROFISSIONAIS",
         "section": null,
         "section_name": null
       },
       "prev": "67-D",
+      "next": "67-F"
+    },
+    "67-F": {
+      "numero": "67-F",
+      "texto": "Art. 67-F. Os padrões de segurança e de saúde dos motoristas profissionais, em relação às características construtivas e técnicas dos veículos por eles conduzidos, terão por parâmetro as especificações dos fabricantes, de acordo com o homologado pela autoridade competente, preservadas as demais normas de segurança e saúde no trabalho. (Incluído pela Lei nº 15.618, de 2026)",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm#:~:text=Art.%2067-F.%20Os%20padr%C3%B5es%20de%20seguran%C3%A7a%20e%20de%20sa%C3%BAde%20dos%20motoristas%20profissionais%2C%20em%20rela%C3%A7%C3%A3o%20%C3%A0s%20caracter%C3%ADsticas%20construtivas%20e%20t%C3%A9cnicas%20dos%20ve%C3%ADculos%20por",
+      "keywords": [],
+      "hierarchy": {
+        "title": null,
+        "title_name": null,
+        "chapter": "III-A",
+        "chapter_name": "DA CONDUÇÃO DE VEÍCULOS POR MOTORISTAS PROFISSIONAIS",
+        "section": null,
+        "section_name": null
+      },
+      "prev": "67-E",
       "next": "68"
     },
     "68": {
@@ -1975,7 +1991,7 @@
         "section": null,
         "section_name": null
       },
-      "prev": "67-E",
+      "prev": "67-F",
       "next": "69"
     },
     "69": {
@@ -4005,7 +4021,7 @@
       "hierarchy": {
         "title": null,
         "title_name": null,
-        "chapter": "XIII",
+        "chapter": "XIII-A",
         "chapter_name": "DA CONDUÇÃO DE MOTO-FRETE",
         "section": null,
         "section_name": null
@@ -4028,7 +4044,7 @@
       "hierarchy": {
         "title": null,
         "title_name": null,
-        "chapter": "XIII",
+        "chapter": "XIII-A",
         "chapter_name": "DA CONDUÇÃO DE MOTO-FRETE",
         "section": null,
         "section_name": null

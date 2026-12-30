@@ -4,9 +4,9 @@
     "nome": "Plano de Custeio da Seguridade Social",
     "lei": "Lei 8.212/1991",
     "url_base": "https://www.planalto.gov.br/ccivil_03/leis/l8212compilado.htm",
-    "total_artigos": 112,
+    "total_artigos": 113,
     "version": "2.0",
-    "gerado_em": "2026-12-14T21:10:16+00:00",
+    "gerado_em": "2026-12-30T19:52:52+00:00",
     "transformacao": "planalto_html_v1",
     "registros_retidos_sem_correspondencia": []
   },
@@ -365,7 +365,7 @@
     },
     "23": {
       "numero": "23",
-      "texto": "Art. 23. As contribuições a cargo da empresa provenientes do faturamento e do lucro, destinadas à Seguridade Social, além do disposto no art. 22, são calculadas mediante a aplicação das seguintes alíquotas:\n\nI - 2% (dois por cento) sobre sua receita bruta, estabelecida segundo o disposto no § 1º do art. 1º do Decreto-lei nº 1.940, de 25 de maio de 1982, com a redação dada pelo art. 22, do Decreto-lei nº 2.397, de 21 de dezembro de 1987, e alterações posteriores; 9\n\nII - 10% (dez por cento) sobre o lucro líquido do período-base, antes da provisão para o Imposto de Renda, ajustado na forma do art. 2º da Lei nº 8.034, de 12 de abril de 1990. 10\n\n§ 1º No caso das instituições citadas no § 1º do art. 22 desta Lei, a alíquota da contribuição prevista no inciso II é de 15% (quinze por cento). 11\n\n§ 2º O disposto neste artigo não se aplica às pessoas de que trata o art. 25.\n\nDA CONTRIBUIÇÃO DO EMPREGADOR DOMÉSTICO",
+      "texto": "Art. 23. As contribuições a cargo da empresa provenientes do faturamento e do lucro, destinadas à Seguridade Social, além do disposto no art. 22, são calculadas mediante a aplicação das seguintes alíquotas:\n\nI - 2% (dois por cento) sobre sua receita bruta, estabelecida segundo o disposto no § 1º do art. 1º do Decreto-lei nº 1.940, de 25 de maio de 1982, com a redação dada pelo art. 22, do Decreto-lei nº 2.397, de 21 de dezembro de 1987, e alterações posteriores; 9\n\nII - 10% (dez por cento) sobre o lucro líquido do período-base, antes da provisão para o Imposto de Renda, ajustado na forma do art. 2º da Lei nº 8.034, de 12 de abril de 1990. 10\n\n§ 1º No caso das instituições citadas no § 1º do art. 22 desta Lei, a alíquota da contribuição prevista no inciso II é de 15% (quinze por cento). 11\n\n§ 2º O disposto neste artigo não se aplica às pessoas de que trata o art. 25.",
       "url": "https://www.planalto.gov.br/ccivil_03/leis/l8212compilado.htm#:~:text=Art.%2023.%20As%20contribui%C3%A7%C3%B5es%20a%20cargo%20da%20empresa%20provenientes%20do%20faturamento%20e%20do%20lucro%2C%20destinadas%20%C3%A0%20Seguridade%20Social%2C%20al%C3%A9m%20do%20disposto%20no",
       "keywords": [],
       "hierarchy": {
@@ -377,6 +377,22 @@
         "section_name": "Dos Segurados"
       },
       "prev": "22",
+      "next": "23-A"
+    },
+    "23-A": {
+      "numero": "23-A",
+      "texto": "Art. 23-A. A contribuição a cargo da empresa, em substituição à prevista no inciso I do caput do art. 22 desta Lei, corresponderá a 10% (dez por cento) para o contrato de primeiro emprego, previsto no Capítulo V do Título III da Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943. (Incluído pela Lei nº 15.601, de 2026)\n\nParágrafo único. A contribuição de que trata este artigo será calculada sobre o total das remunerações pagas, devidas ou creditadas a qualquer título, durante o mês, aos segurados empregados na modalidade contratual referida neste artigo. (Incluído pela Lei nº 15.601, de 2026)\n\nDA CONTRIBUIÇÃO DO EMPREGADOR DOMÉSTICO",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l8212compilado.htm#:~:text=Art.%2023-A.%20A%20contribui%C3%A7%C3%A3o%20a%20cargo%20da%20empresa%2C%20em%20substitui%C3%A7%C3%A3o%20%C3%A0%20prevista%20no%20inciso%20I%20do%20caput%20do%20art.%2022%20desta%20Lei%2C",
+      "keywords": [],
+      "hierarchy": {
+        "title": null,
+        "title_name": null,
+        "chapter": null,
+        "chapter_name": null,
+        "section": "I",
+        "section_name": "Dos Segurados"
+      },
+      "prev": "23",
       "next": "24"
     },
     "24": {
@@ -392,7 +408,7 @@
         "section": "I",
         "section_name": "Dos Segurados"
       },
-      "prev": "23",
+      "prev": "23-A",
       "next": "25"
     },
     "25": {

@@ -23,16 +23,16 @@
     "fonte": {
       "arquivo": "lei_l9605.json",
       "colecao": "artigos",
-      "sha256": "9d56964408f577df600298de0d95db20172988970e1a4527449937e164d777d0",
-      "total_registros": 87,
-      "gerado_em": "2026-10-18T12:49:53+00:00"
+      "sha256": "9a932848f07ef7860baa6a9449b073ec0775f54cacef7c7754001114f6b8d5fc",
+      "total_registros": 88,
+      "gerado_em": "2026-12-30T19:52:48+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
-      "artigos_com_anotacao": 25,
-      "anotacoes": 71,
-      "anotacoes_sem_diploma_nomeado": 13
+      "artigos_com_anotacao": 29,
+      "anotacoes": 105,
+      "anotacoes_sem_diploma_nomeado": 17
     }
   },
   "vigencia": {
@@ -110,6 +110,333 @@
         }
       ]
     },
+    "29": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "redacao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.587",
+            "ano": 2026
+          },
+          "trecho": "Pena - reclusão, de 2 (dois) a 5 (cinco) anos, e multa.",
+          "literal": "(Redação dada pela Lei nº 15.587, de 2026)"
+        },
+        {
+          "tipo": "revogacao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.587",
+            "ano": 2026
+          },
+          "trecho": "…, provenientes de criadouros não autorizados ou sem a devida permissão, licença ou autorização da autoridade competente.",
+          "literal": "(Revogado pela Lei nº 15.587, de 2026)"
+        },
+        {
+          "tipo": "revogacao",
+          "unidade": "inciso III",
+          "diploma": null,
+          "trecho": "III -",
+          "literal": "(revogado)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.587",
+            "ano": 2026
+          },
+          "trecho": "III - (revogado).",
+          "literal": "(Redação dada pela Lei nº 15.587, de 2026)"
+        },
+        {
+          "tipo": "revogacao",
+          "unidade": "§ 2º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.587",
+            "ano": 2026
+          },
+          "trecho": "…e silvestre não considerada ameaçada de extinção, pode o juiz, considerando as circunstâncias, deixar de aplicar a pena.",
+          "literal": "(Revogado pela Lei nº 15.587, de 2026)"
+        },
+        {
+          "tipo": "revogacao",
+          "unidade": "§ 2º",
+          "diploma": null,
+          "trecho": "§ 2º",
+          "literal": "(Revogado)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "§ 2º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.587",
+            "ano": 2026
+          },
+          "trecho": "§ 2º (Revogado).",
+          "literal": "(Redação dada pela Lei nº 15.587, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 7º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.587",
+            "ano": 2026
+          },
+          "trecho": "…e artigo não se aplicam ao manejo e ao controle da fauna exótica invasora nociva realizados conforme legislação vigente.",
+          "literal": "(Incluído pela Lei nº 15.587, de 2026)"
+        }
+      ]
+    },
+    "29-A": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "inclusao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.587",
+            "ano": 2026
+          },
+          "trecho": "…ela oriundos, sem a devida permissão, licença ou autorização da autoridade competente ou em desacordo com aquela obtida:",
+          "literal": "(Incluído pela Lei nº 15.587, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.587",
+            "ano": 2026
+          },
+          "trecho": "Pena – reclusão de 2 (dois) a 5 (cinco) anos, e multa.",
+          "literal": "(Incluído pela Lei nº 15.587, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 1º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.587",
+            "ano": 2026
+          },
+          "trecho": "…ados da fauna silvestre, inclusive aquática, nativa, exótica ou em rota migratória, em desacordo com as normas vigentes.",
+          "literal": "(Incluído pela Lei nº 15.587, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 2º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.587",
+            "ano": 2026
+          },
+          "trecho": "§ 2º Se o crime previsto no caput ou no § 1º deste artigo é praticado:",
+          "literal": "(Incluído pela Lei nº 15.587, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.587",
+            "ano": 2026
+          },
+          "trecho": "…ada ameaçada de extinção, ainda que somente no local da infração, ou contra animais oriundos de unidades de conservação;",
+          "literal": "(Incluído pela Lei nº 15.587, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.587",
+            "ano": 2026
+          },
+          "trecho": "…e prevalecendo-se de função pública ou no desempenho de atividade de guarda, vigilância, proteção ou criação de animais;",
+          "literal": "(Incluído pela Lei nº 15.587, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.587",
+            "ano": 2026
+          },
+          "trecho": "III – com violência ou grave ameaça à pessoa ou com emprego de arma de fogo;",
+          "literal": "(Incluído pela Lei nº 15.587, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso IV",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.587",
+            "ano": 2026
+          },
+          "trecho": "…nimal a maus-tratos, bem como com armazenamento ou transporte do animal em condição que o submeta a essa mesma situação;",
+          "literal": "(Incluído pela Lei nº 15.587, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso V",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.587",
+            "ano": 2026
+          },
+          "trecho": "…intura, tatuagem, mutilação ou qualquer outro que implique alteração das características originais ou típicas do animal;",
+          "literal": "(Incluído pela Lei nº 15.587, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso VI",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.587",
+            "ano": 2026
+          },
+          "trecho": "…emédios populares, artefatos artísticos ou similares, ressalvado o disposto no § 1º do art. 215 da Constituição Federal;",
+          "literal": "(Incluído pela Lei nº 15.587, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso VII",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.587",
+            "ano": 2026
+          },
+          "trecho": "VII – entre Estados da Federação ou entre estes e o Distrito Federal;",
+          "literal": "(Incluído pela Lei nº 15.587, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso VIII",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.587",
+            "ano": 2026
+          },
+          "trecho": "VIII – para obtenção de lucro ou de vantagem pecuniária;",
+          "literal": "(Incluído pela Lei nº 15.587, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso IX",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.587",
+            "ano": 2026
+          },
+          "trecho": "IX – com o resultado morte do animal;",
+          "literal": "(Incluído pela Lei nº 15.587, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso X",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.587",
+            "ano": 2026
+          },
+          "trecho": "…ransnacionalidade do delito, em razão de sua natureza, da procedência do animal apreendido e das circunstâncias do fato.",
+          "literal": "(Incluído pela Lei nº 15.587, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso X",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.587",
+            "ano": 2026
+          },
+          "trecho": "Pena – reclusão de 3 (três) a 8 (oito) anos, e multa.",
+          "literal": "(Incluído pela Lei nº 15.587, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 3º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.587",
+            "ano": 2026
+          },
+          "trecho": "…e artigo não se aplicam ao manejo e ao controle da fauna exótica invasora nociva realizados conforme legislação vigente.",
+          "literal": "(Incluído pela Lei nº 15.587, de 2026)"
+        },
+        {
+          "tipo": "veto",
+          "unidade": "§ 4º",
+          "diploma": null,
+          "trecho": "§ 4º",
+          "literal": "(VETADO)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 4º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.587",
+            "ano": 2026
+          },
+          "trecho": "§ 4º (VETADO).",
+          "literal": "(Incluído pela Lei nº 15.587, de 2026)"
+        }
+      ]
+    },
+    "30": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "redacao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.587",
+            "ano": 2026
+          },
+          "trecho": "Pena - reclusão, de 2 (dois) a 5 (cinco) anos, e multa.",
+          "literal": "(Redação dada pela Lei nº 15.587, de 2026)"
+        }
+      ]
+    },
+    "31": {
+      "situacao": "revogado",
+      "eventos": [
+        {
+          "tipo": "revogacao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.587",
+            "ano": 2026
+          },
+          "trecho": "… Introduzir espécime animal no País, sem parecer técnico oficial favorável e licença expedida por autoridade competente:",
+          "literal": "(Revogado pela Lei nº 15.587, de 2026)"
+        },
+        {
+          "tipo": "revogacao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.587",
+            "ano": 2026
+          },
+          "trecho": "Pena - detenção, de três meses a um ano, e multa.",
+          "literal": "(Revogado pela Lei nº 15.587, de 2026)"
+        }
+      ]
+    },
     "32": {
       "situacao": null,
       "eventos": [
@@ -145,6 +472,57 @@
           },
           "trecho": "…ovoca desastre ambiental que prejudique a vida, a integridade física ou o bem-estar de animais silvestres ou domésticos.",
           "literal": "(Incluído pela Lei nº 15.355, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 1º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.587",
+            "ano": 2026
+          },
+          "trecho": "…atória, a pena para as condutas descritas no caput deste artigo será de reclusão, de 2 (dois) a 5 (cinco) anos, e multa.",
+          "literal": "(Incluído pela Lei nº 15.587, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 1º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.587",
+            "ano": 2026
+          },
+          "trecho": "…as condutas descritas no caput deste artigo será de reclusão, de 2 (dois) a 5 (cinco) anos, multa e proibição da guarda.",
+          "literal": "(Incluído pela Lei nº 15.587, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 3º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.587",
+            "ano": 2026
+          },
+          "trecho": "…a nociva não configuram o crime previsto no caput deste artigo, nos termos do art. 37 desta Lei, vedados os maus-tratos.",
+          "literal": "(Incluído pela Lei nº 15.587, de 2026)"
+        },
+        {
+          "tipo": "veto",
+          "unidade": "§ 4º",
+          "diploma": null,
+          "trecho": "§ 4º",
+          "literal": "(VETADO)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 4º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.587",
+            "ano": 2026
+          },
+          "trecho": "§ 4º (VETADO).",
+          "literal": "(Incluído pela Lei nº 15.587, de 2026)"
         }
       ]
     },

@@ -23,15 +23,15 @@
     "fonte": {
       "arquivo": "lei_l8212.json",
       "colecao": "artigos",
-      "sha256": "843930d293f555163cb273944e21465b00e0a7c03f696d135be7850b4e52385d",
-      "total_registros": 112,
-      "gerado_em": "2026-12-14T21:10:16+00:00"
+      "sha256": "bdf5bf092199cc26b9031d154899bc23eca04518a7e5eca52f9f2f5e2dd8494d",
+      "total_registros": 113,
+      "gerado_em": "2026-12-30T19:52:52+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
-      "artigos_com_anotacao": 71,
-      "anotacoes": 577,
+      "artigos_com_anotacao": 72,
+      "anotacoes": 579,
       "anotacoes_sem_diploma_nomeado": 81
     }
   },
@@ -1448,6 +1448,33 @@
           },
           "trecho": "…s de que trata o art. 25A, pela contribuição dos respectivos produtores rurais, calculada na forma do art. 25 desta Lei.",
           "literal": "(Incluído pela Lei nº 10.256, de 2001)"
+        }
+      ]
+    },
+    "23-A": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "inclusao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "…apítulo V do Título III da Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943.",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "parágrafo único",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.601",
+            "ano": 2026
+          },
+          "trecho": "…ou creditadas a qualquer título, durante o mês, aos segurados empregados na modalidade contratual referida neste artigo.",
+          "literal": "(Incluído pela Lei nº 15.601, de 2026)"
         }
       ]
     },

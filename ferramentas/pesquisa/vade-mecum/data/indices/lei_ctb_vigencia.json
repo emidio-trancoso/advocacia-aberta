@@ -23,15 +23,15 @@
     "fonte": {
       "arquivo": "lei_ctb.json",
       "colecao": "artigos",
-      "sha256": "0a2ea9617951815e39688c3379154b9beb558a673f687453e8f8886900b7d52e",
-      "total_registros": 391,
-      "gerado_em": "2026-12-14T21:10:02+00:00"
+      "sha256": "d14f770e12944f8c71f7e54a707eb0208df7ad7c100179ebe4b0af0e3a89dc8e",
+      "total_registros": 392,
+      "gerado_em": "2026-12-30T19:52:02+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
-      "artigos_com_anotacao": 209,
-      "anotacoes": 1297,
+      "artigos_com_anotacao": 210,
+      "anotacoes": 1298,
       "anotacoes_sem_diploma_nomeado": 516
     }
   },
@@ -2789,6 +2789,22 @@
           "diploma": null,
           "trecho": "…antâneo inalterável de velocidade e de tempo são de responsabilidade do condutor. (Incluído pela Lei nº 13.103, de 2015)",
           "literal": "(Vigência)"
+        }
+      ]
+    },
+    "67-F": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "inclusao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.618",
+            "ano": 2026
+          },
+          "trecho": "…s, de acordo com o homologado pela autoridade competente, preservadas as demais normas de segurança e saúde no trabalho.",
+          "literal": "(Incluído pela Lei nº 15.618, de 2026)"
         }
       ]
     },

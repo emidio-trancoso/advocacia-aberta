@@ -6,7 +6,7 @@
     "url_base": "https://www.planalto.gov.br/ccivil_03/leis/l8069compilado.htm",
     "total_artigos": 329,
     "version": "2.0",
-    "gerado_em": "2026-12-14T21:10:02+00:00",
+    "gerado_em": "2026-12-30T19:52:03+00:00",
     "transformacao": "planalto_html_v1",
     "registros_retidos_sem_correspondencia": []
   },
@@ -253,7 +253,7 @@
     },
     "14": {
       "numero": "14",
-      "texto": "Art. 14. O Sistema Único de Saúde promoverá programas de assistência médica e odontológica para a prevenção das enfermidades que ordinariamente afetam a população infantil, e campanhas de educação sanitária para pais, educadores e alunos.\n\n§ 1 o É obrigatória a vacinação das crianças nos casos recomendados pelas autoridades sanitárias. (Renumerado do parágrafo único pela Lei nº 13.257, de 2016)\n\n§ 2 o O Sistema Único de Saúde promoverá a atenção à saúde bucal das crianças e das gestantes, de forma transversal, integral e intersetorial com as demais linhas de cuidado direcionadas à mulher e à criança. (Incluído pela Lei nº 13.257, de 2016)\n\n§ 3 o A atenção odontológica à criança terá função educativa protetiva e será prestada, inicialmente, antes de o bebê nascer, por meio de aconselhamento pré-natal, e, posteriormente, no sexto e no décimo segundo anos de vida, com orientações sobre saúde bucal. (Incluído pela Lei nº 13.257, de 2016)\n\n§ 4 o A criança com necessidade de cuidados odontológicos especiais será atendida pelo Sistema Único de Saúde. (Incluído pela Lei nº 13.257, de 2016)\n\n§ 5 º É obrigatória a aplicação a todas as crianças, nos seus primeiros dezoito meses de vida, de protocolo ou outro instrumento construído com a finalidade de facilitar a detecção, em consulta pediátrica de acompanhamento da criança, de risco para o seu desenvolvimento psíquico. (Incluído pela Lei nº 13.438, de 2017) (Vigência)",
+      "texto": "Art. 14. O Sistema Único de Saúde promoverá programas de assistência médica e odontológica para a prevenção das enfermidades que ordinariamente afetam a população infantil, e campanhas de educação sanitária para pais, educadores e alunos.\n\n§ 1 o É obrigatória a vacinação das crianças nos casos recomendados pelas autoridades sanitárias. (Renumerado do parágrafo único pela Lei nº 13.257, de 2016)\n\n§ 2 o O Sistema Único de Saúde promoverá a atenção à saúde bucal das crianças e das gestantes, de forma transversal, integral e intersetorial com as demais linhas de cuidado direcionadas à mulher e à criança. (Incluído pela Lei nº 13.257, de 2016)\n\n§ 3 o A atenção odontológica à criança terá função educativa protetiva e será prestada, inicialmente, antes de o bebê nascer, por meio de aconselhamento pré-natal, e, posteriormente, no sexto e no décimo segundo anos de vida, com orientações sobre saúde bucal. (Incluído pela Lei nº 13.257, de 2016)\n\n§ 4 o A criança com necessidade de cuidados odontológicos especiais será atendida pelo Sistema Único de Saúde. (Incluído pela Lei nº 13.257, de 2016)\n\n§ 5 º É obrigatória a aplicação a todas as crianças, nos seus primeiros dezoito meses de vida, de protocolo ou outro instrumento construído com a finalidade de facilitar a detecção, em consulta pediátrica de acompanhamento da criança, de risco para o seu desenvolvimento psíquico. (Incluído pela Lei nº 13.438, de 2017) (Vigência)\n\n§ 6º A prevenção do uso indiscriminado, desnecessário ou excessivo de psicofármacos em crianças e adolescentes inclui-se entre os temas a serem tratados nas campanhas de educação sanitária previstas no caput deste artigo. (Incluído pela Lei nº 15.450, de 2026) Vigência",
       "url": "https://www.planalto.gov.br/ccivil_03/leis/l8069compilado.htm#:~:text=Art.%2014.%20O%20Sistema%20%C3%9Anico%20de%20Sa%C3%BAde%20promover%C3%A1%20programas%20de%20assist%C3%AAncia%20m%C3%A9dica%20e%20odontol%C3%B3gica%20para%20a%20preven%C3%A7%C3%A3o%20das%20enfermidades%20que%20ordinariamente%20afetam",
       "keywords": [],
       "hierarchy": {
@@ -3333,7 +3333,7 @@
         "title_name": "Do Acesso à Justiça",
         "chapter": "III",
         "chapter_name": "Dos Procedimentos",
-        "section": "V",
+        "section": "V-A",
         "section_name": "Seção V-A"
       },
       "prev": "190",
@@ -3349,7 +3349,7 @@
         "title_name": "Do Acesso à Justiça",
         "chapter": "III",
         "chapter_name": "Dos Procedimentos",
-        "section": "V",
+        "section": "V-A",
         "section_name": "Seção V-A"
       },
       "prev": "190-A",
@@ -3365,7 +3365,7 @@
         "title_name": "Do Acesso à Justiça",
         "chapter": "III",
         "chapter_name": "Dos Procedimentos",
-        "section": "V",
+        "section": "V-A",
         "section_name": "Seção V-A"
       },
       "prev": "190-B",
@@ -3381,7 +3381,7 @@
         "title_name": "Do Acesso à Justiça",
         "chapter": "III",
         "chapter_name": "Dos Procedimentos",
-        "section": "V",
+        "section": "V-A",
         "section_name": "Seção V-A"
       },
       "prev": "190-C",
@@ -3397,7 +3397,7 @@
         "title_name": "Do Acesso à Justiça",
         "chapter": "III",
         "chapter_name": "Dos Procedimentos",
-        "section": "V",
+        "section": "V-A",
         "section_name": "Seção V-A"
       },
       "prev": "190-D",
@@ -3413,7 +3413,7 @@
         "title_name": "Do Acesso à Justiça",
         "chapter": "III",
         "chapter_name": "Dos Procedimentos",
-        "section": "V",
+        "section": "V-A",
         "section_name": "Seção V-A"
       },
       "prev": "190-E",
@@ -3869,7 +3869,7 @@
     },
     "208": {
       "numero": "208",
-      "texto": "Art. 208. Regem-se pelas disposições desta Lei as ações de responsabilidade por ofensa aos direitos assegurados à criança e ao adolescente, referentes ao não oferecimento ou oferta irregular:\n\nI - do ensino obrigatório;\n\nII - de atendimento educacional especializado aos portadores de deficiência;\n\nIII – de atendimento em creche e pré-escola às crianças de zero a cinco anos de idade; (Redação dada pela Lei nº 13.306, de 2016)\n\nIV - de ensino noturno regular, adequado às condições do educando;\n\nV - de programas suplementares de oferta de material didático-escolar, transporte e assistência à saúde do educando do ensino fundamental;\n\nVI - de serviço de assistência social visando à proteção à família, à maternidade, à infância e à adolescência, bem como ao amparo às crianças e adolescentes que dele necessitem;\n\nVII - de acesso às ações e serviços de saúde;\n\nVIII - de escolarização e profissionalização dos adolescentes privados de liberdade.\n\nIX - de ações, serviços e programas de orientação, apoio e promoção social de famílias e destinados ao pleno exercício do direito à convivência familiar por crianças e adolescentes. (Incluído pela Lei nº 12.010, de 2009) Vigência\n\nX - de programas de atendimento para a execução das medidas socioeducativas e aplicação de medidas de proteção. (Incluído pela Lei nº 12.594, de 2012) (Vide)\n\nXI - de políticas e programas integrados de atendimento à criança e ao adolescente vítima ou testemunha de violência. (Incluído pela Lei nº 13.431, de 2017) (Vigência)\n\n§ 1 o As hipóteses previstas neste artigo não excluem da proteção judicial outros interesses individuais, difusos ou coletivos, próprios da infância e da adolescência, protegidos pela Constituição e pela Lei. (Renumerado do Parágrafo único pela Lei nº 11.259, de 2005)\n\n§ 2 o A investigação do desaparecimento de crianças ou adolescentes será realizada imediatamente após notificação aos órgãos competentes, que deverão comunicar o fato aos portos, aeroportos, Polícia Rodoviária e companhias de transporte interestaduais e internacionais, fornecendo-lhes todos os dados necessários à identificação do desaparecido. (Incluído pela Lei nº 11.259, de 2005)\n\n§ 3º A notificação a que se refere o § 2º deste artigo será imediatamente comunicada ao Cadastro Nacional de Pessoas Desaparecidas e ao Cadastro Nacional de Crianças e Adolescentes Desaparecidos, que deverão ser prontamente atualizados a cada nova informação. (Incluído pela Lei nº 14.548, de 2023)",
+      "texto": "Art. 208. Regem-se pelas disposições desta Lei as ações de responsabilidade por ofensa aos direitos assegurados à criança e ao adolescente, referentes ao não oferecimento ou oferta irregular:\n\nI - do ensino obrigatório;\n\nII - de atendimento educacional especializado aos portadores de deficiência;\n\nIII – de atendimento em creche e pré-escola às crianças de zero a cinco anos de idade; (Redação dada pela Lei nº 13.306, de 2016)\n\nIV - de ensino noturno regular, adequado às condições do educando;\n\nV - de programas suplementares de oferta de material didático-escolar, transporte e assistência à saúde do educando do ensino fundamental;\n\nVI - de serviço de assistência social visando à proteção à família, à maternidade, à infância e à adolescência, bem como ao amparo às crianças e adolescentes que dele necessitem;\n\nVII - de acesso às ações e serviços de saúde;\n\nVIII - de escolarização e profissionalização dos adolescentes privados de liberdade.\n\nIX - de ações, serviços e programas de orientação, apoio e promoção social de famílias e destinados ao pleno exercício do direito à convivência familiar por crianças e adolescentes. (Incluído pela Lei nº 12.010, de 2009) Vigência\n\nX - de programas de atendimento para a execução das medidas socioeducativas e aplicação de medidas de proteção. (Incluído pela Lei nº 12.594, de 2012) (Vide)\n\nXI - de políticas e programas integrados de atendimento à criança e ao adolescente vítima ou testemunha de violência. (Incluído pela Lei nº 13.431, de 2017) (Vigência)\n\n§ 1 o As hipóteses previstas neste artigo não excluem da proteção judicial outros interesses individuais, difusos ou coletivos, próprios da infância e da adolescência, protegidos pela Constituição e pela Lei. (Renumerado do Parágrafo único pela Lei nº 11.259, de 2005)\n\n§ 2 o A investigação do desaparecimento de crianças ou adolescentes será realizada imediatamente após notificação aos órgãos competentes, que deverão comunicar o fato aos portos, aeroportos, Polícia Rodoviária e companhias de transporte interestaduais e internacionais, fornecendo-lhes todos os dados necessários à identificação do desaparecido. (Incluído pela Lei nº 11.259, de 2005)\n\n§ 3º A notificação a que se refere o § 2º deste artigo será imediatamente comunicada ao Cadastro Nacional de Pessoas Desaparecidas e ao Cadastro Nacional de Crianças e Adolescentes Desaparecidos, que deverão ser prontamente atualizados a cada nova informação. (Incluído pela Lei nº 14.548, de 2023)\n\n§ 4º A notificação de que trata o § 2º deste artigo deverá ser repassada também às empresas de telefonia móvel, que enviarão alerta imediato e gratuito aos usuários da região do desaparecimento, nos termos da Lei nº 13.812, de 16 de março de 2019. (Incluído pela Lei nº 15.619, de 2026)",
       "url": "https://www.planalto.gov.br/ccivil_03/leis/l8069compilado.htm#:~:text=Art.%20208.%20Regem-se%20pelas%20disposi%C3%A7%C3%B5es%20desta%20Lei%20as%20a%C3%A7%C3%B5es%20de%20responsabilidade%20por%20ofensa%20aos%20direitos%20assegurados%20%C3%A0%20crian%C3%A7a%20e%20ao%20adolescente%2C%20referentes",
       "keywords": [],
       "hierarchy": {

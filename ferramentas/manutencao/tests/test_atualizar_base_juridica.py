@@ -518,10 +518,60 @@ class PipelineBaseJuridicaTest(unittest.TestCase):
             )
             objeto = json.loads(saida.read_text())
         hierarquia = objeto["artigos"]["1"]["hierarchy"]
-        self.assertEqual(hierarquia["chapter"], "VI")
+        # O sufixo faz parte do número: o capítulo é o VI-A, não o VI.
+        self.assertEqual(hierarquia["chapter"], "VI-A")
         self.assertEqual(hierarquia["chapter_name"], "DA INSOLVÊNCIA TRANSNACIONAL")
-        self.assertEqual(hierarquia["section"], "II")
+        self.assertEqual(hierarquia["section"], "II-A")
         self.assertEqual(hierarquia["section_name"], "Das Conciliações e das Mediações")
+
+    def test_traco_que_separa_numero_e_nome_nao_vira_sufixo(self) -> None:
+        # "CAPÍTULO II-DA COBRANÇA" e "CAPÍTULO II - DA COBRANÇA" são o capítulo
+        # II; só a letra isolada depois do traço ("VI-A") é sufixo do número.
+        html = """
+        <html><body>
+        <p>TÍTULO I-A</p>
+        <p>Do Juiz das Garantias</p>
+        <p>CAPÍTULO II-DA COBRANÇA</p>
+        <p>Art. 1º Primeiro artigo.</p>
+        <p>CAPÍTULO III - DA COBRANÇA JUDICIAL</p>
+        <p>Art. 2º Segundo artigo.</p>
+        <p>CAPÍTULO III-A (Incluído pela Lei nº 1, de 2020)</p>
+        <p>Do Acordo</p>
+        <p>Art. 2º-A. Artigo incluído.</p>
+        </body></html>
+        """
+        config = {
+            "fontes": [
+                {
+                    "codigo": "XX",
+                    "url": "https://www.planalto.gov.br/teste",
+                    "arquivo_bruto": "xx.html",
+                    "destino": "lei_xx.json",
+                }
+            ]
+        }
+        with tempfile.TemporaryDirectory() as temp:
+            raiz = Path(temp)
+            bruto = raiz / "bruto"
+            publicados = raiz / "publicados"
+            bruto.mkdir()
+            publicados.mkdir()
+            (bruto / "xx.html").write_text(html, encoding="utf-8")
+            (publicados / "lei_xx.json").write_text(
+                json.dumps({"_meta": {}, "artigos": {}}), encoding="utf-8"
+            )
+            [saida] = pipeline.transformar_legislacao(
+                config, bruto, publicados, raiz / "candidatos"
+            )
+            arts = json.loads(saida.read_text())["artigos"]
+        self.assertEqual(arts["1"]["hierarchy"]["title"], "I-A")
+        self.assertEqual(arts["1"]["hierarchy"]["title_name"], "Do Juiz das Garantias")
+        self.assertEqual(arts["1"]["hierarchy"]["chapter"], "II")
+        self.assertEqual(arts["1"]["hierarchy"]["chapter_name"], "DA COBRANÇA")
+        self.assertEqual(arts["2"]["hierarchy"]["chapter"], "III")
+        self.assertEqual(arts["2"]["hierarchy"]["chapter_name"], "DA COBRANÇA JUDICIAL")
+        self.assertEqual(arts["2-A"]["hierarchy"]["chapter"], "III-A")
+        self.assertEqual(arts["2-A"]["hierarchy"]["chapter_name"], "Do Acordo")
 
     def test_nome_de_divisao_descarta_remissao_entre_parenteses(self) -> None:
         # A remissão da lei que incluiu ou revogou a divisão gruda no nome

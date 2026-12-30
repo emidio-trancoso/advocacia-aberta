@@ -23,15 +23,15 @@
     "fonte": {
       "arquivo": "lei_cf.json",
       "colecao": "artigos",
-      "sha256": "d366ec101c3d7cd7020d417dde1fa3f015cf03ad7a9389ecfaedace98c8621c8",
+      "sha256": "507de74ea486c731924d2e407da6295af4d3601e56611348ea58daba16a0be2e",
       "total_registros": 283,
-      "gerado_em": "2026-12-14T21:10:00+00:00"
+      "gerado_em": "2026-12-30T19:51:45+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
       "artigos_com_anotacao": 174,
-      "anotacoes": 1389,
+      "anotacoes": 1390,
       "anotacoes_sem_diploma_nomeado": 36
     }
   },
@@ -255,10 +255,21 @@
           "literal": "(Redação dada pela Emenda Constitucional nº 141, de 2026)"
         },
         {
+          "tipo": "redacao",
+          "unidade": "inciso XV",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "141",
+            "ano": 2026
+          },
+          "trecho": "XV - repouso semanal remunerado de 2 (dois) dias, um dos quais preferencialmente aos domingos;",
+          "literal": "(Redação dada pela Emenda Constitucional nº 141, de 2026)"
+        },
+        {
           "tipo": "vigencia",
           "unidade": "inciso XV",
           "diploma": null,
-          "trecho": "XV - repouso semanal remunerado, preferencialmente aos domingos; (Vide Emenda Constitucional nº 141, de 2026)",
+          "trecho": "…de 2 (dois) dias, um dos quais preferencialmente aos domingos; (Redação dada pela Emenda Constitucional nº 141, de 2026)",
           "literal": "(Vigência)"
         },
         {

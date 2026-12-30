@@ -23,15 +23,15 @@
     "fonte": {
       "arquivo": "lei_lrf.json",
       "colecao": "artigos",
-      "sha256": "b0e443ff32a6a201d85cbde68447b9c0b295eb8fe3d2bb97e0a8e7dd7e8d0ed8",
+      "sha256": "8cb9b2df6e3718fc6e0fbb711655491440d2181f6f84c50f7c4e085ea542b902",
       "total_registros": 83,
-      "gerado_em": "2026-12-14T21:10:12+00:00"
+      "gerado_em": "2026-12-30T19:52:16+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
       "artigos_com_anotacao": 34,
-      "anotacoes": 124,
+      "anotacoes": 125,
       "anotacoes_sem_diploma_nomeado": 19
     }
   },
@@ -789,6 +789,17 @@
           "diploma": null,
           "trecho": "II -",
           "literal": "(VETADO)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 4º",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "237",
+            "ano": 2026
+          },
+          "trecho": "…do inciso IV do § 1º deste artigo ficam dispensadas para os Municípios com até 65.000 (sessenta e cinco mil) habitantes.",
+          "literal": "(Incluído pela Lei Complementar nº 237, de 2026)"
         }
       ]
     },

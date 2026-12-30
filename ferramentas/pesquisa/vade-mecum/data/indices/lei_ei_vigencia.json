@@ -23,15 +23,15 @@
     "fonte": {
       "arquivo": "lei_ei.json",
       "colecao": "artigos",
-      "sha256": "41a1eb6e9a129a25efadb7ecc969e7afb6a5979680031aa39bee14ea9eb6dbe0",
-      "total_registros": 118,
-      "gerado_em": "2026-11-12T19:41:43+00:00"
+      "sha256": "c335c16797855e412926a04dc0b26d6df604db97219c181d13433d4065dd6e9d",
+      "total_registros": 119,
+      "gerado_em": "2026-12-30T19:53:15+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
-      "artigos_com_anotacao": 73,
-      "anotacoes": 147,
+      "artigos_com_anotacao": 74,
+      "anotacoes": 149,
       "anotacoes_sem_diploma_nomeado": 2
     }
   },
@@ -1099,6 +1099,33 @@
           },
           "trecho": "…nto articulado de ações governamentais e não governamentais da União, dos Estados, do Distrito Federal e dos Municípios.",
           "literal": "(Redação dada pela Lei nº 14.423, de 2022)"
+        }
+      ]
+    },
+    "46-A": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "inclusao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.619",
+            "ano": 2026
+          },
+          "trecho": "…nterestaduais e internacionais, fornecendo-lhes todos os dados necessários à identificação da pessoa idosa desaparecida.",
+          "literal": "(Incluído pela Lei nº 15.619, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "parágrafo único",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.619",
+            "ano": 2026
+          },
+          "trecho": "…erta imediato e gratuito aos usuários da região do desaparecimento, nos termos da Lei nº 13.812, de 16 de março de 2019.",
+          "literal": "(Incluído pela Lei nº 15.619, de 2026)"
         }
       ]
     },

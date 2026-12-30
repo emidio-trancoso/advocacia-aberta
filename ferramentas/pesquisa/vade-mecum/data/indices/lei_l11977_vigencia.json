@@ -23,15 +23,15 @@
     "fonte": {
       "arquivo": "lei_l11977.json",
       "colecao": "artigos",
-      "sha256": "54dea6e8904ec6695545862cd1d7718f5622a108bd78b7f489f2104c3d253e73",
+      "sha256": "9ed349e2e0e0cbf9f660ff3c7a5bff6695f17567da0b75e4cbaaf87dbfb0034a",
       "total_registros": 80,
-      "gerado_em": "2026-12-14T21:10:14+00:00"
+      "gerado_em": "2026-12-30T19:52:39+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
       "artigos_com_anotacao": 53,
-      "anotacoes": 305,
+      "anotacoes": 304,
       "anotacoes_sem_diploma_nomeado": 19
     }
   },
@@ -2173,26 +2173,15 @@
           "literal": "(Revogado pela Medida Provisória nº 1.382, de 2026)"
         },
         {
-          "tipo": "redacao",
+          "tipo": "inclusao",
           "unidade": "inciso IV",
           "diploma": {
-            "especie": "Medida Provisória",
-            "numero": "1.350",
-            "ano": 2026
+            "especie": "Lei",
+            "numero": "15.164",
+            "ano": 2025
           },
-          "trecho": "…com a renda familiar mensal de que trata o art. 5º, caput, inciso I, e § 1º-A, da Lei nº 14.620, de 13 de julho de 2023.",
-          "literal": "(Redação dada pela Medida Provisória nº 1.350, de 2026)"
-        },
-        {
-          "tipo": "revogacao",
-          "unidade": "inciso IV",
-          "diploma": {
-            "especie": "Medida Provisória",
-            "numero": "1.382",
-            "ano": 2026
-          },
-          "trecho": "…t, inciso I, e § 1º-A, da Lei nº 14.620, de 13 de julho de 2023. (Redação dada pela Medida Provisória nº 1.350, de 2026)",
-          "literal": "(Revogado pela Medida Provisória nº 1.382, de 2026)"
+          "trecho": "…liar mensal de que tratam as alíneas “a” e “b” do inciso I do caput do art. 5º da Lei nº 14.620, de 13 de julho de 2023.",
+          "literal": "(incluído pela Lei nº 15.164, de 2025)"
         },
         {
           "tipo": "redacao",

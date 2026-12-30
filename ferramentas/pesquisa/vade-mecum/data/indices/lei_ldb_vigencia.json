@@ -23,15 +23,15 @@
     "fonte": {
       "arquivo": "lei_ldb.json",
       "colecao": "artigos",
-      "sha256": "55a5f453cabd6d0f4b921c4a9287043bc7ac0d14e5c78719005330488f5b2fe2",
+      "sha256": "a338fb04cae55ee17f529e0b69a3ca45cc241beba6ffcb74ace62491127633f8",
       "total_registros": 121,
-      "gerado_em": "2026-12-14T21:10:17+00:00"
+      "gerado_em": "2026-12-30T19:53:03+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
       "artigos_com_anotacao": 75,
-      "anotacoes": 361,
+      "anotacoes": 362,
       "anotacoes_sem_diploma_nomeado": 26
     }
   },
@@ -1344,6 +1344,17 @@
           },
           "trecho": "…rogramação, robótica e outras competências digitais, será componente curricular do ensino fundamental e do ensino médio.",
           "literal": "(Incluído pela Lei nº 14.533, de 2023)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 12º",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.607",
+            "ano": 2026
+          },
+          "trecho": "…ucação financeira será componente curricular do ensino fundamental e do ensino médio como tema transversal e integrador.",
+          "literal": "(Incluído pela Lei nº 15.607, de 2026)"
         }
       ]
     },

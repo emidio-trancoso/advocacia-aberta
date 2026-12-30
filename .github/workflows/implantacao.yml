@@ -1,0 +1,35 @@
+name: Implantação
+
+# Monta a máquina do zero num runner descartável e ensaia o que ela faz sozinha:
+# atualizar o MCP, voltar atrás numa versão quebrada e publicar o site.
+# Roda só quando a pasta implantacao/ (ou este ensaio) muda.
+
+on:
+  pull_request:
+    paths:
+      - 'implantacao/**'
+      - '.github/workflows/implantacao.yml'
+      - '.github/scripts/ensaio-implantacao.sh'
+  push:
+    branches: [main]
+    paths:
+      - 'implantacao/**'
+      - '.github/workflows/implantacao.yml'
+      - '.github/scripts/ensaio-implantacao.sh'
+
+permissions:
+  contents: read
+
+jobs:
+  montar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+
+      - name: Scripts, sem executar
+        run: shellcheck --severity=warning implantacao/*.sh .github/scripts/ensaio-implantacao.sh
+
+      - name: Montar a máquina do zero e ensaiar
+        run: sudo bash .github/scripts/ensaio-implantacao.sh

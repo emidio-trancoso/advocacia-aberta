@@ -1,0 +1,33 @@
+# Servidor MCP do Vade Mecum (transporte HTTP). Instalado pelo implantacao/montar.sh.
+
+[Unit]
+Description=Vade Mecum MCP (HTTP) — Advocacia Aberta
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=advocacia
+WorkingDirectory=/srv/advocacia/advocacia-aberta/ferramentas/pesquisa/vade-mecum
+Environment=PORT=8080
+Environment=MCP_PATH=/mcp
+Environment=RATE_LIMIT_RPM=120
+ExecStart=/srv/advocacia/.bun/bin/bun run src/http.ts
+Restart=on-failure
+RestartSec=3
+
+# Ao parar, o servidor grava a soma de uso do dia antes de sair. O prazo dá folga a isso.
+TimeoutStopSec=30
+
+# O servidor abre a porta em todas as interfaces. Quem fala com ele é só o Caddy, pela
+# própria máquina: o systemd descarta todo pacote que não seja local, de entrada e de saída.
+# O servidor não faz chamada para fora; o acervo é lido do disco.
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+# Endurecimento básico (sem restringir a pasta do usuário, onde o Bun guarda o cache).
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

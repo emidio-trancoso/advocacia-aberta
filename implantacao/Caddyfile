@@ -1,0 +1,86 @@
+# Caddyfile da Advocacia Aberta: o MCP e o site, com HTTPS automático.
+#
+# O /etc/caddy/Caddyfile da máquina tem uma linha só, que importa este arquivo. O que está
+# na main é o que o Caddy lê, e o atualizar.sh recarrega o Caddy quando este arquivo muda.
+#
+# Os três nomes vêm do ambiente (/etc/caddy/ambiente) para a máquina poder atender num
+# endereço de teste antes da virada do DNS. Sem variável, valem os nomes de produção.
+#
+# O Caddy é a borda: não há proxy na frente dele. Por isso nenhum `trusted_proxies` é
+# declarado, e o X-Forwarded-For que chega ao MCP é sempre o endereço de quem conectou,
+# nunca o que o cliente escreveu no cabeçalho.
+
+# Registro de acesso, base do relatório de uso (ferramentas/manutencao/relatorio_acesso.py).
+# O endereço fica sem a última parte, o corpo da requisição não é gravado e o identificador
+# da OpenAI vira resumo. A retenção é por tempo: 90 dias, o teto da página de privacidade.
+# `roll_keep` fica alto de propósito, para o limite de arquivos nunca vencer antes do prazo.
+(registro) {
+	log {
+		output file /var/log/caddy/{args[0]}.log {
+			roll_size 10MiB
+			roll_keep 2000
+			roll_keep_for 2160h
+		}
+		format filter {
+			wrap json
+			fields {
+				request>remote_ip ip_mask {
+					ipv4 24
+					ipv6 32
+				}
+				request>client_ip ip_mask {
+					ipv4 24
+					ipv6 32
+				}
+				request>headers>X-Forwarded-For delete
+				request>headers>Cookie delete
+				request>headers>Authorization delete
+				request>headers>X-Openai-Session hash
+				request>headers>X-Openai-Subject hash
+			}
+		}
+	}
+}
+
+{$AA_NOME_MCP:mcp.advocaciaaberta.org} {
+	encode zstd gzip
+
+	# Prova de posse do domínio pedida pela OpenAI. O arquivo fica fora do repositório:
+	#   /var/www/mcp/.well-known/openai-apps-challenge
+	@wellknown path /.well-known/*
+	handle @wellknown {
+		root * /var/www/mcp
+		file_server
+	}
+
+	# /mcp e /health vão para o servidor Bun, que só atende a própria máquina.
+	handle {
+		reverse_proxy 127.0.0.1:8080
+	}
+
+	import registro mcp
+}
+
+{$AA_NOME_SITE:advocaciaaberta.org} {
+	encode zstd gzip
+
+	# `atual` é um atalho para a versão publicada. O implantacao/atualizar-site.sh copia a
+	# versão nova ao lado e troca o atalho de uma vez: nenhuma página nova aparece antes
+	# das outras, e o Caddy não precisa ser recarregado.
+	root * /var/www/site/atual
+
+	# Cada página do acervo tem uma cópia em Markdown. Ela sai como texto Markdown e
+	# aponta a página HTML do mesmo caminho como a versão canônica.
+	@acervo_md path_regexp md ^(/acervo(?:/.*?)??)(?:/index)?\.md$
+	header @acervo_md Content-Type "text/markdown; charset=utf-8"
+	header @acervo_md Link "<https://advocaciaaberta.org{re.md.1}/>; rel=\"canonical\""
+
+	file_server
+
+	import registro site
+}
+
+# www vai para o nome sem www, que é o canônico do site.
+{$AA_NOME_WWW:www.advocaciaaberta.org} {
+	redir https://{$AA_NOME_SITE:advocaciaaberta.org}{uri} permanent
+}

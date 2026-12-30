@@ -1,0 +1,88 @@
+# Caddyfile — reverse proxy com HTTPS automático (Let's Encrypt) para o MCP jurídico.
+# Domínio: mcp.advocaciaaberta.org (precisa de A record → IP público da VM).
+#
+# Caddy provisiona e renova o certificado TLS sozinho, desde que 80/443 estejam abertos
+# (Security List da OCI E iptables da instância — ver deploy/README.md).
+
+mcp.advocaciaaberta.org {
+	encode zstd gzip
+
+	# Verificação de domínio da OpenAI: coloque o token recebido no portal de submissão em
+	#   /var/www/.well-known/openai-apps-challenge   (arquivo de texto simples)
+	@wellknown path /.well-known/*
+	handle @wellknown {
+		root * /var/www
+		file_server
+	}
+
+	# Endpoint MCP (/mcp) e healthcheck (/health) → servidor Bun local.
+	reverse_proxy 127.0.0.1:8080
+
+	# Registro de acesso — base dos relatórios de uso (ferramentas/manutencao/relatorio_acesso.py).
+	# Minimização de dados: o IP é mascarado (guarda a faixa /24, não a máquina) e os
+	# identificadores de sessão da OpenAI viram hash — dá para contar usuários distintos
+	# sem armazenar o token que os identifica.
+	log {
+		output file /var/log/caddy/mcp.log {
+			roll_size 10MiB
+			roll_keep 5
+			roll_keep_for 2160h
+		}
+		format filter {
+			wrap json
+			fields {
+				request>remote_ip ip_mask {
+					ipv4 24
+					ipv6 32
+				}
+				request>client_ip ip_mask {
+					ipv4 24
+					ipv6 32
+				}
+				request>headers>X-Forwarded-For delete
+				request>headers>Cookie delete
+				request>headers>Authorization delete
+				request>headers>X-Openai-Session hash
+				request>headers>X-Openai-Subject hash
+			}
+		}
+	}
+}
+
+# Site institucional (Astro estático). O conteúdo (dist/) fica em /var/www/site —
+# publicado à parte (ver deploy/publicar-site.sh), não faz parte deste repositório.
+advocaciaaberta.org {
+	encode zstd gzip
+	root * /var/www/site
+	file_server
+
+	# Registro de acesso do site, com a mesma minimização de dados do MCP.
+	log {
+		output file /var/log/caddy/site.log {
+			roll_size 10MiB
+			roll_keep 5
+			roll_keep_for 2160h
+		}
+		format filter {
+			wrap json
+			fields {
+				request>remote_ip ip_mask {
+					ipv4 24
+					ipv6 32
+				}
+				request>client_ip ip_mask {
+					ipv4 24
+					ipv6 32
+				}
+				request>headers>X-Forwarded-For delete
+				request>headers>Cookie delete
+				request>headers>Authorization delete
+			}
+		}
+	}
+}
+
+# www → apex (canônico, conforme site: https://advocaciaaberta.org no astro.config).
+www.advocaciaaberta.org {
+	redir https://advocaciaaberta.org{uri} permanent
+}

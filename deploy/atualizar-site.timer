@@ -1,0 +1,12 @@
+# O site muda com menos frequência que o acervo; 15 min é de sobra.
+[Unit]
+Description=Verifica se há site novo publicado para servir
+
+[Timer]
+OnBootSec=4min
+OnUnitActiveSec=15min
+RandomizedDelaySec=120
+Unit=atualizar-site.service
+
+[Install]
+WantedBy=timers.target

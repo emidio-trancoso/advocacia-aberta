@@ -1,0 +1,16 @@
+# systemd oneshot que publica o site a partir da branch `publicado`.
+# Acionado pelo deploy/atualizar-site.timer. O bootstrap.sh ajusta caminhos e User.
+
+[Unit]
+Description=Publica o site (Advocacia Aberta) a partir da branch publicado
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+Environment=SITE_REPO=/home/ubuntu/site-publicado
+Environment=SITE_ORIGEM=git@github-site:emidio-trancoso/advocacia-aberta-site.git
+Environment=SITE_BRANCH=publicado
+Environment=SITE_RAIZ=/var/www/site
+ExecStart=/home/ubuntu/advocacia-aberta/deploy/atualizar-site.sh

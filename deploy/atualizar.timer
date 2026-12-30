@@ -1,0 +1,19 @@
+# Timer que dispara a atualização do MCP jurídico periodicamente.
+# A base muda raramente (mensal), então checar a cada ~10 min é de sobra.
+#
+#   sudo cp deploy/atualizar.timer /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now atualizar.timer
+#   systemctl list-timers atualizar.timer
+
+[Unit]
+Description=Checa a main e atualiza o MCP jurídico quando o Vade Mecum muda
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=10min
+RandomizedDelaySec=90
+Unit=atualizar.service
+
+[Install]
+WantedBy=timers.target

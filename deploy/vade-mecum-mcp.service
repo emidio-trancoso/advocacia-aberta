@@ -1,0 +1,31 @@
+# systemd unit para o servidor MCP jurídico (Vade Mecum, transporte HTTP).
+# Instale em /etc/systemd/system/vade-mecum-mcp.service e ajuste User/paths se necessário.
+#
+#   sudo cp deploy/vade-mecum-mcp.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now vade-mecum-mcp
+#   systemctl status vade-mecum-mcp
+
+[Unit]
+Description=Vade Mecum MCP (HTTP) — Advocacia Aberta
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/advocacia-aberta/ferramentas/pesquisa/vade-mecum
+# Escuta só no localhost; o Caddy expõe via HTTPS. Ajuste o rate limit conforme necessário.
+Environment=PORT=8080
+Environment=MCP_PATH=/mcp
+Environment=RATE_LIMIT_RPM=120
+ExecStart=/home/ubuntu/.bun/bin/bun run src/http.ts
+Restart=on-failure
+RestartSec=3
+
+# Endurecimento básico (sem restringir /home, para não quebrar o cache de runtime do Bun)
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

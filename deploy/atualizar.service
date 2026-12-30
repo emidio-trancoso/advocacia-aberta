@@ -1,0 +1,20 @@
+# systemd oneshot que atualiza o MCP jurídico a partir da main.
+# Acionado pelo deploy/atualizar.timer. O bootstrap.sh ajusta caminhos e User.
+#
+#   sudo cp deploy/atualizar.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+
+[Unit]
+Description=Atualiza o MCP jurídico (Vade Mecum) a partir da main
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+Environment=MCP_REPO=/home/ubuntu/advocacia-aberta
+Environment=MCP_BRANCH=main
+Environment=MCP_SERVICE=vade-mecum-mcp
+Environment=BUN=/home/ubuntu/.bun/bin/bun
+Environment=HEALTH_URL=http://127.0.0.1:8080/health
+ExecStart=/home/ubuntu/advocacia-aberta/deploy/atualizar.sh

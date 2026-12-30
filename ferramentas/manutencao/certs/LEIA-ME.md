@@ -53,8 +53,8 @@ openssl verify -CAfile /etc/ssl/cert.pem \
 
 ## Como é usado
 
-O workflow `monitorar-base.yml` instala este arquivo no armazém de CAs do runner
-antes de rodar o monitor:
+Em Linux, instale este arquivo no armazém de CAs antes de consultar o STF. O GitHub
+Actions deixou de precisar dele: o STF recusa a nuvem, e a rotina pula essas famílias.
 
 ```bash
 sudo cp ferramentas/manutencao/certs/stf-globalsign-alphassl-r6-2025.crt \
@@ -63,8 +63,7 @@ sudo update-ca-certificates
 ```
 
 Depois disso o `curl` fecha a cadeia sozinho e nenhuma mudança de código é necessária.
-Em macOS o problema não aparece (o sistema já resolve o intermediário). Ao rodar o
-monitor em Linux fora do CI, repita os dois comandos acima.
+Em macOS o problema não aparece (o sistema já resolve o intermediário).
 
 ## Manutenção
 

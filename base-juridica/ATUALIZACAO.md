@@ -1,29 +1,50 @@
 # Protocolo de atualização da base jurídica
 
-Este protocolo reconstrói candidatos a snapshot a partir de fontes oficiais, registra
-a coleta e mostra as diferenças antes de qualquer alteração na base publicada.
+A base se atualiza sozinha: a cada 2 horas uma rotina confere as fontes oficiais, recoleta o
+que mudou e grava na `main`, sem aprovação por mudança. Este documento explica a rotina e as
+etapas que ela executa, que também rodam à mão.
 
-Ele reduz risco operacional; não substitui a revisão jurídica da vigência, do
-conteúdo e das consequências de cada mudança.
+O texto vem da fonte oficial como ela o publica. Erro da própria fonte entra e sai junto com
+ela, e a conferência na data de uso continua sendo de quem usa.
 
-## Garantia central
+## A rotina automática
+
+[`atualizar_sozinho.py`](../ferramentas/manutencao/atualizar_sozinho.py) faz o ciclo inteiro:
+confere, recoleta os conjuntos com sinal novo, valida, promove (inclusive remoção e mudança em
+massa), regenera índices e manifesto, escreve as novidades e grava na `main`. Conjunto que falha
+não segura os outros e volta na rodada seguinte.
+
+| Onde roda | O quê | Quando |
+|---|---|---|
+| [`atualizar-base.yml`](../.github/workflows/atualizar-base.yml) | legislação, temas repetitivos e espelhos de acórdãos | a cada 2 horas; domingo, recoleta completa |
+| máquina em rede aceita | súmulas e Jurisprudência em Teses do STJ | a cada 2 horas |
+
+```bash
+python3 ferramentas/manutencao/atualizar_sozinho.py                        # tudo, sem gravar na main
+python3 ferramentas/manutencao/atualizar_sozinho.py --conjunto sumulas_stj --publicar
+python3 ferramentas/manutencao/atualizar_sozinho.py --recoletar            # mesmo sem sinal
+```
+
+A validação completa (auditoria, integridade, testes e avaliação da busca) roda logo depois de
+cada gravação e abre uma issue se algo quebrar. Fonte que não responde aparece numa issue única,
+fechada quando ela volta. **Para desfazer uma atualização:** `git revert <commit>`.
+
+### O que mudou (`novidades.json`)
+
+[`novidades.json`](novidades.json) guarda, por atualização, o antes e o depois de cada artigo,
+súmula ou tema, comparados sem IA. O campo `natureza` diz de onde veio a mudança: `norma`, quando
+a página passou a citar uma lei nova; `tribunal`, quando é ato do STJ ou do STF; `pagina`, quando
+o texto mudou sem que a página cite lei nova (correção da fonte ou da nossa leitura).
+`promovido_em` é a data em que a mudança entrou nesta base, não a data da lei.
+
+## As etapas, uma a uma
 
 `coletar`, `transformar`, `validar`, `comparar` e `executar` escrevem somente em
-`.atualizacao-base-juridica/<execucao>/`, ignorado pelo Git. Nenhum desses comandos
-altera os JSONs consumidos pelo motor.
-
-A publicação exige `promover --confirmar PROMOVER`. Antes de copiar o candidato, o
-comando repete a validação, gera o relatório de diferenças e preserva os arquivos
-anteriores em `backup/` dentro da execução. A mesma execução não pode ser promovida
-duas vezes, evitando a sobrescrita desse backup.
-
-Se o relatório contiver qualquer remoção, a promoção ainda é recusada. Depois da
-conferência individual dos IDs, uma remoção intencional exige também
-`--aceitar-remocoes`.
-
-Uma alteração que supere o limiar versionado em `politica_promocao` — atualmente 25%
-da coleção anterior e pelo menos 20 registros — também é recusada. Depois da revisão
-do relatório, sua promoção exige adicionalmente `--aceitar-mudanca-volumosa`.
+`.atualizacao-base-juridica/<execucao>/`, ignorado pelo Git. Quem altera os JSONs publicados é
+`promover`, que valida de novo e guarda os arquivos anteriores em `backup/`. Rodado à mão, ele
+pede `--confirmar PROMOVER`, e também `--aceitar-remocoes` quando há remoção e
+`--aceitar-mudanca-volumosa` quando a mudança passa de 25% da coleção e de 20 registros. A rotina
+automática já passa as três opções.
 
 ## Dependências
 
@@ -153,10 +174,7 @@ Limitações declaradas do sinal:
   (jan/jul), então uma semana sem nova edição não é erro do monitor;
 - falha de uma fonte não interrompe o monitor: aparece como `erro` no relatório.
 
-O GitHub Actions `monitorar-base.yml` executa o monitor semanalmente e abre ou
-atualiza uma issue quando há sinais de mudança ou erros. Nenhuma etapa
-automatizada promove dados: a preparação, a revisão e a promoção continuam
-seguindo este protocolo.
+A rotina automática usa este sinal para escolher o que recoletar.
 
 ### Registro de conferência (`verificacoes.json`)
 
@@ -167,7 +185,7 @@ está certo, a leitura engana. O registro versionado
 [`verificacoes.json`](verificacoes.json) responde isso, por conjunto:
 
 ```bash
-# sinal barato (o que o monitor semanal faz)
+# sinal barato (o que a rotina faz a cada 2 horas)
 python3 ferramentas/manutencao/atualizar_base_juridica.py monitorar --registrar
 
 # conferência forte, a partir do relatório de diferenças de uma recoleta
@@ -198,7 +216,7 @@ fato?", a resposta vem da recoleta, não do sinal.
 ### Fontes que exigem rede aceita (STF e SCON do STJ)
 
 Os portais do STF e o SCON do STJ recusam requisição vinda de **IP de datacenter**:
-o monitor agendado recebe `403` em seis famílias — `sumulas_stj`,
+a rotina na nuvem recebe `403` em seis famílias — `sumulas_stj`,
 `jurisprudencia_teses_stj`, `sumulas_stf`, `sumulas_vinculantes`, `temas_rg_stf` e
 `informativo_stf`. Não é bloqueio a "robô": o mesmo `curl`, com o mesmo
 User-Agent, responde `200` de uma rede aceita e devolve o conteúdo íntegro.
@@ -229,35 +247,18 @@ enquanto não houver canal próprio:
 - disfarçar o coletor de navegador, ou raspar em massa pelo navegador, contorna o
   controle do tribunal e não é opção.
 
-Por isso o monitor da nuvem **pula** essas famílias, e o relatório **declara** a
-exclusão (nada some em silêncio):
+Por isso a rotina da nuvem **pula** essas famílias. As duas do SCON do STJ são atualizadas
+pelo mesmo script, de uma máquina em rede aceita, também a cada 2 horas:
 
 ```bash
-python3 ferramentas/manutencao/atualizar_base_juridica.py monitorar \
-  --excluir sumulas_stj,jurisprudencia_teses_stj,sumulas_stf,sumulas_vinculantes,temas_rg_stf,informativo_stf
+python3 ferramentas/manutencao/atualizar_sozinho.py \
+  --conjunto sumulas_stj,jurisprudencia_teses_stj --publicar
 ```
 
-Elas são verificadas de uma máquina em rede aceita, com a mesma disciplina (sinal
-barato, sem preparar candidato, sem tocar em dado publicado). Quando há sinal, o
-script abre ou comenta uma issue:
-
-```bash
-bash ferramentas/manutencao/monitorar-fontes-restritas.sh
-```
-
-Para rodar semanalmente no macOS, crie um agente em
-`~/Library/LaunchAgents/org.advocaciaaberta.monitorar-stj.plist` apontando
-`ProgramArguments` para esse script, com `StartCalendarInterval` no dia e hora
-desejados e `PATH` incluindo os diretórios de `python3` e `gh` (o `launchd` roda
-com ambiente mínimo). Depois:
-
-```bash
-launchctl load ~/Library/LaunchAgents/org.advocaciaaberta.monitorar-stj.plist
-launchctl list | grep monitorar-stj
-```
-
-Se a máquina estiver desligada no horário, o `launchd` executa na volta. Em Linux,
-o equivalente é um *timer* do systemd ou uma entrada de `cron`.
+No macOS, um agente em `~/Library/LaunchAgents/` com `StartInterval` de 7200 segundos roda o
+comando num clone só para isso; se a máquina estiver dormindo no horário, ele roda quando ela
+acorda. Em Linux, o equivalente é um *timer* do systemd ou uma entrada de `cron`. As quatro do
+STF seguem o caminho manual descrito acima até o tribunal voltar a responder.
 
 ## Execução recomendada
 
@@ -295,15 +296,15 @@ os identificadores aceitos.
 
 ## Conferência completa: "está atualizado de fato?"
 
-O monitor semanal responde "alguma fonte deu sinal de mudança?". Ele **não**
+O sinal de cada 2 horas responde "alguma fonte mudou?". Ele **não**
 responde "o que está publicado confere com a fonte oficial hoje?" — e as duas
 perguntas não têm a mesma resposta. Em 29/07/2026 o sinal deu "sem mudança" nas
 288 fontes e a recoleta encontrou duas teses com o enunciado substituído, uma
 delas com o sentido invertido.
 
 Quando fazer: antes de confiar na base para trabalho de peso, depois de um
-período longo sem promoções, ou sempre que a pergunta for essa. Não precisa ser
-frequente — o sinal semanal cobre o dia a dia.
+período longo sem promoções, ou sempre que a pergunta for essa. A rotina faz isso
+todo domingo para as famílias que a nuvem alcança.
 
 Custo real medido em 29/07/2026: **1.569 downloads, 181 MB, cerca de 12 minutos**
 de coleta e 281 MB na área de trabalho (que é descartável e não versionada).
@@ -331,10 +332,8 @@ python3 ferramentas/manutencao/atualizar_base_juridica.py comparar \
 Promover conjunto sem diferença de conteúdo só troca carimbo de data, cria versão
 nova no manifesto e polui o histórico. Não faça.
 
-**Se houver diferença**, leia o que mudou antes de decidir — é aqui que entra o
-julgamento jurídico, e nenhuma automação substitui isso. Siga
-[Revisão antes de promover](#revisão-antes-de-promover), promova **somente os
-conjuntos que mudaram** e complete a sequência obrigatória:
+**Se houver diferença**, promova **somente os conjuntos que mudaram** e complete a
+sequência:
 
 ```bash
 python3 ferramentas/manutencao/atualizar_base_juridica.py promover \
@@ -361,7 +360,7 @@ Nada mais precisa ser feito à mão:
 | Quando | O quê |
 |---|---|
 | até 10 min | a VM puxa a `main` e reinicia o MCP com os dados novos |
-| todo dia, 12h | o site reextrai o acervo e republica (só se os dados mudaram) |
+| a cada 2 horas | o site reextrai o acervo e republica (só se os dados mudaram) |
 | até 15 min depois | a VM serve o site novo |
 
 ### Como ler o que aparece no site
@@ -386,7 +385,7 @@ está em dia — a fonte é que não mudou.
 └── promocao.json          # recibo dos arquivos efetivamente promovidos
 ```
 
-## Revisão antes de promover
+## Roteiro para promover à mão
 
 1. Confira a URL inicial e a URL efetiva registradas no recibo. O coletor aceita
    somente HTTPS nos domínios oficiais permitidos e rejeita redirecionamento externo.
@@ -445,8 +444,8 @@ promoção sem o manifesto atualizado.
   URL fora dos domínios oficiais falha na validação;
 - a auditoria estrutural roda em modo estrito no CI e bloqueia regressões detectáveis;
 - falha de validação bloqueia a promoção;
-- qualquer remoção bloqueia a promoção até receber autorização adicional explícita;
-- mudança acima de 25% da coleção e de 20 registros exige autorização adicional;
+- à mão, remoção e mudança acima de 25% da coleção e de 20 registros pedem opção
+  explícita; a rotina automática promove as duas;
 - uma execução já promovida não pode sobrescrever seu backup;
 - artefatos brutos não são versionados por padrão; seus checksums e cabeçalhos ficam
   no recibo local da execução.

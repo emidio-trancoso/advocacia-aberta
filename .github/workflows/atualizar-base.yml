@@ -1,0 +1,81 @@
+name: Atualizar a base jurídica
+
+# A cada 2 horas confere as fontes oficiais, recoleta o que deu sinal e grava na main o
+# que mudou, sem aprovação por mudança (decisão do mantenedor em 30/12/2026). Para
+# desfazer: git revert do commit. Protocolo em base-juridica/ATUALIZACAO.md.
+
+on:
+  schedule:
+    - cron: "17 */2 * * *"
+    # O sinal barato não vê troca de enunciado: domingo a recoleta é completa.
+    - cron: "47 6 * * 0"
+  workflow_dispatch:
+    inputs:
+      recoletar:
+        description: Recoletar tudo, mesmo sem sinal
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: atualizar-base
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      # STF e SCON do STJ respondem 403 a IP de datacenter. As duas famílias do SCON são
+      # atualizadas pelo mesmo script, de uma máquina em rede aceita.
+      - name: Conferir, recoletar e gravar na main
+        env:
+          EXCLUIR: sumulas_stj,jurisprudencia_teses_stj,sumulas_stf,sumulas_vinculantes,temas_rg_stf,informativo_stf
+          RECOLETAR: ${{ (inputs.recoletar || github.event.schedule == '47 6 * * 0') && '--recoletar' || '' }}
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          python3 ferramentas/manutencao/atualizar_sozinho.py \
+            --excluir "$EXCLUIR" $RECOLETAR --relato "$RUNNER_TEMP/relato.json" --publicar
+
+      # Push feito com o token do Actions não dispara a validação; ela é chamada aqui e
+      # roda depois da gravação, sem segurar a atualização.
+      - name: Validar o que entrou
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(jq '.promovidos | length' "$RUNNER_TEMP/relato.json")" != "0" ]; then
+            gh workflow run compatibilidade.yml --ref main
+          fi
+
+      # Uma issue só, reescrita a cada rodada e fechada quando tudo volta a responder.
+      - name: Relatar as fontes que não responderam
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          titulo="Atualização automática: fontes que não responderam"
+          numero=$(gh issue list --state open --search "\"$titulo\" in:title" --json number --jq '.[0].number // empty')
+          if [ "$(jq '.falhas | length' "$RUNNER_TEMP/relato.json")" = "0" ]; then
+            [ -z "$numero" ] || gh issue close "$numero" --comment "Todas responderam nesta rodada."
+            exit 0
+          fi
+          {
+            echo "Na rodada de $(date -u '+%d/%m/%Y %H:%M') UTC, depois de duas tentativas:"
+            echo
+            jq -r '.falhas | to_entries[] | "- `\(.key)`: \(.value)"' "$RUNNER_TEMP/relato.json"
+            echo
+            echo "O resto da base foi atualizado normalmente. Estas são tentadas de novo na próxima rodada."
+          } > "$RUNNER_TEMP/corpo.md"
+          if [ -n "$numero" ]; then
+            gh issue edit "$numero" --body-file "$RUNNER_TEMP/corpo.md"
+          else
+            gh issue create --title "$titulo" --body-file "$RUNNER_TEMP/corpo.md"
+          fi

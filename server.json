@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "org.advocaciaaberta/acervo",
+  "title": "Advocacia Aberta",
+  "description": "Leis, súmulas e temas do STF e do STJ, com a fonte oficial em cada item. Brazilian law & case law.",
+  "repository": {
+    "url": "https://github.com/emidio-trancoso/advocacia-aberta",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.advocaciaaberta.org/mcp"
+    }
+  ]
+}

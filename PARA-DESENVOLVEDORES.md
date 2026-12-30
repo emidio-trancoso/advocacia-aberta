@@ -32,4 +32,7 @@ O motor de busca (`vade-mecum`) é TypeScript/Bun; a base é JSON versionado com
 curado de skills autônomas para o ChatGPT Web/Codex. O método é agnóstico de jurisdição — a lógica
 "dado legível + método explícito" se transporta para outro domínio.
 
+O conector hospedado (`https://mcp.advocaciaaberta.org/mcp`) está descrito em [`server.json`](server.json),
+a ficha no formato do registro oficial de MCP, sob o nome `org.advocaciaaberta/acervo`.
+
 Para contribuir: [CONTRIBUTING](CONTRIBUTING.md). Licença [MIT](LICENSE).

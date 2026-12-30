@@ -17,6 +17,7 @@ import {
 } from "@modelcontextprotocol/sdk/types.js";
 
 import { ICONES_DA_MARCA } from "./marca.js";
+import { contador, type ContextoDeUso } from "./telemetria.js";
 
 import {
   buscarSumulasAmpliado,
@@ -80,55 +81,61 @@ const ANOTACOES_LEITURA = {
 
 // ── Telemetria de uso ────────────────────────────────────────────────────────
 //
-// Registra QUAL ferramenta foi chamada, se houve resultado e quanto demorou. Serve
+// Conta QUAL ferramenta foi chamada, se houve resultado e quanto demorou. Serve
 // para saber que partes do acervo são realmente usadas e onde a busca falha.
 //
 // O termo pesquisado NUNCA é registrado: a consulta de um advogado revela a matéria
 // e, muitas vezes, o caso — isso é sigilo (ver SIGILO-E-DADOS.md). Só saem daqui
-// categorias fixas do próprio catálogo (tribunal, código) e medidas.
-//
-// A linha vai para a saída de ERRO, não a padrão: no transporte stdio a saída padrão
-// é o canal do protocolo MCP, e escrever nela corromperia as mensagens. O journald
-// recolhe as duas:  journalctl -u vade-mecum-mcp | grep uso_ferramenta
+// categorias fixas do próprio catálogo (tribunal, código) e medidas, somadas por dia
+// (ver telemetria.ts).
 const SEM_RESULTADO = /^Nenhum[ao]?\s/;
 
-/**
- * Quem está do outro lado da sessão. Preenchido pelo entrypoint HTTP; no uso local
- * (stdio) não existe ator remoto e o campo fica ausente.
- */
-export interface ContextoDeUso {
-  readonly ator: string;
-  readonly cliente: string;
-  readonly identificaPessoa: boolean;
-}
+export type { ContextoDeUso };
 
 function registrarUso(
   request: CallToolRequest,
   medida: { ms: number; bytes: number; achou?: boolean; falhou: boolean },
   contexto?: ContextoDeUso,
 ): void {
-  const args = request.params.arguments ?? {};
-  const facetaTexto = (valor: unknown): string | undefined =>
-    typeof valor === "string" && valor.length > 0 ? valor : undefined;
-
-  console.error(
-    JSON.stringify({
-      evento: "uso_ferramenta",
-      ts: new Date().toISOString(),
-      tool: request.params.name,
-      ator: contexto?.ator,
-      cliente: contexto?.cliente,
-      // Distingue "consumo de uma pessoa" de "consumo de uma origem compartilhada":
-      // sem isso, o relatório somaria usuários distintos do claude.ai como se fossem um.
-      pessoa: contexto ? contexto.identificaPessoa : undefined,
-      tribunal: facetaTexto(args.tribunal),
-      codigo: facetaTexto(args.codigo),
-      achou: medida.achou,
-      falhou: medida.falhou || undefined,
-      ms: medida.ms,
-      bytes: medida.bytes,
-    }),
+  contador.registrar(
+    { ...categoriasDeUso(request.params.name, request.params.arguments ?? {}), ...medida },
+    contexto,
   );
+}
+
+// O nome da ferramenta e os filtros chegam do cliente como texto livre. Na soma só entra
+// o valor que o catálogo reconhece, já normalizado; o resto vira um rótulo fixo. Sem isso,
+// um cliente poderia pôr o termo pesquisado no filtro e ele iria para o registro.
+export const FORA_DO_CATALOGO = "(fora do catálogo)";
+export const FERRAMENTAS_MEDIDAS: ReadonlySet<string> = new Set([
+  "buscar_sumula",
+  "buscar_tese",
+  "buscar_tema",
+  "buscar_tema_rg",
+  "buscar_informativo",
+  "buscar_espelho",
+  "buscar_legislacao",
+  "cobertura_da_base",
+]);
+
+/** O que a soma diária guarda de uma chamada, além das medidas. */
+export function categoriasDeUso(
+  ferramenta: string,
+  args: Record<string, unknown>,
+): { tool: string; tribunal?: string; codigo?: string } {
+  return {
+    tool: FERRAMENTAS_MEDIDAS.has(ferramenta) ? ferramenta : FORA_DO_CATALOGO,
+    tribunal: facetaDoCatalogo(args.tribunal, normalizarTribunal),
+    codigo: facetaDoCatalogo(args.codigo, normalizarCodigo),
+  };
+}
+
+function facetaDoCatalogo(
+  valor: unknown,
+  normalizar: (texto: string) => string | null,
+): string | undefined {
+  if (typeof valor !== "string" || valor.trim() === "") return undefined;
+  return normalizar(valor) ?? FORA_DO_CATALOGO;
 }
 
 export function buildServer(contexto?: ContextoDeUso): Server {

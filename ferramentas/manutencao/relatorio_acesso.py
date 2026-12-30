@@ -184,6 +184,13 @@ def extrair_json(linha: str) -> dict | None:
 def momento_do_registro(registro: dict) -> datetime | None:
     """Lê o instante do evento: epoch no log do Caddy, ISO 8601 na telemetria."""
     ts = registro.get("ts")
+    # A soma diária do MCP não tem hora (de propósito): vale o começo do dia em Brasília.
+    if ts is None and isinstance(registro.get("dia"), str):
+        try:
+            inicio = datetime.fromisoformat(registro["dia"]).replace(tzinfo=timezone(timedelta(hours=-3)))
+            return inicio.astimezone(timezone.utc)
+        except ValueError:
+            return None
     if isinstance(ts, (int, float)):
         return datetime.fromtimestamp(ts, tz=timezone.utc)
     if isinstance(ts, str):
@@ -208,14 +215,19 @@ def carregar(caminho: Path, corte: datetime | None) -> tuple[list[dict], list[di
             if registro is None:
                 continue
             eh_acesso = registro.get("msg") == "handled request"
-            eh_uso = registro.get("evento") == "uso_ferramenta"
+            eh_uso = registro.get("evento") in ("uso_ferramenta", "uso_diario")
             if not (eh_acesso or eh_uso):
                 continue
             momento = momento_do_registro(registro)
             if momento is None:
                 continue
-            if corte and momento < corte:
-                continue
+            if corte:
+                # A soma diária não tem hora: entra inteira se o dia dela alcança o corte.
+                if registro.get("evento") == "uso_diario":
+                    if momento + timedelta(days=1) <= corte:
+                        continue
+                elif momento < corte:
+                    continue
             registro["_momento"] = momento
             (acessos if eh_acesso else usos).append(registro)
     finally:
@@ -247,6 +259,25 @@ def formatar_bytes(total: float) -> str:
     return f"{total:.1f} GiB"
 
 
+def chamadas_do_registro(uso: dict) -> int:
+    """Quantas chamadas uma linha representa: 1 no formato antigo, a soma no diário."""
+    if uso.get("evento") == "uso_diario":
+        return int(uso.get("chamadas", 0) or 0)
+    return 1
+
+
+# Rótulo que o servidor dá às chamadas contadas depois do teto diário de somas
+# (telemetria.ts): juntam origens e programas diferentes, e não são do claude.ai.
+DEMAIS_ORIGENS = "(demais origens)"
+
+
+def bloqueios_do_registro(uso: dict) -> int:
+    """Recusas por limite de taxa numa linha: só o formato diário as soma."""
+    if uso.get("evento") == "uso_diario":
+        return int(uso.get("bloqueios", 0) or 0)
+    return 0
+
+
 def relatorio_de_consumo(usos: list[dict]) -> None:
     """Quem consumiu quanto — a visão de administração do serviço.
 
@@ -262,12 +293,16 @@ def relatorio_de_consumo(usos: list[dict]) -> None:
         registro = atores.setdefault(
             chave,
             {"chamadas": 0, "bytes": 0, "ms": 0.0, "cliente": uso.get("cliente", "?"),
-             "pessoa": bool(uso.get("pessoa")), "tools": Counter()},
+             "pessoa": bool(uso.get("pessoa")), "tools": Counter(), "bloqueios": 0},
         )
-        registro["chamadas"] += 1
+        n = chamadas_do_registro(uso)
+        registro["bloqueios"] += bloqueios_do_registro(uso)
+        if not n:
+            continue  # linha só de bloqueios por limite de taxa
+        registro["chamadas"] += n
         registro["bytes"] += uso.get("bytes", 0) or 0
         registro["ms"] += uso.get("ms", 0) or 0
-        registro["tools"][uso.get("tool", "?")] += 1
+        registro["tools"][uso.get("tool", "?")] += n
 
     if not atores:
         print("\n(Sem identificação de ator nos registros — telemetria anterior à v2.)")
@@ -277,13 +312,20 @@ def relatorio_de_consumo(usos: list[dict]) -> None:
     print("-" * 16)
     print("  {:<34} {:>8} {:>10} {:>9}".format("ator", "chamadas", "resposta", "tempo"))
 
-    ordenados = sorted(atores.items(), key=lambda item: -item[1]["chamadas"])
+    bloqueios = sum(r["bloqueios"] for r in atores.values())
+    ordenados = sorted(
+        ((k, r) for k, r in atores.items() if r["chamadas"]),
+        key=lambda item: -item[1]["chamadas"],
+    )
     total_chamadas = sum(r["chamadas"] for _, r in ordenados)
 
     for chave, registro in ordenados[:15]:
         # O identificador da OpenAI é longo; o começo já basta para distinguir e agir.
         rotulo = chave if len(chave) <= 32 else f"{chave[:29]}…"
-        marca = "" if registro["pessoa"] else "  (origem compartilhada)"
+        if chave == DEMAIS_ORIGENS:
+            marca = "  (origens somadas acima do teto diário)"
+        else:
+            marca = "" if registro["pessoa"] else "  (origem compartilhada)"
         print(
             f"  {rotulo:<34} {registro['chamadas']:>8} "
             f"{formatar_bytes(registro['bytes']):>10} "
@@ -298,7 +340,7 @@ def relatorio_de_consumo(usos: list[dict]) -> None:
     if pessoas and total_chamadas:
         maior_chave, maior = pessoas[0]
         fatia = maior["chamadas"] / total_chamadas
-        print(f"\n  Atores distintos      : {len(atores)}  "
+        print(f"\n  Atores distintos      : {len(ordenados)}  "
               f"({len(pessoas)} identificam pessoa)")
         print(f"  Maior consumidor      : {maior['chamadas']} chamadas "
               f"({fatia:.0%} do total), {formatar_bytes(maior['bytes'])}")
@@ -308,7 +350,12 @@ def relatorio_de_consumo(usos: list[dict]) -> None:
         if fatia > 0.5:
             print("  ⚠ Um único ator responde por mais da metade das chamadas.")
 
-    compartilhado = sum(r["chamadas"] for _, r in ordenados if not r["pessoa"])
+    if bloqueios:
+        print(f"\n  Recusas por limite de taxa (somas diárias): {bloqueios}")
+
+    compartilhado = sum(
+        r["chamadas"] for k, r in ordenados if not r["pessoa"] and k != DEMAIS_ORIGENS
+    )
     if compartilhado:
         print(f"\n  {compartilhado} chamada(s) vieram de origem compartilhada (claude.ai):")
         print("  o protocolo não expõe o usuário final, então esse consumo é atribuível")
@@ -325,16 +372,25 @@ def relatorio_de_ferramentas(usos: list[dict]) -> None:
 
     for uso in usos:
         ferramenta = uso.get("tool", "(desconhecida)")
-        chamadas[ferramenta] += 1
-        if uso.get("falhou"):
-            falhas[ferramenta] += 1
-        elif uso.get("achou") is False:
-            vazias[ferramenta] += 1
-        if isinstance(uso.get("ms"), (int, float)):
-            duracoes.append(float(uso["ms"]))
+        n = chamadas_do_registro(uso)
+        if not n:
+            continue  # linha só de bloqueios por limite de taxa
+        chamadas[ferramenta] += n
+        if uso.get("evento") == "uso_diario":
+            falhas[ferramenta] += uso.get("falhas", 0)
+            vazias[ferramenta] += uso.get("sem_resultado", 0)
+            # A soma diária só tem o tempo total: entra a média, uma vez por chamada.
+            duracoes.extend([uso.get("ms", 0) / n] * n)
+        else:
+            if uso.get("falhou"):
+                falhas[ferramenta] += 1
+            elif uso.get("achou") is False:
+                vazias[ferramenta] += 1
+            if isinstance(uso.get("ms"), (int, float)):
+                duracoes.append(float(uso["ms"]))
         for campo in ("tribunal", "codigo"):
             if uso.get(campo):
-                facetas[f"{campo}={uso[campo]}"] += 1
+                facetas[f"{campo}={uso[campo]}"] += n
 
     total = sum(chamadas.values())
     sem_resultado = sum(vazias.values())
@@ -349,6 +405,8 @@ def relatorio_de_ferramentas(usos: list[dict]) -> None:
         ordenadas = sorted(duracoes)
         mediana = ordenadas[len(ordenadas) // 2]
         print(f"  Tempo (mediana): {mediana:.1f} ms   (pior: {ordenadas[-1]:.1f} ms)")
+        if any(uso.get("evento") == "uso_diario" for uso in usos):
+            print("  (somas diárias entram pela média do dia: mediana e pior tempo são aproximados)")
 
     print("\n  {:<22} {:>8} {:>14}".format("ferramenta", "chamadas", "sem resultado"))
     for ferramenta, quantidade in chamadas.most_common():

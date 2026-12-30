@@ -12,6 +12,8 @@ interface ToolMCP {
       codigo?: { enum?: string[] };
     };
   };
+  title?: string;
+  annotations?: { readOnlyHint?: boolean; destructiveHint?: boolean };
 }
 
 interface RespostaMCP {
@@ -68,6 +70,14 @@ test("MCP anuncia cobertura e contagens derivadas dos dados", async () => {
 
   // A soma diária só aceita os nomes desta lista; ferramenta nova tem de entrar nas duas.
   expect(tools!.map((tool) => tool.name).toSorted()).toEqual([...FERRAMENTAS_MEDIDAS].toSorted());
+
+  // Toda ferramenta diz, para quem vai autorizá-la, o que é (título) e que só lê (anotação).
+  // É também o que os diretórios de conectores conferem antes de listar o servidor.
+  for (const tool of tools!) {
+    expect(tool.title?.trim().length ?? 0, `sem título: ${tool.name}`).toBeGreaterThan(0);
+    expect(tool.annotations?.readOnlyHint, `sem marca de leitura: ${tool.name}`).toBe(true);
+    expect(tool.name.length, `nome longo demais: ${tool.name}`).toBeLessThanOrEqual(64);
+  }
 
   const servidor = respostas.find((resposta) => resposta.id === 1)?.result?.serverInfo;
   expect(servidor?.name).toBe("vade-mecum");

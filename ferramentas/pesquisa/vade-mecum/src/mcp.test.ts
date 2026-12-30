@@ -13,7 +13,7 @@ interface ToolMCP {
     };
   };
   title?: string;
-  annotations?: { readOnlyHint?: boolean; destructiveHint?: boolean };
+  annotations?: { title?: string; readOnlyHint?: boolean; destructiveHint?: boolean };
 }
 
 interface RespostaMCP {
@@ -76,6 +76,7 @@ test("MCP anuncia cobertura e contagens derivadas dos dados", async () => {
   for (const tool of tools!) {
     expect(tool.title?.trim().length ?? 0, `sem título: ${tool.name}`).toBeGreaterThan(0);
     expect(tool.annotations?.readOnlyHint, `sem marca de leitura: ${tool.name}`).toBe(true);
+    expect(tool.annotations?.title, `título fora das anotações: ${tool.name}`).toBe(tool.title);
     expect(tool.name.length, `nome longo demais: ${tool.name}`).toBeLessThanOrEqual(64);
   }
 

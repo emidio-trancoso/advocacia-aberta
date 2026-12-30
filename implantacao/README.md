@@ -12,6 +12,7 @@ nesta pasta. Nenhum segredo mora aqui.
 | `atualizar.sh`, `.service`, `.timer` | A cada 10 minutos, leva à máquina o que entrou na `main`; se a versão nova não atende, volta à anterior |
 | `atualizar-site.sh`, `.service`, `.timer` | A cada 15 minutos, publica o site novo, trocando a versão inteira de uma vez |
 | `conferir.sh` | Espera o `/health` e faz uma busca real pelo protocolo. Serve na máquina e de fora |
+| `conferir-de-fora.sh` | Confere de fora os três endereços: certificados, MCP, arquivos da raiz do site, cópia Markdown do acervo e redirecionamentos. Com `--ip`, confere uma máquina escolhida sem passar pelo DNS |
 | `journald-retencao.conf` | Limite de 90 dias para o journal, onde fica a soma diária de uso |
 | `versoes.env` | A versão do Bun que a máquina usa |
 
@@ -110,6 +111,23 @@ bash implantacao/conferir.sh https://mcp.advocaciaaberta.org   # de fora
 
 Sai com 0 quando a busca devolve súmula. A busca de conferência entra na contagem diária
 de uso como qualquer outra, com a origem `127.0.0.0/24` quando roda na máquina.
+
+Para conferir tudo o que a internet vê, de qualquer computador com `curl` e `openssl`:
+
+```bash
+bash implantacao/conferir-de-fora.sh                       # os três nomes de produção
+bash implantacao/conferir-de-fora.sh --ip 203.0.113.10     # os mesmos nomes, numa máquina escolhida
+bash implantacao/conferir-de-fora.sh --mcp mcp.203-0-113-10.sslip.io \
+  --site site.203-0-113-10.sslip.io --www www.203-0-113-10.sslip.io   # endereço de teste
+```
+
+Ele confere os três certificados (com pelo menos 15 dias de validade), o `/health` e uma
+busca real no MCP, os arquivos da raiz do site (`/versao.txt`, `/paginas.json`,
+`/llms.txt`, `/robots.txt`, `/sitemap-index.xml`, `/.well-known/mcp-registry-auth`, e os
+que forem passados com `--raiz`), o tipo e o `Link` canônico de uma cópia Markdown do
+acervo, e os redirecionamentos do `www` e do `http://`. Sai com 1 se alguma conferência
+falha. O `--ip` serve na troca de máquina: enquanto o DNS aponta duas, cada uma é
+conferida pelo próprio IP, com os nomes de produção.
 
 ## O que a máquina registra
 

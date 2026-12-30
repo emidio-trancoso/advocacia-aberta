@@ -210,6 +210,25 @@ No caso do STF havia **dois** obstáculos empilhados: a cadeia TLS incompleta
 por baixo dela, o mesmo `403` por origem. Corrigir o certificado era necessário e
 revelou o segundo.
 
+**Desde dezembro de 2026 o STF recusa também o coletor em rede aceita**
+(`BASE-057`): a conferência de 30/11/2026 passou, a de 07/12/2026 respondeu `403`
+nas quatro famílias do tribunal, e em 14/12/2026 o mesmo endereço abria no
+navegador, na mesma rede. O que foi feito naquela conferência, e o que vale
+enquanto não houver canal próprio:
+
+- a exportação de repercussão geral e a planilha do Informativo são **arquivos
+  únicos que o STF oferece para download**: o mantenedor os baixa pelo navegador,
+  coloca em `bruto/<conjunto>/` de uma execução própria com o nome de
+  `arquivo_bruto` do `fontes.json`, registra o download no `execucao.json` (URL
+  oficial, bytes, SHA-256 e o campo `coleta_manual` dizendo como veio) e segue com
+  `transformar`, `validar`, `comparar` e `promover`;
+- as súmulas e as súmulas vinculantes exigem uma página por verbete (cerca de
+  800): **não se recoletam por esse caminho**. Conferem-se os dois catálogos
+  (total e estado de cada verbete) e a conferência forte fica declarada como
+  pendente;
+- disfarçar o coletor de navegador, ou raspar em massa pelo navegador, contorna o
+  controle do tribunal e não é opção.
+
 Por isso o monitor da nuvem **pula** essas famílias, e o relatório **declara** a
 exclusão (nada some em silêncio):
 

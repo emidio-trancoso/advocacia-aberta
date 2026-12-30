@@ -23,15 +23,15 @@
     "fonte": {
       "arquivo": "lei_l8080.json",
       "colecao": "artigos",
-      "sha256": "f464b98b60c27158600bcee1ff489e569772aeda5a86ec160d03b65f419b3a02",
+      "sha256": "311a210d17eef9d9d642e047ddadffece3cd3ee063f28847f20e6f1a54c9dca6",
       "total_registros": 89,
-      "gerado_em": "2026-10-18T12:49:58+00:00"
+      "gerado_em": "2026-12-14T21:10:17+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
-      "artigos_com_anotacao": 56,
-      "anotacoes": 164,
+      "artigos_com_anotacao": 57,
+      "anotacoes": 165,
       "anotacoes_sem_diploma_nomeado": 30
     }
   },
@@ -49,6 +49,22 @@
           },
           "trecho": "…e, o trabalho, a renda, a educação, a atividade física, o transporte, o lazer e o acesso aos bens e serviços essenciais.",
           "literal": "(Redação dada pela Lei nº 12.864, de 2013)"
+        }
+      ]
+    },
+    "5": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "redacao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.571",
+            "ano": 2026
+          },
+          "trecho": "…a realização integrada das ações assistenciais e das atividades preventivas e com o estímulo ao autocuidado responsável.",
+          "literal": "(Redação dada pela Lei nº 15.571, de 2026)"
         }
       ]
     },

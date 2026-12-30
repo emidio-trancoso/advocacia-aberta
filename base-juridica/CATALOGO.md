@@ -333,9 +333,9 @@ oficiais do Portal de Dados Abertos do STJ e a chave de relacionamento. O snapsh
 (`provenanceStatus: reproducible_pipeline`), superando a limitação histórica do
 snapshot legado de janeiro, cujos brutos não haviam sido versionados. Os índices
 `keywords` e `terms` consumidos pelo motor são enriquecimentos legados preservados
-na transformação, e a busca de temas não tem fallback textual: os 57 temas 1406 a
-1462, acrescentados depois dos índices, hoje só são encontrados pela busca por
-número. O `BASE-020` rastreia a correção, no padrão que o `BASE-019` estabeleceu
+na transformação, e a busca de temas não tem fallback textual: os temas acrescentados
+depois dos índices — 1406 a 1497 em 14/12/2026, 92 temas — só são encontrados pela
+busca por número. O `BASE-020` rastreia a correção, no padrão que o `BASE-019` estabeleceu
 para a legislação.
 
 ## Temas de repercussão geral do STF

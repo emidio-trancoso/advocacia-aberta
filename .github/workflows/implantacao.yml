@@ -32,4 +32,4 @@ jobs:
         run: shellcheck --severity=warning implantacao/*.sh .github/scripts/ensaio-implantacao.sh
 
       - name: Montar a máquina do zero e ensaiar
-        run: sudo bash .github/scripts/ensaio-implantacao.sh
+        run: sudo AA_ENSAIO=maquina-descartavel bash .github/scripts/ensaio-implantacao.sh

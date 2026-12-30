@@ -6,12 +6,12 @@
 # sozinha em produção. Cria usuário, instala pacotes e escreve em /etc: não rode numa
 # máquina que você queira manter.
 #
-# Uso (como root, na raiz do repositório):  bash .github/scripts/ensaio-implantacao.sh
+# Uso (na raiz do repositório):  sudo AA_ENSAIO=maquina-descartavel bash .github/scripts/ensaio-implantacao.sh
 
 set -euo pipefail
 
-if [ "${GITHUB_ACTIONS:-}" != "true" ] && [ "${AA_ENSAIO:-}" != "maquina-descartavel" ]; then
-  echo "Este ensaio altera a máquina inteira. Fora da CI, só roda com AA_ENSAIO=maquina-descartavel." >&2
+if [ "${AA_ENSAIO:-}" != "maquina-descartavel" ]; then
+  echo "Este ensaio altera a máquina inteira. Só roda com AA_ENSAIO=maquina-descartavel." >&2
   exit 1
 fi
 

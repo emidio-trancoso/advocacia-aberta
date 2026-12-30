@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, expect, setDefaultTimeout, test } from "bun:test";
+import { createServer, type AddressInfo } from "node:net";
 
 // O Bun 1.3.0 (o da CI) recusa o tempo como segundo argumento do beforeAll; o limite vale
 // para o arquivo inteiro, porque o servidor carrega o acervo antes de ouvir.
@@ -7,8 +8,21 @@ setDefaultTimeout(90_000);
 // Sessão vencida tem de responder 404 (spec MCP, Streamable HTTP): é o 404 que faz o
 // cliente abrir uma sessão nova. Com 400, o connector fica preso ao id morto.
 
-const PORTA = 20_000 + Math.floor(Math.random() * 20_000);
-const URL_MCP = `http://127.0.0.1:${PORTA}/mcp`;
+// A porta vem do sistema: sortear um número esbarrava, de vez em quando, numa porta já
+// ocupada na máquina da CI, e o servidor saía com erro antes de qualquer teste.
+let PORTA = 0;
+let URL_MCP = "";
+
+function portaLivre(): Promise<number> {
+  return new Promise((resolve, reject) => {
+    const sonda = createServer();
+    sonda.once("error", reject);
+    sonda.listen(0, "127.0.0.1", () => {
+      const { port } = sonda.address() as AddressInfo;
+      sonda.close(() => resolve(port));
+    });
+  });
+}
 let processo: ReturnType<typeof Bun.spawn>;
 
 const INITIALIZE = {
@@ -45,6 +59,8 @@ async function abrirSessao(sessaoAntiga?: string): Promise<string> {
 }
 
 beforeAll(async () => {
+  PORTA = await portaLivre();
+  URL_MCP = `http://127.0.0.1:${PORTA}/mcp`;
   processo = Bun.spawn(["bun", "run", "src/http.ts"], {
     cwd: new URL("..", import.meta.url).pathname,
     env: { ...process.env, PORT: String(PORTA), MCP_PATH: "/mcp" },

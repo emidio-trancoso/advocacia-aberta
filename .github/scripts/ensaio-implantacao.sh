@@ -192,7 +192,7 @@ echo "// quarto comentário de ensaio" >> "$AUTOR/$VADE/src/http.ts"; G commit -
 como "$CLONE/implantacao/atualizar.sh"
 confere "com a permissão de volta: clone na ponta e serviço reiniciado" bash -c "[ \"\$(git -C $CLONE rev-parse HEAD)\" = \"\$(git -C $AUTOR rev-parse HEAD)\" ] && [ '$antes' != \"\$(systemctl show vade-mecum-mcp -p ActiveEnterTimestampMonotonic --value)\" ]"
 
-titulo "6. atualizar-site.sh: três publicações e uma quebrada"
+titulo "6. atualizar-site.sh: três publicações e uma quebrada no fim"
 git init -q --bare "$SITE"; git init -q "$SITE_AUTOR"
 publicar() {
   ( cd "$SITE_AUTOR" && git checkout -q --orphan "tmp-$1" && git add -A \
@@ -221,12 +221,21 @@ confere "segunda publicação no ar, com o versao.txt" bash -c "curl -fsS http:/
 confere "a versão anterior ficou guardada" test "$(find /var/www/site/versoes -mindepth 1 -maxdepth 1 -type d ! -name vazio | wc -l)" = 2
 confere "arquivo igual ocupa o disco uma vez só" test "$(find /var/www/site/versoes -path '*/acervo/sumulas/419/index.html' -links 2 | wc -l)" = 2
 
-echo '<html><p>início v3, cortado no me' > "$SITE_AUTOR/index.html"
-publicar 3-quebrada
+echo '<html><p>início v3</p></html>' > "$SITE_AUTOR/index.html"
+publicar 3; site
+confere "terceira publicação no ar" bash -c "curl -fsS http://site.localhost/ | grep -q 'início v3'"
+confere "a limpeza deixou a versão no ar e a anterior, e só elas" test "$(find /var/www/site/versoes -mindepth 1 -maxdepth 1 -type d | wc -l)" = 2
+confere "a pasta no ar continua no disco depois da limpeza" test -d "/var/www/site/$(readlink /var/www/site/atual)"
+no_ar_site="$(basename "$(readlink /var/www/site/atual)")"
+anterior_site="$(find /var/www/site/versoes -mindepth 1 -maxdepth 1 -type d ! -name "$no_ar_site" -printf '%f\n')"
+confere "o espelho local tem a publicação corrente" git -C /srv/advocacia/site-publicado cat-file -e "$no_ar_site^{commit}"
+confere "o espelho local já soltou a publicação anterior" bash -c "! git -C /srv/advocacia/site-publicado cat-file -e '$anterior_site^{commit}'"
+
+echo '<html><p>início v4, cortado no me' > "$SITE_AUTOR/index.html"
+publicar 4-quebrada
 saida=0; site || saida=$?
 confere "publicação com a capa cortada: recusada com saída 1" test "$saida" = 1
-confere "publicação com a capa cortada: o site no ar não mudou" bash -c "curl -fsS http://site.localhost/ | grep -q 'início v2'"
-confere "a pasta no ar continua no disco depois da limpeza" test -d "/var/www/site/$(readlink /var/www/site/atual)"
+confere "publicação com a capa cortada: o site no ar não mudou" bash -c "curl -fsS http://site.localhost/ | grep -q 'início v3'"
 
 titulo "7. o registro de acesso"
 sleep 1

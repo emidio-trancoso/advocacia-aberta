@@ -107,6 +107,11 @@ principal() {
       log "versão antiga removida: ${pasta:0:8}"
     fi
   done < <(ls -1t "$VERSOES")
+
+  # A branch publicada é um commit único, reescrito a cada vez: o espelho local guardaria
+  # todas as publicações antigas. Solta o que já não é a publicação corrente.
+  git reflog expire --expire=now --all 2>/dev/null || true
+  git gc --quiet --prune=now 2>/dev/null || log "aviso: a limpeza do espelho local falhou; tenta de novo na próxima publicação."
 }
 
 principal "$@"

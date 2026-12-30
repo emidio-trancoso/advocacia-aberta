@@ -83,33 +83,44 @@ aplicar() {
   fi
 }
 
-# Volta ao commit que estava no ar. Nenhum passo interrompe os seguintes: cada falha é
-# anotada e a volta continua. Devolve 1 se o serviço voltou a atender, 2 se não.
+# Volta ao commit que estava no ar. Devolve 1 só quando a volta inteira deu certo; qualquer
+# passo que falhe é anotado e a saída é 2, porque a máquina ficou num estado que alguém
+# precisa olhar. Se o clone não volta, nada mais é mexido: recarregar ou reiniciar a
+# partir dele seria pôr no ar justamente a versão recusada.
 voltar() {
   local completa="sim"
   if ! { mkdir -p "$ESTADO" && echo "$remoto_sha" > "$ESTADO/recusado"; }; then
     log "ATENÇÃO: não consegui anotar a recusa em $ESTADO/recusado; a próxima rodada tenta ${remoto_sha:0:8} de novo." >&2
+    completa=""
   fi
   if ! git reset --quiet --hard "$local_sha"; then
-    log "ERRO: o clone não voltou para ${local_sha:0:8}." >&2
-    completa=""
+    log "ERRO: o clone não voltou para ${local_sha:0:8}. Nada mais foi mexido; o serviço precisa de alguém agora." >&2
+    return 2
   fi
   if [ -n "$mudou_caddy" ]; then
     # O Caddyfile voltou junto com o clone: o Caddy relê o anterior.
-    sudo systemctl reload caddy || log "ATENÇÃO: o Caddy não recarregou o Caddyfile anterior." >&2
+    if ! sudo systemctl reload caddy; then
+      log "ATENÇÃO: o Caddy não recarregou o Caddyfile anterior." >&2
+      completa=""
+    fi
   fi
   if [ -n "$mudou_motor" ]; then
     if [ -n "$mudou_deps" ] && ! instalar_dependencias; then
       log "ATENÇÃO: a instalação das dependências de ${local_sha:0:8} falhou." >&2
+      completa=""
     fi
     reiniciar_e_conferir || completa=""
   fi
-  if [ -n "$completa" ]; then
-    log "voltou: $SERVICE atende em ${local_sha:0:8}. ${remoto_sha:0:8} fica recusado até a $BRANCH avançar." >&2
-    return 1
+  if [ -z "$completa" ]; then
+    log "ERRO: a volta para ${local_sha:0:8} não se completou. O serviço precisa de alguém agora." >&2
+    return 2
   fi
-  log "ERRO: a volta para ${local_sha:0:8} não se completou. O serviço precisa de alguém agora." >&2
-  return 2
+  if [ -n "$mudou_motor" ]; then
+    log "voltou: $SERVICE atende em ${local_sha:0:8}. ${remoto_sha:0:8} fica recusado até a $BRANCH avançar." >&2
+  else
+    log "voltou: clone em ${local_sha:0:8}, sem reinício do $SERVICE. ${remoto_sha:0:8} fica recusado até a $BRANCH avançar." >&2
+  fi
+  return 1
 }
 
 # O corpo fica numa função para o bash ler o arquivo inteiro antes de executar: o

@@ -6,7 +6,7 @@
     "url_base": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm",
     "total_artigos": 131,
     "version": "2.0",
-    "gerado_em": "2026-12-30T19:51:42+00:00",
+    "gerado_em": "2026-12-30T20:46:44+00:00",
     "transformacao": "planalto_html_v1",
     "registros_retidos_sem_correspondencia": [
       "11-A"
@@ -26,8 +26,14 @@
         "defesa consumidor"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "Disposições Gerais",
         "section": null,
@@ -51,8 +57,14 @@
         "direito do consumidor"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "Disposições Gerais",
         "section": null,
@@ -78,8 +90,14 @@
         "remuneracao servicos"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "Disposições Gerais",
         "section": null,
@@ -104,8 +122,14 @@
         "harmonia interesses"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "Da Política Nacional de Relações de Consumo",
         "section": null,
@@ -129,8 +153,14 @@
         "infracoes penais consumo"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "Da Política Nacional de Relações de Consumo",
         "section": null,
@@ -156,8 +186,14 @@
         "liberdade escolha"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "Dos Direitos Básicos do Consumidor",
         "section": null,
@@ -182,8 +218,14 @@
         "danos consumo"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "Dos Direitos Básicos do Consumidor",
         "section": null,
@@ -209,8 +251,14 @@
         "seguranca do consumidor"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "Da Qualidade de Produtos e Serviços, da Prevenção e da Reparação dos Danos",
         "section": "I",
@@ -235,8 +283,14 @@
         "risco consumidor"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "Da Qualidade de Produtos e Serviços, da Prevenção e da Reparação dos Danos",
         "section": "I",
@@ -262,8 +316,14 @@
         "autoridades competentes"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "Da Qualidade de Produtos e Serviços, da Prevenção e da Reparação dos Danos",
         "section": "I",
@@ -288,8 +348,14 @@
         "risco saude"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "Da Qualidade de Produtos e Serviços, da Prevenção e da Reparação dos Danos",
         "section": "I",
@@ -342,8 +408,14 @@
         "importador responde"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "Da Qualidade de Produtos e Serviços, da Prevenção e da Reparação dos Danos",
         "section": "II",
@@ -368,8 +440,14 @@
         "defeito do produto"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "Da Qualidade de Produtos e Serviços, da Prevenção e da Reparação dos Danos",
         "section": "II",
@@ -393,8 +471,14 @@
         "danos servicos"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "Da Qualidade de Produtos e Serviços, da Prevenção e da Reparação dos Danos",
         "section": "II",
@@ -419,8 +503,14 @@
         "responsabilidade objetiva"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "Da Qualidade de Produtos e Serviços, da Prevenção e da Reparação dos Danos",
         "section": "II",
@@ -446,8 +536,14 @@
         "seguranca produto"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "Da Qualidade de Produtos e Serviços, da Prevenção e da Reparação dos Danos",
         "section": "II",
@@ -471,8 +567,14 @@
         "danos morais"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "Da Qualidade de Produtos e Serviços, da Prevenção e da Reparação dos Danos",
         "section": "II",
@@ -498,8 +600,14 @@
         "troca de produto"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "Da Qualidade de Produtos e Serviços, da Prevenção e da Reparação dos Danos",
         "section": "III",
@@ -524,8 +632,14 @@
         "responsabilidade vicio produto"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "Da Qualidade de Produtos e Serviços, da Prevenção e da Reparação dos Danos",
         "section": "III",
@@ -551,8 +665,14 @@
         "responsabilidade vicio servico"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "Da Qualidade de Produtos e Serviços, da Prevenção e da Reparação dos Danos",
         "section": "III",
@@ -576,8 +696,14 @@
         "autorizacao consumidor"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "Da Qualidade de Produtos e Serviços, da Prevenção e da Reparação dos Danos",
         "section": "III",
@@ -603,8 +729,14 @@
         "reparacao danos"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "Da Qualidade de Produtos e Serviços, da Prevenção e da Reparação dos Danos",
         "section": "III",
@@ -629,8 +761,14 @@
         "vicio oculto"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "Da Qualidade de Produtos e Serviços, da Prevenção e da Reparação dos Danos",
         "section": "III",
@@ -653,8 +791,14 @@
         "produto improprio consumo"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "Da Qualidade de Produtos e Serviços, da Prevenção e da Reparação dos Danos",
         "section": "III",
@@ -679,8 +823,14 @@
         "reparacao danos"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "Da Qualidade de Produtos e Serviços, da Prevenção e da Reparação dos Danos",
         "section": "III",
@@ -707,8 +857,14 @@
         "defeito produto"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "Da Qualidade de Produtos e Serviços, da Prevenção e da Reparação dos Danos",
         "section": "IV",
@@ -734,8 +890,14 @@
         "servico defeituoso"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "Da Qualidade de Produtos e Serviços, da Prevenção e da Reparação dos Danos",
         "section": "IV",
@@ -763,8 +925,14 @@
         "culpa administrativa"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "Da Qualidade de Produtos e Serviços, da Prevenção e da Reparação dos Danos",
         "section": "V",
@@ -788,8 +956,14 @@
         "protecao consumidor"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "Das Práticas Comerciais",
         "section": "I",
@@ -814,8 +988,14 @@
         "veiculacao publicidade"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "Das Práticas Comerciais",
         "section": "II",
@@ -841,8 +1021,14 @@
         "venda casada"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "Das Práticas Comerciais",
         "section": "II",
@@ -867,8 +1053,14 @@
         "tempo razoavel pecas"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "Das Práticas Comerciais",
         "section": "II",
@@ -892,8 +1084,14 @@
         "oferta telefone"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "Das Práticas Comerciais",
         "section": "II",
@@ -917,8 +1115,14 @@
         "responsabilidade subsidiaria"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "Das Práticas Comerciais",
         "section": "II",
@@ -944,8 +1148,14 @@
         "direito do consumidor"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "Das Práticas Comerciais",
         "section": "II",
@@ -968,8 +1178,14 @@
         "publicidade e consumidor"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "Das Práticas Comerciais",
         "section": "III",
@@ -995,8 +1211,14 @@
         "saude seguranca consumidor"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "Das Práticas Comerciais",
         "section": "III",
@@ -1020,8 +1242,14 @@
         "prova publicidade"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "Das Práticas Comerciais",
         "section": "III",
@@ -1045,8 +1273,14 @@
         "servicos nao solicitados"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "Das Práticas Comerciais",
         "section": "IV",
@@ -1070,8 +1304,14 @@
         "equipamentos servicos"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "Das Práticas Comerciais",
         "section": "IV",
@@ -1095,8 +1335,14 @@
         "preco abusivo"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "Das Práticas Comerciais",
         "section": "IV",
@@ -1122,8 +1368,14 @@
         "juros legais cobranca"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "Das Práticas Comerciais",
         "section": "V",
@@ -1149,8 +1401,14 @@
         "cobranca indevida"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "Das Práticas Comerciais",
         "section": "V",
@@ -1174,8 +1432,14 @@
         "arquivista consumidor"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "Das Práticas Comerciais",
         "section": "VI",
@@ -1201,8 +1465,14 @@
         "defesa consumidor"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "Das Práticas Comerciais",
         "section": "VI",
@@ -1227,8 +1497,14 @@
         "responsabilidade contratual"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "Das Práticas Comerciais",
         "section": "VI",
@@ -1254,8 +1530,14 @@
         "contrato adesao"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VI",
         "chapter_name": "Da Proteção Contratual",
         "section": "I",
@@ -1279,8 +1561,14 @@
         "protecao contratual"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VI",
         "chapter_name": "Da Proteção Contratual",
         "section": "I",
@@ -1303,8 +1591,14 @@
         "vinculacao contratual"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VI",
         "chapter_name": "Da Proteção Contratual",
         "section": "I",
@@ -1330,8 +1624,14 @@
         "arrependimento compra"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VI",
         "chapter_name": "Da Proteção Contratual",
         "section": "I",
@@ -1357,8 +1657,14 @@
         "entrega produto"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VI",
         "chapter_name": "Da Proteção Contratual",
         "section": "I",
@@ -1384,8 +1690,14 @@
         "clausula contratual nula"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VI",
         "chapter_name": "Da Proteção Contratual",
         "section": "II",
@@ -1411,8 +1723,14 @@
         "financiamento ao consumidor"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VI",
         "chapter_name": "Da Proteção Contratual",
         "section": "II",
@@ -1439,8 +1757,14 @@
         "inadimplemento contratual"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VI",
         "chapter_name": "Da Proteção Contratual",
         "section": "II",
@@ -1465,8 +1789,14 @@
         "adesao contrato"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VI",
         "chapter_name": "Da Proteção Contratual",
         "section": "III",
@@ -1491,8 +1821,14 @@
         "contratos celebrados dolosamente"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VI-A",
         "chapter_name": "DA PREVENÇÃO E DO TRATAMENTO DO SUPERENDIVIDAMENTO",
         "section": null,
@@ -1517,8 +1853,14 @@
         "oferta venda prazo"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VI-A",
         "chapter_name": "DA PREVENÇÃO E DO TRATAMENTO DO SUPERENDIVIDAMENTO",
         "section": null,
@@ -1544,8 +1886,14 @@
         "publicidade credito"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VI-A",
         "chapter_name": "DA PREVENÇÃO E DO TRATAMENTO DO SUPERENDIVIDAMENTO",
         "section": null,
@@ -1570,8 +1918,14 @@
         "avaliacao credito"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VI-A",
         "chapter_name": "DA PREVENÇÃO E DO TRATAMENTO DO SUPERENDIVIDAMENTO",
         "section": null,
@@ -1596,8 +1950,14 @@
         "contrato de adesao"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VI-A",
         "chapter_name": "DA PREVENÇÃO E DO TRATAMENTO DO SUPERENDIVIDAMENTO",
         "section": null,
@@ -1622,8 +1982,14 @@
         "atividade empresarial"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VI-A",
         "chapter_name": "DA PREVENÇÃO E DO TRATAMENTO DO SUPERENDIVIDAMENTO",
         "section": null,
@@ -1648,8 +2014,14 @@
         "compra cartao credito"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VI-A",
         "chapter_name": "DA PREVENÇÃO E DO TRATAMENTO DO SUPERENDIVIDAMENTO",
         "section": null,
@@ -1676,8 +2048,14 @@
         "comissoes permanentes"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VII",
         "chapter_name": "Das Sanções Administrativas",
         "section": null,
@@ -1704,8 +2082,14 @@
         "orgao competente"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VII",
         "chapter_name": "Das Sanções Administrativas",
         "section": null,
@@ -1731,8 +2115,14 @@
         "infracao consumidor"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VII",
         "chapter_name": "Das Sanções Administrativas",
         "section": null,
@@ -1760,8 +2150,14 @@
         "ampla defesa administrativa"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VII",
         "chapter_name": "Das Sanções Administrativas",
         "section": null,
@@ -1787,8 +2183,14 @@
         "transito em julgado"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VII",
         "chapter_name": "Das Sanções Administrativas",
         "section": null,
@@ -1812,8 +2214,14 @@
         "propaganda enganosa ou abusiva"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Direitos do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VII",
         "chapter_name": "Das Sanções Administrativas",
         "section": null,
@@ -1837,8 +2245,14 @@
         "responsabilidade penal"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "Das Infrações Penais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -1862,8 +2276,14 @@
         "penalidades cdc"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "Das Infrações Penais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -1889,8 +2309,14 @@
         "responsabilidade penal"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "Das Infrações Penais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -1917,8 +2343,14 @@
         "produto defeituoso"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "Das Infrações Penais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -1942,8 +2374,14 @@
         "acao coletiva"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "Das Infrações Penais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -1969,8 +2407,14 @@
         "servicos defeituosos"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "Das Infrações Penais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -1996,8 +2440,14 @@
         "publicidade subliminar"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "Das Infrações Penais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -2023,8 +2473,14 @@
         "detencao publicidade"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "Das Infrações Penais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -2050,8 +2506,14 @@
         "publicidade abusiva"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "Das Infrações Penais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -2075,8 +2537,14 @@
         "responsabilidade fornecedor"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "Das Infrações Penais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -2102,8 +2570,14 @@
         "coacao cobranca divida"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "Das Infrações Penais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -2127,8 +2601,14 @@
         "informacoes consumidor"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "Das Infrações Penais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -2154,8 +2634,14 @@
         "protecao dados"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "Das Infrações Penais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -2181,8 +2667,14 @@
         "garantia contratual"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "Das Infrações Penais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -2206,8 +2698,14 @@
         "aprovacao infracoes cdc"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "Das Infrações Penais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -2234,8 +2732,14 @@
         "crime consumidor"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "Das Infrações Penais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -2259,8 +2763,14 @@
         "multa cdc"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "Das Infrações Penais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -2285,8 +2795,14 @@
         "responsabilidade penal consumidor"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "Das Infrações Penais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -2310,8 +2826,14 @@
         "crime defesa consumidor"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "Das Infrações Penais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -2334,8 +2856,14 @@
         "intervencao processo penal"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "Das Infrações Penais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -2362,8 +2890,14 @@
         "juizo individual"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Defesa do Consumidor em Juízo",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "Disposições Gerais",
         "section": null,
@@ -2390,8 +2924,14 @@
         "acao judicial consumidor"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Defesa do Consumidor em Juízo",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "Disposições Gerais",
         "section": null,
@@ -2414,8 +2954,14 @@
         "direitos interesses protegidos"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Defesa do Consumidor em Juízo",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "Disposições Gerais",
         "section": null,
@@ -2440,8 +2986,14 @@
         "adimplemento obrigacao"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Defesa do Consumidor em Juízo",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "Disposições Gerais",
         "section": null,
@@ -2465,8 +3017,14 @@
         "responsabilidade civil fornecedor"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Defesa do Consumidor em Juízo",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "Disposições Gerais",
         "section": null,
@@ -2490,8 +3048,14 @@
         "reparacao danos consumidor"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Defesa do Consumidor em Juízo",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "Disposições Gerais",
         "section": null,
@@ -2516,8 +3080,14 @@
         "perdas e danos"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Defesa do Consumidor em Juízo",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "Disposições Gerais",
         "section": null,
@@ -2542,8 +3112,14 @@
         "indenizacao consumidor"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Defesa do Consumidor em Juízo",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "Disposições Gerais",
         "section": null,
@@ -2569,8 +3145,14 @@
         "interesse agir consumidor"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Defesa do Consumidor em Juízo",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "Disposições Gerais",
         "section": null,
@@ -2594,8 +3176,14 @@
         "acao civil publica"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Defesa do Consumidor em Juízo",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "Disposições Gerais",
         "section": null,
@@ -2619,8 +3207,14 @@
         "acao coletiva consumidor"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Defesa do Consumidor em Juízo",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "Das Ações Coletivas Para a Defesa de Interesses Individuais Homogêneos",
         "section": null,
@@ -2644,8 +3238,14 @@
         "acao nao ajuizada"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Defesa do Consumidor em Juízo",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "Das Ações Coletivas Para a Defesa de Interesses Individuais Homogêneos",
         "section": null,
@@ -2670,8 +3270,14 @@
         "foro capital estado"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Defesa do Consumidor em Juízo",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "Das Ações Coletivas Para a Defesa de Interesses Individuais Homogêneos",
         "section": null,
@@ -2695,8 +3301,14 @@
         "defesa consumidor juizo"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Defesa do Consumidor em Juízo",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "Das Ações Coletivas Para a Defesa de Interesses Individuais Homogêneos",
         "section": null,
@@ -2718,8 +3330,14 @@
         "interesses individuais homogeneos"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Defesa do Consumidor em Juízo",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "Das Ações Coletivas Para a Defesa de Interesses Individuais Homogêneos",
         "section": null,
@@ -2743,8 +3361,14 @@
         "acao consumerista"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Defesa do Consumidor em Juízo",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "Das Ações Coletivas Para a Defesa de Interesses Individuais Homogêneos",
         "section": null,
@@ -2768,8 +3392,14 @@
         "cumprimento sentenca"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Defesa do Consumidor em Juízo",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "Das Ações Coletivas Para a Defesa de Interesses Individuais Homogêneos",
         "section": null,
@@ -2793,8 +3423,14 @@
         "indenizacao consumidor"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Defesa do Consumidor em Juízo",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "Das Ações Coletivas Para a Defesa de Interesses Individuais Homogêneos",
         "section": null,
@@ -2818,8 +3454,14 @@
         "dividas integralidade"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Defesa do Consumidor em Juízo",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "Das Ações Coletivas Para a Defesa de Interesses Individuais Homogêneos",
         "section": null,
@@ -2844,8 +3486,14 @@
         "indenizacao devida"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Defesa do Consumidor em Juízo",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "Das Ações Coletivas Para a Defesa de Interesses Individuais Homogêneos",
         "section": null,
@@ -2868,8 +3516,14 @@
         "denuncia lide"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Defesa do Consumidor em Juízo",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "Das Ações de Responsabilidade do Fornecedor de Produtos e Serviços",
         "section": null,
@@ -2893,8 +3547,14 @@
         "responsabilidade fornecedor produto"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Defesa do Consumidor em Juízo",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "Das Ações de Responsabilidade do Fornecedor de Produtos e Serviços",
         "section": null,
@@ -2918,8 +3578,14 @@
         "vitimas sucessores"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Defesa do Consumidor em Juízo",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "Da Coisa Julgada",
         "section": null,
@@ -2943,8 +3609,14 @@
         "prazo trinta dias"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Defesa do Consumidor em Juízo",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "Da Coisa Julgada",
         "section": null,
@@ -2968,8 +3640,14 @@
         "contratos de credito"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Defesa do Consumidor em Juízo",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DA CONCILIAÇÃO NO SUPERENDIVIDAMENTO",
         "section": null,
@@ -2993,8 +3671,14 @@
         "processo superendividamento"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Defesa do Consumidor em Juízo",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DA CONCILIAÇÃO NO SUPERENDIVIDAMENTO",
         "section": null,
@@ -3019,8 +3703,14 @@
         "prevencao superendividamento"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Defesa do Consumidor em Juízo",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DA CONCILIAÇÃO NO SUPERENDIVIDAMENTO",
         "section": null,
@@ -3042,8 +3732,14 @@
         "sistemas defesa consumidor"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "Do Sistema Nacional de Defesa do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -3067,8 +3763,14 @@
         "entidades representativas consumidor"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "Do Sistema Nacional de Defesa do Consumidor",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -3093,8 +3795,14 @@
         "condicoes preco"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "Da Convenção Coletiva de Consumo",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -3118,8 +3826,14 @@
         "eficiencia cdc"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "Da Convenção Coletiva de Consumo",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -3143,8 +3857,14 @@
         "vigencia cdc"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Disposições Finais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -3169,8 +3889,14 @@
         "interesses transindividuais"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Disposições Finais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -3194,8 +3920,14 @@
         "interesse difuso"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Disposições Finais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -3219,8 +3951,14 @@
         "acao civil publica"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Disposições Finais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -3244,8 +3982,14 @@
         "litisconsorcio facultativo"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Disposições Finais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -3268,8 +4012,14 @@
         "legitimados acao"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Disposições Finais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -3293,8 +4043,14 @@
         "responsabilidade solidaria"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Disposições Finais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -3317,8 +4073,14 @@
         "condenacao honorarios advogado"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Disposições Finais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -3343,8 +4105,14 @@
         "interesses individuais"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Disposições Finais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -3366,8 +4134,14 @@
         "cento oitenta dias"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Disposições Finais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -3390,8 +4164,14 @@
         "ultimos artigos cdc"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Disposições Finais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,

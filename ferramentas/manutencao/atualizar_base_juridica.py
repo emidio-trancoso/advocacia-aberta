@@ -661,7 +661,12 @@ def rotulo_inicial_em_link(no: Elemento) -> bool:
     return False
 
 
-ESTRUTURA_RE = re.compile(r"^(T[ÍI]TULO|CAP[ÍI]TULO|SEC?ÇÃO|PARTE|LIVRO)\b", re.I)
+ESTRUTURA_RE = re.compile(r"^((?:SUB)?T[ÍI]TULO|CAP[ÍI]TULO|SEC?ÇÃO|PARTE|LIVRO)\b", re.I)
+# Parte e livro nem sempre usam algarismo romano: "PARTE GERAL", "PARTE
+# SEGUNDA", "LIVRO COMPLEMENTAR", "LIVRO PRIMEIRO" (BASE-059).
+ORDINAL_DIVISAO = (
+    r"GERAL|ESPECIAL|COMPLEMENTAR|PRIMEIR[OA]|SEGUND[OA]|TERCEIR[OA]|QUART[OA]|QUINT[OA]"
+)
 
 
 def limpar_nome_divisao(texto: str) -> str:
@@ -701,8 +706,9 @@ def nome_da_divisao(rotulo: str, paragrafos: list[Elemento], indice: int) -> str
     resto = re.sub(
         # O sufixo dos marcadores incluídos por lei posterior ("SEÇÃO II-A",
         # "TÍTULO I-A") entra junto do rótulo, para não sobrar como nome.
-        r"^(?:T[ÍI]TULO|CAP[ÍI]TULO|SEC?ÇÃO)\s+(?:[IVXLCDM]+|ÚNIC[OA])"
-        r"(?:-[A-Z](?=\s|$|\())?[\s\-–—.:]*",
+        r"^(?:(?:SUB)?T[ÍI]TULO|CAP[ÍI]TULO|SEC?ÇÃO|LIVRO|PARTE)\s+"
+        rf"(?:{ORDINAL_DIVISAO}|ÚNIC[OA]|[IVXLCDM]+)"
+        r"(?:-[A-Z](?=\s|$|\(|\.))?[\s\-–—.:]*",
         "",
         rotulo,
         count=1,
@@ -734,11 +740,41 @@ def transformar_legislacao(
         destino = fonte["destino"]
         atual = carregar_json(publicados / destino)
         arvore = analisar_html(decodificar_html(bruto / fonte["arquivo_bruto"]))
-        paragrafos = [
-            no
-            for no in buscar(arvore, tag="p")
-            if not any(isinstance(filho, Elemento) and filho.tag == "p" for filho in no.filhos)
-        ]
+        # Parte das páginas escreve o marcador de divisão em cabeçalho
+        # (<h1>TÍTULO I</h1>) em vez de parágrafo: a Lei de Registros Públicos
+        # ficava sem nenhum título no registro (BASE-059). Cabeçalho dentro de
+        # parágrafo já tem o texto contado no parágrafo e fica de fora.
+        cabecalhos = {"h1", "h2", "h3", "h4", "h5", "h6"}
+
+        def dentro_de_paragrafo(no: Elemento) -> bool:
+            pai = no.pai
+            while pai is not None:
+                if pai.tag == "p" or pai.tag in cabecalhos:
+                    return True
+                pai = pai.pai
+            return False
+
+        # Só entra o cabeçalho que é marcador de divisão, e o seguinte quando o
+        # marcador veio sem nome na mesma linha. Os demais cabeçalhos da página
+        # ("VETO", "ANEXO", rótulos de tabela) continuam fora: não são texto de
+        # dispositivo.
+        paragrafos = []
+        espera_nome = False
+        for no in percorrer(arvore):
+            if any(isinstance(filho, Elemento) and filho.tag == "p" for filho in no.filhos):
+                continue
+            if no.tag == "p":
+                paragrafos.append(no)
+                espera_nome = False
+            elif no.tag in cabecalhos and not dentro_de_paragrafo(no):
+                texto_cabecalho = texto_normalizado(texto_elemento(no))
+                marcador = ESTRUTURA_RE.match(texto_cabecalho)
+                if marcador:
+                    paragrafos.append(no)
+                    espera_nome = len(texto_cabecalho.split()) <= 2
+                elif espera_nome and texto_cabecalho:
+                    paragrafos.append(no)
+                    espera_nome = texto_cabecalho.startswith("(")
         codigo = fonte["codigo"]
         marcadores_adct = [
             indice
@@ -792,6 +828,8 @@ def transformar_legislacao(
             paragrafos = paragrafos[: posicoes[0]]
         titulo = capitulo = secao = None
         titulo_nome = capitulo_nome = secao_nome = None
+        parte = livro = subtitulo = None
+        parte_nome = livro_nome = subtitulo_nome = None
         ocorrencias: dict[str, tuple[bool, dict[str, Any]]] = {}
 
         for indice, paragrafo in enumerate(paragrafos):
@@ -804,7 +842,7 @@ def transformar_legislacao(
             # parte do número: "CAPÍTULO VI-A" é o capítulo VI-A, não o VI. Sem
             # ele, dois capítulos diferentes saíam com o mesmo número (no CDC, a
             # proteção contratual e o superendividamento eram ambos "VI").
-            sufixo = r"(?:-[A-Z](?=\s|$|\())?"
+            sufixo = r"(?:-[A-Z](?=\s|$|\(|\.))?"
             match_titulo = re.match(
                 rf"^T[ÍI]TULO\s+((?:[IVXLCDM]+|ÚNICO){sufixo})(?![\w])", simples, re.I
             )
@@ -814,9 +852,68 @@ def transformar_legislacao(
             match_secao = re.match(
                 rf"^SEC?ÇÃO\s+((?:[IVXLCDM]+|ÚNICA){sufixo})(?![\w])", simples, re.I
             )
+            # Divisões acima e abaixo do título (BASE-059). Sem elas, códigos
+            # que reiniciam a numeração a cada livro ou subtítulo deixavam
+            # capítulos diferentes com o mesmo título e o mesmo número: no
+            # Código Civil, "Da Sociedade em Comum" e "Da Sociedade Simples"
+            # eram ambos o Capítulo I do Título II. Só linha curta é marcador:
+            # frase de dispositivo que comece por "Parte" não reinicia nada.
+            curto = len(simples) <= 120
+            match_parte = curto and re.match(
+                rf"^PARTE\s+((?:{ORDINAL_DIVISAO}|ÚNICA|[IVXLCDM]+))(?![\w])", simples, re.I
+            )
+            match_livro = curto and re.match(
+                rf"^LIVRO\s+((?:{ORDINAL_DIVISAO}|ÚNICO|[IVXLCDM]+){sufixo})(?![\w])",
+                simples,
+                re.I,
+            )
+            match_subtitulo = curto and re.match(
+                rf"^SUBT[ÍI]TULO\s+((?:[IVXLCDM]+|ÚNICO){sufixo})(?![\w])", simples, re.I
+            )
+            # Marcador seguido de linha pontilhada é citação da estrutura de
+            # outra lei ("LIVRO III" + "......" numa cláusula de alteração).
+            seguinte_simples = (
+                texto_normalizado(texto_elemento(paragrafos[indice + 1]))
+                if indice + 1 < len(paragrafos)
+                else ""
+            )
+            if (match_parte or match_livro or match_subtitulo) and re.match(
+                r"^\.{3,}", seguinte_simples
+            ):
+                continue
+            if match_parte:
+                parte = match_parte.group(1)
+                livro = livro_nome = titulo = titulo_nome = None
+                subtitulo = subtitulo_nome = None
+                capitulo = capitulo_nome = secao = secao_nome = None
+                # O Código Penal escreve "PARTE GERAL" e "TÍTULO I ..." no mesmo
+                # parágrafo: a parte fica sem nome próprio e o resto é o título.
+                resto_parte = simples[match_parte.end() :].lstrip(" -–—.:")
+                titulo_junto = re.match(
+                    rf"^T[ÍI]TULO\s+((?:[IVXLCDM]+|ÚNICO){sufixo})(?![\w])", resto_parte, re.I
+                )
+                if titulo_junto:
+                    parte_nome = simples[: match_parte.end()].strip()
+                    titulo = titulo_junto.group(1)
+                    titulo_nome = nome_da_divisao(resto_parte, paragrafos, indice)
+                else:
+                    parte_nome = nome_da_divisao(simples, paragrafos, indice)
+                continue
+            if match_livro:
+                livro = match_livro.group(1)
+                livro_nome = nome_da_divisao(simples, paragrafos, indice)
+                titulo = titulo_nome = subtitulo = subtitulo_nome = None
+                capitulo = capitulo_nome = secao = secao_nome = None
+                continue
+            if match_subtitulo:
+                subtitulo = match_subtitulo.group(1)
+                subtitulo_nome = nome_da_divisao(simples, paragrafos, indice)
+                capitulo = capitulo_nome = secao = secao_nome = None
+                continue
             if match_titulo:
                 titulo = match_titulo.group(1)
                 titulo_nome = nome_da_divisao(simples, paragrafos, indice)
+                subtitulo = subtitulo_nome = None
                 capitulo = capitulo_nome = secao = secao_nome = None
                 continue
             if match_capitulo:
@@ -857,7 +954,14 @@ def transformar_legislacao(
                 proximo = texto_normalizado(texto_elemento(seguinte, preservar_linhas=True))
                 if ARTIGO.match(proximo):
                     break
-                if re.match(r"^(T[ÍI]TULO|CAP[ÍI]TULO|SEC?ÇÃO)\s+", proximo, re.I):
+                if re.match(r"^((?:SUB)?T[ÍI]TULO|CAP[ÍI]TULO|SEC?ÇÃO)\s+", proximo, re.I):
+                    break
+                if len(proximo) <= 120 and re.match(
+                    rf"^(?:PARTE\s+(?:{ORDINAL_DIVISAO}|ÚNICA|[IVXLCDM]+)"
+                    rf"|LIVRO\s+(?:{ORDINAL_DIVISAO}|ÚNICO|[IVXLCDM]+))(?![\w])",
+                    proximo,
+                    re.I,
+                ):
                     break
                 if ativo and paragrafo_riscado(seguinte):
                     # Redação anterior, riscada na fonte, de um dispositivo que
@@ -879,8 +983,14 @@ def transformar_legislacao(
                 "url": url,
                 "keywords": antigo.get("keywords", []),
                 "hierarchy": {
+                    "part": parte,
+                    "part_name": parte_nome,
+                    "book": livro,
+                    "book_name": livro_nome,
                     "title": titulo,
                     "title_name": titulo_nome,
+                    "subtitle": subtitulo,
+                    "subtitle_name": subtitulo_nome,
                     "chapter": capitulo,
                     "chapter_name": capitulo_nome,
                     "section": secao,

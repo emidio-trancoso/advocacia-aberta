@@ -573,6 +573,75 @@ class PipelineBaseJuridicaTest(unittest.TestCase):
         self.assertEqual(arts["2-A"]["hierarchy"]["chapter"], "III-A")
         self.assertEqual(arts["2-A"]["hierarchy"]["chapter_name"], "Do Acordo")
 
+    def test_parte_livro_e_subtitulo_entram_na_hierarquia(self) -> None:
+        # BASE-059: sem a divisão maior, capítulos diferentes ficavam com o
+        # mesmo título e o mesmo número. O marcador pode vir em cabeçalho
+        # (<h1>), junto do título no mesmo parágrafo ("PARTE GERAL TÍTULO I")
+        # ou ser citação pontilhada de outra lei, que não reinicia nada.
+        html = """
+        <html><body>
+        <p>PARTE GERAL TÍTULO I DA APLICAÇÃO DA LEI</p>
+        <p>Art. 1º Primeiro artigo.</p>
+        <p>PARTE ESPECIAL</p>
+        <p>LIVRO I</p>
+        <p>DO DIREITO DAS OBRIGAÇÕES</p>
+        <h1>TÍTULO II<br>Da Sociedade</h1>
+        <p>SUBTÍTULO I Da Sociedade Não Personificada</p>
+        <p>CAPÍTULO I Da Sociedade em Comum</p>
+        <p>Art. 2º Segundo artigo.</p>
+        <p>SUBTÍTULO II Da Sociedade Personificada</p>
+        <p>CAPÍTULO I Da Sociedade Simples</p>
+        <p>Art. 3º Terceiro artigo.</p>
+        <p>Parte do preço fica retida até a entrega.</p>
+        <h2>VETO</h2>
+        <p>LIVRO III</p>
+        <p>......................................</p>
+        <p>LIVRO COMPLEMENTAR Das Disposições Finais</p>
+        <p>Art. 4º Quarto artigo.</p>
+        </body></html>
+        """
+        config = {
+            "fontes": [
+                {
+                    "codigo": "XX",
+                    "url": "https://www.planalto.gov.br/teste",
+                    "arquivo_bruto": "xx.html",
+                    "destino": "lei_xx.json",
+                }
+            ]
+        }
+        with tempfile.TemporaryDirectory() as temp:
+            raiz = Path(temp)
+            bruto = raiz / "bruto"
+            publicados = raiz / "publicados"
+            bruto.mkdir()
+            publicados.mkdir()
+            (bruto / "xx.html").write_text(html, encoding="utf-8")
+            (publicados / "lei_xx.json").write_text(
+                json.dumps({"_meta": {}, "artigos": {}}), encoding="utf-8"
+            )
+            [saida] = pipeline.transformar_legislacao(
+                config, bruto, publicados, raiz / "candidatos"
+            )
+            arts = json.loads(saida.read_text())["artigos"]
+        h1, h2, h3, h4 = (arts[n]["hierarchy"] for n in ("1", "2", "3", "4"))
+        self.assertEqual((h1["part"], h1["part_name"]), ("GERAL", "PARTE GERAL"))
+        self.assertEqual((h1["title"], h1["title_name"]), ("I", "DA APLICAÇÃO DA LEI"))
+        self.assertEqual(arts["1"]["texto"], "Art. 1º Primeiro artigo.")
+        self.assertEqual((h2["part"], h2["book"]), ("ESPECIAL", "I"))
+        self.assertEqual(h2["book_name"], "DO DIREITO DAS OBRIGAÇÕES")
+        self.assertEqual((h2["title"], h2["title_name"]), ("II", "Da Sociedade"))
+        self.assertEqual((h2["subtitle"], h2["chapter_name"]), ("I", "Da Sociedade em Comum"))
+        self.assertEqual((h3["subtitle"], h3["chapter"]), ("II", "I"))
+        self.assertEqual(h3["subtitle_name"], "Da Sociedade Personificada")
+        # A citação pontilhada não vira livro, e o cabeçalho "VETO" não vira texto.
+        self.assertEqual(h3["book"], "I")
+        self.assertNotIn("VETO", arts["3"]["texto"])
+        self.assertIn("Parte do preço", arts["3"]["texto"])
+        self.assertEqual((h4["book"], h4["book_name"]), ("COMPLEMENTAR", "Das Disposições Finais"))
+        self.assertIsNone(h4["title"])
+        self.assertIsNone(h4["chapter"])
+
     def test_nome_de_divisao_descarta_remissao_entre_parenteses(self) -> None:
         # A remissão da lei que incluiu ou revogou a divisão gruda no nome
         # ("DA LAJE (Incluído pela Lei ...)"), fica sozinha na linha do marcador

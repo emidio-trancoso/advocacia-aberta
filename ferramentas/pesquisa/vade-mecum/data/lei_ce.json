@@ -6,7 +6,7 @@
     "url_base": "https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm",
     "total_artigos": 387,
     "version": "2.0",
-    "gerado_em": "2026-12-30T19:51:43+00:00",
+    "gerado_em": "2026-12-30T20:46:45+00:00",
     "transformacao": "planalto_html_v1",
     "registros_retidos_sem_correspondencia": [
       "247",
@@ -30,8 +30,14 @@
         "organizacao eleitoral"
       ],
       "hierarchy": {
+        "part": "PRIMEIRA",
+        "part_name": "INTRODUÇÃO",
+        "book": null,
+        "book_name": null,
         "title": null,
         "title_name": null,
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -55,8 +61,14 @@
         "leis especificas"
       ],
       "hierarchy": {
+        "part": "PRIMEIRA",
+        "part_name": "INTRODUÇÃO",
+        "book": null,
+        "book_name": null,
         "title": null,
         "title_name": null,
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -80,8 +92,14 @@
         "pretensao cargo"
       ],
       "hierarchy": {
+        "part": "PRIMEIRA",
+        "part_name": "INTRODUÇÃO",
+        "book": null,
+        "book_name": null,
         "title": null,
         "title_name": null,
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -104,8 +122,14 @@
         "exercicio voto"
       ],
       "hierarchy": {
+        "part": "PRIMEIRA",
+        "part_name": "INTRODUÇÃO",
+        "book": null,
+        "book_name": null,
         "title": null,
         "title_name": null,
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -128,8 +152,14 @@
         "privacao direitos politicos"
       ],
       "hierarchy": {
+        "part": "PRIMEIRA",
+        "part_name": "INTRODUÇÃO",
+        "book": null,
+        "book_name": null,
         "title": null,
         "title_name": null,
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -153,8 +183,14 @@
         "justificativa voto"
       ],
       "hierarchy": {
+        "part": "PRIMEIRA",
+        "part_name": "INTRODUÇÃO",
+        "book": null,
+        "book_name": null,
         "title": null,
         "title_name": null,
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -180,8 +216,14 @@
         "inadimplencia eleitoral"
       ],
       "hierarchy": {
+        "part": "PRIMEIRA",
+        "part_name": "INTRODUÇÃO",
+        "book": null,
+        "book_name": null,
         "title": null,
         "title_name": null,
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -206,8 +248,14 @@
         "prazo alistamento"
       ],
       "hierarchy": {
+        "part": "PRIMEIRA",
+        "part_name": "INTRODUÇÃO",
+        "book": null,
+        "book_name": null,
         "title": null,
         "title_name": null,
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -230,8 +278,14 @@
         "sancoes eleitorais"
       ],
       "hierarchy": {
+        "part": "PRIMEIRA",
+        "part_name": "INTRODUÇÃO",
+        "book": null,
+        "book_name": null,
         "title": null,
         "title_name": null,
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -254,8 +308,14 @@
         "documento isencao"
       ],
       "hierarchy": {
+        "part": "PRIMEIRA",
+        "part_name": "INTRODUÇÃO",
+        "book": null,
+        "book_name": null,
         "title": null,
         "title_name": null,
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -266,7 +326,7 @@
     },
     "11": {
       "numero": "11",
-      "texto": "Art. 11. O eleitor que não votar e não pagar a multa, se se encontrar fora de sua zona e necessitar documento de quitação com a Justiça Eleitoral, poderá efetuar o pagamento perante o Juízo da zona em que estiver.\n\n§ 1º A multa será cobrada no máximo previsto, salvo se o eleitor quiser aguardar que o juiz da zona em que se encontrar solicite informações sobre o arbitramento ao Juízo da inscrição.\n\n§. 2º Em qualquer das hipóteses, efetuado o pagamento través de selos federais inutilizados no próprio requerimento, o juiz que recolheu a multa comunicará o fato ao da zona de inscrição e fornecerá ao requerente comprovante do pagamento.\n\nPARTE SEGUNDA\n\nDOS ÓRGÃOS DA JUSTIÇA ELEITORAL",
+      "texto": "Art. 11. O eleitor que não votar e não pagar a multa, se se encontrar fora de sua zona e necessitar documento de quitação com a Justiça Eleitoral, poderá efetuar o pagamento perante o Juízo da zona em que estiver.\n\n§ 1º A multa será cobrada no máximo previsto, salvo se o eleitor quiser aguardar que o juiz da zona em que se encontrar solicite informações sobre o arbitramento ao Juízo da inscrição.\n\n§. 2º Em qualquer das hipóteses, efetuado o pagamento través de selos federais inutilizados no próprio requerimento, o juiz que recolheu a multa comunicará o fato ao da zona de inscrição e fornecerá ao requerente comprovante do pagamento.",
       "url": "https://www.planalto.gov.br/ccivil_03/leis/L4737compilado.htm#:~:text=Art.%2011.",
       "keywords": [
         "nao votar",
@@ -279,8 +339,14 @@
         "comprovante pagamento"
       ],
       "hierarchy": {
+        "part": "PRIMEIRA",
+        "part_name": "INTRODUÇÃO",
+        "book": null,
+        "book_name": null,
         "title": null,
         "title_name": null,
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -306,8 +372,14 @@
         "capital da republica"
       ],
       "hierarchy": {
+        "part": "SEGUNDA",
+        "part_name": "DOS ÓRGÃOS DA JUSTIÇA ELEITORAL",
+        "book": null,
+        "book_name": null,
         "title": null,
         "title_name": null,
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -328,8 +400,14 @@
         "numero juizes tre"
       ],
       "hierarchy": {
+        "part": "SEGUNDA",
+        "part_name": "DOS ÓRGÃOS DA JUSTIÇA ELEITORAL",
+        "book": null,
+        "book_name": null,
         "title": null,
         "title_name": null,
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -353,8 +431,14 @@
         "alistamento eleitoral"
       ],
       "hierarchy": {
+        "part": "SEGUNDA",
+        "part_name": "DOS ÓRGÃOS DA JUSTIÇA ELEITORAL",
+        "book": null,
+        "book_name": null,
         "title": null,
         "title_name": null,
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -377,8 +461,14 @@
         "orgaos justica eleitoral"
       ],
       "hierarchy": {
+        "part": "SEGUNDA",
+        "part_name": "DOS ÓRGÃOS DA JUSTIÇA ELEITORAL",
+        "book": null,
+        "book_name": null,
         "title": null,
         "title_name": null,
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -405,8 +495,14 @@
         "justica eleitoral"
       ],
       "hierarchy": {
+        "part": "SEGUNDA",
+        "part_name": "DOS ÓRGÃOS DA JUSTIÇA ELEITORAL",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO TRIBUNAL SUPERIOR",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -431,8 +527,14 @@
         "vice presidencia tse"
       ],
       "hierarchy": {
+        "part": "SEGUNDA",
+        "part_name": "DOS ÓRGÃOS DA JUSTIÇA ELEITORAL",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO TRIBUNAL SUPERIOR",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -457,8 +559,14 @@
         "distrito federal"
       ],
       "hierarchy": {
+        "part": "SEGUNDA",
+        "part_name": "DOS ÓRGÃOS DA JUSTIÇA ELEITORAL",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO TRIBUNAL SUPERIOR",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -483,8 +591,14 @@
         "decisoes tse"
       ],
       "hierarchy": {
+        "part": "SEGUNDA",
+        "part_name": "DOS ÓRGÃOS DA JUSTIÇA ELEITORAL",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO TRIBUNAL SUPERIOR",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -510,8 +624,14 @@
         "aceitacao arguido"
       ],
       "hierarchy": {
+        "part": "SEGUNDA",
+        "part_name": "DOS ÓRGÃOS DA JUSTIÇA ELEITORAL",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO TRIBUNAL SUPERIOR",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -535,8 +655,14 @@
         "instrucoes tse"
       ],
       "hierarchy": {
+        "part": "SEGUNDA",
+        "part_name": "DOS ÓRGÃOS DA JUSTIÇA ELEITORAL",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO TRIBUNAL SUPERIOR",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -562,8 +688,14 @@
         "ministros estado"
       ],
       "hierarchy": {
+        "part": "SEGUNDA",
+        "part_name": "DOS ÓRGÃOS DA JUSTIÇA ELEITORAL",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO TRIBUNAL SUPERIOR",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -587,8 +719,14 @@
         "presidente vice presidente"
       ],
       "hierarchy": {
+        "part": "SEGUNDA",
+        "part_name": "DOS ÓRGÃOS DA JUSTIÇA ELEITORAL",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO TRIBUNAL SUPERIOR",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -610,8 +748,14 @@
         "vedacao tse partidos"
       ],
       "hierarchy": {
+        "part": "SEGUNDA",
+        "part_name": "DOS ÓRGÃOS DA JUSTIÇA ELEITORAL",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO TRIBUNAL SUPERIOR",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -637,8 +781,14 @@
         "tribunal superior eleitoral"
       ],
       "hierarchy": {
+        "part": "SEGUNDA",
+        "part_name": "DOS ÓRGÃOS DA JUSTIÇA ELEITORAL",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO TRIBUNAL SUPERIOR",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -663,8 +813,14 @@
         "orgaos justica eleitoral"
       ],
       "hierarchy": {
+        "part": "SEGUNDA",
+        "part_name": "DOS ÓRGÃOS DA JUSTIÇA ELEITORAL",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DOS TRIBUNAIS REGIONAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -690,8 +846,14 @@
         "requerimento partido"
       ],
       "hierarchy": {
+        "part": "SEGUNDA",
+        "part_name": "DOS ÓRGÃOS DA JUSTIÇA ELEITORAL",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DOS TRIBUNAIS REGIONAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -714,8 +876,14 @@
         "substituto procurador regional"
       ],
       "hierarchy": {
+        "part": "SEGUNDA",
+        "part_name": "DOS ÓRGÃOS DA JUSTIÇA ELEITORAL",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DOS TRIBUNAIS REGIONAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -741,8 +909,14 @@
         "quorum tribunal regional"
       ],
       "hierarchy": {
+        "part": "SEGUNDA",
+        "part_name": "DOS ÓRGÃOS DA JUSTIÇA ELEITORAL",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DOS TRIBUNAIS REGIONAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -767,8 +941,14 @@
         "justificativa voto"
       ],
       "hierarchy": {
+        "part": "SEGUNDA",
+        "part_name": "DOS ÓRGÃOS DA JUSTIÇA ELEITORAL",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DOS TRIBUNAIS REGIONAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -794,8 +974,14 @@
         "juntas eleitorais"
       ],
       "hierarchy": {
+        "part": "SEGUNDA",
+        "part_name": "DOS ÓRGÃOS DA JUSTIÇA ELEITORAL",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DOS TRIBUNAIS REGIONAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -818,8 +1004,14 @@
         "circunscricao eleitoral"
       ],
       "hierarchy": {
+        "part": "SEGUNDA",
+        "part_name": "DOS ÓRGÃOS DA JUSTIÇA ELEITORAL",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DOS TRIBUNAIS REGIONAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -842,8 +1034,14 @@
         "vara eleitoral"
       ],
       "hierarchy": {
+        "part": "SEGUNDA",
+        "part_name": "DOS ÓRGÃOS DA JUSTIÇA ELEITORAL",
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "DOS JUIZES ELEITORAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -868,8 +1066,14 @@
         "organizacao judiciaria local"
       ],
       "hierarchy": {
+        "part": "SEGUNDA",
+        "part_name": "DOS ÓRGÃOS DA JUSTIÇA ELEITORAL",
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "DOS JUIZES ELEITORAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -892,8 +1096,14 @@
         "expediente juizes"
       ],
       "hierarchy": {
+        "part": "SEGUNDA",
+        "part_name": "DOS ÓRGÃOS DA JUSTIÇA ELEITORAL",
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "DOS JUIZES ELEITORAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -919,8 +1129,14 @@
         "decisoes eleitorais"
       ],
       "hierarchy": {
+        "part": "SEGUNDA",
+        "part_name": "DOS ÓRGÃOS DA JUSTIÇA ELEITORAL",
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "DOS JUIZES ELEITORAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -945,8 +1161,14 @@
         "auxiliares eleitorais"
       ],
       "hierarchy": {
+        "part": "SEGUNDA",
+        "part_name": "DOS ÓRGÃOS DA JUSTIÇA ELEITORAL",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DAS JUNTAS ELEITORAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -970,8 +1192,14 @@
         "zonas eleitorais"
       ],
       "hierarchy": {
+        "part": "SEGUNDA",
+        "part_name": "DOS ÓRGÃOS DA JUSTIÇA ELEITORAL",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DAS JUNTAS ELEITORAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -997,8 +1225,14 @@
         "notoria idoneidade"
       ],
       "hierarchy": {
+        "part": "SEGUNDA",
+        "part_name": "DOS ÓRGÃOS DA JUSTIÇA ELEITORAL",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DAS JUNTAS ELEITORAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -1022,8 +1256,14 @@
         "nomeacoes junta"
       ],
       "hierarchy": {
+        "part": "SEGUNDA",
+        "part_name": "DOS ÓRGÃOS DA JUSTIÇA ELEITORAL",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DAS JUNTAS ELEITORAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -1046,8 +1286,14 @@
         "jurisdicao eleitoral"
       ],
       "hierarchy": {
+        "part": "SEGUNDA",
+        "part_name": "DOS ÓRGÃOS DA JUSTIÇA ELEITORAL",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DAS JUNTAS ELEITORAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -1058,7 +1304,7 @@
     },
     "41": {
       "numero": "41",
-      "texto": "Art. 41. Nas zonas eleitorais em que for autorizada a contagem prévia dos votos pelas mesas receptoras, compete à Junta Eleitoral tomar as providências mencionadas no Art. 195.\n\nPARTE TERCEIRA\n\nDO ALISTAMENTO",
+      "texto": "Art. 41. Nas zonas eleitorais em que for autorizada a contagem prévia dos votos pelas mesas receptoras, compete à Junta Eleitoral tomar as providências mencionadas no Art. 195.",
       "url": "https://www.planalto.gov.br/ccivil_03/leis/L4737compilado.htm#:~:text=Art.%2041.",
       "keywords": [
         "junta eleitoral",
@@ -1071,8 +1317,14 @@
         "justica eleitoral"
       ],
       "hierarchy": {
+        "part": "SEGUNDA",
+        "part_name": "DOS ÓRGÃOS DA JUSTIÇA ELEITORAL",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DAS JUNTAS ELEITORAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -1096,8 +1348,14 @@
         "justificativa alistamento"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DA QUALIFICAÇÃO E INSCRIÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -1121,8 +1379,14 @@
         "formula alistamento"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DA QUALIFICAÇÃO E INSCRIÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -1147,8 +1411,14 @@
         "qualificacao eleitoral"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DA QUALIFICAÇÃO E INSCRIÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -1173,8 +1443,14 @@
         "diligencia alistamento"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DA QUALIFICAÇÃO E INSCRIÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -1200,8 +1476,14 @@
         "apuracao eleitoral"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DA QUALIFICAÇÃO E INSCRIÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -1227,8 +1509,14 @@
         "livro especial cartorio"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DA QUALIFICAÇÃO E INSCRIÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -1252,8 +1540,14 @@
         "ausencia trabalho alistamento"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DA QUALIFICAÇÃO E INSCRIÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -1277,8 +1571,14 @@
         "justificativa eleitoral"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DA QUALIFICAÇÃO E INSCRIÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -1302,8 +1602,14 @@
         "minimo eleitores"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DA QUALIFICAÇÃO E INSCRIÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -1327,8 +1633,14 @@
         "regularizacao titulo"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DA QUALIFICAÇÃO E INSCRIÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -1352,8 +1664,14 @@
         "cartorio eleitoral"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DA QUALIFICAÇÃO E INSCRIÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DA SEGUNDA VIA",
         "section": null,
@@ -1377,8 +1695,14 @@
         "titulo eleitoral extravio"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DA QUALIFICAÇÃO E INSCRIÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DA SEGUNDA VIA",
         "section": null,
@@ -1401,8 +1725,14 @@
         "transferencia eleitoral"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DA QUALIFICAÇÃO E INSCRIÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DA SEGUNDA VIA",
         "section": null,
@@ -1427,8 +1757,14 @@
         "juiz eleitoral transferencia"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DA QUALIFICAÇÃO E INSCRIÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA TRANSFERÊNCIA",
         "section": null,
@@ -1453,8 +1789,14 @@
         "alistamento eleitoral"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DA QUALIFICAÇÃO E INSCRIÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA TRANSFERÊNCIA",
         "section": null,
@@ -1480,8 +1822,14 @@
         "titulo eleitoral"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DA QUALIFICAÇÃO E INSCRIÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA TRANSFERÊNCIA",
         "section": null,
@@ -1506,8 +1854,14 @@
         "processo transferencia"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DA QUALIFICAÇÃO E INSCRIÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA TRANSFERÊNCIA",
         "section": null,
@@ -1531,8 +1885,14 @@
         "transferencia eleitoral"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DA QUALIFICAÇÃO E INSCRIÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA TRANSFERÊNCIA",
         "section": null,
@@ -1553,8 +1913,14 @@
         "transferencia eleitoral"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DA QUALIFICAÇÃO E INSCRIÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA TRANSFERÊNCIA",
         "section": null,
@@ -1578,8 +1944,14 @@
         "alistamento eleitoral"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DA QUALIFICAÇÃO E INSCRIÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA TRANSFERÊNCIA",
         "section": null,
@@ -1594,8 +1966,14 @@
       "url": "https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm#:~:text=Art.%2062.%20%28Revogado%20pela%20Lei%20n%C2%BA%208.868%2C%20de%201994%29",
       "keywords": [],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DA QUALIFICAÇÃO E INSCRIÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DOS PREPARADORES",
         "section": null,
@@ -1610,8 +1988,14 @@
       "url": "https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm#:~:text=Art.%2063.%20%28Revogado%20pela%20Lei%20n%C2%BA%208.868%2C%20de%201994%29",
       "keywords": [],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DA QUALIFICAÇÃO E INSCRIÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DOS PREPARADORES",
         "section": null,
@@ -1626,8 +2010,14 @@
       "url": "https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm#:~:text=Art.%2064.%20%28Revogado%20pela%20Lei%20n%C2%BA%208.868%2C%20de%201994%29",
       "keywords": [],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DA QUALIFICAÇÃO E INSCRIÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DOS PREPARADORES",
         "section": null,
@@ -1642,8 +2032,14 @@
       "url": "https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm#:~:text=Art.%2065.%20%28Revogado%20pela%20Lei%20n%C2%BA%208.868%2C%20de%201994%29",
       "keywords": [],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DA QUALIFICAÇÃO E INSCRIÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DOS PREPARADORES",
         "section": null,
@@ -1667,8 +2063,14 @@
         "fiscalizacao atos"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DA QUALIFICAÇÃO E INSCRIÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DOS DELEGADOS DE PARTIDO PERANTE O ALISTAMENTO",
         "section": null,
@@ -1691,8 +2093,14 @@
         "alistamento eleitoral"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DA QUALIFICAÇÃO E INSCRIÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DO ENCERRAMENTO DO ALISTAMENTO",
         "section": null,
@@ -1717,8 +2125,14 @@
         "titulo eleitoral"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DA QUALIFICAÇÃO E INSCRIÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DO ENCERRAMENTO DO ALISTAMENTO",
         "section": null,
@@ -1741,8 +2155,14 @@
         "pleito eleitoral"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DA QUALIFICAÇÃO E INSCRIÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DO ENCERRAMENTO DO ALISTAMENTO",
         "section": null,
@@ -1766,8 +2186,14 @@
         "trabalhos eleitorais"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DA QUALIFICAÇÃO E INSCRIÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DO ENCERRAMENTO DO ALISTAMENTO",
         "section": null,
@@ -1793,8 +2219,14 @@
         "justificativa voto"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DO CANCELAMENTO E DA EXCLUSÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -1819,8 +2251,14 @@
         "alistamento eleitoral"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DO CANCELAMENTO E DA EXCLUSÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -1842,8 +2280,14 @@
         "interessado eleitoral"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DO CANCELAMENTO E DA EXCLUSÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -1867,8 +2311,14 @@
         "ex officio"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DO CANCELAMENTO E DA EXCLUSÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -1892,8 +2342,14 @@
         "inscricao multipla"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DO CANCELAMENTO E DA EXCLUSÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -1917,8 +2373,14 @@
         "comunicacao escrita"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DO CANCELAMENTO E DA EXCLUSÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -1943,8 +2405,14 @@
         "interessados eleitoral"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DO CANCELAMENTO E DA EXCLUSÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -1970,8 +2438,14 @@
         "anotacoes cancelamento"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DO CANCELAMENTO E DA EXCLUSÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -1996,8 +2470,14 @@
         "titulo eleitoral"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DO CANCELAMENTO E DA EXCLUSÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -2021,8 +2501,14 @@
         "exclusao eleitoral"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DO CANCELAMENTO E DA EXCLUSÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -2033,7 +2519,7 @@
     },
     "81": {
       "numero": "81",
-      "texto": "Art. 81. Cessada a causa do cancelamento, poderá o interessado requerer novamente a sua qualificação e inscrição.\n\nPARTE QUARTA\n\nDAS ELEIÇÕES",
+      "texto": "Art. 81. Cessada a causa do cancelamento, poderá o interessado requerer novamente a sua qualificação e inscrição.",
       "url": "https://www.planalto.gov.br/ccivil_03/leis/L4737compilado.htm#:~:text=Art.%2081.",
       "keywords": [
         "cancelamento eleitoral",
@@ -2046,8 +2532,14 @@
         "justificativa eleitoral"
       ],
       "hierarchy": {
+        "part": "TERCEIRA",
+        "part_name": "DO ALISTAMENTO",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DO CANCELAMENTO E DA EXCLUSÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -2070,8 +2562,14 @@
         "eleitorado"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO SISTEMA ELEITORAL",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -2093,8 +2591,14 @@
         "voto majoritario"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO SISTEMA ELEITORAL",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -2120,8 +2624,14 @@
         "quociente eleitoral"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO SISTEMA ELEITORAL",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -2146,8 +2656,14 @@
         "todo o pais"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO SISTEMA ELEITORAL",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -2171,8 +2687,14 @@
         "municipio eleitoral"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO SISTEMA ELEITORAL",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -2195,8 +2717,14 @@
         "concorrer eleicoes"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO SISTEMA ELEITORAL",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO REGISTRO DOS CANDIDATOS",
         "section": null,
@@ -2220,8 +2748,14 @@
         "circunscricao eleitoral"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO SISTEMA ELEITORAL",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO REGISTRO DOS CANDIDATOS",
         "section": null,
@@ -2251,8 +2785,14 @@
         "candidato vice-prefeito"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO SISTEMA ELEITORAL",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO REGISTRO DOS CANDIDATOS",
         "section": null,
@@ -2274,8 +2814,14 @@
         "orgaos partidarios"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO SISTEMA ELEITORAL",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO REGISTRO DOS CANDIDATOS",
         "section": null,
@@ -2299,8 +2845,14 @@
         "coligacoes majoritarias"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO SISTEMA ELEITORAL",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO REGISTRO DOS CANDIDATOS",
         "section": null,
@@ -2326,8 +2878,14 @@
         "inelegibilidade"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO SISTEMA ELEITORAL",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO REGISTRO DOS CANDIDATOS",
         "section": null,
@@ -2351,8 +2909,14 @@
         "data eleicoes"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO SISTEMA ELEITORAL",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO REGISTRO DOS CANDIDATOS",
         "section": null,
@@ -2377,8 +2941,14 @@
         "requerimento registro"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO SISTEMA ELEITORAL",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO REGISTRO DOS CANDIDATOS",
         "section": null,
@@ -2401,8 +2971,14 @@
         "impugnacao registro"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO SISTEMA ELEITORAL",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO REGISTRO DOS CANDIDATOS",
         "section": null,
@@ -2425,8 +3001,14 @@
         "adepto partido politico"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO SISTEMA ELEITORAL",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO REGISTRO DOS CANDIDATOS",
         "section": null,
@@ -2451,8 +3033,14 @@
         "cartorio eleitoral"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO SISTEMA ELEITORAL",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO REGISTRO DOS CANDIDATOS",
         "section": null,
@@ -2478,8 +3066,14 @@
         "interesse particular"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO SISTEMA ELEITORAL",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO REGISTRO DOS CANDIDATOS",
         "section": null,
@@ -2503,8 +3097,14 @@
         "formalidades art 94"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO SISTEMA ELEITORAL",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO REGISTRO DOS CANDIDATOS",
         "section": null,
@@ -2529,8 +3129,14 @@
         "deputado federal"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO SISTEMA ELEITORAL",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO REGISTRO DOS CANDIDATOS",
         "section": null,
@@ -2555,8 +3161,14 @@
         "partido politico"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO SISTEMA ELEITORAL",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO REGISTRO DOS CANDIDATOS",
         "section": null,
@@ -2579,8 +3191,14 @@
         "alistamento eleitoral"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO SISTEMA ELEITORAL",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO REGISTRO DOS CANDIDATOS",
         "section": null,
@@ -2604,8 +3222,14 @@
         "rubricas cedula oficial"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO SISTEMA ELEITORAL",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DO VOTO SECRETO",
         "section": null,
@@ -2629,8 +3253,14 @@
         "substituicao candidatos"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO SISTEMA ELEITORAL",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA CÉDULA OFICIAL",
         "section": null,
@@ -2656,8 +3286,14 @@
         "fraude eleitoral"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO SISTEMA ELEITORAL",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DA REPRESENTAÇÃO PROPORCIONAL",
         "section": null,
@@ -2679,8 +3315,14 @@
         "votos a preencher"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO SISTEMA ELEITORAL",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DA REPRESENTAÇÃO PROPORCIONAL",
         "section": null,
@@ -2703,8 +3345,14 @@
         "sistema eleitoral"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO SISTEMA ELEITORAL",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DA REPRESENTAÇÃO PROPORCIONAL",
         "section": null,
@@ -2726,8 +3374,14 @@
         "distribuicao vagas"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO SISTEMA ELEITORAL",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DA REPRESENTAÇÃO PROPORCIONAL",
         "section": null,
@@ -2751,8 +3405,14 @@
         "representacao proporcional"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO SISTEMA ELEITORAL",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DA REPRESENTAÇÃO PROPORCIONAL",
         "section": null,
@@ -2775,8 +3435,14 @@
         "ordem de idade"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO SISTEMA ELEITORAL",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DA REPRESENTAÇÃO PROPORCIONAL",
         "section": null,
@@ -2800,8 +3466,14 @@
         "supremo tribunal federal"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO SISTEMA ELEITORAL",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DA REPRESENTAÇÃO PROPORCIONAL",
         "section": null,
@@ -2823,8 +3495,14 @@
         "ordem decrescente idade"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO SISTEMA ELEITORAL",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DA REPRESENTAÇÃO PROPORCIONAL",
         "section": null,
@@ -2846,8 +3524,14 @@
         "preenchimento vaga"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DO SISTEMA ELEITORAL",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DA REPRESENTAÇÃO PROPORCIONAL",
         "section": null,
@@ -2871,8 +3555,14 @@
         "responsabilidade funcionario"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DOS ATOS PREPARATÓRIOS DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -2896,8 +3586,14 @@
         "justica eleitoral"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DOS ATOS PREPARATÓRIOS DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -2921,8 +3617,14 @@
         "cartazes eleitorais"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DOS ATOS PREPARATÓRIOS DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -2945,8 +3647,14 @@
         "justificativa voto"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DOS ATOS PREPARATÓRIOS DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DAS SEÇÕES ELEITORAIS",
         "section": null,
@@ -2968,8 +3676,14 @@
         "presidentes mesas"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DOS ATOS PREPARATÓRIOS DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DAS SEÇÕES ELEITORAIS",
         "section": null,
@@ -2994,8 +3708,14 @@
         "tre"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DOS ATOS PREPARATÓRIOS DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS MESAS RECEPTORAS",
         "section": null,
@@ -3019,8 +3739,14 @@
         "diplomados escola superior"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DOS ATOS PREPARATÓRIOS DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS MESAS RECEPTORAS",
         "section": null,
@@ -3045,8 +3771,14 @@
         "vicio constituicao mesa"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DOS ATOS PREPARATÓRIOS DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS MESAS RECEPTORAS",
         "section": null,
@@ -3068,8 +3800,14 @@
         "antecedencia eleicao"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DOS ATOS PREPARATÓRIOS DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS MESAS RECEPTORAS",
         "section": null,
@@ -3094,8 +3832,14 @@
         "nomeacao ad hoc"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DOS ATOS PREPARATÓRIOS DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS MESAS RECEPTORAS",
         "section": null,
@@ -3119,8 +3863,14 @@
         "zona eleitoral"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DOS ATOS PREPARATÓRIOS DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS MESAS RECEPTORAS",
         "section": null,
@@ -3145,8 +3895,14 @@
         "fiscais eleitorais"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DOS ATOS PREPARATÓRIOS DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS MESAS RECEPTORAS",
         "section": null,
@@ -3170,8 +3926,14 @@
         "votacao"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DOS ATOS PREPARATÓRIOS DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS MESAS RECEPTORAS",
         "section": null,
@@ -3197,8 +3959,14 @@
         "votacao"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DOS ATOS PREPARATÓRIOS DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS MESAS RECEPTORAS",
         "section": null,
@@ -3220,8 +3988,14 @@
         "atribuicoes secretarios"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DOS ATOS PREPARATÓRIOS DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS MESAS RECEPTORAS",
         "section": null,
@@ -3245,8 +4019,14 @@
         "voto secreto"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DOS ATOS PREPARATÓRIOS DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS MESAS RECEPTORAS",
         "section": null,
@@ -3268,8 +4048,14 @@
         "voto em estabelecimento"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DOS ATOS PREPARATÓRIOS DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS MESAS RECEPTORAS",
         "section": null,
@@ -3293,8 +4079,14 @@
         "mesa receptora"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DOS ATOS PREPARATÓRIOS DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA FISCALIZAÇÃO PERANTE AS MESAS RECEPTORAS",
         "section": null,
@@ -3318,8 +4110,14 @@
         "fiscais partidos"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DOS ATOS PREPARATÓRIOS DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA FISCALIZAÇÃO PERANTE AS MESAS RECEPTORAS",
         "section": null,
@@ -3343,8 +4141,14 @@
         "urna vazia"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "DO MATERIAL PARA A VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -3368,8 +4172,14 @@
         "mesas receptoras votacao"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "DO MATERIAL PARA A VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -3395,8 +4205,14 @@
         "localizacao eleitor"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DOS LUGARES DA VOTAÇÃO",
         "section": null,
@@ -3420,8 +4236,14 @@
         "povoados eleitores"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DOS LUGARES DA VOTAÇÃO",
         "section": null,
@@ -3444,8 +4266,14 @@
         "administradores propriedades"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DOS LUGARES DA VOTAÇÃO",
         "section": null,
@@ -3467,8 +4295,14 @@
         "policia trabalhos eleitorais"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DOS LUGARES DA VOTAÇÃO",
         "section": null,
@@ -3489,8 +4323,14 @@
         "presidente mesa"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA POLÍCIA DOS TRABALHOS ELEITORAIS",
         "section": null,
@@ -3514,8 +4354,14 @@
         "compostura devida"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA POLÍCIA DOS TRABALHOS ELEITORAIS",
         "section": null,
@@ -3538,8 +4384,14 @@
         "penetrar local votacao"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA POLÍCIA DOS TRABALHOS ELEITORAIS",
         "section": null,
@@ -3562,8 +4414,14 @@
         "locais votacao"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO INÍCIO DA VOTAÇÃO",
         "section": null,
@@ -3587,8 +4445,14 @@
         "encerrar votacao"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO INÍCIO DA VOTAÇÃO",
         "section": null,
@@ -3611,8 +4475,14 @@
         "horario eleitoral"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO INÍCIO DA VOTAÇÃO",
         "section": null,
@@ -3638,8 +4508,14 @@
         "jurisdicao"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO INÍCIO DA VOTAÇÃO",
         "section": null,
@@ -3663,8 +4539,14 @@
         "ordem numerica senhas"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DO ATO DE VOTAR",
         "section": null,
@@ -3687,8 +4569,14 @@
         "voto"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DO ATO DE VOTAR",
         "section": null,
@@ -3712,8 +4600,14 @@
         "relacao de eleitores"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DO ATO DE VOTAR",
         "section": null,
@@ -3734,8 +4628,14 @@
         "ato votacao"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DO ATO DE VOTAR",
         "section": null,
@@ -3759,8 +4659,14 @@
         "acessibilidade eleitoral"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DO ATO DE VOTAR",
         "section": null,
@@ -3785,8 +4691,14 @@
         "abertura votacao"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DO ATO DE VOTAR",
         "section": null,
@@ -3807,8 +4719,14 @@
         "encerramento votacao"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DO ATO DE VOTAR",
         "section": null,
@@ -3831,8 +4749,14 @@
         "eleitor vota"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DO ENCERRAMENTO DA VOTAÇÃO",
         "section": null,
@@ -3856,8 +4780,14 @@
         "fiscais presentes"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DO ENCERRAMENTO DA VOTAÇÃO",
         "section": null,
@@ -3879,8 +4809,14 @@
         "presidente junta eleitoral"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DO ENCERRAMENTO DA VOTAÇÃO",
         "section": null,
@@ -3905,8 +4841,14 @@
         "fiscal partido"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DO ENCERRAMENTO DA VOTAÇÃO",
         "section": null,
@@ -3932,8 +4874,14 @@
         "fiscalizacao eleitoral"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA VOTAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DO ENCERRAMENTO DA VOTAÇÃO",
         "section": null,
@@ -3959,8 +4907,14 @@
         "vice-presidente republica"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DOS ÓRGÃOS APURADORES",
         "section": null,
@@ -3984,8 +4938,14 @@
         "irregularidades apuracao"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "I",
@@ -4007,8 +4967,14 @@
         "componentes junta"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "I",
@@ -4030,8 +4996,14 @@
         "turmas da junta"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "I",
@@ -4052,8 +5024,14 @@
         "representante partidario"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "I",
@@ -4076,8 +5054,14 @@
         "ata eleitoral"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "I",
@@ -4101,8 +5085,14 @@
         "inutilizacao selos"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "I",
@@ -4127,8 +5117,14 @@
         "condicoes voto"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "II",
@@ -4152,8 +5148,14 @@
         "incoincidencia votantes cedulas"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "II",
@@ -4176,8 +5178,14 @@
         "voto valido"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "II",
@@ -4200,8 +5208,14 @@
         "fase abertura urnas"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "II",
@@ -4227,8 +5241,14 @@
         "recurso eleitoral"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "III",
@@ -4250,8 +5270,14 @@
         "omissao folha individual"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "III",
@@ -4272,8 +5298,14 @@
         "ato apuracao"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "III",
@@ -4297,8 +5329,14 @@
         "votos em separado"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "III",
@@ -4322,8 +5360,14 @@
         "encerrar votacao"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "IV",
@@ -4348,8 +5392,14 @@
         "art. 345"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "IV",
@@ -4373,8 +5423,14 @@
         "voto duplicado"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "IV",
@@ -4399,8 +5455,14 @@
         "numero candidato"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "IV",
@@ -4424,8 +5486,14 @@
         "voto invalido"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "IV",
@@ -4450,8 +5518,14 @@
         "quitacao eleitoral"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "IV",
@@ -4475,8 +5549,14 @@
         "modelo boletim"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "IV",
@@ -4498,8 +5578,14 @@
         "resultados eleitorais"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "IV",
@@ -4521,8 +5607,14 @@
         "reabertura urnas"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "IV",
@@ -4546,8 +5638,14 @@
         "anotacao voto"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "IV",
@@ -4570,8 +5668,14 @@
         "transito julgado"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "IV",
@@ -4597,8 +5701,14 @@
         "multa eleitoral"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "IV",
@@ -4624,8 +5734,14 @@
         "instituicoes beneficentes"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "IV",
@@ -4651,8 +5767,14 @@
         "votacao legenda"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "IV",
@@ -4676,8 +5798,14 @@
         "renovacao votacao"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "IV",
@@ -4701,8 +5829,14 @@
         "apuracao votos"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "V",
@@ -4724,8 +5858,14 @@
         "nomeacao mesarios"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "V",
@@ -4747,8 +5887,14 @@
         "voto sob impugnacao"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "V",
@@ -4770,8 +5916,14 @@
         "procedimentos votacao"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "V",
@@ -4797,8 +5949,14 @@
         "votos encontrados"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "V",
@@ -4824,8 +5982,14 @@
         "votos apuracao"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "V",
@@ -4849,8 +6013,14 @@
         "entrega junta"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "V",
@@ -4873,8 +6043,14 @@
         "regularidade urna"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "V",
@@ -4898,8 +6074,14 @@
         "apuracao urnas"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA APURAÇÃO NAS JUNTAS",
         "section": "V",
@@ -4925,8 +6107,14 @@
         "eleicoes federais estaduais"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA APURAÇÃO NOS TRIBUNAIS REGIONAIS",
         "section": null,
@@ -4948,8 +6136,14 @@
         "tribunal superior eleitoral"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA APURAÇÃO NOS TRIBUNAIS REGIONAIS",
         "section": null,
@@ -4972,8 +6166,14 @@
         "impugnacoes recursos"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA APURAÇÃO NOS TRIBUNAIS REGIONAIS",
         "section": null,
@@ -4998,8 +6198,14 @@
         "justificacao improcedencia"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA APURAÇÃO NOS TRIBUNAIS REGIONAIS",
         "section": null,
@@ -5024,8 +6230,14 @@
         "eleitores impedidos votar"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA APURAÇÃO NOS TRIBUNAIS REGIONAIS",
         "section": null,
@@ -5049,8 +6261,14 @@
         "impugnacoes apresentadas"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA APURAÇÃO NOS TRIBUNAIS REGIONAIS",
         "section": null,
@@ -5074,8 +6292,14 @@
         "vice-presidente republica"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA APURAÇÃO NOS TRIBUNAIS REGIONAIS",
         "section": null,
@@ -5098,8 +6322,14 @@
         "apuracao eleitoral"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA APURAÇÃO NOS TRIBUNAIS REGIONAIS",
         "section": null,
@@ -5124,8 +6354,14 @@
         "recurso eleitoral"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DA APURAÇÃO NO TRIBUNAL SUPERIOR",
         "section": null,
@@ -5148,8 +6384,14 @@
         "grupo estados"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DA APURAÇÃO NO TRIBUNAL SUPERIOR",
         "section": null,
@@ -5175,8 +6417,14 @@
         "resultado eleitoral"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DA APURAÇÃO NO TRIBUNAL SUPERIOR",
         "section": null,
@@ -5202,8 +6450,14 @@
         "julgamento anunciado"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DA APURAÇÃO NO TRIBUNAL SUPERIOR",
         "section": null,
@@ -5228,8 +6482,14 @@
         "acordao eleitoral"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DA APURAÇÃO NO TRIBUNAL SUPERIOR",
         "section": null,
@@ -5254,8 +6514,14 @@
         "votacoes"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DA APURAÇÃO NO TRIBUNAL SUPERIOR",
         "section": null,
@@ -5280,8 +6546,14 @@
         "tribunal superior eleitoral"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DA APURAÇÃO NO TRIBUNAL SUPERIOR",
         "section": null,
@@ -5305,8 +6577,14 @@
         "classificacao candidato"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DA APURAÇÃO NO TRIBUNAL SUPERIOR",
         "section": null,
@@ -5332,8 +6610,14 @@
         "revalidacao registro"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DA APURAÇÃO NO TRIBUNAL SUPERIOR",
         "section": null,
@@ -5356,8 +6640,14 @@
         "diplomas eleitorais"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DA APURAÇÃO NO TRIBUNAL SUPERIOR",
         "section": null,
@@ -5383,8 +6673,14 @@
         "classificacao suplente"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DOS DIPLOMAS",
         "section": null,
@@ -5406,8 +6702,14 @@
         "plenitude mandato"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DOS DIPLOMAS",
         "section": null,
@@ -5433,8 +6735,14 @@
         "impugnacao candidatura"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DOS DIPLOMAS",
         "section": null,
@@ -5458,8 +6766,14 @@
         "comunicacao diplomacao"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DOS DIPLOMAS",
         "section": null,
@@ -5482,8 +6796,14 @@
         "efeitos nulidade"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VI",
         "chapter_name": "DAS NULIDADES DA VOTAÇÃO",
         "section": null,
@@ -5507,8 +6827,14 @@
         "voto nulo"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VI",
         "chapter_name": "DAS NULIDADES DA VOTAÇÃO",
         "section": null,
@@ -5532,8 +6858,14 @@
         "protesto eleitoral"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VI",
         "chapter_name": "DAS NULIDADES DA VOTAÇÃO",
         "section": null,
@@ -5559,8 +6891,14 @@
         "nulidade votacao"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VI",
         "chapter_name": "DAS NULIDADES DA VOTAÇÃO",
         "section": null,
@@ -5584,8 +6922,14 @@
         "atos eleitorais"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VI",
         "chapter_name": "DAS NULIDADES DA VOTAÇÃO",
         "section": null,
@@ -5610,8 +6954,14 @@
         "justica eleitoral"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VI",
         "chapter_name": "DAS NULIDADES DA VOTAÇÃO",
         "section": null,
@@ -5634,8 +6984,14 @@
         "alistamento eleitoral exterior"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VII",
         "chapter_name": "DO VOTO NO EXTERIOR",
         "section": null,
@@ -5659,8 +7015,14 @@
         "jurisdicao consular"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VII",
         "chapter_name": "DO VOTO NO EXTERIOR",
         "section": null,
@@ -5684,8 +7046,14 @@
         "territorio nacional"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VII",
         "chapter_name": "DO VOTO NO EXTERIOR",
         "section": null,
@@ -5711,8 +7079,14 @@
         "passageiros votacao"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VII",
         "chapter_name": "DO VOTO NO EXTERIOR",
         "section": null,
@@ -5737,8 +7111,14 @@
         "votacao exterior"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VII",
         "chapter_name": "DO VOTO NO EXTERIOR",
         "section": null,
@@ -5760,8 +7140,14 @@
         "justificativa voto exterior"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VII",
         "chapter_name": "DO VOTO NO EXTERIOR",
         "section": null,
@@ -5785,8 +7171,14 @@
         "territorio nacional"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VII",
         "chapter_name": "DO VOTO NO EXTERIOR",
         "section": null,
@@ -5807,8 +7199,14 @@
         "eleicoes exterior"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VII",
         "chapter_name": "DO VOTO NO EXTERIOR",
         "section": null,
@@ -5831,8 +7229,14 @@
         "justificativa voto exterior"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VII",
         "chapter_name": "DO VOTO NO EXTERIOR",
         "section": null,
@@ -5843,7 +7247,7 @@
     },
     "233-A": {
       "numero": "233-A",
-      "texto": "Art. 233-A. Aos eleitores em trânsito no território nacional é assegurado o direito de votar para Presidente da República, Governador, Senador, Deputado Federal, Deputado Estadual e Deputado Distrital em urnas especialmente instaladas nas capitais e nos Municípios com mais de cem mil eleitores. (Redação dada pela Lei nº 13.165, de 2015)\n\n§ 1o O exercício do direito previsto neste artigo sujeita-se à observância das regras seguintes: (Incluído pela Lei nº 13.165, de 2015)\n\nI - para votar em trânsito, o eleitor deverá habilitar-se perante a Justiça Eleitoral no período de até quarenta e cinco dias da data marcada para a eleição, indicando o local em que pretende votar; (Incluído pela Lei nº 13.165, de 2015)\n\nII - aos eleitores que se encontrarem fora da unidade da Federação de seu domicílio eleitoral somente é assegurado o direito à habilitação para votar em trânsito nas eleições para Presidente da República; (Incluído pela Lei nº 13.165, de 2015)\n\nIII - os eleitores que se encontrarem em trânsito dentro da unidade da Federação de seu domicílio eleitoral poderão votar nas eleições para Presidente da República, Governador, Senador, Deputado Federal, Deputado Estadual e Deputado Distrital. (Incluído pela Lei nº 13.165, de 2015)\n\n§ 2o Os membros das Forças Armadas, os integrantes dos órgãos de segurança pública a que se refere o art. 144 da Constituição Federal, bem como os integrantes das guardas municipais mencionados no § 8o do mesmo art. 144, poderão votar em trânsito se estiverem em serviço por ocasião das eleições. (Incluído pela Lei nº 13.165, de 2015)\n\n§ 3o As chefias ou comandos dos órgãos a que estiverem subordinados os eleitores mencionados no § 2o enviarão obrigatoriamente à Justiça Eleitoral, em até quarenta e cinco dias da data das eleições, a listagem dos que estarão em serviço no dia da eleição com indicação das seções eleitorais de origem e destino. (Incluído pela Lei nº 13.165, de 2015)\n\n§ 4o Os eleitores mencionados no § 2o, uma vez habilitados na forma do § 3o, serão cadastrados e votarão nas seções eleitorais indicadas nas listagens mencionadas no § 3o independentemente do número de eleitores do Município. (Incluído pela Lei nº 13.165, de 2015)\n\nPARTE QUINTA\n\nDISPOSIÇÕES VÁRIAS",
+      "texto": "Art. 233-A. Aos eleitores em trânsito no território nacional é assegurado o direito de votar para Presidente da República, Governador, Senador, Deputado Federal, Deputado Estadual e Deputado Distrital em urnas especialmente instaladas nas capitais e nos Municípios com mais de cem mil eleitores. (Redação dada pela Lei nº 13.165, de 2015)\n\n§ 1o O exercício do direito previsto neste artigo sujeita-se à observância das regras seguintes: (Incluído pela Lei nº 13.165, de 2015)\n\nI - para votar em trânsito, o eleitor deverá habilitar-se perante a Justiça Eleitoral no período de até quarenta e cinco dias da data marcada para a eleição, indicando o local em que pretende votar; (Incluído pela Lei nº 13.165, de 2015)\n\nII - aos eleitores que se encontrarem fora da unidade da Federação de seu domicílio eleitoral somente é assegurado o direito à habilitação para votar em trânsito nas eleições para Presidente da República; (Incluído pela Lei nº 13.165, de 2015)\n\nIII - os eleitores que se encontrarem em trânsito dentro da unidade da Federação de seu domicílio eleitoral poderão votar nas eleições para Presidente da República, Governador, Senador, Deputado Federal, Deputado Estadual e Deputado Distrital. (Incluído pela Lei nº 13.165, de 2015)\n\n§ 2o Os membros das Forças Armadas, os integrantes dos órgãos de segurança pública a que se refere o art. 144 da Constituição Federal, bem como os integrantes das guardas municipais mencionados no § 8o do mesmo art. 144, poderão votar em trânsito se estiverem em serviço por ocasião das eleições. (Incluído pela Lei nº 13.165, de 2015)\n\n§ 3o As chefias ou comandos dos órgãos a que estiverem subordinados os eleitores mencionados no § 2o enviarão obrigatoriamente à Justiça Eleitoral, em até quarenta e cinco dias da data das eleições, a listagem dos que estarão em serviço no dia da eleição com indicação das seções eleitorais de origem e destino. (Incluído pela Lei nº 13.165, de 2015)\n\n§ 4o Os eleitores mencionados no § 2o, uma vez habilitados na forma do § 3o, serão cadastrados e votarão nas seções eleitorais indicadas nas listagens mencionadas no § 3o independentemente do número de eleitores do Município. (Incluído pela Lei nº 13.165, de 2015)",
       "url": "https://www.planalto.gov.br/ccivil_03/leis/L4737compilado.htm#:~:text=Art.%20233-A.",
       "keywords": [
         "voto em transito",
@@ -5856,8 +7260,14 @@
         "urna eletronica"
       ],
       "hierarchy": {
+        "part": "QUARTA",
+        "part_name": "DAS ELEIÇÕES",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DA APURAÇÃO",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VII",
         "chapter_name": "DO VOTO NO EXTERIOR",
         "section": null,
@@ -5881,8 +7291,14 @@
         "fraude eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DAS GARANTIAS ELEITORAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -5906,8 +7322,14 @@
         "coacao eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DAS GARANTIAS ELEITORAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -5932,8 +7354,14 @@
         "garantias eleitorais"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DAS GARANTIAS ELEITORAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -5959,8 +7387,14 @@
         "responsabilidade eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DAS GARANTIAS ELEITORAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -5983,8 +7417,14 @@
         "local votacao"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DAS GARANTIAS ELEITORAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -6007,8 +7447,14 @@
         "partidos politicos"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "DAS GARANTIAS ELEITORAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -6032,8 +7478,14 @@
         "fiscalizacao eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DA PROPAGANDA PARTIDÁRIA",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -6056,8 +7508,14 @@
         "partidos politicos"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DA PROPAGANDA PARTIDÁRIA",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -6081,8 +7539,14 @@
         "abuso poder economico"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DA PROPAGANDA PARTIDÁRIA",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -6108,8 +7572,14 @@
         "impugnacao propaganda"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DA PROPAGANDA PARTIDÁRIA",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -6133,8 +7603,14 @@
         "justificativa voto"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DA PROPAGANDA PARTIDÁRIA",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -6157,8 +7633,14 @@
         "propaganda eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DA PROPAGANDA PARTIDÁRIA",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -6184,8 +7666,14 @@
         "multa propaganda"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DA PROPAGANDA PARTIDÁRIA",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -6267,8 +7755,14 @@
         "denuncia propaganda"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DA PROPAGANDA PARTIDÁRIA",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -6294,8 +7788,14 @@
         "representacao propaganda"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DA PROPAGANDA PARTIDÁRIA",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -6318,8 +7818,14 @@
         "inexequivel codigo eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DA PROPAGANDA PARTIDÁRIA",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -6334,8 +7840,14 @@
       "url": "https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm#:~:text=Art.%20252.%20%28Revogado%20pelo%20Decreto-Lei%20n%C2%BA%201.538%2C%20de%2014.4.1977%29%20Art.%20253.%20%28Revogado%20pelo%20Decreto-Lei%20n%C2%BA%201.538%2C%20de%2014.4.1977%29%20Art.%20254.%20%28Revogado%20pelo",
       "keywords": [],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DA PROPAGANDA PARTIDÁRIA",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -6357,8 +7869,14 @@
         "proibicao divulgacao resultados"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DA PROPAGANDA PARTIDÁRIA",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -6383,8 +7901,14 @@
         "taxas devidas"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "DA PROPAGANDA PARTIDÁRIA",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -6409,8 +7933,14 @@
         "tribunal competente"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "DOS RECURSOS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DISPOSIÇÕES PRELIMINARES",
         "section": null,
@@ -6436,8 +7966,14 @@
         "recurso especial"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "DOS RECURSOS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DISPOSIÇÕES PRELIMINARES",
         "section": null,
@@ -6460,8 +7996,14 @@
         "recurso intempestivo"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "DOS RECURSOS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DISPOSIÇÕES PRELIMINARES",
         "section": null,
@@ -6485,8 +8027,14 @@
         "prevencao competencia"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "DOS RECURSOS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DISPOSIÇÕES PRELIMINARES",
         "section": null,
@@ -6513,8 +8061,14 @@
         "recurso eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "DOS RECURSOS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DISPOSIÇÕES PRELIMINARES",
         "section": null,
@@ -6538,8 +8092,14 @@
         "partidos politicos coligacoes"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "DOS RECURSOS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DISPOSIÇÕES PRELIMINARES",
         "section": null,
@@ -6563,8 +8123,14 @@
         "membros tribunal"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "DOS RECURSOS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DISPOSIÇÕES PRELIMINARES",
         "section": null,
@@ -6590,8 +8156,14 @@
         "impugnacao candidatura"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "DOS RECURSOS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DISPOSIÇÕES PRELIMINARES",
         "section": null,
@@ -6615,8 +8187,14 @@
         "atos eleitorais"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "DOS RECURSOS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS RECURSOS PERANTE AS JUNTAS E JUÍZOS ELEITORAIS",
         "section": null,
@@ -6642,8 +8220,14 @@
         "meios conducentes"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "DOS RECURSOS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS RECURSOS PERANTE AS JUNTAS E JUÍZOS ELEITORAIS",
         "section": null,
@@ -6669,8 +8253,14 @@
         "recorrido"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "DOS RECURSOS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS RECURSOS PERANTE AS JUNTAS E JUÍZOS ELEITORAIS",
         "section": null,
@@ -6694,8 +8284,14 @@
         "art 270"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "DOS RECURSOS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DOS RECURSOS NOS TRIBUNAIS REGIONAIS",
         "section": null,
@@ -6719,8 +8315,14 @@
         "tribunal regional eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "DOS RECURSOS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DOS RECURSOS NOS TRIBUNAIS REGIONAIS",
         "section": null,
@@ -6748,8 +8350,14 @@
         "deferimento prova"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "DOS RECURSOS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DOS RECURSOS NOS TRIBUNAIS REGIONAIS",
         "section": null,
@@ -6774,8 +8382,14 @@
         "secretaria tribunal"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "DOS RECURSOS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DOS RECURSOS NOS TRIBUNAIS REGIONAIS",
         "section": null,
@@ -6799,8 +8413,14 @@
         "minutos sustentacao"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "DOS RECURSOS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DOS RECURSOS NOS TRIBUNAIS REGIONAIS",
         "section": null,
@@ -6824,8 +8444,14 @@
         "tribunal regional eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "DOS RECURSOS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DOS RECURSOS NOS TRIBUNAIS REGIONAIS",
         "section": null,
@@ -6849,8 +8475,14 @@
         "recurso eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "DOS RECURSOS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DOS RECURSOS NOS TRIBUNAIS REGIONAIS",
         "section": null,
@@ -6875,8 +8507,14 @@
         "preparo embargos"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "DOS RECURSOS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DOS RECURSOS NOS TRIBUNAIS REGIONAIS",
         "section": null,
@@ -6902,8 +8540,14 @@
         "novas eleicoes"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "DOS RECURSOS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DOS RECURSOS NOS TRIBUNAIS REGIONAIS",
         "section": null,
@@ -6927,8 +8571,14 @@
         "decisao tre"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "DOS RECURSOS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DOS RECURSOS NOS TRIBUNAIS REGIONAIS",
         "section": null,
@@ -6955,8 +8605,14 @@
         "presidente tribunal"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "DOS RECURSOS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DOS RECURSOS NOS TRIBUNAIS REGIONAIS",
         "section": null,
@@ -6980,8 +8636,14 @@
         "recorrido"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "DOS RECURSOS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DOS RECURSOS NOS TRIBUNAIS REGIONAIS",
         "section": null,
@@ -7011,8 +8673,14 @@
         "275"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "DOS RECURSOS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DOS RECURSOS NO TRIBUNAL SUPERIOR",
         "section": null,
@@ -7038,8 +8706,14 @@
         "razoes recurso"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "DOS RECURSOS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DOS RECURSOS NO TRIBUNAL SUPERIOR",
         "section": null,
@@ -7063,8 +8737,14 @@
         "disposicoes preliminares"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "DOS RECURSOS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DOS RECURSOS NO TRIBUNAL SUPERIOR",
         "section": null,
@@ -7089,8 +8769,14 @@
         "nomeacao eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DISPOSIÇÕES PRELIMINARES",
         "section": null,
@@ -7116,8 +8802,14 @@
         "tipificacao penal"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DISPOSIÇÕES PRELIMINARES",
         "section": null,
@@ -7141,8 +8833,14 @@
         "multa eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DISPOSIÇÕES PRELIMINARES",
         "section": null,
@@ -7168,8 +8866,14 @@
         "situacao economica"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DISPOSIÇÕES PRELIMINARES",
         "section": null,
@@ -7194,8 +8898,14 @@
         "processo penal"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DISPOSIÇÕES PRELIMINARES",
         "section": null,
@@ -7219,8 +8929,14 @@
         "investigacao judicial eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DISPOSIÇÕES PRELIMINARES",
         "section": null,
@@ -7244,8 +8960,14 @@
         "irregularidade eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -7269,8 +8991,14 @@
         "irregularidade eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -7296,8 +9024,14 @@
         "irregularidade eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -7322,8 +9056,14 @@
         "pagamento multa"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -7345,8 +9085,14 @@
         "crime alistamento"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -7372,8 +9118,14 @@
         "juiz eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -7396,8 +9148,14 @@
         "eleitor titulo retido"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -7420,8 +9178,14 @@
         "prejudicar trabalhos"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -7444,8 +9208,14 @@
         "sufragio"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -7472,8 +9242,14 @@
         "pena crime eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -7497,8 +9273,14 @@
         "vantagem para voto"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -7522,8 +9304,14 @@
         "abuso poder politico"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -7549,8 +9337,14 @@
         "impedir voto"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -7574,8 +9368,14 @@
         "dia eleicao"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -7600,8 +9400,14 @@
         "pagamento dias multa"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -7625,8 +9431,14 @@
         "pagamento multa eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -7650,8 +9462,14 @@
         "interferencia eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -7674,8 +9492,14 @@
         "irregularidades votacao"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -7699,8 +9523,14 @@
         "dias-multa"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -7725,8 +9555,14 @@
         "fraude eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -7750,8 +9586,14 @@
         "tribunal regional eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -7777,8 +9619,14 @@
         "abuso poder"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -7802,8 +9650,14 @@
         "irregularidade voto"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -7826,8 +9680,14 @@
         "fraude eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -7852,8 +9712,14 @@
         "mesarios eleitorais"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -7879,8 +9745,14 @@
         "multa eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -7904,8 +9776,14 @@
         "pagamento multa"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -7929,8 +9807,14 @@
         "instancia superior"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -7954,8 +9838,14 @@
         "fraude eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -7979,8 +9869,14 @@
         "urna eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8004,8 +9900,14 @@
         "partido politico"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8027,8 +9929,14 @@
         "filiacao simultanea partidos"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8052,8 +9960,14 @@
         "fraude eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8079,8 +9993,14 @@
         "tipificacao penal"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8106,8 +10026,14 @@
         "discriminacao mulher"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8133,8 +10059,14 @@
         "difamacao eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8160,8 +10092,14 @@
         "exercicio funcoes"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8185,8 +10123,14 @@
         "propaganda eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8212,8 +10156,14 @@
         "imputacao falsa crime"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8239,8 +10189,14 @@
         "dificultar mandato eletivo"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8266,8 +10222,14 @@
         "condicao de mulher"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8294,8 +10256,14 @@
         "juiz eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8321,8 +10289,14 @@
         "pena crime eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8344,8 +10318,14 @@
         "compra de votos"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8370,8 +10350,14 @@
         "fiscalizacao eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8397,8 +10383,14 @@
         "denuncia crime eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8423,8 +10415,14 @@
         "acao penal eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8448,8 +10446,14 @@
         "propaganda eleitoral irregular"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8472,8 +10476,14 @@
         "dias-multa crime eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8497,8 +10507,14 @@
         "acao penal"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8569,8 +10585,14 @@
         "correios eleicoes"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8596,8 +10618,14 @@
         "funcionario justica eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8622,8 +10650,14 @@
         "penalidade crime eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8647,8 +10681,14 @@
         "intimacao eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8672,8 +10712,14 @@
         "sentenca condenatoria"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8698,8 +10744,14 @@
         "conduta criminosa"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8721,8 +10773,14 @@
         "abandono servico"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8747,8 +10805,14 @@
         "juiz eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8772,8 +10836,14 @@
         "diretores partido"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8799,8 +10869,14 @@
         "recusa obediencia"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8824,8 +10900,14 @@
         "fundacao estado"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8850,8 +10932,14 @@
         "conduta vedada"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8877,8 +10965,14 @@
         "pena crime eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8904,8 +10998,14 @@
         "efeitos penais"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8957,8 +11057,14 @@
         "falsidade documental"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -8981,8 +11087,14 @@
         "fins eleitorais"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -9007,8 +11119,14 @@
         "reclusao crime eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS CRIMES ELEITORAIS",
         "section": null,
@@ -9032,8 +11150,14 @@
         "acao publica incondicionada"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PROCESSO DAS INFRAÇÕES",
         "section": null,
@@ -9057,8 +11181,14 @@
         "infracoes codigo eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PROCESSO DAS INFRAÇÕES",
         "section": null,
@@ -9082,8 +11212,14 @@
         "testemunhas"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PROCESSO DAS INFRAÇÕES",
         "section": null,
@@ -9107,8 +11243,14 @@
         "justificativa eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PROCESSO DAS INFRAÇÕES",
         "section": null,
@@ -9133,8 +11275,14 @@
         "processo infracoes"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PROCESSO DAS INFRAÇÕES",
         "section": null,
@@ -9157,8 +11305,14 @@
         "defesa eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PROCESSO DAS INFRAÇÕES",
         "section": null,
@@ -9182,8 +11336,14 @@
         "dez dias"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PROCESSO DAS INFRAÇÕES",
         "section": null,
@@ -9206,8 +11366,14 @@
         "tribunal regional eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PROCESSO DAS INFRAÇÕES",
         "section": null,
@@ -9230,8 +11396,14 @@
         "sentenca condenatoria"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PROCESSO DAS INFRAÇÕES",
         "section": null,
@@ -9254,8 +11426,14 @@
         "recursos eleitorais"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DISPOSIÇÕES PENAIS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PROCESSO DAS INFRAÇÕES",
         "section": null,
@@ -9276,8 +11454,14 @@
         "obrigacao servico"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DISPOSIÇÕES GERAIS E TRANSITÓRIAS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -9299,8 +11483,14 @@
         "funcionario eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DISPOSIÇÕES GERAIS E TRANSITÓRIAS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -9324,8 +11514,14 @@
         "cartorio eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DISPOSIÇÕES GERAIS E TRANSITÓRIAS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -9350,8 +11546,14 @@
         "efeitos legais"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DISPOSIÇÕES GERAIS E TRANSITÓRIAS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -9374,8 +11576,14 @@
         "cassacao mandato"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DISPOSIÇÕES GERAIS E TRANSITÓRIAS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -9400,8 +11608,14 @@
         "titulo eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DISPOSIÇÕES GERAIS E TRANSITÓRIAS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -9423,8 +11637,14 @@
         "reparticoes competentes"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DISPOSIÇÕES GERAIS E TRANSITÓRIAS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -9449,8 +11669,14 @@
         "justificativa voto"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DISPOSIÇÕES GERAIS E TRANSITÓRIAS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -9472,8 +11698,14 @@
         "assinatura documentos"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DISPOSIÇÕES GERAIS E TRANSITÓRIAS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -9542,8 +11774,14 @@
         "justica eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DISPOSIÇÕES GERAIS E TRANSITÓRIAS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -9565,8 +11803,14 @@
         "circunscricao eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DISPOSIÇÕES GERAIS E TRANSITÓRIAS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -9590,8 +11834,14 @@
         "orcamento eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DISPOSIÇÕES GERAIS E TRANSITÓRIAS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -9616,8 +11866,14 @@
         "autoridade publica"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DISPOSIÇÕES GERAIS E TRANSITÓRIAS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -9642,8 +11898,14 @@
         "designacao funcionarios"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DISPOSIÇÕES GERAIS E TRANSITÓRIAS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -9666,8 +11928,14 @@
         "servicos prestados"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DISPOSIÇÕES GERAIS E TRANSITÓRIAS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -9690,8 +11958,14 @@
         "justificativa voto"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DISPOSIÇÕES GERAIS E TRANSITÓRIAS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -9715,8 +11989,14 @@
         "impugnacao candidatura"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DISPOSIÇÕES GERAIS E TRANSITÓRIAS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -9737,8 +12017,14 @@
         "30 dias publicacao"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DISPOSIÇÕES GERAIS E TRANSITÓRIAS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -9759,8 +12045,14 @@
         "revogacao codigo eleitoral"
       ],
       "hierarchy": {
+        "part": "QUINTA",
+        "part_name": "DISPOSIÇÕES VÁRIAS",
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "DISPOSIÇÕES GERAIS E TRANSITÓRIAS",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,

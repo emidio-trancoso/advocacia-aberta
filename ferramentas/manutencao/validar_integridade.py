@@ -34,7 +34,8 @@ CONSULTAS = RAIZ / "ferramentas" / "pesquisa" / "vade-mecum" / "avaliacao" / "co
 
 CAMPOS_META_LEI = ("codigo", "nome", "lei", "url_base", "total_artigos", "gerado_em")
 CAMPOS_HIERARQUIA = (
-    "title", "title_name", "chapter", "chapter_name", "section", "section_name",
+    "part", "part_name", "book", "book_name", "title", "title_name",
+    "subtitle", "subtitle_name", "chapter", "chapter_name", "section", "section_name",
 )
 CAMPOS_SUMULA = ("numero", "enunciado", "status", "url")
 CAMPOS_TESE = ("id", "edicao", "enunciado", "url")

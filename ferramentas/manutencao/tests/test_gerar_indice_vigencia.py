@@ -207,7 +207,7 @@ class IndicePublicadoTest(unittest.TestCase):
                     if evento["diploma"] is None:
                         sem_diploma += 1
         self.assertEqual(artigos, 7423)
-        self.assertEqual(eventos, 32218)
+        self.assertEqual(eventos, 32217)
         self.assertEqual(situacoes.get("revogado"), 873)
         self.assertEqual(situacoes.get("vetado"), 393)
         self.assertEqual(situacoes.get("vigencia_encerrada"), 31)

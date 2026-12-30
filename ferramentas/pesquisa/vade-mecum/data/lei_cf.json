@@ -6,7 +6,7 @@
     "url_base": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm",
     "total_artigos": 283,
     "version": "2.0",
-    "gerado_em": "2026-12-30T19:51:45+00:00",
+    "gerado_em": "2026-12-30T20:46:46+00:00",
     "transformacao": "planalto_html_v1",
     "registros_retidos_sem_correspondencia": []
   },
@@ -28,8 +28,14 @@
         "representantes eleitos"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Princípios Fundamentais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -56,8 +62,14 @@
         "judiciario federal"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Princípios Fundamentais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -83,8 +95,14 @@
         "formas de discriminacao"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Princípios Fundamentais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -113,8 +131,14 @@
         "comunidade latino-americana"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "I",
         "title_name": "Dos Princípios Fundamentais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -143,8 +167,14 @@
         "anonimato vedado"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "Dos Direitos e Garantias Fundamentais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DOS DIREITOS E DEVERES INDIVIDUAIS E COLETIVOS",
         "section": null,
@@ -174,8 +204,14 @@
         "acesso a educacao"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "Dos Direitos e Garantias Fundamentais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS DIREITOS SOCIAIS",
         "section": null,
@@ -208,8 +244,14 @@
         "repouso semanal remunerado"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "Dos Direitos e Garantias Fundamentais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS DIREITOS SOCIAIS",
         "section": null,
@@ -237,8 +279,14 @@
         "aposentado filiado sindicato"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "Dos Direitos e Garantias Fundamentais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS DIREITOS SOCIAIS",
         "section": null,
@@ -263,8 +311,14 @@
         "penas da lei"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "Dos Direitos e Garantias Fundamentais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS DIREITOS SOCIAIS",
         "section": null,
@@ -288,8 +342,14 @@
         "representacao classe"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "Dos Direitos e Garantias Fundamentais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS DIREITOS SOCIAIS",
         "section": null,
@@ -313,8 +373,14 @@
         "representacao funcional"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "Dos Direitos e Garantias Fundamentais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DOS DIREITOS SOCIAIS",
         "section": null,
@@ -343,8 +409,14 @@
         "nascidos estrangeiro"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "Dos Direitos e Garantias Fundamentais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA NACIONALIDADE",
         "section": null,
@@ -369,8 +441,14 @@
         "simbolos municipais"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "Dos Direitos e Garantias Fundamentais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA NACIONALIDADE",
         "section": null,
@@ -401,8 +479,14 @@
         "renuncia de mandato"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "Dos Direitos e Garantias Fundamentais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DOS DIREITOS POLÍTICOS",
         "section": null,
@@ -428,8 +512,14 @@
         "prestacao alternativa"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "Dos Direitos e Garantias Fundamentais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DOS DIREITOS POLÍTICOS",
         "section": null,
@@ -453,8 +543,14 @@
         "prazo de vigencia"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "Dos Direitos e Garantias Fundamentais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DOS DIREITOS POLÍTICOS",
         "section": null,
@@ -484,8 +580,14 @@
         "fidelidade partidaria"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "II",
         "title_name": "Dos Direitos e Garantias Fundamentais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DOS PARTIDOS POLÍTICOS",
         "section": null,
@@ -513,8 +615,14 @@
         "estudos viabilidade municipal"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Organização do Estado",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DA ORGANIZAÇÃO POLÍTICO-ADMINISTRATIVA",
         "section": null,
@@ -539,8 +647,14 @@
         "preferencias entre si"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Organização do Estado",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DA ORGANIZAÇÃO POLÍTICO-ADMINISTRATIVA",
         "section": null,
@@ -577,8 +691,14 @@
         "faixa fronteira"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Organização do Estado",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA UNIÃO",
         "section": null,
@@ -609,8 +729,14 @@
         "transporte ferroviario"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Organização do Estado",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA UNIÃO",
         "section": null,
@@ -641,8 +767,14 @@
         "licitacao publica"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Organização do Estado",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA UNIÃO",
         "section": null,
@@ -673,8 +805,14 @@
         "seguranca transito"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Organização do Estado",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA UNIÃO",
         "section": null,
@@ -704,8 +842,14 @@
         "protecao infancia"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Organização do Estado",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA UNIÃO",
         "section": null,
@@ -732,8 +876,14 @@
         "funcoes publicas"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Organização do Estado",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DOS ESTADOS FEDERADOS",
         "section": null,
@@ -759,8 +909,14 @@
         "obras da uniao"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Organização do Estado",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DOS ESTADOS FEDERADOS",
         "section": null,
@@ -787,8 +943,14 @@
         "processo legislativo estadual"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Organização do Estado",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DOS ESTADOS FEDERADOS",
         "section": null,
@@ -817,8 +979,14 @@
         "regime proprio"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Organização do Estado",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DOS ESTADOS FEDERADOS",
         "section": null,
@@ -844,8 +1012,14 @@
         "prefeito vice eleicao"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Organização do Estado",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "Dos Municípios",
         "section": null,
@@ -871,8 +1045,14 @@
         "tribunal contas municipios"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Organização do Estado",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "Dos Municípios",
         "section": null,
@@ -900,8 +1080,14 @@
         "patrimonio historico cultural"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Organização do Estado",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "Dos Municípios",
         "section": null,
@@ -927,8 +1113,14 @@
         "controle interno executivo"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Organização do Estado",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "Dos Municípios",
         "section": null,
@@ -956,8 +1148,14 @@
         "mandato igual duracao"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Organização do Estado",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DO DISTRITO FEDERAL E DOS TERRITÓRIOS",
         "section": "I",
@@ -984,8 +1182,14 @@
         "competencia deliberativa"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Organização do Estado",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DO DISTRITO FEDERAL E DOS TERRITÓRIOS",
         "section": "II",
@@ -1016,8 +1220,14 @@
         "ensino saude"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Organização do Estado",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VI",
         "chapter_name": "DA INTERVENÇÃO",
         "section": null,
@@ -1046,8 +1256,14 @@
         "territorio federal"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Organização do Estado",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VI",
         "chapter_name": "DA INTERVENÇÃO",
         "section": null,
@@ -1076,8 +1292,14 @@
         "decreto intervencao"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Organização do Estado",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VI",
         "chapter_name": "DA INTERVENÇÃO",
         "section": null,
@@ -1108,8 +1330,14 @@
         "direito de greve servidor"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Organização do Estado",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VII",
         "chapter_name": "DA ADMINISTRAÇÃO PÚBLICA",
         "section": "I",
@@ -1134,8 +1362,14 @@
         "ente federativo origem"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Organização do Estado",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VII",
         "chapter_name": "DA ADMINISTRAÇÃO PÚBLICA",
         "section": "I",
@@ -1165,8 +1399,14 @@
         "mandato eletivo"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Organização do Estado",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VII",
         "chapter_name": "DA ADMINISTRAÇÃO PÚBLICA",
         "section": "II",
@@ -1193,8 +1433,14 @@
         "regime geral previdencia social"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Organização do Estado",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VII",
         "chapter_name": "DA ADMINISTRAÇÃO PÚBLICA",
         "section": "II",
@@ -1222,8 +1468,14 @@
         "comissao avaliacao desempenho"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Organização do Estado",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VII",
         "chapter_name": "DA ADMINISTRAÇÃO PÚBLICA",
         "section": "II",
@@ -1251,8 +1503,14 @@
         "governadores estaduais"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Organização do Estado",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VII",
         "chapter_name": "DA ADMINISTRAÇÃO PÚBLICA",
         "section": "III",
@@ -1280,8 +1538,14 @@
         "pequena irrigacao"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "III",
         "title_name": "Da Organização do Estado",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VII",
         "chapter_name": "DA ADMINISTRAÇÃO PÚBLICA",
         "section": "IV",
@@ -1306,8 +1570,14 @@
         "composicao congresso"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO PODER LEGISLATIVO",
         "section": "I",
@@ -1333,8 +1603,14 @@
         "ajustes eleitorais"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO PODER LEGISLATIVO",
         "section": "I",
@@ -1358,8 +1634,14 @@
         "suplentes senadores"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO PODER LEGISLATIVO",
         "section": "I",
@@ -1383,8 +1665,14 @@
         "processo legislativo"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO PODER LEGISLATIVO",
         "section": "I",
@@ -1415,8 +1703,14 @@
         "materia financeira cambial"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO PODER LEGISLATIVO",
         "section": "II",
@@ -1447,8 +1741,14 @@
         "tribunal de contas da uniao"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO PODER LEGISLATIVO",
         "section": "II",
@@ -1476,8 +1776,14 @@
         "acao popular"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO PODER LEGISLATIVO",
         "section": "II",
@@ -1502,8 +1808,14 @@
         "conselho da republica"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO PODER LEGISLATIVO",
         "section": "III",
@@ -1532,8 +1844,14 @@
         "garantia da uniao"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO PODER LEGISLATIVO",
         "section": "IV",
@@ -1562,8 +1880,14 @@
         "mandato parlamentar"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO PODER LEGISLATIVO",
         "section": "V",
@@ -1589,8 +1913,14 @@
         "mandato publico eletivo"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO PODER LEGISLATIVO",
         "section": "V",
@@ -1620,8 +1950,14 @@
         "partido politico congresso"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO PODER LEGISLATIVO",
         "section": "V",
@@ -1649,8 +1985,14 @@
         "remuneracao mandato"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO PODER LEGISLATIVO",
         "section": "V",
@@ -1679,8 +2021,14 @@
         "urgencia interesse publico"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO PODER LEGISLATIVO",
         "section": "VI",
@@ -1711,8 +2059,14 @@
         "recesso parlamentar"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO PODER LEGISLATIVO",
         "section": "VII",
@@ -1739,8 +2093,14 @@
         "consolidacao de leis"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO PODER LEGISLATIVO",
         "section": "VIII",
@@ -1769,8 +2129,14 @@
         "estado de sitio"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO PODER LEGISLATIVO",
         "section": "VIII",
@@ -1799,8 +2165,14 @@
         "eleitorado nacional projeto"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO PODER LEGISLATIVO",
         "section": "VIII",
@@ -1830,8 +2202,14 @@
         "conversao em lei"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO PODER LEGISLATIVO",
         "section": "VIII",
@@ -1855,8 +2233,14 @@
         "projetos administrativos"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO PODER LEGISLATIVO",
         "section": "VIII",
@@ -1882,8 +2266,14 @@
         "votacao de projetos"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO PODER LEGISLATIVO",
         "section": "VIII",
@@ -1908,8 +2298,14 @@
         "aprovacao de lei"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO PODER LEGISLATIVO",
         "section": "VIII",
@@ -1936,8 +2332,14 @@
         "vice-presidente do senado"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO PODER LEGISLATIVO",
         "section": "VIII",
@@ -1961,8 +2363,14 @@
         "proposta legislativa"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO PODER LEGISLATIVO",
         "section": "VIII",
@@ -1991,8 +2399,14 @@
         "emenda legislativa"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO PODER LEGISLATIVO",
         "section": "VIII",
@@ -2018,8 +2432,14 @@
         "emenda constitucional"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO PODER LEGISLATIVO",
         "section": "VIII",
@@ -2048,8 +2468,14 @@
         "tribunal de contas"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO PODER LEGISLATIVO",
         "section": "IX",
@@ -2077,8 +2503,14 @@
         "fiscalizacao orcamentaria operacional"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO PODER LEGISLATIVO",
         "section": "IX",
@@ -2104,8 +2536,14 @@
         "sustacao despesa"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO PODER LEGISLATIVO",
         "section": "IX",
@@ -2134,8 +2572,14 @@
         "lista triplice tribunal"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO PODER LEGISLATIVO",
         "section": "IX",
@@ -2165,8 +2609,14 @@
         "aplicacao de recursos"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO PODER LEGISLATIVO",
         "section": "IX",
@@ -2190,8 +2640,14 @@
         "tribunal de contas df"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO PODER LEGISLATIVO",
         "section": "IX",
@@ -2215,8 +2671,14 @@
         "organizacao administrativa"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DO PODER EXECUTIVO",
         "section": "I",
@@ -2244,8 +2706,14 @@
         "votos validos"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DO PODER EXECUTIVO",
         "section": "I",
@@ -2274,8 +2742,14 @@
         "cargo vago"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DO PODER EXECUTIVO",
         "section": "I",
@@ -2299,8 +2773,14 @@
         "substituicao presidencial"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DO PODER EXECUTIVO",
         "section": "I",
@@ -2324,8 +2804,14 @@
         "substituicao presidencial"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DO PODER EXECUTIVO",
         "section": "I",
@@ -2349,8 +2835,14 @@
         "sucessao presidencial"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DO PODER EXECUTIVO",
         "section": "I",
@@ -2378,8 +2870,14 @@
         "atribuicoes presidente"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DO PODER EXECUTIVO",
         "section": "I",
@@ -2404,8 +2902,14 @@
         "afastamento do pais"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DO PODER EXECUTIVO",
         "section": "I",
@@ -2436,8 +2940,14 @@
         "banco central"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DO PODER EXECUTIVO",
         "section": "II",
@@ -2464,8 +2974,14 @@
         "atos presidente republica"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DO PODER EXECUTIVO",
         "section": "III",
@@ -2490,8 +3006,14 @@
         "processo presidente"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DO PODER EXECUTIVO",
         "section": "III",
@@ -2518,8 +3040,14 @@
         "execucao decretos"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DO PODER EXECUTIVO",
         "section": "IV",
@@ -2545,8 +3073,14 @@
         "organizacao administrativa"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DO PODER EXECUTIVO",
         "section": "IV",
@@ -2573,8 +3107,14 @@
         "orgao superior consulta"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DO PODER EXECUTIVO",
         "section": "V",
@@ -2600,8 +3140,14 @@
         "questoes relevantes"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DO PODER EXECUTIVO",
         "section": "V",
@@ -2630,8 +3176,14 @@
         "organizacao conselho defesa"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DO PODER EXECUTIVO",
         "section": "V",
@@ -2662,8 +3214,14 @@
         "jurisdicao nacional"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
         "section": "I",
@@ -2692,8 +3250,14 @@
         "prazo legal autos"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
         "section": "I",
@@ -2721,8 +3285,14 @@
         "nomeacao tribunal"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
         "section": "I",
@@ -2748,8 +3318,14 @@
         "interesse publico juizes"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
         "section": "I",
@@ -2780,8 +3356,14 @@
         "tribunais inferiores"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
         "section": "I",
@@ -2805,8 +3387,14 @@
         "invalidacao lei"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
         "section": "I",
@@ -2837,8 +3425,14 @@
         "custas e emolumentos"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
         "section": "I",
@@ -2865,8 +3459,14 @@
         "execucao orcamentaria"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
         "section": "I",
@@ -2894,8 +3494,14 @@
         "juros mora"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
         "section": "I",
@@ -2925,8 +3531,14 @@
         "tribunal superior eleitoral"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
         "section": "II",
@@ -2954,8 +3566,14 @@
         "conflito federativo"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
         "section": "II",
@@ -2983,8 +3601,14 @@
         "norma constitucional"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
         "section": "II",
@@ -3012,8 +3636,14 @@
         "cancelamento sumula"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
         "section": "II",
@@ -3044,8 +3674,14 @@
         "notavel saber juridico"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
         "section": "II",
@@ -3073,8 +3709,14 @@
         "idade ministros stj"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
         "section": "III",
@@ -3102,8 +3744,14 @@
         "autoridade federal"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
         "section": "III",
@@ -3127,8 +3775,14 @@
         "poder judiciario"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
         "section": "IV",
@@ -3157,8 +3811,14 @@
         "licitar"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
         "section": "IV",
@@ -3186,8 +3846,14 @@
         "juizes estaduais"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
         "section": "IV",
@@ -3216,8 +3882,14 @@
         "justica federal competencia"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
         "section": "IV",
@@ -3228,7 +3900,7 @@
     },
     "110": {
       "numero": "110",
-      "texto": "Art. 110. Cada Estado, bem como o Distrito Federal, constituirá uma seção judiciária que terá por sede a respectiva Capital, e varas localizadas segundo o estabelecido em lei.\n\nParágrafo único. Nos Territórios Federais, a jurisdição e as atribuições cometidas aos juízes federais caberão aos juízes da justiça local, na forma da lei.\n\nDo Tribunal Superior do Trabalho, dos Tribunais Regionais\n\ndo Trabalho e dos Juízes do Trabalho",
+      "texto": "Art. 110. Cada Estado, bem como o Distrito Federal, constituirá uma seção judiciária que terá por sede a respectiva Capital, e varas localizadas segundo o estabelecido em lei.\n\nParágrafo único. Nos Territórios Federais, a jurisdição e as atribuições cometidas aos juízes federais caberão aos juízes da justiça local, na forma da lei.",
       "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm#:~:text=%20110.",
       "keywords": [
         "secao judiciaria",
@@ -3243,8 +3915,14 @@
         "atribuicoes juizes federais"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
         "section": "IV",
@@ -3270,12 +3948,18 @@
         "justica especializada"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
-        "section": "IV",
-        "section_name": "DOS TRIBUNAIS REGIONAIS FEDERAIS E DOS JUÍZES FEDERAIS"
+        "section": "V",
+        "section_name": "Do Tribunal Superior do Trabalho, dos Tribunais Regionais"
       },
       "prev": "110",
       "next": "111-A"
@@ -3297,12 +3981,18 @@
         "licitar contratos"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
-        "section": "IV",
-        "section_name": "DOS TRIBUNAIS REGIONAIS FEDERAIS E DOS JUÍZES FEDERAIS"
+        "section": "V",
+        "section_name": "Do Tribunal Superior do Trabalho, dos Tribunais Regionais"
       },
       "prev": "111",
       "next": "112"
@@ -3322,12 +4012,18 @@
         "competencia justica trabalho"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
-        "section": "IV",
-        "section_name": "DOS TRIBUNAIS REGIONAIS FEDERAIS E DOS JUÍZES FEDERAIS"
+        "section": "V",
+        "section_name": "Do Tribunal Superior do Trabalho, dos Tribunais Regionais"
       },
       "prev": "111-A",
       "next": "113"
@@ -3348,12 +4044,18 @@
         "investidura judicial"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
-        "section": "IV",
-        "section_name": "DOS TRIBUNAIS REGIONAIS FEDERAIS E DOS JUÍZES FEDERAIS"
+        "section": "V",
+        "section_name": "Do Tribunal Superior do Trabalho, dos Tribunais Regionais"
       },
       "prev": "112",
       "next": "114"
@@ -3379,12 +4081,18 @@
         "dissidio coletivo"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
-        "section": "IV",
-        "section_name": "DOS TRIBUNAIS REGIONAIS FEDERAIS E DOS JUÍZES FEDERAIS"
+        "section": "V",
+        "section_name": "Do Tribunal Superior do Trabalho, dos Tribunais Regionais"
       },
       "prev": "113",
       "next": "115"
@@ -3409,12 +4117,18 @@
         "acao rescisoria"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
-        "section": "IV",
-        "section_name": "DOS TRIBUNAIS REGIONAIS FEDERAIS E DOS JUÍZES FEDERAIS"
+        "section": "V",
+        "section_name": "Do Tribunal Superior do Trabalho, dos Tribunais Regionais"
       },
       "prev": "114",
       "next": "116"
@@ -3434,12 +4148,18 @@
         "emenda constitucional 24/99"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
-        "section": "IV",
-        "section_name": "DOS TRIBUNAIS REGIONAIS FEDERAIS E DOS JUÍZES FEDERAIS"
+        "section": "V",
+        "section_name": "Do Tribunal Superior do Trabalho, dos Tribunais Regionais"
       },
       "prev": "115",
       "next": "117"
@@ -3461,12 +4181,18 @@
         "constituicao 1988"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
-        "section": "IV",
-        "section_name": "DOS TRIBUNAIS REGIONAIS FEDERAIS E DOS JUÍZES FEDERAIS"
+        "section": "V",
+        "section_name": "Do Tribunal Superior do Trabalho, dos Tribunais Regionais"
       },
       "prev": "116",
       "next": "118"
@@ -3488,8 +4214,14 @@
         "partidos politicos"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
         "section": "VI",
@@ -3515,8 +4247,14 @@
         "eleicao presidente tse"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
         "section": "VI",
@@ -3543,8 +4281,14 @@
         "vice-presidente tribunal"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
         "section": "VI",
@@ -3573,8 +4317,14 @@
         "decisoes irrecorriveis"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
         "section": "VI",
@@ -3598,8 +4348,14 @@
         "competencia militar"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
         "section": "VII",
@@ -3627,8 +4383,14 @@
         "idade ministros stm"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
         "section": "VII",
@@ -3653,8 +4415,14 @@
         "crimes definidos lei"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
         "section": "VII",
@@ -3681,8 +4449,14 @@
         "conselho de justica"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
         "section": "VIII",
@@ -3706,8 +4480,14 @@
         "competencia exclusiva"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DO PODER JUDICIÁRIO",
         "section": "VIII",
@@ -3735,8 +4515,14 @@
         "planos de carreira"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DAS FUNÇÕES ESSENCIAIS À JUSTIÇA",
         "section": "I",
@@ -3766,8 +4552,14 @@
         "interesse publico"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DAS FUNÇÕES ESSENCIAIS À JUSTIÇA",
         "section": "I",
@@ -3797,8 +4589,14 @@
         "direitos coletivos"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DAS FUNÇÕES ESSENCIAIS À JUSTIÇA",
         "section": "I",
@@ -3822,8 +4620,14 @@
         "investidura ministerio publico"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DAS FUNÇÕES ESSENCIAIS À JUSTIÇA",
         "section": "I",
@@ -3853,8 +4657,14 @@
         "artigo 37 cf"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DAS FUNÇÕES ESSENCIAIS À JUSTIÇA",
         "section": "I",
@@ -3879,8 +4689,14 @@
         "procuradoria geral fazenda nacional"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DAS FUNÇÕES ESSENCIAIS À JUSTIÇA",
         "section": "II",
@@ -3906,8 +4722,14 @@
         "corregedorias procuradoria"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DAS FUNÇÕES ESSENCIAIS À JUSTIÇA",
         "section": "II",
@@ -3931,8 +4753,14 @@
         "atuacao profissional"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DAS FUNÇÕES ESSENCIAIS À JUSTIÇA",
         "section": "III",
@@ -3958,8 +4786,14 @@
         "independencia funcional defensoria"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DAS FUNÇÕES ESSENCIAIS À JUSTIÇA",
         "section": "IV",
@@ -3983,8 +4817,14 @@
         "carreiras disciplinadas"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IV",
         "title_name": "DA ORGANIZAÇÃO DOS PODERES",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DAS FUNÇÕES ESSENCIAIS À JUSTIÇA",
         "section": "IV",
@@ -4015,8 +4855,14 @@
         "conselho defesa nacional"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "Da Defesa do Estado e Das Instituições Democráticas",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO ESTADO DE DEFESA E DO ESTADO DE SÍTIO",
         "section": "I",
@@ -4043,8 +4889,14 @@
         "autorizacao congresso"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "Da Defesa do Estado e Das Instituições Democráticas",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO ESTADO DE DEFESA E DO ESTADO DE SÍTIO",
         "section": "II",
@@ -4070,8 +4922,14 @@
         "prazo estado sitio"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "Da Defesa do Estado e Das Instituições Democráticas",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO ESTADO DE DEFESA E DO ESTADO DE SÍTIO",
         "section": "II",
@@ -4100,8 +4958,14 @@
         "pronunciamentos de parlamentares"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "Da Defesa do Estado e Das Instituições Democráticas",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO ESTADO DE DEFESA E DO ESTADO DE SÍTIO",
         "section": "II",
@@ -4126,8 +4990,14 @@
         "membros congresso"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "Da Defesa do Estado e Das Instituições Democráticas",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO ESTADO DE DEFESA E DO ESTADO DE SÍTIO",
         "section": "III",
@@ -4153,8 +5023,14 @@
         "relatorio presidencial"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "Da Defesa do Estado e Das Instituições Democráticas",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO ESTADO DE DEFESA E DO ESTADO DE SÍTIO",
         "section": "III",
@@ -4182,8 +5058,14 @@
         "tempo de servico militar"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "Da Defesa do Estado e Das Instituições Democráticas",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS FORÇAS ARMADAS",
         "section": null,
@@ -4211,8 +5093,14 @@
         "eclesiasticos isentos"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "Da Defesa do Estado e Das Instituições Democráticas",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS FORÇAS ARMADAS",
         "section": null,
@@ -4242,8 +5130,14 @@
         "patrulhamento ostensivo ferrovias"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "Da Defesa do Estado e Das Instituições Democráticas",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA SEGURANÇA PÚBLICA",
         "section": "I",
@@ -4258,8 +5152,14 @@
       "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm#:~:text=Art.%20144-A.%20Os%20%C3%B3rg%C3%A3os%20de%20seguran%C3%A7a%20p%C3%BAblica%20articular-se-%C3%A3o%20em%20regime%20de%20coopera%C3%A7%C3%A3o%20federativa%2C%20por%20meio%20do%20Sistema%20%C3%9Anico%20de%20Seguran%C3%A7a%20P%C3%BAblica%2C%20destinado",
       "keywords": [],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "Da Defesa do Estado e Das Instituições Democráticas",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA SEGURANÇA PÚBLICA",
         "section": "II",
@@ -4274,8 +5174,14 @@
       "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm#:~:text=Art.%20144-B.%20O%20Sistema%20de%20Pol%C3%ADticas%20Penais%20%C3%A9%20o%20conjunto%20de%20%C3%B3rg%C3%A3os%2C%20institui%C3%A7%C3%B5es%20e%20pol%C3%ADticas%20p%C3%BAblicas%20destinadas%20%C3%A0%20cust%C3%B3dia%2C%20%C3%A0%20ordem%20e",
       "keywords": [],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "V",
         "title_name": "Da Defesa do Estado e Das Instituições Democráticas",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA SEGURANÇA PÚBLICA",
         "section": "III",
@@ -4304,8 +5210,14 @@
         "contribuinte"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO SISTEMA TRIBUTÁRIO NACIONAL",
         "section": "I",
@@ -4334,8 +5246,14 @@
         "tratamento tributario cooperativas"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO SISTEMA TRIBUTÁRIO NACIONAL",
         "section": "I",
@@ -4360,8 +5278,14 @@
         "concorrencia"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO SISTEMA TRIBUTÁRIO NACIONAL",
         "section": "I",
@@ -4385,8 +5309,14 @@
         "tributacao territorial"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO SISTEMA TRIBUTÁRIO NACIONAL",
         "section": "I",
@@ -4411,8 +5341,14 @@
         "tributacao nacional"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO SISTEMA TRIBUTÁRIO NACIONAL",
         "section": "I",
@@ -4438,8 +5374,14 @@
         "importacao contribuicoes sociais"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO SISTEMA TRIBUTÁRIO NACIONAL",
         "section": "I",
@@ -4465,8 +5407,14 @@
         "transporte urbano"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO SISTEMA TRIBUTÁRIO NACIONAL",
         "section": "I",
@@ -4492,8 +5440,14 @@
         "uniao federal"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO SISTEMA TRIBUTÁRIO NACIONAL",
         "section": "I",
@@ -4519,8 +5473,14 @@
         "tribunal de contas"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO SISTEMA TRIBUTÁRIO NACIONAL",
         "section": "I",
@@ -4551,8 +5511,14 @@
         "exercicio financeiro"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO SISTEMA TRIBUTÁRIO NACIONAL",
         "section": "II",
@@ -4576,8 +5542,14 @@
         "competencia tributaria estados"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO SISTEMA TRIBUTÁRIO NACIONAL",
         "section": "II",
@@ -4602,8 +5574,14 @@
         "discriminacao tributaria"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO SISTEMA TRIBUTÁRIO NACIONAL",
         "section": "II",
@@ -4631,8 +5609,14 @@
         "glebas rurais"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO SISTEMA TRIBUTÁRIO NACIONAL",
         "section": "III",
@@ -4658,8 +5642,14 @@
         "iminencia guerra"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO SISTEMA TRIBUTÁRIO NACIONAL",
         "section": "III",
@@ -4689,8 +5679,14 @@
         "instituicoes sem fins lucrativos"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO SISTEMA TRIBUTÁRIO NACIONAL",
         "section": "IV",
@@ -4720,8 +5716,14 @@
         "fusao incorporacao cisao"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO SISTEMA TRIBUTÁRIO NACIONAL",
         "section": "V",
@@ -4750,8 +5752,14 @@
         "contribuicao melhoria"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO SISTEMA TRIBUTÁRIO NACIONAL",
         "section": "V-A",
@@ -4777,8 +5785,14 @@
         "legislacao tributaria municipal"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO SISTEMA TRIBUTÁRIO NACIONAL",
         "section": "V-A",
@@ -4804,8 +5818,14 @@
         "proventos qualquer natureza"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO SISTEMA TRIBUTÁRIO NACIONAL",
         "section": "VI",
@@ -4831,8 +5851,14 @@
         "municipios tributacao"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO SISTEMA TRIBUTÁRIO NACIONAL",
         "section": "VI",
@@ -4860,8 +5886,14 @@
         "recursos financeiros"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO SISTEMA TRIBUTÁRIO NACIONAL",
         "section": "VI",
@@ -4887,8 +5919,14 @@
         "recursos financeiros federais"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO SISTEMA TRIBUTÁRIO NACIONAL",
         "section": "VI",
@@ -4916,8 +5954,14 @@
         "transferencias constitucionais"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO SISTEMA TRIBUTÁRIO NACIONAL",
         "section": "VI",
@@ -4947,8 +5991,14 @@
         "recursos vinculados estados"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO SISTEMA TRIBUTÁRIO NACIONAL",
         "section": "VI",
@@ -4974,8 +6024,14 @@
         "uniao estados municipios"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DO SISTEMA TRIBUTÁRIO NACIONAL",
         "section": "VI",
@@ -5004,8 +6060,14 @@
         "limites divida publica"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS FINANÇAS PÚBLICAS",
         "section": "I",
@@ -5033,8 +6095,14 @@
         "planejamento financeiro"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS FINANÇAS PÚBLICAS",
         "section": "I",
@@ -5058,8 +6126,14 @@
         "instituicoes financeiras oficiais"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS FINANÇAS PÚBLICAS",
         "section": "I",
@@ -5087,8 +6161,14 @@
         "relatorios fiscais"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS FINANÇAS PÚBLICAS",
         "section": "I",
@@ -5103,8 +6183,14 @@
       "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm#:~:text=Art.%20164-B.%20Os%20Poderes%20e%20%C3%B3rg%C3%A3os%20constitucionalmente%20aut%C3%B4nomos%20da%20Uni%C3%A3o%2C%20dos%20Estados%2C%20do%20Distrito%20Federal%20e%20dos%20Munic%C3%ADpios%20devem%20conduzir%20a%20cria%C3%A7%C3%A3o%2C",
       "keywords": [],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS FINANÇAS PÚBLICAS",
         "section": "I",
@@ -5119,8 +6205,14 @@
       "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm#:~:text=Art.%20164-C.%20A%20Uni%C3%A3o%20manter%C3%A1%20programa%20permanente%20de%20aperfei%C3%A7oamento%20da%20gest%C3%A3o%2C%20abrangendo%20o%20reconhecimento%20inicial%20de%20direitos%2C%20a%20revis%C3%A3o%20peri%C3%B3dica%2C%20a%20reavalia%C3%A7%C3%A3o",
       "keywords": [],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS FINANÇAS PÚBLICAS",
         "section": "I",
@@ -5150,8 +6242,14 @@
         "demonstrativo regionalizado"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS FINANÇAS PÚBLICAS",
         "section": "II",
@@ -5166,8 +6264,14 @@
       "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm#:~:text=Art.%20165-A.%20A%20Uni%C3%A3o%20instituir%C3%A1%20fundo%20de%20investimentos%20estruturantes%2C%20de%20natureza%20privada%20e%20com%20patrim%C3%B4nio%20pr%C3%B3prio%20separado%20do%20patrim%C3%B4nio%20da%20Uni%C3%A3o%2C%20com",
       "keywords": [],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS FINANÇAS PÚBLICAS",
         "section": "II",
@@ -5182,8 +6286,14 @@
       "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm#:~:text=Art.%20165-B.%20Fica%20criado%20o%20Conselho%20Federal%20de%20Governan%C3%A7a%20Fiscal%2C%20com%20o%20objetivo%20prec%C3%ADpuo%20de%20zelar%20pelo%20equil%C3%ADbrio%20fiscal%20do%20Pa%C3%ADs%2C%20composto",
       "keywords": [],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS FINANÇAS PÚBLICAS",
         "section": "II",
@@ -5213,8 +6323,14 @@
         "modificacao projetos lei"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS FINANÇAS PÚBLICAS",
         "section": "II",
@@ -5240,8 +6356,14 @@
         "ploa"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS FINANÇAS PÚBLICAS",
         "section": "II",
@@ -5272,8 +6394,14 @@
         "antecipacao de receita"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS FINANÇAS PÚBLICAS",
         "section": "II",
@@ -5301,8 +6429,14 @@
         "superavit financeiro"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS FINANÇAS PÚBLICAS",
         "section": "II",
@@ -5326,8 +6460,14 @@
         "execucao orcamentaria"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS FINANÇAS PÚBLICAS",
         "section": "II",
@@ -5353,8 +6493,14 @@
         "orcamento impositivo"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS FINANÇAS PÚBLICAS",
         "section": "II",
@@ -5380,8 +6526,14 @@
         "controle orcamentario"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS FINANÇAS PÚBLICAS",
         "section": "II",
@@ -5408,8 +6560,14 @@
         "transparencia gastos publicos"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS FINANÇAS PÚBLICAS",
         "section": "II",
@@ -5435,8 +6593,14 @@
         "execucao orcamentaria"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS FINANÇAS PÚBLICAS",
         "section": "II",
@@ -5462,8 +6626,14 @@
         "credito especial"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS FINANÇAS PÚBLICAS",
         "section": "II",
@@ -5487,8 +6657,14 @@
         "gestao fiscal"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS FINANÇAS PÚBLICAS",
         "section": "II",
@@ -5517,8 +6693,14 @@
         "orgao publico"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VI",
         "title_name": "Da Tributação e do Orçamento",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DAS FINANÇAS PÚBLICAS",
         "section": "II",
@@ -5548,8 +6730,14 @@
         "orgaos publicos"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VII",
         "title_name": "Da Ordem Econômica e Financeira",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DOS PRINCÍPIOS GERAIS DA ATIVIDADE ECONÔMICA",
         "section": null,
@@ -5572,8 +6760,14 @@
         "emenda constitucional 6"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VII",
         "title_name": "Da Ordem Econômica e Financeira",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DOS PRINCÍPIOS GERAIS DA ATIVIDADE ECONÔMICA",
         "section": null,
@@ -5599,8 +6793,14 @@
         "incentivo fiscal"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VII",
         "title_name": "Da Ordem Econômica e Financeira",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DOS PRINCÍPIOS GERAIS DA ATIVIDADE ECONÔMICA",
         "section": null,
@@ -5628,8 +6828,14 @@
         "administracao publica"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VII",
         "title_name": "Da Ordem Econômica e Financeira",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DOS PRINCÍPIOS GERAIS DA ATIVIDADE ECONÔMICA",
         "section": null,
@@ -5659,8 +6865,14 @@
         "jazidas de minerais"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VII",
         "title_name": "Da Ordem Econômica e Financeira",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DOS PRINCÍPIOS GERAIS DA ATIVIDADE ECONÔMICA",
         "section": null,
@@ -5688,8 +6900,14 @@
         "prorrogacao contrato"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VII",
         "title_name": "Da Ordem Econômica e Financeira",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DOS PRINCÍPIOS GERAIS DA ATIVIDADE ECONÔMICA",
         "section": null,
@@ -5704,8 +6922,14 @@
       "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm#:~:text=Art.%20175-A.%20As%20obriga%C3%A7%C3%B5es%20pecuni%C3%A1rias%20assumidas%20pela%20Uni%C3%A3o%2C%20pelos%20Estados%2C%20pelo%20Distrito%20Federal%20e%20pelos%20Munic%C3%ADpios%2C%20bem%20como%20por%20suas%20autarquias%20e",
       "keywords": [],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VII",
         "title_name": "Da Ordem Econômica e Financeira",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DOS PRINCÍPIOS GERAIS DA ATIVIDADE ECONÔMICA",
         "section": null,
@@ -5736,8 +6960,14 @@
         "capacidade reduzida"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VII",
         "title_name": "Da Ordem Econômica e Financeira",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DOS PRINCÍPIOS GERAIS DA ATIVIDADE ECONÔMICA",
         "section": null,
@@ -5766,8 +6996,14 @@
         "materiais radioativos"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VII",
         "title_name": "Da Ordem Econômica e Financeira",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DOS PRINCÍPIOS GERAIS DA ATIVIDADE ECONÔMICA",
         "section": null,
@@ -5792,8 +7028,14 @@
         "embarcacoes estrangeiras"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VII",
         "title_name": "Da Ordem Econômica e Financeira",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DOS PRINCÍPIOS GERAIS DA ATIVIDADE ECONÔMICA",
         "section": null,
@@ -5821,8 +7063,14 @@
         "isencao tributaria"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VII",
         "title_name": "Da Ordem Econômica e Financeira",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DOS PRINCÍPIOS GERAIS DA ATIVIDADE ECONÔMICA",
         "section": null,
@@ -5846,8 +7094,14 @@
         "fomento turismo"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VII",
         "title_name": "Da Ordem Econômica e Financeira",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DOS PRINCÍPIOS GERAIS DA ATIVIDADE ECONÔMICA",
         "section": null,
@@ -5871,8 +7125,14 @@
         "domicilio brasil"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VII",
         "title_name": "Da Ordem Econômica e Financeira",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DOS PRINCÍPIOS GERAIS DA ATIVIDADE ECONÔMICA",
         "section": null,
@@ -5899,8 +7159,14 @@
         "titulos divida publica"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VII",
         "title_name": "Da Ordem Econômica e Financeira",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA POLÍTICA URBANA",
         "section": null,
@@ -5926,8 +7192,14 @@
         "aquisicao de dominio"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VII",
         "title_name": "Da Ordem Econômica e Financeira",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA POLÍTICA URBANA",
         "section": null,
@@ -5955,8 +7227,14 @@
         "isencao impostos desapropriacao"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VII",
         "title_name": "Da Ordem Econômica e Financeira",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA POLÍTICA AGRÍCOLA E FUNDIÁRIA E DA REFORMA AGRÁRIA Regulamento",
         "section": null,
@@ -5980,8 +7258,14 @@
         "propriedade rural"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VII",
         "title_name": "Da Ordem Econômica e Financeira",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA POLÍTICA AGRÍCOLA E FUNDIÁRIA E DA REFORMA AGRÁRIA Regulamento",
         "section": null,
@@ -6007,8 +7291,14 @@
         "propriedade rural requisitos"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VII",
         "title_name": "Da Ordem Econômica e Financeira",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA POLÍTICA AGRÍCOLA E FUNDIÁRIA E DA REFORMA AGRÁRIA Regulamento",
         "section": null,
@@ -6036,8 +7326,14 @@
         "atividades agro-industriais"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VII",
         "title_name": "Da Ordem Econômica e Financeira",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA POLÍTICA AGRÍCOLA E FUNDIÁRIA E DA REFORMA AGRÁRIA Regulamento",
         "section": null,
@@ -6063,8 +7359,14 @@
         "interposta pessoa"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VII",
         "title_name": "Da Ordem Econômica e Financeira",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA POLÍTICA AGRÍCOLA E FUNDIÁRIA E DA REFORMA AGRÁRIA Regulamento",
         "section": null,
@@ -6088,8 +7390,14 @@
         "beneficiarios reforma agraria"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VII",
         "title_name": "Da Ordem Econômica e Financeira",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA POLÍTICA AGRÍCOLA E FUNDIÁRIA E DA REFORMA AGRÁRIA Regulamento",
         "section": null,
@@ -6113,8 +7421,14 @@
         "congresso nacional autoriza"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VII",
         "title_name": "Da Ordem Econômica e Financeira",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA POLÍTICA AGRÍCOLA E FUNDIÁRIA E DA REFORMA AGRÁRIA Regulamento",
         "section": null,
@@ -6139,8 +7453,14 @@
         "reforma agraria"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VII",
         "title_name": "Da Ordem Econômica e Financeira",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA POLÍTICA AGRÍCOLA E FUNDIÁRIA E DA REFORMA AGRÁRIA Regulamento",
         "section": null,
@@ -6163,8 +7483,14 @@
         "interesses da coletividade"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VII",
         "title_name": "Da Ordem Econômica e Financeira",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DO SISTEMA FINANCEIRO NACIONAL",
         "section": null,
@@ -6191,8 +7517,14 @@
         "avaliacao politicas"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "I",
         "chapter_name": "DISPOSIÇÃO GERAL",
         "section": null,
@@ -6222,8 +7554,14 @@
         "empregadores"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA SEGURIDADE SOCIAL",
         "section": "I",
@@ -6253,8 +7591,14 @@
         "regime geral previdencia"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA SEGURIDADE SOCIAL",
         "section": "I",
@@ -6280,8 +7624,14 @@
         "agravos saude"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA SEGURIDADE SOCIAL",
         "section": "II",
@@ -6306,8 +7656,14 @@
         "saude privada"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA SEGURIDADE SOCIAL",
         "section": "II",
@@ -6336,8 +7692,14 @@
         "aplicacao recursos saude"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA SEGURIDADE SOCIAL",
         "section": "II",
@@ -6362,8 +7724,14 @@
         "proibicao lucro saude"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA SEGURIDADE SOCIAL",
         "section": "II",
@@ -6392,8 +7760,14 @@
         "sistema unico saude"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA SEGURIDADE SOCIAL",
         "section": "II",
@@ -6423,8 +7797,14 @@
         "agentes prejudiciais a saude"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA SEGURIDADE SOCIAL",
         "section": "III",
@@ -6452,8 +7832,14 @@
         "seguridade social previdencia"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA SEGURIDADE SOCIAL",
         "section": "III",
@@ -6481,8 +7867,14 @@
         "reabilitacao de deficientes"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA SEGURIDADE SOCIAL",
         "section": "IV",
@@ -6511,8 +7903,14 @@
         "promocao social"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "II",
         "chapter_name": "DA SEGURIDADE SOCIAL",
         "section": "IV",
@@ -6536,8 +7934,14 @@
         "promocao da educacao"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA EDUCAÇÃO, DA CULTURA E DO DESPORTO",
         "section": "I",
@@ -6566,8 +7970,14 @@
         "profissionais educacao basica"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA EDUCAÇÃO, DA CULTURA E DO DESPORTO",
         "section": "I",
@@ -6592,8 +8002,14 @@
         "instituicoes pesquisa tecnologica"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA EDUCAÇÃO, DA CULTURA E DO DESPORTO",
         "section": "I",
@@ -6623,8 +8039,14 @@
         "recensear educandos ensino"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA EDUCAÇÃO, DA CULTURA E DO DESPORTO",
         "section": "I",
@@ -6648,8 +8070,14 @@
         "ensino livre"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA EDUCAÇÃO, DA CULTURA E DO DESPORTO",
         "section": "I",
@@ -6676,8 +8104,14 @@
         "processos de aprendizagem"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA EDUCAÇÃO, DA CULTURA E DO DESPORTO",
         "section": "I",
@@ -6704,8 +8138,14 @@
         "acao redistributiva escolas"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA EDUCAÇÃO, DA CULTURA E DO DESPORTO",
         "section": "I",
@@ -6734,8 +8174,14 @@
         "pagamento de pensoes"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA EDUCAÇÃO, DA CULTURA E DO DESPORTO",
         "section": "I",
@@ -6760,8 +8206,14 @@
         "financiamento educacional"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA EDUCAÇÃO, DA CULTURA E DO DESPORTO",
         "section": "I",
@@ -6790,8 +8242,14 @@
         "instituicoes educacao profissional"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA EDUCAÇÃO, DA CULTURA E DO DESPORTO",
         "section": "I",
@@ -6817,8 +8275,14 @@
         "produto interno bruto"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA EDUCAÇÃO, DA CULTURA E DO DESPORTO",
         "section": "I",
@@ -6847,8 +8311,14 @@
         "gestao da cultura"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA EDUCAÇÃO, DA CULTURA E DO DESPORTO",
         "section": "II",
@@ -6878,8 +8348,14 @@
         "danos ao patrimonio"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA EDUCAÇÃO, DA CULTURA E DO DESPORTO",
         "section": "II",
@@ -6909,8 +8385,14 @@
         "descentralizacao articulada"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA EDUCAÇÃO, DA CULTURA E DO DESPORTO",
         "section": "II",
@@ -6938,8 +8420,14 @@
         "incentivo lazer"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA EDUCAÇÃO, DA CULTURA E DO DESPORTO",
         "section": "III",
@@ -6965,8 +8453,14 @@
         "instituicoes ciencia tecnologia"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DA CIÊNCIA, TECNOLOGIA E INOVAÇÃO",
         "section": null,
@@ -6992,8 +8486,14 @@
         "transferencia tecnologia"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DA CIÊNCIA, TECNOLOGIA E INOVAÇÃO",
         "section": null,
@@ -7019,8 +8519,14 @@
         "ente beneficiario"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DA CIÊNCIA, TECNOLOGIA E INOVAÇÃO",
         "section": null,
@@ -7045,8 +8551,14 @@
         "legislar concorrentemente"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "IV",
         "chapter_name": "DA CIÊNCIA, TECNOLOGIA E INOVAÇÃO",
         "section": null,
@@ -7075,8 +8587,14 @@
         "liberdade jornalistica"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DA COMUNICAÇÃO SOCIAL",
         "section": null,
@@ -7101,8 +8619,14 @@
         "estimulo producao independente"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DA COMUNICAÇÃO SOCIAL",
         "section": null,
@@ -7130,8 +8654,14 @@
         "congresso nacional"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DA COMUNICAÇÃO SOCIAL",
         "section": null,
@@ -7159,8 +8689,14 @@
         "votacao nominal congresso"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DA COMUNICAÇÃO SOCIAL",
         "section": null,
@@ -7184,8 +8720,14 @@
         "atribuicoes conselho"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DA COMUNICAÇÃO SOCIAL",
         "section": null,
@@ -7215,8 +8757,14 @@
         "hidrogenio baixa emissao carbono"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VI",
         "chapter_name": "DO MEIO AMBIENTE",
         "section": null,
@@ -7242,8 +8790,14 @@
         "casamento religioso efeito civil"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VII",
         "chapter_name": "Da Família, da Criança, do Adolescente, do Jovem e do Idoso",
         "section": null,
@@ -7272,8 +8826,14 @@
         "ato infracional"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VII",
         "chapter_name": "Da Família, da Criança, do Adolescente, do Jovem e do Idoso",
         "section": null,
@@ -7299,8 +8859,14 @@
         "idade penal"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VII",
         "chapter_name": "Da Família, da Criança, do Adolescente, do Jovem e do Idoso",
         "section": null,
@@ -7324,8 +8890,14 @@
         "filhos maiores dever"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VII",
         "chapter_name": "Da Família, da Criança, do Adolescente, do Jovem e do Idoso",
         "section": null,
@@ -7350,8 +8922,14 @@
         "idosos sessenta e cinco anos"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VII",
         "chapter_name": "Da Família, da Criança, do Adolescente, do Jovem e do Idoso",
         "section": null,
@@ -7380,8 +8958,14 @@
         "interesse soberania pais"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VIII",
         "chapter_name": "DOS ÍNDIOS",
         "section": null,
@@ -7406,8 +8990,14 @@
         "atos do processo"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "VIII",
         "title_name": "Da Ordem Social",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": "VIII",
         "chapter_name": "DOS ÍNDIOS",
         "section": null,
@@ -7431,8 +9021,14 @@
         "constituicao federal 1988"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IX",
         "title_name": "Das Disposições Constitucionais Gerais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -7457,8 +9053,14 @@
         "amortizacoes da divida"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IX",
         "title_name": "Das Disposições Constitucionais Gerais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -7489,8 +9091,14 @@
         "encargos financeiros"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IX",
         "title_name": "Das Disposições Constitucionais Gerais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -7519,8 +9127,14 @@
         "serventia vaga"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IX",
         "title_name": "Das Disposições Constitucionais Gerais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -7542,8 +9156,14 @@
         "interesses fazendarios nacionais"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IX",
         "title_name": "Das Disposições Constitucionais Gerais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -7568,8 +9188,14 @@
         "combustiveis derivados"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IX",
         "title_name": "Das Disposições Constitucionais Gerais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -7597,8 +9223,14 @@
         "inpc ibge"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IX",
         "title_name": "Das Disposições Constitucionais Gerais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -7622,8 +9254,14 @@
         "contribuicoes previdenciarias"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IX",
         "title_name": "Das Disposições Constitucionais Gerais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -7649,8 +9287,14 @@
         "continuidade servicos"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IX",
         "title_name": "Das Disposições Constitucionais Gerais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -7674,8 +9318,14 @@
         "orbita federal"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IX",
         "title_name": "Das Disposições Constitucionais Gerais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -7704,8 +9354,14 @@
         "fundo especial"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IX",
         "title_name": "Das Disposições Constitucionais Gerais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -7731,8 +9387,14 @@
         "inclusao social"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IX",
         "title_name": "Das Disposições Constitucionais Gerais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -7756,8 +9418,14 @@
         "indenizacao vitimas"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IX",
         "title_name": "Das Disposições Constitucionais Gerais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -7781,8 +9449,14 @@
         "1º janeiro 1995"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IX",
         "title_name": "Das Disposições Constitucionais Gerais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -7807,8 +9481,14 @@
         "estabilidade servidor publico"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IX",
         "title_name": "Das Disposições Constitucionais Gerais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -7832,8 +9512,14 @@
         "previdencia social limites"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IX",
         "title_name": "Das Disposições Constitucionais Gerais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -7859,8 +9545,14 @@
         "administracao fundos"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IX",
         "title_name": "Das Disposições Constitucionais Gerais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,
@@ -7884,8 +9576,14 @@
         "previdencia social recursos"
       ],
       "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
         "title": "IX",
         "title_name": "Das Disposições Constitucionais Gerais",
+        "subtitle": null,
+        "subtitle_name": null,
         "chapter": null,
         "chapter_name": null,
         "section": null,

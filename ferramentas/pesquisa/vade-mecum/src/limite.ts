@@ -35,7 +35,7 @@ export const JANELA_MS = 60_000;
 /**
  * Teto de chaves contadas ao mesmo tempo. No pior caso cada chave de ator guarda 121
  * instantes (com a cota de 120): com as 20 mil chaves cheias, a medida de 30/12/2026 deu
- * 2,42 milhões de instantes em 44 MB de heap, e a limpeza levou 8 ms na mediana. O
+ * 2,42 milhões de instantes em 44 MB de heap, e a limpeza levou de 3,5 a 8 ms num Mac. O
  * tráfego de dezembro de 2026 mantinha algumas centenas de chaves vivas.
  */
 export const MAX_CHAVES = 20_000;
@@ -52,7 +52,7 @@ export class LimiteDeTaxa {
   constructor(
     private readonly porAtor: number,
     private readonly porOrigem: number,
-    private readonly relogio: () => number = Date.now,
+    private readonly relogio: () => number = relogioQueNaoVolta,
     private readonly maxChaves: number = MAX_CHAVES,
   ) {
     // Teto zero, negativo ou que não é número desmontaria as contas abaixo: com o teto do
@@ -68,7 +68,7 @@ export class LimiteDeTaxa {
     }
   }
 
-  private ultimaLimpeza = 0;
+  private ultimaLimpeza = Number.NEGATIVE_INFINITY;
 
   /** Conta a requisição e diz se ela passa. */
   conferir(ator: Ator, ip: string): Veredito {
@@ -138,6 +138,15 @@ export class LimiteDeTaxa {
     this.acessos.set(chave, historico);
     return historico.length;
   }
+}
+
+/**
+ * Milissegundos desde que o processo subiu. O relógio de parede pode ser acertado para
+ * trás, e aí instantes já guardados ficariam no futuro: a janela duraria mais do que um
+ * minuto e a limpeza, que olha o último da lista, erraria. Este só anda para a frente.
+ */
+function relogioQueNaoVolta(): number {
+  return performance.now();
 }
 
 /** Chave comprida vira resumo de tamanho fixo. */

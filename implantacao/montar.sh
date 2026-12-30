@@ -78,14 +78,19 @@ if [ "${mem_mb:-0}" -lt 4000 ] && [ "${swap_mb:-0}" -lt 512 ]; then
   else
     if [ ! -e /swapfile ] && [ ! -L /swapfile ]; then
       echo "    RAM ${mem_mb} MB e sem troca: criando /swapfile de 2 GB"
-      # O arquivo nasce com outro nome e só vira /swapfile depois de formatado. Montagem
-      # interrompida no meio deixa o /swapfile.montando, que é desta rotina e some aqui;
-      # um /swapfile que já existe nunca é formatado de novo.
-      rm -f /swapfile.montando
-      install -m 600 /dev/null /swapfile.montando
-      fallocate -l 2G /swapfile.montando 2>/dev/null || dd if=/dev/zero of=/swapfile.montando bs=1M count=2048 status=none
-      mkswap /swapfile.montando >/dev/null
-      mv /swapfile.montando /swapfile
+      # O arquivo nasce com um nome só dele e só vira /swapfile depois de formatado, por um
+      # link que não sobrescreve: se um /swapfile aparecer no meio, o ln falha e o script
+      # para. Montagem interrompida deixa um /swapfile.montando.XXXXXX de 2 GB, que esta
+      # rotina não apaga sozinha, porque não tem como provar que é dela.
+      sobras="$(find / -maxdepth 1 -name 'swapfile.montando.*' 2>/dev/null)"
+      if [ -n "$sobras" ]; then
+        echo "    aviso: sobra de montagem interrompida, pode apagar à mão: $(tr '\n' ' ' <<<"$sobras")"
+      fi
+      novo="$(mktemp /swapfile.montando.XXXXXX)"
+      fallocate -l 2G "$novo" 2>/dev/null || dd if=/dev/zero of="$novo" bs=1M count=2048 status=none
+      mkswap "$novo" >/dev/null
+      ln -T -- "$novo" /swapfile
+      rm -- "$novo"
     else
       echo "    RAM ${mem_mb} MB e /swapfile desligado: conferindo antes de ligar"
       # Só liga o que o blkid reconhece como área de troca. Arquivo sem marca, com outra
@@ -96,7 +101,6 @@ if [ "${mem_mb:-0}" -lt 4000 ] && [ "${swap_mb:-0}" -lt 512 ]; then
         echo "    ERRO: /swapfile já existe e o blkid não o reconhece como área de troca (saída $saida_blkid, marca '${marca}'). Veja o arquivo; se for sobra, apague e rode de novo." >&2
         exit 1
       fi
-      chmod 600 /swapfile
     fi
     swapon /swapfile
   fi

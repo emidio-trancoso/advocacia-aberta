@@ -1,0 +1,13 @@
+# A base muda poucas vezes por mês; olhar a main a cada 10 minutos é de sobra.
+
+[Unit]
+Description=Olha a main e atualiza o MCP quando o motor ou os dados mudam
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=10min
+RandomizedDelaySec=90
+Unit=atualizar.service
+
+[Install]
+WantedBy=timers.target

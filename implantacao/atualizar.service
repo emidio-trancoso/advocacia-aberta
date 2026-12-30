@@ -1,0 +1,13 @@
+# Leva à máquina o que entrou na main. Acionado pelo atualizar.timer.
+
+[Unit]
+Description=Atualiza o MCP da Advocacia Aberta a partir da main
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=advocacia
+Environment=HOME=/srv/advocacia
+WorkingDirectory=/srv/advocacia
+ExecStart=/srv/advocacia/advocacia-aberta/implantacao/atualizar.sh

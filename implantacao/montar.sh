@@ -1,0 +1,261 @@
+#!/usr/bin/env bash
+#
+# Monta do zero a máquina que serve o MCP e o site da Advocacia Aberta.
+#
+# Roda numa Ubuntu limpa, como root, e pode rodar de novo quantas vezes for preciso:
+# cada passo confere o que já existe antes de mexer. Nenhum segredo entra aqui nem sai
+# daqui; o que a máquina precisa guardar em segredo (a chave de leitura do site) nasce
+# nela e fica nela.
+#
+# Primeira vez, numa máquina limpa:
+#   curl -fsSL https://raw.githubusercontent.com/emidio-trancoso/advocacia-aberta/main/implantacao/montar.sh | sudo bash
+# Depois, para aplicar mudança de unidade, de versão ou deste script:
+#   sudo bash /srv/advocacia/advocacia-aberta/implantacao/montar.sh
+#
+# Ambiente (tudo opcional):
+#   AA_ORIGEM     repositório do motor   (padrão: https://github.com/emidio-trancoso/advocacia-aberta.git)
+#   AA_BRANCH     branch que a máquina segue          (padrão: main)
+#   AA_NOME_MCP   nome do MCP             (padrão: mcp.advocaciaaberta.org)
+#   AA_NOME_SITE  nome do site            (padrão: advocaciaaberta.org)
+#   AA_NOME_WWW   nome com www            (padrão: www.advocaciaaberta.org)
+#   AA_GEO=sim    baixa o DB-IP Lite e monta o índice geográfico do relatório de uso
+#
+# Os três nomes servem para a máquina atender num endereço de teste antes da virada do
+# DNS. Informados aqui, ficam em /etc/caddy/ambiente; para voltar aos de produção, apague
+# esse arquivo e rode `sudo systemctl restart caddy`.
+
+set -euo pipefail
+
+USUARIO="advocacia"
+CASA="/srv/advocacia"
+REPO="$CASA/advocacia-aberta"
+ORIGEM="${AA_ORIGEM:-https://github.com/emidio-trancoso/advocacia-aberta.git}"
+BRANCH="${AA_BRANCH:-main}"
+VADE="$REPO/ferramentas/pesquisa/vade-mecum"
+PASTA="$REPO/implantacao"
+BUN="$CASA/.bun/bin/bun"
+
+passo() { echo; echo "==> $*"; }
+# Roda um comando como o usuário do serviço, a partir da pasta dele: quem chama o
+# montar.sh pode estar numa pasta que esse usuário não consegue ler.
+como_usuario() { ( cd "$CASA" && runuser -u "$USUARIO" -- env HOME="$CASA" "$@" ); }
+
+# Instala um arquivo só quando o conteúdo muda. Devolve 0 se trocou, 1 se já estava igual.
+instalar_se_mudou() {
+  local origem="$1" destino="$2"
+  if cmp -s "$origem" "$destino" 2>/dev/null; then
+    return 1
+  fi
+  install -D -m 644 "$origem" "$destino"
+  return 0
+}
+
+# O corpo fica numa função para o bash ler o arquivo inteiro antes de executar. Rodando
+# por `curl | bash`, um comando que lesse a entrada padrão engoliria o resto do script.
+principal() {
+
+if [ "$(id -u)" -ne 0 ]; then
+  echo "Rode como root: sudo bash implantacao/montar.sh" >&2
+  exit 1
+fi
+
+passo "1/11 Pacotes"
+export DEBIAN_FRONTEND=noninteractive
+# Máquina recém-criada costuma estar com a atualização automática segurando a trava do
+# apt: espera por ela em vez de falhar.
+APT=(apt-get -o DPkg::Lock::Timeout=300)
+"${APT[@]}" update -qq
+"${APT[@]}" install -y -qq curl ca-certificates gnupg unzip git rsync python3 openssh-client \
+  sudo util-linux debian-keyring debian-archive-keyring apt-transport-https
+
+passo "2/11 Memória de troca (folga para o pico de carga do acervo)"
+mem_mb="$(free -m | awk '/^Mem:/{print $2}')"
+swap_mb="$(free -m | awk '/^Swap:/{print $2}')"
+if [ "${mem_mb:-0}" -lt 4000 ] && [ "${swap_mb:-0}" -lt 512 ]; then
+  if [ -f /swapfile ]; then
+    # Já existe e está desligado: liga o que está lá, sem recriar por cima.
+    echo "    RAM ${mem_mb} MB e /swapfile desligado: ligando"
+  else
+    echo "    RAM ${mem_mb} MB e sem troca: criando /swapfile de 2 GB"
+    fallocate -l 2G /swapfile 2>/dev/null || dd if=/dev/zero of=/swapfile bs=1M count=2048 status=none
+    chmod 600 /swapfile
+    mkswap /swapfile >/dev/null
+  fi
+  swapon /swapfile
+  grep -q '^/swapfile ' /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab
+else
+  echo "    ok (RAM ${mem_mb} MB, troca ${swap_mb} MB)"
+fi
+
+passo "3/11 Usuário do serviço ($USUARIO, sem senha e sem sudo além de duas linhas)"
+if ! id "$USUARIO" >/dev/null 2>&1; then
+  useradd --system --create-home --home-dir "$CASA" --shell /bin/bash "$USUARIO"
+fi
+chmod 755 "$CASA"
+
+passo "4/11 Repositório ($ORIGEM, branch $BRANCH)"
+if [ ! -d "$REPO/.git" ]; then
+  como_usuario git clone --quiet --branch "$BRANCH" "$ORIGEM" "$REPO"
+else
+  echo "    já clonado em $(como_usuario git -C "$REPO" rev-parse --short HEAD); quem avança é o atualizar.sh"
+fi
+
+passo "5/11 Bun, na versão fixada em implantacao/versoes.env"
+# shellcheck disable=SC1091
+. "$PASTA/versoes.env"
+if [ "$("$BUN" --version 2>/dev/null || true)" != "$BUN_VERSAO" ]; then
+  como_usuario bash -c "curl -fsSL https://bun.sh/install | bash -s 'bun-v$BUN_VERSAO'" >/dev/null
+fi
+echo "    bun $("$BUN" --version)"
+como_usuario bash -c "cd '$VADE' && '$BUN' install --frozen-lockfile"
+
+passo "6/11 Guarda do journal (90 dias)"
+if instalar_se_mudou "$PASTA/journald-retencao.conf" /etc/systemd/journald.conf.d/90-retencao.conf; then
+  systemctl restart systemd-journald
+fi
+
+passo "7/11 Serviço do MCP"
+# Reiniciar o MCP tira o endereço do ar enquanto o acervo carrega. Só reinicia quando a
+# unidade mudou; se está igual e o serviço está de pé, fica como está.
+if instalar_se_mudou "$PASTA/vade-mecum-mcp.service" /etc/systemd/system/vade-mecum-mcp.service; then
+  systemctl daemon-reload
+  systemctl enable --quiet vade-mecum-mcp
+  systemctl restart vade-mecum-mcp
+elif ! systemctl is-active --quiet vade-mecum-mcp; then
+  systemctl enable --quiet vade-mecum-mcp
+  systemctl restart vade-mecum-mcp
+else
+  echo "    unidade igual e serviço de pé: sem reinício"
+fi
+"$PASTA/conferir.sh" http://127.0.0.1:8080 180
+
+passo "8/11 Caddy"
+if ! command -v caddy >/dev/null 2>&1; then
+  curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | gpg --batch --yes --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+  curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' > /etc/apt/sources.list.d/caddy-stable.list
+  "${APT[@]}" update -qq
+  "${APT[@]}" install -y -qq caddy
+fi
+echo "    $(caddy version | cut -d' ' -f1)"
+install -d -m 755 /var/www/mcp/.well-known
+install -d -m 755 -o "$USUARIO" -g "$USUARIO" /var/www/site /var/www/site/versoes
+install -d -m 755 -o caddy -g caddy /var/log/caddy
+# Enquanto nenhuma versão do site foi publicada, o atalho aponta para uma pasta vazia.
+if [ ! -L /var/www/site/atual ]; then
+  install -d -m 755 -o "$USUARIO" -g "$USUARIO" /var/www/site/versoes/vazio
+  como_usuario ln -s versoes/vazio /var/www/site/atual
+fi
+# O Caddyfile da máquina só importa o do repositório: o que está na main é o que vale.
+tmp_caddy="$(mktemp -d)"
+mudou_caddy=""
+echo "import $PASTA/Caddyfile" > "$tmp_caddy/Caddyfile"
+printf '[Service]\nEnvironmentFile=-/etc/caddy/ambiente\n' > "$tmp_caddy/ambiente.conf"
+instalar_se_mudou "$tmp_caddy/Caddyfile" /etc/caddy/Caddyfile && mudou_caddy="sim"
+instalar_se_mudou "$tmp_caddy/ambiente.conf" /etc/systemd/system/caddy.service.d/ambiente.conf && mudou_caddy="sim"
+if [ -n "${AA_NOME_MCP:-}${AA_NOME_SITE:-}${AA_NOME_WWW:-}" ]; then
+  {
+    [ -n "${AA_NOME_MCP:-}" ] && echo "AA_NOME_MCP=$AA_NOME_MCP"
+    [ -n "${AA_NOME_SITE:-}" ] && echo "AA_NOME_SITE=$AA_NOME_SITE"
+    [ -n "${AA_NOME_WWW:-}" ] && echo "AA_NOME_WWW=$AA_NOME_WWW"
+    true
+  } > "$tmp_caddy/ambiente"
+  instalar_se_mudou "$tmp_caddy/ambiente" /etc/caddy/ambiente && mudou_caddy="sim"
+  echo "    nomes de teste em /etc/caddy/ambiente:"
+  sed 's/^/      /' /etc/caddy/ambiente
+fi
+rm -rf "$tmp_caddy"
+systemctl daemon-reload
+systemctl enable --quiet caddy
+if [ -n "$mudou_caddy" ] || ! systemctl is-active --quiet caddy; then
+  # Nome ou ambiente novo só vale com o processo reiniciado.
+  systemctl restart caddy
+else
+  # Mesma configuração de máquina: recarrega, para ler o Caddyfile do repositório sem cair.
+  systemctl reload caddy
+fi
+
+passo "9/11 Permissão mínima para o usuário do serviço"
+# Duas linhas, sem senha: reiniciar o MCP e recarregar o Caddy. Validadas antes de instalar.
+SYSTEMCTL="$(command -v systemctl)"
+tmp_sudo="$(mktemp)"
+{
+  echo "$USUARIO ALL=(root) NOPASSWD: $SYSTEMCTL restart vade-mecum-mcp"
+  echo "$USUARIO ALL=(root) NOPASSWD: $SYSTEMCTL reload caddy"
+} > "$tmp_sudo"
+if visudo -cf "$tmp_sudo" >/dev/null; then
+  install -m 440 -o root -g root "$tmp_sudo" /etc/sudoers.d/advocacia-aberta
+else
+  echo "    ERRO: regra de sudo inválida; a atualização automática não vai conseguir reiniciar o serviço." >&2
+fi
+rm -f "$tmp_sudo"
+
+passo "10/11 Chave de leitura do site (o repositório do site é privado)"
+como_usuario install -d -m 700 "$CASA/.ssh"
+if [ ! -f "$CASA/.ssh/site_ed25519" ]; then
+  como_usuario ssh-keygen -q -t ed25519 -N '' -C "advocacia-aberta-site, leitura, $(hostname)" -f "$CASA/.ssh/site_ed25519"
+fi
+# A chave pública do GitHub vai fixada num arquivo só desta instalação, para a máquina
+# não confiar no primeiro que responder. Impressão digital publicada pelo GitHub:
+# SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU
+# https://docs.github.com/pt/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints
+como_usuario bash -c "cat > '$CASA/.ssh/site_known_hosts'" <<'CHAVE'
+github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
+CHAVE
+# O apelido entra no ~/.ssh/config uma vez; o que já estiver lá fica como está.
+if ! grep -qs '^Host github-site$' "$CASA/.ssh/config"; then
+  como_usuario bash -c "cat >> '$CASA/.ssh/config'" <<'CONFIG'
+Host github-site
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/site_ed25519
+  IdentitiesOnly yes
+  UserKnownHostsFile ~/.ssh/site_known_hosts
+  StrictHostKeyChecking yes
+CONFIG
+fi
+chmod 600 "$CASA/.ssh/config" "$CASA/.ssh/site_known_hosts"
+
+passo "11/11 Atualização automática do MCP e do site"
+for unidade in atualizar.service atualizar.timer atualizar-site.service atualizar-site.timer; do
+  install -m 644 "$PASTA/$unidade" "/etc/systemd/system/$unidade"
+done
+systemctl daemon-reload
+systemctl enable --quiet --now atualizar.timer atualizar-site.timer
+systemctl list-timers atualizar.timer atualizar-site.timer --no-pager 2>/dev/null | sed -n '1,3p' || true
+
+if [ "${AA_GEO:-}" = "sim" ]; then
+  passo "Extra: índice geográfico do relatório de uso (DB-IP Lite, CC BY 4.0)"
+  tmp_geo="$(mktemp -d)"
+  mes="$(date +%Y-%m)"
+  anterior="$(date -d "$(date +%Y-%m-01) -1 month" +%Y-%m)"
+  for m in "$mes" "$anterior"; do
+    if curl -fsSL -o "$tmp_geo/dbip.csv.gz" "https://download.db-ip.com/free/dbip-city-lite-$m.csv.gz"; then
+      python3 "$REPO/ferramentas/manutencao/construir_indice_geo.py" "$tmp_geo/dbip.csv.gz" /var/lib/dbip
+      break
+    fi
+  done
+  rm -rf "$tmp_geo"
+fi
+
+cat <<FIM
+
+===================================================================
+Máquina montada. O que fica fora dela, e só uma pessoa faz:
+
+  1) Chave de leitura do site. Cadastre a chave pública abaixo em
+     github.com/emidio-trancoso/advocacia-aberta-site > Settings > Deploy keys,
+     sem marcar "Allow write access". Até lá o site não é publicado aqui.
+
+$(sed 's/^/       /' "$CASA/.ssh/site_ed25519.pub")
+
+  2) Rede: liberar a entrada nas portas 80 e 443 no firewall da nuvem.
+  3) DNS: apontar os nomes para o IP público desta máquina.
+  4) OpenAI: o arquivo de prova de posse do domínio, em
+     /var/www/mcp/.well-known/openai-apps-challenge
+
+Conferir de fora:  bash $PASTA/conferir.sh https://${AA_NOME_MCP:-mcp.advocaciaaberta.org}
+===================================================================
+FIM
+}
+
+principal "$@"

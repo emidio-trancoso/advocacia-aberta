@@ -1,0 +1,13 @@
+# Publica o site a partir da branch `publicado`. Acionado pelo atualizar-site.timer.
+
+[Unit]
+Description=Publica o site da Advocacia Aberta a partir da branch publicado
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=advocacia
+Environment=HOME=/srv/advocacia
+WorkingDirectory=/srv/advocacia
+ExecStart=/srv/advocacia/advocacia-aberta/implantacao/atualizar-site.sh

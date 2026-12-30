@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Relatório de uso do site e do servidor MCP a partir dos logs do Caddy.
 
-Lê os arquivos JSON de acesso gravados por deploy/Caddyfile e resume volume,
+Lê os arquivos JSON de acesso gravados por implantacao/Caddyfile e resume volume,
 clientes e páginas em linguagem direta. Os IPs já chegam mascarados do Caddy
 (faixa /24), então este relatório conta faixas de rede, não pessoas.
 

@@ -30,7 +30,7 @@ confere() {  # confere "descrição" comando...
   if "$@" >/dev/null 2>&1; then echo "  ok     $descricao"; else echo "  FALHOU $descricao"; falhas=$((falhas + 1)); fi
 }
 G() { git -C "$AUTOR" -c user.name=ensaio -c user.email=ensaio@exemplo.invalid "$@"; }
-como() { runuser -u advocacia -- env HOME=/srv/advocacia MCP_BRANCH=ensaio MCP_ESPERA=90 "$@"; }
+como() { ( cd /srv/advocacia && runuser -u advocacia -- env HOME=/srv/advocacia MCP_BRANCH=ensaio MCP_ESPERA=90 "$@" ); }
 no_ar() { git -C "$CLONE" rev-parse --short HEAD; }
 
 titulo "0. origem local com o commit em teste, na branch ensaio"
@@ -123,7 +123,7 @@ publicar() {
     && git branch -M publicado && git push -qf "$SITE" publicado )
   chmod -R a+rX "$SITE"
 }
-site() { runuser -u advocacia -- env HOME=/srv/advocacia SITE_ORIGEM="$SITE" /srv/advocacia/advocacia-aberta/implantacao/atualizar-site.sh; }
+site() { ( cd /srv/advocacia && runuser -u advocacia -- env HOME=/srv/advocacia SITE_ORIGEM="$SITE" /srv/advocacia/advocacia-aberta/implantacao/atualizar-site.sh ); }
 mkdir -p "$SITE_AUTOR/acervo/sumulas/419" "$SITE_AUTOR/.well-known"
 echo '<p>início v1</p>' > "$SITE_AUTOR/index.html"
 echo '<p>súmula 419</p>' > "$SITE_AUTOR/acervo/sumulas/419/index.html"

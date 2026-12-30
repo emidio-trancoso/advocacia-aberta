@@ -36,7 +36,9 @@ PASTA="$REPO/implantacao"
 BUN="$CASA/.bun/bin/bun"
 
 passo() { echo; echo "==> $*"; }
-como_usuario() { runuser -u "$USUARIO" -- env HOME="$CASA" "$@"; }
+# Roda um comando como o usuário do serviço, a partir da pasta dele: quem chama o
+# montar.sh pode estar numa pasta que esse usuário não consegue ler.
+como_usuario() { ( cd "$CASA" && runuser -u "$USUARIO" -- env HOME="$CASA" "$@" ); }
 
 # Instala um arquivo só quando o conteúdo muda. Devolve 0 se trocou, 1 se já estava igual.
 instalar_se_mudou() {
@@ -97,7 +99,7 @@ if [ "$("$BUN" --version 2>/dev/null || true)" != "$BUN_VERSAO" ]; then
   como_usuario bash -c "curl -fsSL https://bun.sh/install | bash -s 'bun-v$BUN_VERSAO'" >/dev/null
 fi
 echo "    bun $("$BUN" --version)"
-( cd "$VADE" && como_usuario "$BUN" install --frozen-lockfile )
+como_usuario bash -c "cd '$VADE' && '$BUN' install --frozen-lockfile"
 
 passo "6/11 Guarda do journal (90 dias)"
 if instalar_se_mudou "$PASTA/journald-retencao.conf" /etc/systemd/journald.conf.d/90-retencao.conf; then

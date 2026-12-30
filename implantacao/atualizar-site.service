@@ -9,4 +9,5 @@ Wants=network-online.target
 Type=oneshot
 User=advocacia
 Environment=HOME=/srv/advocacia
+WorkingDirectory=/srv/advocacia
 ExecStart=/srv/advocacia/advocacia-aberta/implantacao/atualizar-site.sh

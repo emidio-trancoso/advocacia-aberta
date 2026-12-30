@@ -7,6 +7,9 @@
 #   conferir.sh                                   a própria máquina, até 120 s
 #   conferir.sh https://mcp.advocaciaaberta.org   de fora
 #
+# Com AA_RESOLVER="nome:443:IP" no ambiente, as requisições vão para esse IP sem passar
+# pelo DNS (é o --resolve do curl). O conferir-de-fora.sh usa isso na virada.
+#
 # Sai com 0 quando a busca devolve resultado, e com 1 no primeiro passo que falhar.
 # A busca de conferência entra na contagem diária de uso como qualquer outra.
 
@@ -18,9 +21,15 @@ URL="${BASE%/}/mcp"
 
 log() { echo "[conferir] $*"; }
 
+RESOLVER=()
+# Com o IP fixado, nenhum proxy do ambiente entra no caminho: com proxy, o curl ignoraria o IP.
+[ -n "${AA_RESOLVER:-}" ] && RESOLVER=(--resolve "$AA_RESOLVER" --noproxy '*')
+# Todo pedido passa por aqui. A expansão com "+" aguenta a lista vazia no bash 3.2 do macOS.
+pedir() { curl ${RESOLVER[@]+"${RESOLVER[@]}"} "$@"; }
+
 # 1. /health. O processo leva dezenas de segundos para carregar o acervo; por isso a espera.
 inicio="$(date +%s)"
-until curl -fsS -m 5 "${BASE%/}/health" >/dev/null 2>&1; do
+until pedir -fsS -m 5 "${BASE%/}/health" >/dev/null 2>&1; do
   if [ $(( $(date +%s) - inicio )) -ge "$ESPERA" ]; then
     log "FALHA: /health não respondeu em ${ESPERA}s"
     exit 1
@@ -34,7 +43,7 @@ tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 H=(-H 'content-type: application/json' -H 'accept: application/json, text/event-stream')
 
-if ! curl -sS -m 30 -D "$tmp/cabecalhos" -o "$tmp/corpo" "${H[@]}" -X POST "$URL" \
+if ! pedir -sS -m 30 -D "$tmp/cabecalhos" -o "$tmp/corpo" "${H[@]}" -X POST "$URL" \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"conferencia-da-maquina","version":"1"}}}'; then
   log "FALHA: o initialize não completou"
   exit 1
@@ -45,14 +54,14 @@ if [ -z "$sessao" ]; then
   exit 1
 fi
 
-curl -sS -m 10 -o /dev/null "${H[@]}" -H "mcp-session-id: $sessao" -X POST "$URL" \
+pedir -sS -m 10 -o /dev/null "${H[@]}" -H "mcp-session-id: $sessao" -X POST "$URL" \
   -d '{"jsonrpc":"2.0","method":"notifications/initialized"}' || true
 
-codigo="$(curl -sS -m 60 -o "$tmp/corpo" -w '%{http_code}' "${H[@]}" -H "mcp-session-id: $sessao" -X POST "$URL" \
+codigo="$(pedir -sS -m 60 -o "$tmp/corpo" -w '%{http_code}' "${H[@]}" -H "mcp-session-id: $sessao" -X POST "$URL" \
   -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"buscar_sumula","arguments":{"query":"depositário infiel"}}}')" || codigo="000"
 
 # Encerra a sessão aberta por esta conferência, tenha a busca dado certo ou não.
-curl -sS -m 10 -o /dev/null -X DELETE "${H[@]}" -H "mcp-session-id: $sessao" "$URL" || true
+pedir -sS -m 10 -o /dev/null -X DELETE "${H[@]}" -H "mcp-session-id: $sessao" "$URL" || true
 
 if [ "$codigo" != "200" ]; then
   log "FALHA: a busca respondeu $codigo"

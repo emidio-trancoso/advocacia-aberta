@@ -12,6 +12,7 @@ nesta pasta. Nenhum segredo mora aqui.
 | `atualizar.sh`, `.service`, `.timer` | A cada 10 minutos, leva à máquina o que entrou na `main`; se a versão nova não atende, volta à anterior |
 | `atualizar-site.sh`, `.service`, `.timer` | A cada 15 minutos, publica o site novo, trocando a versão inteira de uma vez |
 | `conferir.sh` | Espera o `/health` e faz uma busca real pelo protocolo. Serve na máquina e de fora |
+| `conferir-de-fora.sh` | Confere de fora os três endereços: certificados, MCP, arquivos da raiz do site, cópia Markdown do acervo e redirecionamentos. Com `--ip`, confere uma máquina escolhida sem passar pelo DNS |
 | `journald-retencao.conf` | Limite de 90 dias para o journal, onde fica a soma diária de uso |
 | `versoes.env` | A versão do Bun que a máquina usa |
 
@@ -110,6 +111,39 @@ bash implantacao/conferir.sh https://mcp.advocaciaaberta.org   # de fora
 
 Sai com 0 quando a busca devolve súmula. A busca de conferência entra na contagem diária
 de uso como qualquer outra, com a origem `127.0.0.0/24` quando roda na máquina.
+
+Para conferir tudo o que a internet vê, de qualquer computador com `curl` e `openssl`:
+
+```bash
+bash implantacao/conferir-de-fora.sh                       # os três nomes de produção
+bash implantacao/conferir-de-fora.sh --ip 203.0.113.10     # os mesmos nomes, numa máquina escolhida
+bash implantacao/conferir-de-fora.sh --mcp mcp.203-0-113-10.sslip.io \
+  --site site.203-0-113-10.sslip.io --www www.203-0-113-10.sslip.io   # endereço de teste
+```
+
+Ele confere os três certificados (com pelo menos 15 dias de validade) e diz qual IP
+atendeu cada nome, o `/health` e uma busca real no MCP, os arquivos da raiz do site
+(`/versao.txt`, `/paginas.json`, `/llms.txt`, `/robots.txt`, `/sitemap-index.xml`,
+`/.well-known/mcp-registry-auth`, e os que forem passados com `--raiz`), o tipo e o `Link`
+canônico de uma cópia Markdown do acervo, e os redirecionamentos do `www` e do `http://`,
+com caminho e consulta preservados. Sai com 1 se alguma conferência falha.
+
+Sozinho, o roteiro confere que cada arquivo existe e não está vazio; um arquivo errado
+que responde 200 passa. Para conferir o conteúdo, `--referencia` compara com uma máquina
+que já está certa: cada arquivo da raiz do site e a prova de posse da OpenAI precisam ser
+idênticos aos dela, e as duas precisam publicar a mesma versão do site.
+
+```bash
+# a máquina nova, no endereço de teste, contra a produção de hoje
+bash implantacao/conferir-de-fora.sh --referencia dns --mcp mcp.203-0-113-10.sslip.io \
+  --site site.203-0-113-10.sslip.io --www www.203-0-113-10.sslip.io
+# na virada: a máquina nova pelo IP dela, contra a antiga pelo IP dela
+bash implantacao/conferir-de-fora.sh --ip 203.0.113.10 --referencia 198.51.100.20
+```
+
+`--versao TEXTO` exige que o `/versao.txt` diga exatamente isso, e `--exige-desafio` faz
+da prova de posse da OpenAI (`/.well-known/openai-apps-challenge`, arquivo que fica fora
+do repositório) uma falha em vez de um aviso, mesmo sem referência.
 
 ## O que a máquina registra
 

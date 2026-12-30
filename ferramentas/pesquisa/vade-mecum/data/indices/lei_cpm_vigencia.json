@@ -23,15 +23,15 @@
     "fonte": {
       "arquivo": "lei_cpm.json",
       "colecao": "artigos",
-      "sha256": "3ce8450dd049f520646cd568a1fb196a27918b4200a69562df2a2678de5ca9b9",
+      "sha256": "11209dbeb627800bcf5bd6d86c80869ae3c46d868df152fb7d57b0e798cdb144",
       "total_registros": 411,
-      "gerado_em": "2026-12-30T19:52:09+00:00"
+      "gerado_em": "2026-12-30T20:46:58+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
       "artigos_com_anotacao": 109,
-      "anotacoes": 244,
+      "anotacoes": 243,
       "anotacoes_sem_diploma_nomeado": 3
     }
   },
@@ -543,17 +543,6 @@
           },
           "trecho": "Art. 52.",
           "literal": "(Revogado pela Lei nº 14.688, de 2023)"
-        },
-        {
-          "tipo": "redacao",
-          "unidade": "caput",
-          "diploma": {
-            "especie": "Lei",
-            "numero": "14.688",
-            "ano": 2023
-          },
-          "trecho": "Coautoria",
-          "literal": "(Redação dada pela Lei nº 14.688, de 2023)"
         }
       ]
     },

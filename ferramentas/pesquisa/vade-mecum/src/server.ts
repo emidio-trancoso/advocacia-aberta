@@ -72,8 +72,10 @@ const formatarNumero = new Intl.NumberFormat("pt-BR").format;
 
 // Todas as ferramentas são de leitura sobre um snapshot curado local: não alteram estado,
 // são idempotentes e não consultam a web aberta.
-// Cada ferramenta leva também um `title`, o nome que o assistente mostra à pessoa quando pede
-// licença para chamá-la. Os diretórios de conectores recusam ferramenta sem título.
+// Cada ferramenta leva também um título, o nome que o assistente mostra à pessoa quando pede
+// licença para chamá-la. Ele vai em dois lugares, porque o protocolo tem os dois: `title` na
+// ferramenta (versão de 2025-06-18) e `annotations.title` (a forma anterior, que é a que o
+// diretório de conectores do Claude lê e cobra).
 const ANOTACOES_LEITURA = {
   readOnlyHint: true,
   destructiveHint: false,
@@ -180,7 +182,7 @@ Súmulas comuns do STJ e STF não são vinculantes por si sós; confira vigênci
 As súmulas vinculantes trazem os precedentes representativos declarados pelo STF na página do enunciado, com link do inteiro teor e, quando a citação oficial os menciona, o tema de repercussão geral correspondente.
 
 Use quando o usuário mencionar número de súmula, ou quando a questão jurídica puder ter orientação sumulada.`,
-          annotations: ANOTACOES_LEITURA,
+          annotations: { ...ANOTACOES_LEITURA, title: "Buscar súmulas do STJ, do STF e vinculantes" },
           inputSchema: {
             type: "object",
             properties: {
@@ -214,7 +216,7 @@ O produto não é vinculante por si só; examine os julgados indicados antes de 
 Aceita busca por palavras-chave ou por número de edição ("edição 142", "JT 142").
 
 Use para localizar uma síntese institucional e partir dela para os julgados correspondentes.`,
-          annotations: ANOTACOES_LEITURA,
+          annotations: { ...ANOTACOES_LEITURA, title: "Buscar na Jurisprudência em Teses do STJ" },
           inputSchema: {
             type: "object",
             properties: {
@@ -243,7 +245,7 @@ Aceita busca por número ("1377", "tema 1377", "tema repetitivo 1302") ou palavr
 A busca por número devolve o tema pedido ou nada — nunca outro tema.
 
 Use quando a questão puder ser objeto de recurso repetitivo, para verificar se já há tese firmada.`,
-          annotations: ANOTACOES_LEITURA,
+          annotations: { ...ANOTACOES_LEITURA, title: "Buscar temas repetitivos do STJ" },
           inputSchema: {
             type: "object",
             properties: {
@@ -271,7 +273,7 @@ Quando o mérito foi julgado e há tese firmada vigente e aplicável, sua observ
 Aceita busca por número ("tema 69", "RG 69", "repercussão geral 660") ou palavras-chave.
 
 Use quando a questão constitucional puder ser objeto de repercussão geral, para verificar se o STF já firmou tese.`,
-          annotations: ANOTACOES_LEITURA,
+          annotations: { ...ANOTACOES_LEITURA, title: "Buscar temas de repercussão geral do STF" },
           inputSchema: {
             type: "object",
             properties: {
@@ -299,7 +301,7 @@ O resumo não é vinculante por si só; examine o inteiro teor e a situação at
 Aceita busca por palavras-chave ("insignificância tráfico", "ICMS energia") ou por número de edição ("informativo 1222", "inf 1000").
 
 Use para localizar um julgado do STF por tema e chegar ao texto oficial da edição.`,
-          annotations: ANOTACOES_LEITURA,
+          annotations: { ...ANOTACOES_LEITURA, title: "Buscar no Informativo do STF" },
           inputSchema: {
             type: "object",
             properties: {
@@ -327,7 +329,7 @@ Um acórdão isolado não é vinculante por si só; confira o inteiro teor no li
 Aceita busca por palavras-chave (tese, ramo, classe) ou por número de registro.
 
 Use para localizar precedentes recentes do STJ por tema e chegar ao acórdão oficial.`,
-          annotations: ANOTACOES_LEITURA,
+          annotations: { ...ANOTACOES_LEITURA, title: "Buscar espelhos de acórdãos do STJ" },
           inputSchema: {
             type: "object",
             properties: {
@@ -356,7 +358,7 @@ Códigos disponíveis:
 ${descricaoLegislacao}
 
 Use para verificar o texto exato de um dispositivo legal antes de citar.`,
-          annotations: ANOTACOES_LEITURA,
+          annotations: { ...ANOTACOES_LEITURA, title: "Buscar legislação federal por artigo" },
           inputSchema: {
             type: "object",
             properties: {
@@ -385,7 +387,7 @@ Use para verificar o texto exato de um dispositivo legal antes de citar.`,
           description: `Declara o que este acervo cobre e o que não cobre: famílias disponíveis, quantos registros, a data em que cada snapshot foi capturado e as limitações conhecidas.
 
 Use antes de concluir que algo "não existe": resultado vazio pode ser lacuna de cobertura, não ausência de norma ou de precedente. Use também quando precisar dizer ao usuário de quando é o dado que sustenta a resposta.`,
-          annotations: ANOTACOES_LEITURA,
+          annotations: { ...ANOTACOES_LEITURA, title: "Ver o que o acervo cobre e de quando é" },
           inputSchema: { type: "object", properties: {} },
         },
       ],

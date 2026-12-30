@@ -10,6 +10,10 @@
  *     Caddy) e o identificador de usuário da OpenAI vira um resumo (hash) que permite
  *     contar quem voltou sem guardar o valor original.
  *
+ *   - A soma vive na memória até ser gravada. Se o processo morrer sem aviso (falta de
+ *     memória, queda da máquina), a soma do dia se perde. É o preço de não gravar cada
+ *     chamada, e fica aceito: gravar de hora em hora devolveria a hora ao registro.
+ *
  * A linha vai para a saída de ERRO: no transporte stdio a saída padrão é o canal do
  * protocolo MCP. O journald recolhe as duas:
  *   journalctl -u vade-mecum-mcp | grep uso_diario
@@ -54,7 +58,8 @@ export function origemIncompleta(ator: string | undefined): string | undefined {
     return `openai:${createHash("sha256").update(ator.slice(7)).digest("hex").slice(0, 16)}`;
   }
   if (ator.startsWith("ip:")) {
-    const ip = ator.slice(3);
+    // IPv4 que chega embrulhado em IPv6 (::ffff:189.4.12.77) é IPv4.
+    const ip = ator.slice(3).replace(/^::ffff:(?=\d+\.\d+\.\d+\.\d+$)/i, "");
     const v4 = ip.match(/^(\d+\.\d+\.\d+)\.\d+$/);
     if (v4) return `ip:${v4[1]}.0/24`;
     if (ip.includes(":")) return `ip:${ip.split(":").slice(0, 2).join(":")}::/32`;
@@ -63,6 +68,14 @@ export function origemIncompleta(ator: string | undefined): string | undefined {
   return "?";
 }
 
+/**
+ * Teto de somas distintas por dia. Cada origem nova abre uma soma, e quem troca de
+ * identificador a cada chamada abriria somas sem fim na memória. Acima do teto, as
+ * chamadas continuam contadas, numa soma por ferramenta sem origem.
+ */
+export const MAX_SOMAS_POR_DIA = 5000;
+const DEMAIS_ORIGENS = "(demais origens)";
+
 export class ContadorDiario {
   private dia: string;
   private readonly somas = new Map<string, { chave: Record<string, unknown>; soma: Soma }>();
@@ -70,6 +83,7 @@ export class ContadorDiario {
   constructor(
     private readonly escrever: (linha: string) => void = (linha) => console.error(linha),
     private readonly relogio: () => Date = () => new Date(),
+    private readonly maxSomas: number = MAX_SOMAS_POR_DIA,
   ) {
     this.dia = diaDe(this.relogio());
   }
@@ -120,8 +134,13 @@ export class ContadorDiario {
 
   private somaDe(chave: Record<string, unknown>): Soma {
     this.conferirVirada();
-    const id = JSON.stringify(chave);
+    let id = JSON.stringify(chave);
     let item = this.somas.get(id);
+    if (!item && this.somas.size >= this.maxSomas) {
+      chave = { tool: chave.tool, ator: DEMAIS_ORIGENS };
+      id = JSON.stringify(chave);
+      item = this.somas.get(id);
+    }
     if (!item) {
       item = { chave, soma: { chamadas: 0, com_resultado: 0, sem_resultado: 0, falhas: 0, bloqueios: 0, ms: 0, bytes: 0 } };
       this.somas.set(id, item);

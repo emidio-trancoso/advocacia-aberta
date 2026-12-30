@@ -221,7 +221,9 @@ def carregar(caminho: Path, corte: datetime | None) -> tuple[list[dict], list[di
             momento = momento_do_registro(registro)
             if momento is None:
                 continue
-            if corte and momento < corte:
+            # A soma diária não tem hora: entra inteira se o dia dela alcança o corte.
+            fim = momento + timedelta(days=1) if registro.get("evento") == "uso_diario" else momento
+            if corte and fim <= corte:
                 continue
             registro["_momento"] = momento
             (acessos if eh_acesso else usos).append(registro)
@@ -261,6 +263,13 @@ def chamadas_do_registro(uso: dict) -> int:
     return 1
 
 
+def bloqueios_do_registro(uso: dict) -> int:
+    """Recusas por limite de taxa numa linha: só o formato diário as soma."""
+    if uso.get("evento") == "uso_diario":
+        return int(uso.get("bloqueios", 0) or 0)
+    return 0
+
+
 def relatorio_de_consumo(usos: list[dict]) -> None:
     """Quem consumiu quanto — a visão de administração do serviço.
 
@@ -276,9 +285,12 @@ def relatorio_de_consumo(usos: list[dict]) -> None:
         registro = atores.setdefault(
             chave,
             {"chamadas": 0, "bytes": 0, "ms": 0.0, "cliente": uso.get("cliente", "?"),
-             "pessoa": bool(uso.get("pessoa")), "tools": Counter()},
+             "pessoa": bool(uso.get("pessoa")), "tools": Counter(), "bloqueios": 0},
         )
         n = chamadas_do_registro(uso)
+        registro["bloqueios"] += bloqueios_do_registro(uso)
+        if not n:
+            continue  # linha só de bloqueios por limite de taxa
         registro["chamadas"] += n
         registro["bytes"] += uso.get("bytes", 0) or 0
         registro["ms"] += uso.get("ms", 0) or 0
@@ -292,7 +304,11 @@ def relatorio_de_consumo(usos: list[dict]) -> None:
     print("-" * 16)
     print("  {:<34} {:>8} {:>10} {:>9}".format("ator", "chamadas", "resposta", "tempo"))
 
-    ordenados = sorted(atores.items(), key=lambda item: -item[1]["chamadas"])
+    bloqueios = sum(r["bloqueios"] for r in atores.values())
+    ordenados = sorted(
+        ((k, r) for k, r in atores.items() if r["chamadas"]),
+        key=lambda item: -item[1]["chamadas"],
+    )
     total_chamadas = sum(r["chamadas"] for _, r in ordenados)
 
     for chave, registro in ordenados[:15]:
@@ -313,7 +329,7 @@ def relatorio_de_consumo(usos: list[dict]) -> None:
     if pessoas and total_chamadas:
         maior_chave, maior = pessoas[0]
         fatia = maior["chamadas"] / total_chamadas
-        print(f"\n  Atores distintos      : {len(atores)}  "
+        print(f"\n  Atores distintos      : {len(ordenados)}  "
               f"({len(pessoas)} identificam pessoa)")
         print(f"  Maior consumidor      : {maior['chamadas']} chamadas "
               f"({fatia:.0%} do total), {formatar_bytes(maior['bytes'])}")
@@ -322,6 +338,9 @@ def relatorio_de_consumo(usos: list[dict]) -> None:
               f"{', '.join(t for t, _ in maior['tools'].most_common(3))}")
         if fatia > 0.5:
             print("  ⚠ Um único ator responde por mais da metade das chamadas.")
+
+    if bloqueios:
+        print(f"\n  Recusas por limite de taxa (somas diárias): {bloqueios}")
 
     compartilhado = sum(r["chamadas"] for _, r in ordenados if not r["pessoa"])
     if compartilhado:
@@ -373,6 +392,8 @@ def relatorio_de_ferramentas(usos: list[dict]) -> None:
         ordenadas = sorted(duracoes)
         mediana = ordenadas[len(ordenadas) // 2]
         print(f"  Tempo (mediana): {mediana:.1f} ms   (pior: {ordenadas[-1]:.1f} ms)")
+        if any(uso.get("evento") == "uso_diario" for uso in usos):
+            print("  (somas diárias entram pela média do dia: mediana e pior tempo são aproximados)")
 
     print("\n  {:<22} {:>8} {:>14}".format("ferramenta", "chamadas", "sem resultado"))
     for ferramenta, quantidade in chamadas.most_common():

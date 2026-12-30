@@ -97,19 +97,45 @@ function registrarUso(
   medida: { ms: number; bytes: number; achou?: boolean; falhou: boolean },
   contexto?: ContextoDeUso,
 ): void {
-  const args = request.params.arguments ?? {};
-  const facetaTexto = (valor: unknown): string | undefined =>
-    typeof valor === "string" && valor.length > 0 ? valor : undefined;
-
   contador.registrar(
-    {
-      tool: request.params.name,
-      tribunal: facetaTexto(args.tribunal),
-      codigo: facetaTexto(args.codigo),
-      ...medida,
-    },
+    { ...categoriasDeUso(request.params.name, request.params.arguments ?? {}), ...medida },
     contexto,
   );
+}
+
+// O nome da ferramenta e os filtros chegam do cliente como texto livre. Na soma só entra
+// o valor que o catálogo reconhece, já normalizado; o resto vira um rótulo fixo. Sem isso,
+// um cliente poderia pôr o termo pesquisado no filtro e ele iria para o registro.
+export const FORA_DO_CATALOGO = "(fora do catálogo)";
+export const FERRAMENTAS_MEDIDAS: ReadonlySet<string> = new Set([
+  "buscar_sumula",
+  "buscar_tese",
+  "buscar_tema",
+  "buscar_tema_rg",
+  "buscar_informativo",
+  "buscar_espelho",
+  "buscar_legislacao",
+  "cobertura_da_base",
+]);
+
+/** O que a soma diária guarda de uma chamada, além das medidas. */
+export function categoriasDeUso(
+  ferramenta: string,
+  args: Record<string, unknown>,
+): { tool: string; tribunal?: string; codigo?: string } {
+  return {
+    tool: FERRAMENTAS_MEDIDAS.has(ferramenta) ? ferramenta : FORA_DO_CATALOGO,
+    tribunal: facetaDoCatalogo(args.tribunal, normalizarTribunal),
+    codigo: facetaDoCatalogo(args.codigo, normalizarCodigo),
+  };
+}
+
+function facetaDoCatalogo(
+  valor: unknown,
+  normalizar: (texto: string) => string | null,
+): string | undefined {
+  if (typeof valor !== "string" || valor.trim() === "") return undefined;
+  return normalizar(valor) ?? FORA_DO_CATALOGO;
 }
 
 export function buildServer(contexto?: ContextoDeUso): Server {

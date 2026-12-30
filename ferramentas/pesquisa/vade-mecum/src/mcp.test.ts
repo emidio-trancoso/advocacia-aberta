@@ -2,6 +2,7 @@ import { expect, test } from "bun:test";
 
 import { CODIGOS_DISPONIVEIS } from "./search/legislacao.js";
 import { normalizarTribunal } from "./search/sumulas.js";
+import { FERRAMENTAS_MEDIDAS, FORA_DO_CATALOGO, categoriasDeUso } from "./server.js";
 
 interface ToolMCP {
   name: string;
@@ -64,6 +65,9 @@ test("MCP anuncia cobertura e contagens derivadas dos dados", async () => {
     .map((linha) => JSON.parse(linha) as RespostaMCP);
   const tools = respostas.find((resposta) => resposta.id === 2)?.result?.tools;
   expect(tools).toBeDefined();
+
+  // A soma diária só aceita os nomes desta lista; ferramenta nova tem de entrar nas duas.
+  expect(tools!.map((tool) => tool.name).toSorted()).toEqual([...FERRAMENTAS_MEDIDAS].toSorted());
 
   const servidor = respostas.find((resposta) => resposta.id === 1)?.result?.serverInfo;
   expect(servidor?.name).toBe("vade-mecum");
@@ -187,4 +191,25 @@ test("buscar_sumula com tribunal em minúsculas devolve o mesmo que em maiúscul
   expect(somas.length).toBeGreaterThan(0);
   expect(somas.every((s) => !("ts" in s) && /^\d{4}-\d{2}-\d{2}$/.test(s.dia))).toBe(true);
   expect(somas.reduce((n, s) => n + s.chamadas, 0)).toBe(3);
+});
+
+test("a soma diária só guarda ferramenta e filtros que o catálogo reconhece", () => {
+  expect(categoriasDeUso("buscar_sumula", { query: "depositário infiel", tribunal: " stj " })).toEqual({
+    tool: "buscar_sumula",
+    tribunal: "STJ",
+    codigo: undefined,
+  });
+  expect(categoriasDeUso("buscar_legislacao", { codigo: "cc" }).codigo).toBe("CC");
+
+  // Texto livre no lugar do filtro, ou no nome da ferramenta, não chega ao registro.
+  const livre = categoriasDeUso("ferramenta inventada pelo cliente", {
+    tribunal: "o nome do meu cliente",
+    codigo: "o caso dele",
+  });
+  expect(livre).toEqual({ tool: FORA_DO_CATALOGO, tribunal: FORA_DO_CATALOGO, codigo: FORA_DO_CATALOGO });
+  expect(categoriasDeUso("buscar_sumula", { tribunal: 42, codigo: "" })).toEqual({
+    tool: "buscar_sumula",
+    tribunal: undefined,
+    codigo: undefined,
+  });
 });

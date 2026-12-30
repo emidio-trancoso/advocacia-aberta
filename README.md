@@ -255,10 +255,12 @@ comando funciona nos dois contextos, sem depender de uma ferramenta de um fornec
 ## Quem mantém
 
 O projeto é de **Emidio Trancoso** (OAB/PR 119.075 · Maringá/PR), autor do método, da taxonomia e da
-curadoria do acervo. Desde 30/07/2026, a infraestrutura tem uma mantenedora: a
+curadoria do acervo. A infraestrutura tem uma mantenedora: desde 30/12/2026 a
 [Apolus.ai](https://apolus.ai) hospeda o endpoint público de consulta
-(`mcp.advocaciaaberta.org/mcp`) e responde pela sua operação e pela rotina de atualização, para que
-o serviço se sustente.
+(`mcp.advocaciaaberta.org/mcp`) e o site, e responde pela sua operação e pela rotina de
+atualização, para que o serviço se sustente. De 30/07/2026 até essa data os dois rodaram numa
+máquina do Google Cloud na conta pessoal do autor, com a Apolus já responsável pela operação e
+pela rotina de atualização.
 
 A mantenedora banca a máquina, não o método: o [Manifesto](MANIFESTO.md), os
 [Princípios](PRINCIPIOS.md), o domínio `advocaciaaberta.org`, a licença [MIT](LICENSE) e o

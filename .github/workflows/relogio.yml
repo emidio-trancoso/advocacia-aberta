@@ -1,0 +1,55 @@
+name: Relógio de hora em hora
+
+# O agendador do GitHub atrasa horas neste repositório. Aqui, cada rodada chama a
+# atualização da base e deixa marcada a próxima: o segundo job espera no ambiente
+# `relogio`, que tem um temporizador de 59 minutos e não ocupa máquina enquanto espera,
+# e então chama este mesmo workflow de novo.
+#
+# Para parar: desative este workflow na aba Actions. Para religar: ative e rode uma vez.
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Reserva: se a corrente se quebrar, o agendador do GitHub a religa quando rodar.
+    - cron: "37 */3 * * *"
+
+permissions:
+  actions: write
+  deployments: write
+
+# Uma corrente só: a rodada extra espera na fila e é trocada pela próxima.
+concurrency:
+  group: relogio
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+
+jobs:
+  rodar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Chamar a atualização da base
+        run: gh workflow run atualizar-base.yml --ref main
+
+  proxima:
+    needs: rodar
+    # A falha de uma chamada não para o relógio.
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: relogio
+    steps:
+      - name: Marcar a próxima rodada
+        run: gh workflow run relogio.yml --ref main
+
+      # Cada espera deixa um registro de implantação; os antigos não servem para nada.
+      - name: Apagar os registros de espera antigos
+        run: |
+          gh api "repos/$GH_REPO/deployments?environment=relogio&per_page=30" --jq '.[1:][].id' |
+          while read -r id; do
+            gh api -X POST "repos/$GH_REPO/deployments/$id/statuses" -f state=inactive --silent || true
+            gh api -X DELETE "repos/$GH_REPO/deployments/$id" --silent || true
+          done

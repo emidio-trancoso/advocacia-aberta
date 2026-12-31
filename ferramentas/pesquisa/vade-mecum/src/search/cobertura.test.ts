@@ -307,7 +307,7 @@ const CODIGOS_ESPERADOS: CodigoCodigo[] = [
   "MCI",
 ];
 
-// A base se atualiza sozinha a cada 2 horas: a contagem esperada vem do manifesto
+// A base se atualiza sozinha de hora em hora: a contagem esperada vem do manifesto
 // publicado, e não de um número escrito aqui.
 const SNAPSHOTS = (await Bun.file(
   new URL("../../../../../base-juridica/snapshots.json", import.meta.url).pathname,

@@ -84,5 +84,21 @@ class RitmoDaGravacaoTest(unittest.TestCase):
         self.assertTrue(auto.vale_gravar(["legislacao"], "2026-12-30T12:17:00+00:00", self.AGORA))
 
 
+class HoraDaConferenciaTest(unittest.TestCase):
+    def test_cada_maquina_atualiza_so_os_seus_conjuntos(self):
+        antes = {"conjuntos": {"sumulas_stj": "2026-12-30T22:00:00+00:00"}}
+        depois = auto.marcar(antes, ["legislacao"], {}, "2026-12-30T23:00:00+00:00")
+        self.assertEqual(depois["conjuntos"]["sumulas_stj"], "2026-12-30T22:00:00+00:00")
+        self.assertEqual(depois["conferido_em"], "2026-12-30T23:00:00+00:00")
+
+    def test_quem_nao_respondeu_mantem_a_hora_anterior(self):
+        antes = {"conjuntos": {"legislacao": "2026-12-30T22:00:00+00:00"}, "sem_resposta": ["legislacao"]}
+        mudo = auto.marcar(antes, ["legislacao"], {"legislacao": "403"}, "2026-12-30T23:00:00+00:00")
+        self.assertEqual(mudo["conferido_em"], "2026-12-30T22:00:00+00:00")
+        self.assertEqual(mudo["sem_resposta"], ["legislacao"])
+        voltou = auto.marcar(mudo, ["legislacao"], {}, "2026-12-31T00:00:00+00:00")
+        self.assertEqual(voltou["sem_resposta"], [])
+
+
 if __name__ == "__main__":
     unittest.main()

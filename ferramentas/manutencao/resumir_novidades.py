@@ -1,0 +1,270 @@
+#!/usr/bin/env python3
+"""Escreve, com IA, o resumo de cada lei nova que mudou a base, para quem advoga.
+
+A unidade é a lei nova, e não o diploma alterado: a Lei 15.601/2026 mexe na CLT e na Lei
+8.212, e sai num resumo só. O texto da lei continua vindo da fonte oficial, sem IA; o que
+a IA escreve fica separado, em `base-juridica/resumos.json`, com o modelo e a data.
+
+Roda numa máquina com o Claude Code conectado (`claude`), depois de atualizar_sozinho.py:
+
+    python3 ferramentas/manutencao/resumir_novidades.py              # só o que falta
+    python3 ferramentas/manutencao/resumir_novidades.py --publicar
+    python3 ferramentas/manutencao/resumir_novidades.py --refazer "Lei nº 15.587, de 2026"
+"""
+
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import re
+import subprocess
+import sys
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from functools import lru_cache
+from pathlib import Path
+from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import atualizar_sozinho as auto  # noqa: E402
+
+RESUMOS = auto.ROOT / "base-juridica" / "resumos.json"
+NOVIDADES = auto.ROOT / "base-juridica" / "novidades.json"
+DADOS = auto.ROOT / "ferramentas" / "pesquisa" / "vade-mecum" / "data"
+MODELO = "claude-sonnet-5-6"
+SIGNIFICADO = (
+    "Resumos escritos por IA, um por lei nova que mudou a base. O texto da lei está em "
+    "novidades.json e na fonte oficial, sem IA. noticias traz só endereço que respondeu."
+)
+
+PEDIDO = """Você escreve para advogados brasileiros sobre a {norma}. Abaixo estão o texto da lei nova,
+como o Planalto publica, e os artigos de leis que ela mudou, com o antes e o depois.
+
+Faça duas coisas:
+1. Resuma o que a lei muda, usando somente esses textos. Pena, prazo, percentual, data e requisito
+   saem exatamente como estão ali. Texto riscado ou vetado não vale. A parte da lei que não aparece
+   nos artigos comparados também conta, se for importante.
+2. Procure na web de uma a três notícias ou artigos sobre a {norma}. Prefira ConJur, Migalhas,
+   Agência Senado, Agência Câmara e tribunais. Use só endereço que apareceu na busca e que trate
+   desta lei. Se não achar, devolva a lista vazia.
+
+Se a mudança dos artigos veio de outra lei, e a {norma} só é citada neles, responda apenas
+{{"sem_mudanca": true}}. Senão, responda apenas com um JSON, sem cerca de código:
+{{"titulo": "a regra nova mais importante, em até 90 caracteres, sem o número da lei",
+ "resumo": "duas ou três frases curtas: o que mudou e quem sente isso na prática",
+ "areas": ["uma ou duas áreas do Direito"],
+ "vigencia": "desde quando vale, com a data quando a lei permite calcular; se há datas diferentes, as principais",
+ "comparacao": [{{"tema": "o assunto, em poucas palavras", "onde": "art. 30 da Lei 9.605", "era": "como era", "ficou": "como ficou"}}],
+ "atencao": "uma frase, só quando há consequência para caso em andamento ou prazo; senão, vazio",
+ "noticias": [{{"titulo": "", "veiculo": "", "url": "", "data": "AAAA-MM-DD ou vazio"}}]}}
+
+O que você escreve vai direto ao leitor da página, que não vê estes textos: nada sobre "os textos",
+"o trecho" ou o que você recebeu. O título diz a regra ("jornada cai de 44 para 40 horas"), e nunca
+que regras mudaram. A comparação tem até seis linhas, da mais importante para a menos, cada lado em
+até 200 caracteres. Quando não havia regra antes, "era" diz "não havia regra"; linha cujo texto
+anterior você não tem fica de fora. Português simples, frases afirmativas, sem adjetivo de efeito.
+
+"""
+
+
+def mudancas_por_norma(lotes: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Junta, por lei nova, os artigos de todos os diplomas que ela mudou."""
+    normas: dict[str, dict[str, Any]] = {}
+    for lote in lotes:
+        for item in lote["itens"]:
+            for norma in item.get("normas") or []:
+                grupo = normas.setdefault(norma, {"promovido_em": lote["promovido_em"], "itens": []})
+                grupo["itens"].append({"diploma": lote["nome"], "arquivo": lote["arquivo"], **item})
+    return normas
+
+
+def texto_atual(arquivo: str, artigo: str) -> str:
+    dados = json.loads((DADOS / arquivo).read_text(encoding="utf-8"))
+    return str(dados["artigos"].get(artigo, {}).get("texto", ""))[:8000]
+
+
+@lru_cache(maxsize=256)
+def versoes(arquivo: str) -> tuple[dict[str, Any], ...]:
+    """Os artigos do diploma em cada versão gravada no Git, da mais nova para a mais velha."""
+    def git(*args: str) -> str:
+        return subprocess.run(["git", *args], cwd=auto.ROOT, capture_output=True, text=True, check=True).stdout
+
+    caminho = (DADOS / arquivo).relative_to(auto.ROOT).as_posix()
+    commits = git("log", "-12", "--format=%H", "--", caminho).split()
+    return tuple(json.loads(git("show", f"{c}:{caminho}")).get("artigos") or {} for c in commits)
+
+
+def texto_anterior(arquivo: str, artigo: str, norma: str) -> str:
+    """O artigo inteiro na última versão em que esta lei ainda não o tinha mudado."""
+    numero = re.search(r"nº ([\d.]+)", norma)
+    for artigos in versoes(arquivo):
+        texto = str((artigos.get(artigo) or {}).get("texto") or "")
+        if numero and numero.group(1) not in texto:
+            return texto[:8000]
+    return ""
+
+
+def endereco_da_lei(norma: str) -> str:
+    """Onde o Planalto publica a lei nova. "Lei nº 15.601, de 2026" fica em .../2026/lei/l15601.htm."""
+    achado = re.match(r"(.+?) nº ([\d.]+), de (\d{4})", norma)
+    if not achado:
+        return ""
+    tipo, numero, ano = achado.group(1).lower(), achado.group(2).replace(".", ""), int(achado.group(3))
+    raiz = "https://www.planalto.gov.br/ccivil_03"
+    inicio = 2023 + 4 * ((ano - 2023) // 4)
+    pasta = f"{raiz}/_ato{inicio}-{inicio + 3}/{ano}"
+    if tipo.startswith("emenda"):
+        return f"{raiz}/constituicao/Emendas/Emc/emc{numero}.htm"
+    if tipo.startswith("lei complementar"):
+        return f"{raiz}/leis/lcp/lcp{numero}.htm"
+    if tipo.startswith("medida"):
+        return f"{pasta}/mpv/mpv{numero}.htm"
+    return f"{pasta}/lei/l{numero}.htm" if tipo == "lei" else ""
+
+
+def texto_da_lei(norma: str) -> str:
+    url = endereco_da_lei(norma)
+    if not url:
+        return ""
+    with tempfile.TemporaryDirectory() as pasta:
+        destino = Path(pasta) / "lei.htm"
+        try:
+            # O mesmo download da coleta, com a identificação do projeto e o limite de domínio oficial.
+            auto.base.baixar(url, destino)
+        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
+            return ""
+        conteudo = destino.read_bytes()
+    try:
+        bruto = conteudo.decode("utf-8")
+    except UnicodeDecodeError:
+        bruto = conteudo.decode("cp1252", errors="replace")
+    bruto = re.sub(r"(?is)<(script|style|strike|s|del)\b.*?</\1>", " ", bruto)
+    texto = html.unescape(re.sub(r"<[^>]+>", " ", bruto))
+    return re.sub(r"\s+", " ", texto).strip()[:60000]
+
+
+def ler_json(resposta: str) -> dict[str, Any]:
+    achado = re.search(r"\{.*\}", resposta, re.S)
+    if not achado:
+        raise ValueError("a resposta veio sem JSON")
+    dados = json.loads(achado.group(0))
+    if dados.get("sem_mudanca") is True:
+        return dados
+    if not dados.get("titulo") or not dados.get("resumo") or not isinstance(dados.get("comparacao"), list):
+        raise ValueError("faltou título, resumo ou comparação")
+    return dados
+
+
+def responde(url: str) -> bool:
+    if not url.startswith("https://"):
+        return False
+    saida = subprocess.run(
+        ["curl", "-sL", "-o", "/dev/null", "-m", "20", "-w", "%{http_code}", url],
+        capture_output=True, text=True, check=False,
+    ).stdout
+    # 403 é portal que recusa robô, e abre no navegador de quem lê. 404 é endereço errado.
+    return saida[:1] == "2" or saida == "403"
+
+
+def resumir(norma: str, grupo: dict[str, Any]) -> dict[str, Any]:
+    itens = [
+        {
+            "diploma": i["diploma"], "artigo": i["rotulo"], "tipo": i["tipo"],
+            "antes": (i.get("antes") or {}).get("texto", ""),
+            "depois": (i.get("depois") or {}).get("texto", ""),
+            "texto_anterior_inteiro": texto_anterior(i["arquivo"], i["id"], norma),
+            "texto_atual_inteiro": texto_atual(i["arquivo"], i["id"]),
+        }
+        for i in grupo["itens"]
+    ]
+    lei = texto_da_lei(norma)
+    pedido = (
+        PEDIDO.format(norma=norma)
+        + f"## A lei nova\n\n{lei or 'O Planalto não respondeu. Deixe a vigencia vazia.'}\n\n"
+        + "## Os artigos que ela mudou\n\n" + json.dumps(itens, ensure_ascii=False, indent=1)
+    )
+    with tempfile.TemporaryDirectory() as pasta:
+        saida = subprocess.run(
+            ["claude", "-p", "--model", MODELO, "--tools", "WebSearch,WebFetch",
+             "--allowedTools", "WebSearch,WebFetch", "--output-format", "json"],
+            input=pedido, capture_output=True, text=True, cwd=pasta, timeout=600, check=False,
+        )
+    if saida.returncode:
+        raise RuntimeError((saida.stderr or saida.stdout)[-300:])
+    dados = ler_json(json.loads(saida.stdout)["result"])
+    if dados.get("sem_mudanca"):
+        return {"norma": norma, "promovido_em": grupo["promovido_em"], "sem_mudanca": True}
+    onde: dict[str, list[str]] = {}
+    for i in grupo["itens"]:
+        onde.setdefault(i["arquivo"], []).append(i["id"])
+    return {
+        "norma": norma,
+        "promovido_em": grupo["promovido_em"],
+        "url": endereco_da_lei(norma) if lei else "",
+        **{c: dados.get(c) or "" for c in ("titulo", "resumo", "vigencia", "atencao")},
+        "areas": dados.get("areas") or [],
+        "comparacao": dados["comparacao"],
+        "noticias": [n for n in dados.get("noticias") or [] if responde(str(n.get("url", "")))],
+        "artigos": onde,
+        "escrito_por": MODELO,
+        "escrito_em": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--refazer", action="append", default=[], help="nome da norma, como em resumos.json")
+    parser.add_argument("--publicar", action="store_true")
+    args = parser.parse_args()
+
+    gravado = json.loads(RESUMOS.read_text(encoding="utf-8")) if RESUMOS.exists() else {}
+    feitos = [*gravado.get("resumos", []), *gravado.get("sem_mudanca", [])]
+    por_norma = {r["norma"]: r for r in feitos if r["norma"] not in args.refazer}
+    grupos = mudancas_por_norma(json.loads(NOVIDADES.read_text(encoding="utf-8"))["lotes"])
+    faltam = [
+        n for n, g in grupos.items()
+        # A mesma lei pode chegar em duas levas: artigo novo refaz o resumo.
+        if n not in por_norma or por_norma[n]["promovido_em"] < g["promovido_em"]
+    ]
+    print(f"a resumir: {', '.join(faltam) or 'nada'}", flush=True)
+
+    def tentar(norma: str) -> tuple[str, dict[str, Any] | None, str]:
+        for _ in range(2):
+            try:
+                return norma, resumir(norma, grupos[norma]), ""
+            except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError) as erro:
+                falha = str(erro)
+        return norma, None, falha
+
+    novos = []
+    with ThreadPoolExecutor(max_workers=5) as fila:
+        for norma, resumo, falha in fila.map(tentar, faltam):
+            if resumo:
+                por_norma[norma] = resumo
+                novos.append(norma)
+                print(f"{norma}: {resumo.get('titulo') or 'só anotação, sem mudança de regra'}", flush=True)
+            else:
+                print(f"{norma}: fica para a próxima rodada: {falha}", file=sys.stderr)
+    if not novos:
+        return 0
+    ordenados = sorted(por_norma.values(), key=lambda r: (r["promovido_em"], r["norma"]), reverse=True)
+    RESUMOS.write_text(
+        json.dumps({
+            "significado": SIGNIFICADO,
+            "resumos": [r for r in ordenados if not r.get("sem_mudanca")],
+            # Leis que só deixaram anotação na página: ficam aqui para não serem lidas de novo.
+            "sem_mudanca": [r for r in ordenados if r.get("sem_mudanca")],
+        }, ensure_ascii=False, indent=1) + "\n",
+        encoding="utf-8",
+    )
+    if args.publicar:
+        auto.publicar("resumos: " + ", ".join(novos[:3]) + (f" e mais {len(novos) - 3}" if len(novos) > 3 else "")
+                      + "\n\nEscrito por IA a partir do antes e do depois de novidades.json.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

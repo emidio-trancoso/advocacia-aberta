@@ -86,7 +86,7 @@ O método não pede confiança — ele se deixa auditar, e o sistema inteiro é 
   [protocolo de avaliação](base-juridica/AVALIACAO-RECUPERACAO.md).
 - **A base se corrige em público:** cada correção de dado tem um relatório com a fonte consultada,
   a mudança feita e o teste — veja as [verificações](base-juridica/verificacoes/).
-- **A base se atualiza sozinha a cada 2 horas:** uma rotina relê o Planalto e o STJ, grava o que
+- **A base se atualiza sozinha, de hora em hora:** uma rotina relê o Planalto e o STJ, grava o que
   mudou e guarda o [antes e o depois](base-juridica/novidades.json) de cada mudança
   ([workflow](.github/workflows/atualizar-base.yml)). O STF ainda entra à mão.
 - **A revisão desconfia de si mesma:** o protocolo [`revisar-peca`](.agents/skills/4.1-revisar-peca/)
@@ -201,7 +201,7 @@ armazenamento seguro e julgamento profissional. Leia a
   ressalvas do acervo.
 - [Avaliação da recuperação](base-juridica/AVALIACAO-RECUPERACAO.md) — o gate de regressão da busca.
 - [Atualização da base jurídica](base-juridica/ATUALIZACAO.md) — pipeline seguro e reproduzível para
-  novos snapshots, com atualização automática a cada 2 horas.
+  novos snapshots, com atualização automática de hora em hora.
 - [Política de sigilo e dados](SIGILO-E-DADOS.md) — fronteira público–privada.
 - [Gerenciamento de contexto](GERENCIAR-CONTEXTO.md) — como preparar, selecionar e registrar o que
   o agente lê.

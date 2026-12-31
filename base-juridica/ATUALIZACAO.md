@@ -19,8 +19,9 @@ não segura os outros e volta na rodada seguinte.
 | [`atualizar-base.yml`](../.github/workflows/atualizar-base.yml) | legislação, temas repetitivos e espelhos de acórdãos | de hora em hora; domingo, recoleta completa |
 | máquina em rede aceita | súmulas e Jurisprudência em Teses do STJ | de hora em hora |
 
-O agendador do GitHub atrasa horas neste repositório. Quem marca o passo de uma hora é a máquina em rede
-aceita, que também dispara a rotina da nuvem; o agendamento do GitHub fica de reserva.
+O agendador do GitHub atrasa horas neste repositório. Quem marca o passo é o
+[`relogio.yml`](../.github/workflows/relogio.yml): cada rodada chama a atualização e deixa marcada a
+próxima, 59 minutos depois. Para parar a rotina, desative esse workflow; para religar, ative e rode uma vez.
 
 ```bash
 python3 ferramentas/manutencao/atualizar_sozinho.py                        # tudo, sem gravar na main

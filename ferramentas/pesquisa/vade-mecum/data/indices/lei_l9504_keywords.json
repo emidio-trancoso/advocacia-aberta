@@ -22,14 +22,14 @@
     "fonte": {
       "arquivo": "lei_l9504.json",
       "colecao": "artigos",
-      "sha256": "716920148b94cc1f5e8c24d6769515d01ae27340ce8a954dbc58f9b37972bae5",
-      "total_registros": 151,
-      "gerado_em": "2026-12-30T20:47:08+00:00"
+      "sha256": "a294ad019d71baaac43ed8eab2173ed031ebd85bd933ca31d297de0ef38b0e02",
+      "total_registros": 152,
+      "gerado_em": "2026-12-31T05:02:49+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "complementar ao índice curado indexes.keywords; a união cobre todos os dispositivos publicados (1:1)",
-      "dispositivos_indexados": 151,
+      "dispositivos_indexados": 152,
       "dispositivos_no_indice_curado": 0
     }
   },
@@ -128,7 +128,8 @@
     "59": "art votacao totalizacao dos votos serao feitas por sistema eletronico podendo tribunal superior eleitoral autorizar carater excepcional aplicacao das regras fixadas nos arts eletronica sera feita numero candidato legenda partidaria devendo nome fotografia partido aparecer painel urna com expressao designadora cargo disputado masculino feminino conforme caso para eleicoes proporcionais computados que nao seja possivel identificacao desde identificador digitado forma correta exibira eleitor paineis seguinte ordem redacao dada pela lei 976 2014 trata inciso paragrafo unico deputado federal estadual distrital senador governador vice estado distrito presidente republica incluido vereador prefeito dispora recursos mediante assinatura digital permitam registro cada voto foi registrado resguardado anonimato 740 2003 cabera justica definir chave seguranca final eleicao procedera arquivo horario boletim maneira impedir substituicao alteracao registros termos inicio termino colocara disposicao eleitores urnas eletronicas destinadas treinamento",
     "59-A": "art declarado inconstitucional pela adi 889 paragrafo unico",
     "60": "art sistema eletronico votacao considerar voto legenda quando eleitor assinalar numero partido momento votar para determinado cargo somente este sera computado",
-    "61": "art urna eletronica contabilizara cada voto assegurando lhe sigilo inviolabilidade garantida aos partidos politicos coligacoes candidatos ampla fiscalizacao 61a revogada pela lei 740 2003",
+    "61": "art urna eletronica contabilizara cada voto assegurando lhe sigilo inviolabilidade garantida aos partidos politicos coligacoes candidatos ampla fiscalizacao",
+    "61-A": "art 61a revogada pela lei 740 2003",
     "62": "art nas secoes que for adotada urna eletronica somente poderao votar eleitores cujos nomes estiverem respectivas folhas votacao nao aplicando ressalva refere 148 lei 737 julho 1965 codigo eleitoral paragrafo unico tribunal superior disciplinara hipotese falha prejudique regular processo das mesas receptoras",
     "63": "art qualquer partido pode reclamar juiz eleitoral prazo cinco dias nomeacao mesa receptora devendo decisao ser proferida horas cabera recurso para tribunal regional interposto dentro tres resolvido igual nao podem nomeados presidentes mesarios menores dezoito anos",
     "64": "art vedada participacao parentes qualquer grau servidores mesma reparticao publica empresa privada mesa turma junta eleitoral fiscalizacao das eleicoes",

@@ -780,11 +780,16 @@ def fonte_por_destino(config: dict[str, Any], destino: str) -> dict[str, Any]:
 ARTIGO = re.compile(
     # Páginas antigas do Planalto trazem defeitos tipográficos no rótulo:
     # "Art 4º" sem ponto (Lei 6.001) e "Art . 16." com espaço antes do ponto
-    # (Lei 6.880), ou "Art. . 198" com dois pontos (CLT). O ponto é opcional e pode vir espaçado; "Artigo"/"Arts."
+    # (Lei 6.880), ou "Art. . 198" com dois pontos (CLT). O ponto é opcional e
+    # pode vir espaçado; "Artigo"/"Arts."
     # continuam fora porque a letra seguinte interrompe o casamento. O
     # ordinal pode vir antes do sufixo ("Art. 1º-A", Lei 10.671) ou não
     # existir ("Art. 121-B", Código Penal).
-    r"^Art(?:\s*\.){0,2}\s*(\d+(?:\.\d{3})*)[ºo°]?(?:-([A-Z]))?[ºo°]?(?:\s|\.|$)",
+    # O Código Eleitoral traz ainda "At. 248" e "Ar. 337"; aí o ponto é exigido.
+    # O sufixo pode vir sem hífen, em maiúscula ("Art. 22A.", Lei 8.212;
+    # "Art. 6ºA.", Lei 8.080), e ser duplo ("Art. 359-M-A", Código Penal).
+    r"^(?:Art(?:\s*\.){0,2}|A[rt]\s*\.)\s*(\d+(?:\.\d{3})*)[ºo°]?"
+    r"(?:(?:-|(?=(?-i:[A-Z])))([A-Z](?:-[A-Z])?))?[ºo°]?(?:\s|\.|$)",
     re.IGNORECASE,
 )
 

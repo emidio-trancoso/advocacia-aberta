@@ -23,14 +23,14 @@
     "fonte": {
       "arquivo": "lei_l8080.json",
       "colecao": "artigos",
-      "sha256": "f147243fd28e35ab330a347a4945f776f905215d9dbb8bae8db316ea704eba63",
-      "total_registros": 89,
-      "gerado_em": "2026-12-30T21:33:15+00:00"
+      "sha256": "544d312b3f96b5ff94a37c2e5980b7b1484afffa8b01efc092cc13956e52e9c0",
+      "total_registros": 90,
+      "gerado_em": "2026-12-31T05:02:49+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
-      "artigos_com_anotacao": 57,
+      "artigos_com_anotacao": 58,
       "anotacoes": 165,
       "anotacoes_sem_diploma_nomeado": 30
     }
@@ -158,7 +158,12 @@
           },
           "trecho": "…oros, hemoderivados, dispositivos médicos, insumos farmacêuticos ativos, componentes e insumos críticos para a produção.",
           "literal": "(Incluído pela Lei nº 15.471, de 2026)"
-        },
+        }
+      ]
+    },
+    "6-A": {
+      "situacao": null,
+      "eventos": [
         {
           "tipo": "inclusao",
           "unidade": "caput",

@@ -23,14 +23,14 @@
     "fonte": {
       "arquivo": "lei_cp.json",
       "colecao": "artigos",
-      "sha256": "5b6d7dcd26d3ea639e899292841f963445a77d506f68f3d2ceba6f9b9dd82819",
-      "total_registros": 432,
-      "gerado_em": "2026-12-30T21:32:48+00:00"
+      "sha256": "576ad1af91a6b70047d748b778b1ad0e4c8fe2cea58bafcf4878a036055e0348",
+      "total_registros": 434,
+      "gerado_em": "2026-12-31T05:02:53+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
-      "artigos_com_anotacao": 298,
+      "artigos_com_anotacao": 300,
       "anotacoes": 1190,
       "anotacoes_sem_diploma_nomeado": 87
     }
@@ -13914,7 +13914,12 @@
           "diploma": null,
           "trecho": "…eclusão, de 4 (quatro) a 12 (doze) anos, além da pena correspondente à violência. (Incluído pela Lei nº 14.197, de 2021)",
           "literal": "(Vigência)"
-        },
+        }
+      ]
+    },
+    "359-M-A": {
+      "situacao": null,
+      "eventos": [
         {
           "tipo": "inclusao",
           "unidade": "caput",
@@ -13925,7 +13930,12 @@
           },
           "trecho": "…dando-se a aplicação do cômputo cumulativo previsto na segunda parte desse dispositivo e no art. 69, todos deste Código.",
           "literal": "(Incluído pela Lei nº 15.402, de 2026)"
-        },
+        }
+      ]
+    },
+    "359-M-B": {
+      "situacao": null,
+      "eventos": [
         {
           "tipo": "inclusao",
           "unidade": "caput",

@@ -23,9 +23,9 @@
     "fonte": {
       "arquivo": "lei_l9504.json",
       "colecao": "artigos",
-      "sha256": "716920148b94cc1f5e8c24d6769515d01ae27340ce8a954dbc58f9b37972bae5",
-      "total_registros": 151,
-      "gerado_em": "2026-12-30T20:47:08+00:00"
+      "sha256": "a294ad019d71baaac43ed8eab2173ed031ebd85bd933ca31d297de0ef38b0e02",
+      "total_registros": 152,
+      "gerado_em": "2026-12-31T05:02:49+00:00"
     },
     "relacao": {
       "chave": "numero",
@@ -5345,7 +5345,7 @@
         }
       ]
     },
-    "61": {
+    "61-A": {
       "situacao": "revogado",
       "eventos": [
         {

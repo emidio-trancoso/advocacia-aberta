@@ -22,19 +22,21 @@
     "fonte": {
       "arquivo": "lei_cp.json",
       "colecao": "artigos",
-      "sha256": "5b6d7dcd26d3ea639e899292841f963445a77d506f68f3d2ceba6f9b9dd82819",
-      "total_registros": 432,
-      "gerado_em": "2026-12-30T21:32:48+00:00"
+      "sha256": "576ad1af91a6b70047d748b778b1ad0e4c8fe2cea58bafcf4878a036055e0348",
+      "total_registros": 434,
+      "gerado_em": "2026-12-31T05:02:53+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "complementar ao índice curado indexes.keywords; a união cobre todos os dispositivos publicados (1:1)",
-      "dispositivos_indexados": 2,
+      "dispositivos_indexados": 4,
       "dispositivos_no_indice_curado": 430
     }
   },
   "tokens": {
     "121-B": "art 121 matar descendente ascendente dependente enteado pessoa sob guarda responsabilidade direta mulher com fim especifico causar lhe sofrimento punicao controle contexto violencia domestica familiar incluido pela lei 384 2026 pena reclusao vinte quarenta anos paragrafo unico vicaricidio aumentada terco ate metade crime for praticado presenca quem pretende contra crianca adolescente idosa deficiencia iii descumprimento medida protetiva urgencia induzimento instigacao auxilio suicidio automutilacao redacao dada 968 2019",
-    "147-C": "art 147 ameacar alguem por palavra escrito gesto qualquer outro meio simbolico causar lhe mal injusto grave contexto atuacao para consecucao das condutas previstas lei que institui marco legal combate crime organizado brasil incluido pela 358 2026 pena reclusao tres anos sequestro carcere privado"
+    "147-C": "art 147 ameacar alguem por palavra escrito gesto qualquer outro meio simbolico causar lhe mal injusto grave contexto atuacao para consecucao das condutas previstas lei que institui marco legal combate crime organizado brasil incluido pela 358 2026 pena reclusao tres anos sequestro carcere privado",
+    "359-M-A": "art 359 quando delitos deste capitulo estao inseridos mesmo contexto pena devera ser aplicada ainda que existente designio autonomo forma concurso formal proprio trata primeira parte vedando aplicacao computo cumulativo previsto segunda desse dispositivo todos codigo incluido pela lei 402 2026",
+    "359-M-B": "art 359 quando crimes previstos neste capitulo forem praticados contexto multidao pena sera reduzida terco dois tercos desde que agente nao tenha praticado ato financiamento exercido papel lideranca incluido pela lei 402 2026"
   }
 }

@@ -30,7 +30,7 @@ python3 ferramentas/manutencao/auditar_base_juridica.py --json
 <!-- gerado:visao-geral -->
 | Acervo | Arquivos principais | Quantidade observada | Tamanho ou cobertura |
 |---|---:|---:|---|
-| Legislação | 277 | 23.123 registros | 277 diplomas |
+| Legislação | 277 | 23.131 registros | 277 diplomas |
 | Súmulas | 3 | 1.475 registros | STJ, STF e vinculantes do STF |
 | Jurisprudência em Teses | 1 | 3.526 teses | 284 edições do STJ |
 | Temas repetitivos | 1 | 1.513 temas | STJ |
@@ -40,7 +40,7 @@ python3 ferramentas/manutencao/auditar_base_juridica.py --json
 | Índices auxiliares | 554 em `indices/` + 2 de súmulas + índices embutidos | derivados | palavras-chave, termos de busca e anotações de vigência |
 | Declarações de método | 2 | 18 limitações + 3 equivalências | `limitacoes.json` e `lexico_juridico.json`, curados |
 | Leis publicadas | 1 | 195 mudanças de artigo | o que já foi publicado e ainda não vale ou não foi consolidado |
-| Total em JSON | 290 | — | 107.712.255 bytes, cerca de 108 MB |
+| Total em JSON | 290 | — | 107.715.587 bytes, cerca de 108 MB |
 <!-- /gerado:visao-geral -->
 
 Os números acima são contados diretamente nos JSONs a cada atualização da base. `gerado_em` e `generatedAt`
@@ -49,7 +49,7 @@ indicam geração do arquivo, não garantem a data de vigência do conteúdo.
 ## Legislação
 
 <!-- gerado:legislacao-nucleo -->
-Todos os 23.123 registros legislativos possuem URL individual. Os metadados apontam
+Todos os 23.131 registros legislativos possuem URL individual. Os metadados apontam
 para páginas compiladas do Planalto.
 
 | Código | Diploma | Gerado em | Registros | Índice |
@@ -57,10 +57,10 @@ para páginas compiladas do Planalto.
 | `ADCT` | Ato das Disposições Constitucionais Transitórias | 2026-12-30 | 151 | curado preservado + complemento derivado |
 | `CC` | Código Civil | 2026-12-30 | 2.084 | curado preservado + complemento derivado |
 | `CDC` | Código de Defesa do Consumidor | 2026-12-30 | 131 | derivado (texto integral) |
-| `CE` | Código Eleitoral | 2026-12-30 | 387 | derivado (texto integral) |
+| `CE` | Código Eleitoral | 2026-12-31 | 387 | derivado (texto integral) |
 | `CF` | Constituição Federal | 2026-12-30 | 283 | curado preservado + complemento derivado |
 | `CLT` | Consolidação das Leis do Trabalho | 2026-12-31 | 1.040 | curado preservado + complemento derivado |
-| `CP` | Código Penal | 2026-12-30 | 432 | curado preservado + complemento derivado |
+| `CP` | Código Penal | 2026-12-31 | 434 | curado preservado + complemento derivado |
 | `CPC` | Código de Processo Civil | 2026-12-30 | 1.074 | curado preservado + complemento derivado |
 | `CPP` | Código de Processo Penal | 2026-12-30 | 849 | curado preservado + complemento derivado |
 | `CTB` | Código de Trânsito Brasileiro | 2026-12-30 | 392 | derivado (texto integral) |
@@ -148,19 +148,19 @@ protocolo comum. O inventário por diploma sai de
 | `codificadas` | 7 | 1.956 | 0 |
 | `codificadas_ccom` | 1 | 448 | 0 |
 | `estatutos` | 17 | 1.404 | 0 |
-| `esparsas_penal` | 17 | 516 | 0 |
+| `esparsas_penal` | 17 | 517 | 0 |
 | `esparsas_processual_constitucional` | 19 | 504 | 0 |
 | `esparsas_civel_familia` | 18 | 637 | 0 |
 | `esparsas_imobiliario_agrario` | 10 | 614 | 0 |
 | `esparsas_consumidor_bancario` | 24 | 1.296 | 0 |
-| `esparsas_regulatorio_outros` | 19 | 1.262 | 0 |
+| `esparsas_regulatorio_outros` | 19 | 1.263 | 0 |
 | `esparsas_trabalhista` | 27 | 574 | 0 |
-| `esparsas_previdenciario` | 12 | 441 | 0 |
+| `esparsas_previdenciario` | 12 | 444 | 0 |
 | `esparsas_tributario` | 16 | 812 | 0 |
 | `esparsas_administrativo` | 23 | 1.295 | 0 |
 | `esparsas_empresarial` | 28 | 1.649 | 0 |
 | `empresarial_d2044` | 1 | 57 | 0 |
-| `esparsas_eleitoral` | 13 | 379 | 0 |
+| `esparsas_eleitoral` | 13 | 380 | 0 |
 | `decretos` | 1 | 23 | 0 |
 | `consumidor_bancario_l15040` | 1 | 134 | 0 |
 | `reforma_tributaria` | 2 | 762 | 0 |

@@ -32,10 +32,9 @@ export interface TemaData {
     readonly paginaTema?: string;
   };
   /**
-   * A fonte (Temas.csv do STJ) publicou a linha com o tipo do precedente vazio
-   * e o registro nunca foi publicado como tipado (BASE-054). Desde out/2026 é o
-   * caso dos precedentes de relevância da questão federal, que seguem a
-   * numeração dos temas. A saída não pode chamá-lo de repetitivo.
+   * A planilha do STJ (Temas.csv) trouxe a linha com o tipo do precedente vazio
+   * e o registro nunca saiu como tipado (BASE-054). É rastro da coleta: quem diz
+   * a espécie do tema é `ehTemaDeRelevancia`.
    */
   readonly tipoAusenteNaFonte?: boolean;
 }
@@ -70,7 +69,7 @@ export function buscarTemas(query: string, limit = 5): TemaData[] {
   // repetitivo 1302") e com o número puro ("1377"), que é como a CLI e a
   // ferramenta MCP recebem a consulta na prática — a descrição da ferramenta
   // sempre anunciou busca por número.
-  const rotulado = query.match(/tema\s*(?:repetitivo)?\s*n?[º°.]?\s*(\d+)/i);
+  const rotulado = query.match(/tema\s*(?:repetitivo|de\s+relev[aâ]ncia)?\s*n?[º°.]?\s*(\d+)/i);
   const puro = query.trim().match(/^n?[º°.]?\s*(\d{1,4})$/);
   const numero = rotulado?.[1] ?? puro?.[1];
 
@@ -109,6 +108,15 @@ export function buscarTemasAmpliado(query: string, limit = 5): BuscaAmpliada<Tem
   );
 }
 
+/**
+ * Tema de relevância da questão federal (CPC, art. 1.035-A), que o STJ numera na
+ * mesma sequência dos repetitivos. A busca oficial guarda cada espécie na sua
+ * aba, e o link do registro já aponta para ela: E é relevância, T é repetitivo.
+ */
+export function ehTemaDeRelevancia(tema: TemaData): boolean {
+  return /[?&]tipo_pesquisa=E(?:&|$)/.test(tema.links.paginaTema ?? "");
+}
+
 export function formatTema(tema: TemaData): string {
   const tese = tema.teseFirmada
     ? `\n**Tese firmada:**\n> ${tema.teseFirmada}\n`
@@ -124,14 +132,9 @@ export function formatTema(tema: TemaData): string {
   const fontes = links
     ? `\n**Proveniência:** ${FONTE_OFICIAL}\n${links}\n`
     : "\n**Proveniência:** links oficiais não disponíveis no acervo.\n";
-  // Sem o tipo informado pela fonte, afirmar "recurso repetitivo" e o art. 927,
-  // III, do CPC seria emprestar ao registro uma natureza que ninguém conferiu.
-  const efeito = tema.tipoAusenteNaFonte
-    ? "TIPO DO PRECEDENTE NÃO INFORMADO PELA FONTE — pode ser recurso repetitivo ou relevância da questão de direito federal; leia a situação e confira a página oficial do tema antes de atribuir efeito"
-    : descreverEfeitoTema(tema.situacao, tema.teseFirmada);
-  const rotulo = tema.tipoAusenteNaFonte
-    ? "TEMA STJ (tipo não informado pela fonte)"
-    : "TEMA REPETITIVO STJ";
+  const relevancia = ehTemaDeRelevancia(tema);
+  const efeito = descreverEfeitoTema(tema.situacao, tema.teseFirmada, relevancia);
+  const rotulo = relevancia ? "TEMA DE RELEVÂNCIA STJ" : "TEMA REPETITIVO STJ";
   const questao = tema.questao?.trim()
     ? tema.questao
     : "não informada pela fonte na data da captura";

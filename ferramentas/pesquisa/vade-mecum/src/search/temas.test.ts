@@ -63,24 +63,29 @@ describe("busca de tema repetitivo por número", () => {
   });
 });
 
-describe("tema sem tipo informado pela fonte (BASE-056)", () => {
-  // Desde out/2026 o STJ numera na sequência dos temas precedentes cuja linha
-  // vem sem tipo. A saída não pode chamá-los de repetitivos nem atribuir o
-  // efeito do art. 927, III, do CPC.
-  test("não afirma natureza de repetitivo nem efeito obrigatório", () => {
-    const [tema] = buscarTemas("1479");
-    expect(tema?.tipoAusenteNaFonte).toBe(true);
-    const saida = formatTema(tema!);
-    expect(saida).toContain("tipo não informado pela fonte");
-    expect(saida).toContain("TIPO DO PRECEDENTE NÃO INFORMADO PELA FONTE");
-    expect(saida).not.toContain("TEMA REPETITIVO STJ");
-    expect(saida).not.toContain("OBSERVÂNCIA OBRIGATÓRIA");
-    expect(saida).toContain("não informada pela fonte na data da captura");
+describe("tema de relevância da questão federal (BASE-056)", () => {
+  // Conferido na busca oficial do STJ em 31/12/2026: a aba Relevância traz estes
+  // números, e a dos repetitivos não os encontra.
+  test("com acórdão publicado, sai com o nome do STJ e a base do art. 927, III-A", () => {
+    for (const numero of ["1270", "1469", "1479"]) {
+      const saida = formatTema(buscarTemas(numero)[0]!);
+      expect(saida).toContain("TEMA DE RELEVÂNCIA STJ");
+      expect(saida).toContain("art. 927, III-A, CPC");
+      expect(saida).not.toContain("TEMA REPETITIVO STJ");
+      expect(saida).not.toContain("tese de recurso repetitivo");
+    }
   });
 
-  test("tema já publicado como tipado mantém o tratamento de repetitivo", () => {
-    const [tema] = buscarTemas("1270");
-    expect(tema?.tipoAusenteNaFonte).toBeUndefined();
-    expect(formatTema(tema!)).toContain("TEMA REPETITIVO STJ");
+  test("relevância só reconhecida, sem tese, não ganha efeito obrigatório", () => {
+    const saida = formatTema(buscarTemas("tema de relevância 1513")[0]!);
+    expect(saida).toContain("TEMA DE RELEVÂNCIA STJ");
+    expect(saida).toContain("SEM TESE FIRMADA NESTE REGISTRO");
+    expect(saida).not.toContain("OBSERVÂNCIA OBRIGATÓRIA");
+  });
+
+  test("repetitivo continua repetitivo", () => {
+    const saida = formatTema(buscarTemas("1474")[0]!);
+    expect(saida).toContain("TEMA REPETITIVO STJ");
+    expect(formatTema(buscarTemas("1")[0]!)).not.toContain("RELEVÂNCIA STJ");
   });
 });

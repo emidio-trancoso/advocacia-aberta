@@ -102,3 +102,36 @@ class HoraDaConferenciaTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DepositosNovos(unittest.TestCase):
+    """Depósito já processado não renova a conferência a cada rodada."""
+
+    def setUp(self) -> None:
+        import json
+        import tempfile
+
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.pasta = Path(self.tmp.name)
+        for conjunto, quando in (("informativo_stf", "2026-12-31T09:00:00Z"), ("temas_rg_stf", "2026-12-30T09:00:00+00:00")):
+            (self.pasta / conjunto).mkdir()
+            (self.pasta / conjunto / "manifesto.json").write_text(json.dumps({"baixado_em": quando}), encoding="utf-8")
+
+    def test_so_entra_o_que_foi_baixado_depois_da_ultima_recoleta(self) -> None:
+        registro = {
+            "informativo_stf": {"recoletado_em": "2026-12-14T21:16:12+00:00"},
+            "temas_rg_stf": {"recoletado_em": "2026-12-30T09:00:00+00:00"},
+        }
+        novos = auto.depositos_novos(self.pasta, ["informativo_stf", "temas_rg_stf", "sumulas_stf"], registro)
+        self.assertEqual(novos, {"informativo_stf": "2026-12-31T09:00:00+00:00"})
+
+    def test_conjunto_nunca_recoletado_entra(self) -> None:
+        self.assertEqual(
+            auto.depositos_novos(self.pasta, ["temas_rg_stf"], {}),
+            {"temas_rg_stf": "2026-12-30T09:00:00+00:00"},
+        )
+
+    def test_manifesto_sem_data_legivel_fica_de_fora(self) -> None:
+        (self.pasta / "informativo_stf" / "manifesto.json").write_text('{"baixado_em": "ontem"}', encoding="utf-8")
+        self.assertEqual(auto.depositos_novos(self.pasta, ["informativo_stf"], {}), {})

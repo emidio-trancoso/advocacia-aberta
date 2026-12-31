@@ -118,6 +118,110 @@ def publicar(mensagem: str) -> None:
     raise RuntimeError("não consegui gravar na main depois de quatro tentativas")
 
 
+def depois_de_promover(antes: Path, publicados: Path, agora: datetime) -> list[dict[str, Any]]:
+    """Registra o antes e o depois e regrava tudo o que deriva dos arquivos publicados."""
+    def ler(pasta: Path):
+        return lambda nome: novidades.carregar(pasta / nome) if (antes / nome).exists() else None
+
+    lotes = novidades.gerar_lotes(ler(antes), ler(publicados), agora.isoformat(timespec="seconds"))
+    novidades.gravar(lotes)
+    rodar(str(MANUTENCAO / "gerar_indices_derivados.py"), "--escrever")
+    rodar(str(MANUTENCAO / "gerar_indice_vigencia.py"), "--escrever")
+    rodar(str(MANUTENCAO / "gerar_snapshots.py"), "--escrever")
+    rodar(str(MANUTENCAO / "gerar_catalogo.py"), "--escrever")
+    return lotes
+
+
+def depositos_novos(pasta: Path, ids: list[str], registro: dict[str, Any]) -> dict[str, str]:
+    """Conjuntos com arquivo depositado depois da última recoleta registrada.
+
+    O depósito já processado fica na pasta até o próximo download: sem esta
+    comparação, cada rodada o processaria de novo e renovaria a conferência com um
+    arquivo que ninguém baixou outra vez.
+    """
+    novos: dict[str, str] = {}
+    for conjunto in ids:
+        caminho = pasta / conjunto / "manifesto.json"
+        if not caminho.exists():
+            continue
+        baixado = str(json.loads(caminho.read_text(encoding="utf-8")).get("baixado_em") or "")
+        quando = base.instante_utc(baixado)
+        visto = base.instante_utc((registro.get(conjunto) or {}).get("recoletado_em") or "")
+        if quando is not None and (visto is None or quando > visto):
+            novos[conjunto] = quando.isoformat(timespec="seconds")
+    return novos
+
+
+def atualizar_do_deposito(
+    conjunto: str, execucao: str, dados: dict[str, Any], publicados: Path, pasta: Path, baixado_em: str
+) -> bool:
+    """Processa o arquivo que outra máquina baixou e promove se o conteúdo mudou.
+
+    A conferência é registrada na hora do download, não na da rodada. Remoção não
+    é aceita por este caminho: um arquivo antigo depositado com data nova apagaria
+    da base o que entrou depois dele.
+    """
+    rodar(
+        str(MANUTENCAO / "atualizar_base_juridica.py"), "executar",
+        "--execucao", execucao, "--conjunto", conjunto, "--deposito", str(pasta),
+    )
+    pasta_execucao = base.caminho_execucao(base.AREA_PADRAO, execucao)
+    relatorio = json.loads((pasta_execucao / "relatorios" / "diferencas.json").read_text(encoding="utf-8"))
+    itens = relatorio["conjuntos"][conjunto]
+    mudou = any(item["adicionados"] or item["removidos"] or item["alterados"] for item in itens)
+    if mudou:
+        base.promover(
+            dados, [conjunto], pasta_execucao, publicados, "PROMOVER",
+            aceitar_remocoes=False, aceitar_mudanca_volumosa=True,
+        )
+    resultado = base.resultado_da_comparacao(relatorio)
+    resultado["verificado_em"] = baixado_em
+    gerado_antes = json.loads(base.VERIFICACOES_PADRAO.read_text(encoding="utf-8")).get("gerado_em") or ""
+    registrado = base.registrar_verificacao(resultado, base.VERIFICACOES_PADRAO, metodo="recoleta")
+    # O download é anterior à rodada: a data do arquivo de registro não pode andar para trás.
+    if gerado_antes > registrado.get("gerado_em", ""):
+        registrado["gerado_em"] = gerado_antes
+        base.salvar_json(base.VERIFICACOES_PADRAO, registrado)
+    return mudou
+
+
+def rodada_do_deposito(args: argparse.Namespace, dados: dict[str, Any], publicados: Path, ids: list[str]) -> int:
+    """A rodada dos conjuntos que a rotina não alcança na fonte (`BASE-057`)."""
+    registro = json.loads(base.VERIFICACOES_PADRAO.read_text(encoding="utf-8"))["conjuntos"]
+    novos = depositos_novos(args.deposito, ids, registro)
+    print(f"depósitos novos: {', '.join(novos) or 'nenhum'}", flush=True)
+    agora = datetime.now(timezone.utc)
+    promovidos: list[str] = []
+    falhas: dict[str, str] = {}
+    lotes: list[dict[str, Any]] = []
+    with tempfile.TemporaryDirectory() as temp:
+        antes = Path(temp)
+        for arquivo in {a for c, a, _ in novidades.arquivos_por_conjunto() if c in novos}:
+            shutil.copy2(publicados / arquivo, antes / arquivo)
+        for conjunto, baixado_em in novos.items():
+            execucao = f"deposito-{agora:%Y%m%dT%H%M%S}-{conjunto}"
+            try:
+                if atualizar_do_deposito(conjunto, execucao, dados, publicados, args.deposito, baixado_em):
+                    promovidos.append(conjunto)
+            except (OSError, ValueError, KeyError, RuntimeError, subprocess.CalledProcessError) as erro:
+                falhas[conjunto] = str(erro)
+                print(f"{conjunto}: o depósito não entrou: {erro}", file=sys.stderr)
+        if promovidos:
+            lotes = depois_de_promover(antes, publicados, agora)
+
+    print(f"promovidos: {', '.join(promovidos) or 'nenhum'}; falhas: {json.dumps(falhas, ensure_ascii=False)}")
+    if args.relato:
+        args.relato.write_text(
+            json.dumps({"promovidos": promovidos, "falhas": falhas}, ensure_ascii=False), encoding="utf-8"
+        )
+    conferidos = [c for c in novos if c not in falhas]
+    if args.publicar and conferidos:
+        publicar(mensagem_do_commit(lotes, promovidos, falhas))
+        for conjunto in conferidos:
+            publicar_hora([conjunto], {}, novos[conjunto])
+    return 0
+
+
 def marcar(anterior: dict[str, Any], ids: list[str], falhas: dict[str, str], quando: str) -> dict[str, Any]:
     """A hora da última conferência de cada conjunto; quem não respondeu mantém a que tinha."""
     conjuntos = dict(anterior.get("conjuntos") or {})
@@ -176,12 +280,18 @@ def main() -> int:
     parser.add_argument("--recoletar", action="store_true", help="recoleta mesmo sem sinal")
     parser.add_argument("--publicar", action="store_true", help="grava e envia para a main")
     parser.add_argument("--relato", type=Path, help="JSON com o que entrou e o que não respondeu")
+    parser.add_argument(
+        "--deposito", type=Path,
+        help="pasta com os arquivos que outra máquina baixou da fonte oficial; processa só o que chegou depois da última recoleta",
+    )
     args = parser.parse_args()
 
     dados = base.manifesto(base.MANIFESTO_PADRAO)
     publicados = ROOT / dados["diretorio_publicado"]
     fora = {c.strip() for c in args.excluir.split(",") if c.strip()}
     ids = [c for c in base.ids_selecionados(dados, args.conjunto) if c not in fora]
+    if args.deposito:
+        return rodada_do_deposito(args, dados, publicados, ids)
 
     registro = json.loads(base.VERIFICACOES_PADRAO.read_text(encoding="utf-8"))["conjuntos"]
     conferido_antes = min((registro.get(c) or {}).get("conferido_em") or "" for c in ids)
@@ -225,17 +335,7 @@ def main() -> int:
                 except (OSError, ValueError, KeyError, RuntimeError, subprocess.CalledProcessError) as erro:
                     falhas[conjunto] = str(erro)
                     print(f"{conjunto}: falhou na tentativa {tentativa}: {erro}", file=sys.stderr)
-        lotes: list[dict[str, Any]] = []
-        if promovidos:
-            def ler(pasta: Path):
-                return lambda nome: novidades.carregar(pasta / nome) if (antes / nome).exists() else None
-
-            lotes = novidades.gerar_lotes(ler(antes), ler(publicados), agora.isoformat(timespec="seconds"))
-            novidades.gravar(lotes)
-            rodar(str(MANUTENCAO / "gerar_indices_derivados.py"), "--escrever")
-            rodar(str(MANUTENCAO / "gerar_indice_vigencia.py"), "--escrever")
-            rodar(str(MANUTENCAO / "gerar_snapshots.py"), "--escrever")
-            rodar(str(MANUTENCAO / "gerar_catalogo.py"), "--escrever")
+        lotes = depois_de_promover(antes, publicados, agora) if promovidos else []
 
     print(f"promovidos: {', '.join(promovidos) or 'nenhum'}; falhas: {json.dumps(falhas, ensure_ascii=False)}")
     if args.relato:

@@ -587,6 +587,120 @@ def coletar_conjunto(
     salvar_json(execucao_dir / "execucao.json", recibo)
 
 
+VALIDADE_DO_DEPOSITO_HORAS = 48
+# Adaptadores cuja coleta abre uma página por registro, além do arquivo da fonte.
+ADAPTADORES_COM_PAGINAS = {"sumulas_stf_html_v1", "jt_stj_html_v1", "espelhos_stj_ckan_v1"}
+# Começo de arquivo que cada extensão tem de ter: página de erro salva com o nome
+# certo não passa por planilha nem por exportação.
+ASSINATURAS_DE_DEPOSITO = {
+    ".xlsx": (b"PK\x03\x04",),
+    ".xls": (b"<", b"\xef\xbb\xbf<", b"\xd0\xcf\x11\xe0"),
+    ".html": (b"<", b"\xef\xbb\xbf<"),
+}
+
+
+def importar_deposito(
+    conjunto_id: str,
+    config: dict[str, Any],
+    deposito: Path,
+    execucao_dir: Path,
+    recibo: dict[str, Any],
+    agora: datetime | None = None,
+) -> None:
+    """Põe em `bruto/` o arquivo que outra máquina baixou da fonte oficial.
+
+    O STF recusa o coletor e oferece os mesmos arquivos para download no navegador
+    (`BASE-057`). Quem baixa deposita o arquivo com um `manifesto.json` ao lado; aqui
+    o depósito é conferido antes de virar bruto: conjunto, endereço oficial, nome,
+    tamanho, SHA-256, começo do arquivo e idade. Depósito vencido é recusado, para
+    que arquivo antigo não conte como conferência de hoje. O que entra segue por
+    transformar, validar, comparar e promover como qualquer coleta.
+
+    O SHA-256 prova que o arquivo não mudou no caminho, não que veio do tribunal:
+    essa confiança é de quem baixou, e fica registrada em `deposito` no recibo.
+    """
+    if config.get("adaptador") in ADAPTADORES_COM_PAGINAS:
+        raise RuntimeError(
+            f"{conjunto_id}: a coleta deste conjunto abre uma página por registro e "
+            "não entra por depósito"
+        )
+    origem = deposito / conjunto_id
+    caminho_manifesto = origem / "manifesto.json"
+    if not caminho_manifesto.exists():
+        raise RuntimeError(f"{conjunto_id}: não há manifesto em {origem}")
+    declarado = carregar_json(caminho_manifesto)
+    if declarado.get("conjunto") != conjunto_id:
+        raise RuntimeError(f"{conjunto_id}: o manifesto é de {declarado.get('conjunto')!r}")
+    try:
+        baixado_em = datetime.fromisoformat(str(declarado["baixado_em"]).replace("Z", "+00:00"))
+    except (KeyError, ValueError) as erro:
+        raise RuntimeError(f"{conjunto_id}: manifesto sem data de download legível") from erro
+    if baixado_em.tzinfo is None:
+        raise RuntimeError(f"{conjunto_id}: a data de download precisa dizer o fuso")
+    agora = agora or datetime.now(timezone.utc)
+    idade = agora - baixado_em
+    if idade.total_seconds() < -3600:
+        raise RuntimeError(f"{conjunto_id}: data de download no futuro ({declarado['baixado_em']})")
+    if idade.total_seconds() > VALIDADE_DO_DEPOSITO_HORAS * 3600:
+        raise RuntimeError(
+            f"{conjunto_id}: depósito vencido, baixado em {declarado['baixado_em']} "
+            f"(limite de {VALIDADE_DO_DEPOSITO_HORAS} horas)"
+        )
+
+    fontes = config.get("fontes", [])
+    declarados = {str(item.get("nome")): item for item in declarado.get("arquivos", [])}
+    esperados = {fonte["arquivo_bruto"] for fonte in fontes}
+    if set(declarados) != esperados:
+        raise RuntimeError(
+            f"{conjunto_id}: o depósito traz {sorted(declarados)} e a fonte pede {sorted(esperados)}"
+        )
+    bruto = execucao_dir / "bruto" / conjunto_id
+    downloads: list[dict[str, Any]] = []
+    for fonte in fontes:
+        nome = fonte["arquivo_bruto"]
+        item = declarados[nome]
+        validar_url_oficial(fonte["url"])
+        if item.get("url_oficial", declarado.get("url_oficial")) != fonte["url"]:
+            raise RuntimeError(f"{conjunto_id}: {nome} não declara o endereço oficial da fonte")
+        arquivo = origem / nome
+        if not arquivo.is_file():
+            raise RuntimeError(f"{conjunto_id}: {nome} não está no depósito")
+        tamanho = arquivo.stat().st_size
+        resumo = sha256(arquivo)
+        if tamanho == 0 or tamanho != item.get("bytes") or resumo != item.get("sha256"):
+            raise RuntimeError(f"{conjunto_id}: {nome} difere do que o manifesto declara")
+        assinaturas = ASSINATURAS_DE_DEPOSITO.get(arquivo.suffix.lower())
+        with arquivo.open("rb") as aberto:
+            inicio = aberto.read(64).lstrip()
+        if assinaturas and not inicio.startswith(assinaturas):
+            raise RuntimeError(f"{conjunto_id}: {nome} não começa como um arquivo {arquivo.suffix}")
+        destino = bruto / nome
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(arquivo, destino)
+        downloads.append(
+            {
+                "url": fonte["url"],
+                "url_efetiva": fonte["url"],
+                "arquivo": str(destino),
+                "coletado_em": baixado_em.astimezone(timezone.utc).isoformat(timespec="seconds"),
+                "bytes": tamanho,
+                "sha256": resumo,
+                "etag": None,
+                "last_modified": None,
+                "content_type": None,
+                "deposito": {
+                    "como": str(declarado.get("como") or "não declarado"),
+                    "importado_em": agora.isoformat(timespec="seconds"),
+                },
+            }
+        )
+    recibo["conjuntos"][conjunto_id] = {
+        "coleta_concluida_em": baixado_em.astimezone(timezone.utc).isoformat(timespec="seconds"),
+        "downloads": downloads,
+    }
+    salvar_json(execucao_dir / "execucao.json", recibo)
+
+
 def fonte_por_destino(config: dict[str, Any], destino: str) -> dict[str, Any]:
     for fonte in config.get("fontes", []):
         if fonte.get("destino") == destino:
@@ -3359,6 +3473,15 @@ def parser_cli() -> argparse.ArgumentParser:
         comando = sub.add_parser(acao)
         comando.add_argument("--execucao", required=True)
         comando.add_argument("--conjunto", default="todos")
+        if acao in {"coletar", "executar"}:
+            comando.add_argument(
+                "--deposito",
+                type=Path,
+                help=(
+                    "pasta com <conjunto>/manifesto.json e o arquivo baixado da fonte "
+                    "oficial por outra máquina; substitui o download (BASE-057)"
+                ),
+            )
         if acao in {"comparar", "executar"}:
             comando.add_argument(
                 "--registrar",
@@ -3455,6 +3578,12 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.acao in {"coletar", "executar"}:
         for conjunto_id in ids:
+            if args.deposito:
+                print(f"Importando {conjunto_id} do depósito...", flush=True)
+                importar_deposito(
+                    conjunto_id, conjuntos[conjunto_id], args.deposito, execucao_dir, recibo
+                )
+                continue
             print(f"Coletando {conjunto_id}...", flush=True)
             coletar_conjunto(conjunto_id, conjuntos[conjunto_id], execucao_dir, recibo)
     if args.acao in {"transformar", "executar"}:

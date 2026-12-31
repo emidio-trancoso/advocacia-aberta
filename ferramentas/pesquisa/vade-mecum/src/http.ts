@@ -4,6 +4,8 @@
  * Transporte Streamable HTTP com SESSÃO (stateful), o padrão consumido por Claude
  * (connector remoto) e Codex/OpenAI: o cliente faz `initialize`, recebe um `mcp-session-id`
  * e o reutiliza nas chamadas seguintes. As sessões vivem em memória (single-instance).
+ * Consulta que chega sem sessão viva (o serviço reiniciou, a sessão venceu ou o cliente
+ * não guarda sessão) é atendida assim mesmo; ver `atenderSemSessao`.
  *
  * Acesso aberto — o conteúdo é público e as ferramentas são só de leitura — com limite de
  * taxa por ator e por origem de rede (limite.ts). HTTPS e o
@@ -152,6 +154,41 @@ function erroRpc(mensagem: string, code = -32000): unknown {
  */
 const METODOS_MCP = new Set(["POST", "GET", "DELETE"]);
 
+/**
+ * Atende um POST que chega sem sessão viva, num transporte de uso único.
+ *
+ * As sessões moram na memória e somem a cada reinício, e o serviço reinicia sempre que a
+ * base muda. O 404 que a spec prevê para sessão vencida só resolve se o cliente refizer o
+ * `initialize` E repetir a chamada. Em 31/12/2026 o conector do Gemini não fazia a segunda
+ * parte: recebia o 404, abria sessão nova e largava a consulta, e a conversa ficava parada
+ * em "Conectando" até o usuário desistir — a cada reinício, para todo mundo que já tinha
+ * o conector instalado.
+ *
+ * Nada do que o servidor responde depende da sessão: as ferramentas são só de leitura e o
+ * ator é identificado a cada requisição. Por isso a consulta é atendida, e o limite de
+ * taxa, aplicado antes, vale igual. GET e DELETE continuam respondendo 404 ou 400: não há
+ * fluxo nem sessão para entregar.
+ */
+async function atenderSemSessao(
+  req: IncomingMessage,
+  res: ServerResponse,
+  corpo: unknown,
+  ator: ReturnType<typeof identificarAtor>,
+): Promise<void> {
+  const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
+  const server = buildServer({
+    ator: ator.chave,
+    cliente: ator.cliente,
+    identificaPessoa: ator.identificaPessoa,
+  });
+  res.on("close", () => {
+    void Promise.resolve(transport.close()).catch(() => {});
+    void Promise.resolve(server.close()).catch(() => {});
+  });
+  await server.connect(transport);
+  await transport.handleRequest(req, res, corpo);
+}
+
 function responderSemSessao(res: ServerResponse, metodo: string | undefined, sessionId: string | undefined): void {
   if (!metodo || !METODOS_MCP.has(metodo)) {
     res.writeHead(405, { "content-type": "application/json", allow: "POST, GET, DELETE" });
@@ -230,6 +267,10 @@ const httpServer = createServer(async (req, res) => {
         await transport.handleRequest(req, res, corpo);
         return;
       }
+
+      // POST que não é `initialize` e não tem sessão viva: atende assim mesmo.
+      await atenderSemSessao(req, res, corpo, ator);
+      return;
     }
 
     return responderSemSessao(res, req.method, sessionId);

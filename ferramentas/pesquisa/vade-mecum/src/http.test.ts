@@ -5,8 +5,9 @@ import { createServer, type AddressInfo } from "node:net";
 // para o arquivo inteiro, porque o servidor carrega o acervo antes de ouvir.
 setDefaultTimeout(90_000);
 
-// Sessão vencida tem de responder 404 (spec MCP, Streamable HTTP): é o 404 que faz o
-// cliente abrir uma sessão nova. Com 400, o connector fica preso ao id morto.
+// Consulta (POST) que chega com sessão vencida, ou sem sessão, é atendida assim mesmo: o
+// serviço reinicia a cada mudança da base, e há cliente que recebe o 404, abre sessão nova
+// e não repete a chamada. GET e DELETE com sessão vencida seguem 404 (spec MCP).
 
 // A porta vem do sistema: sortear um número esbarrava, de vez em quando, numa porta já
 // ocupada na máquina da CI, e o servidor saía com erro antes de qualquer teste.
@@ -83,7 +84,7 @@ afterAll(async () => {
   await processo.exited;
 });
 
-test("sessão encerrada responde 404 e o cliente consegue recomeçar", async () => {
+test("consulta com a sessão encerrada é atendida, e o cliente também consegue recomeçar", async () => {
   const antiga = await abrirSessao();
   const viva = await chamar(LISTAR, antiga);
   expect(viva.status).toBe(200);
@@ -93,8 +94,9 @@ test("sessão encerrada responde 404 e o cliente consegue recomeçar", async () 
   expect(encerrada.status).toBe(200);
 
   const vencida = await chamar(LISTAR, antiga);
-  expect(vencida.status).toBe(404);
-  expect((await vencida.json()).error.code).toBe(-32001);
+  expect(vencida.status).toBe(200);
+  expect(vencida.headers.get("mcp-session-id")).toBeNull();
+  expect(await vencida.text()).toContain("buscar_legislacao");
 
   // `initialize` com o id morto ainda no cabeçalho também precisa funcionar.
   const nova = await abrirSessao(antiga);
@@ -145,10 +147,30 @@ test("método que o transporte não atende, com a sessão viva, responde 405 e a
   expect(await depois.text()).toContain("buscar_legislacao");
 });
 
-test("requisição sem sessão nenhuma continua 400", async () => {
+test("consulta sem sessão nenhuma é atendida", async () => {
   const resposta = await chamar(LISTAR);
-  expect(resposta.status).toBe(400);
-  expect((await resposta.json()).error.code).toBe(-32000);
+  expect(resposta.status).toBe(200);
+  expect(await resposta.text()).toContain("buscar_legislacao");
+});
+
+test("ferramenta chamada com sessão que o servidor não conhece devolve o resultado", async () => {
+  // O que o conector do Gemini fazia depois de cada reinício do serviço.
+  const morta = crypto.randomUUID();
+  const chamada = {
+    jsonrpc: "2.0",
+    id: 7,
+    method: "tools/call",
+    params: { name: "buscar_sumula", arguments: { query: "7", tribunal: "STJ" } },
+  };
+  for (let i = 0; i < 2; i++) {
+    const resposta = await chamar(chamada, morta);
+    expect(resposta.status).toBe(200);
+    const texto = await resposta.text();
+    expect(texto).toContain('"id":7');
+    expect(texto).toContain("reexame de prova");
+  }
+  const aviso = await chamar({ jsonrpc: "2.0", method: "notifications/initialized" }, morta);
+  expect(aviso.status).toBe(202);
 });
 
 test("trocar o X-Openai-Subject a cada chamada esbarra no teto do IP", async () => {

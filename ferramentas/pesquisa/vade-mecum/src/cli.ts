@@ -21,11 +21,11 @@ import { buscarInformativosAmpliado, formatInformativo } from "./search/informat
 import { buscarEspelhosAmpliado, formatEspelho } from "./search/espelhos_stj.js";
 import { montarResposta, totalExibido } from "./search/lexico.js";
 import {
-  buscarLegislacao,
   CODIGOS_DISPONIVEIS,
   formatArtigo,
   normalizarCodigo,
 } from "./search/legislacao.js";
+import { consultarLegislacao } from "./search/pergunta.js";
 import {
   rodapeSnapshot,
   rodapeSnapshotLegislacao,
@@ -136,10 +136,10 @@ switch (tool) {
       process.exitCode = 1;
       break;
     }
-    const results = buscarLegislacao(query, codigo, limit);
+    const { codigo: alvo, resultados: results } = consultarLegislacao(query, codigo, limit);
     if (results.length === 0) {
       console.log(`Nenhum artigo encontrado para: "${query}"`);
-      printRodape(rodapeSnapshotLegislacao(codigo === "todos" ? [] : [codigo]));
+      printRodape(rodapeSnapshotLegislacao(alvo === "todos" ? [] : [alvo]));
       break;
     }
     console.log(`${results.length} artigo(s) encontrado(s)\n`);

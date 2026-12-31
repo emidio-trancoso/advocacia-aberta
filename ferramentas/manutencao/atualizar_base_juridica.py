@@ -1948,10 +1948,13 @@ def transformar_temas(
         anterior = anteriores.get(chave, {})
         numero_registro = limpar_csv(processo.get("numeroRegistro"))
         numero_processo = re.sub(r"\D", "", limpar_csv(processo.get("Processo")))
+        # A busca do STJ guarda noutra aba (E) os temas de relevância, que são os que vêm sem tipo na
+        # planilha; na aba dos repetitivos (T) eles abrem com "0 documentos encontrados".
+        aba = "T" if limpar_csv(linha["tipoPrecedente"]) else "E"
         links: dict[str, str] = {
             "paginaTema": (
                 "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp"
-                f"?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial={numero}&cod_tema_final={numero}"
+                f"?novaConsulta=true&tipo_pesquisa={aba}&cod_tema_inicial={numero}&cod_tema_final={numero}"
             )
         }
         if numero_processo:

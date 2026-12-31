@@ -1,6 +1,6 @@
 {
   "name": "advocacia-aberta",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Pesquisa de lei e jurisprudência brasileiras com link oficial: legislação federal, súmulas do STJ e do STF, temas repetitivos, repercussão geral, teses e acórdãos do STJ e Informativo do STF. Também organiza os documentos de um caso, aponta forças e fragilidades e apoia a redação e a revisão de peças. Em português.",
   "author": {
     "name": "Emidio Trancoso",
@@ -120,7 +120,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Primeira publicação: cinco skills do método (organizar, diagnosticar, buscar fontes, redigir e revisar) e o acervo jurídico brasileiro por MCP, somente leitura e sem login. Nesta versão, a skill de busca passa a dizer quando deve ser usada."
+        "release_notes": "Primeira publicação: cinco skills do método (organizar, diagnosticar, buscar fontes, redigir e revisar) e o acervo jurídico brasileiro por MCP, somente leitura e sem login. Nesta versão, a skill de busca passa a dizer quando deve ser usada, e o ícone e a cor são os da marca nova."
       }
     }
   }

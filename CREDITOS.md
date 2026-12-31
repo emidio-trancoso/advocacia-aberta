@@ -3,7 +3,7 @@
 A Advocacia Aberta distribui o conteúdo **autoral** (protocolos, ferramentas, motores,
 documentação e templates) sob a licença [MIT](LICENSE). Materiais de
 terceiros e fontes oficiais **preservam a sua situação jurídica, os seus termos de uso e a
-sua proveniência**, conforme o [Manifesto](MANIFESTO.md), os [Princípios](PRINCIPIOS.md) (método
+sua proveniência**, conforme o [Manifesto](MANIFESTO.md), os [Princípios](MANIFESTO.md#princípios-operacionais) (método
 aberto e execução local) e a
 [Política de sigilo e dados](SIGILO-E-DADOS.md). A licença MIT não relicencia direitos que o
 projeto não possui.
@@ -19,7 +19,7 @@ projeto não possui.
   autor, com a Apolus já responsável pela operação e pela rotina de atualização.
 
 A mantenedora banca a máquina, não o método. Seguem como estão o [Manifesto](MANIFESTO.md), os
-[Princípios](PRINCIPIOS.md), o domínio `advocaciaaberta.org`, a licença [MIT](LICENSE) e o
+[Princípios](MANIFESTO.md#princípios-operacionais), o domínio `advocaciaaberta.org`, a licença [MIT](LICENSE) e o
 repositório público — a iniciativa continua aberta. O acesso ao endpoint permanece **gratuito**; a
 autenticação prevista (ainda não implementada) serve para conter abuso, não para cobrar. E quem
 preferir não depender de quem hospeda clona o repositório e roda o acervo inteiro na própria

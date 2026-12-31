@@ -1,7 +1,7 @@
 # Como contribuir
 
 A Advocacia Aberta melhora pela revisão. Protocolos, ferramentas e bases devem poder ser
-criticados, testados, corrigidos e aperfeiçoados — é o [princípio da melhora pela revisão](PRINCIPIOS.md).
+criticados, testados, corrigidos e aperfeiçoados — é o [princípio da melhora pela revisão](MANIFESTO.md#princípios-operacionais).
 Toda contribuição é bem-vinda, das menores correções de fonte às discussões de método.
 
 > **Antes de tudo:** nunca envie dados de casos reais. Autos, áudios, dados pessoais, peças e

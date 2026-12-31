@@ -9,7 +9,7 @@ trabalho jurídico.
 dos dados e do método — não do discurso. Reúne um **acervo** organizado por taxonomia
 jurídica e um **método** — protocolos explícitos e gerenciamento de contexto —, para que
 a IA execute e o profissional compreenda, sem expor casos ou dados de clientes. Ver o
-[Manifesto](MANIFESTO.md).
+[Manifesto](../MANIFESTO.md).
 
 **Em uma frase:** método aberto, fontes verificáveis, dados protegidos.
 
@@ -19,7 +19,7 @@ a IA execute e o profissional compreenda, sem expor casos ou dados de clientes. 
 julgados e espelhos de acórdãos — organizado por **taxonomia jurídica** para ser lido por
 um agente de IA, com a fonte oficial em cada item. É o "material" da Advocacia Aberta; o
 **método** é o "procedimento" que o põe para trabalhar. Ver o
-[catálogo da base](base-juridica/CATALOGO.md).
+[catálogo da base](../base-juridica/CATALOGO.md).
 
 ## Protocolo
 
@@ -63,7 +63,7 @@ tarefa atual.
 
 É o protocolo para selecionar o dado certo, torná-lo legível, apresentá-lo na medida
 adequada e preservar sínteses rastreáveis entre etapas. Veja
-[GERENCIAR-CONTEXTO.md](GERENCIAR-CONTEXTO.md).
+[GERENCIAR-CONTEXTO.md](../GERENCIAR-CONTEXTO.md).
 
 ## Dado legível
 
@@ -76,7 +76,7 @@ arquivo, imagem sem OCR ou áudio sem transcrição não equivalem a conteúdo l
 É o sistema que classifica cada norma ou julgado por **natureza, proveniência e efeito** —
 o que separa "dado" de "dado legível por uma IA". Sem taxonomia, a base é um monte de
 texto; com ela, o agente sabe o que é vinculante, o que é histórico, o que confirma uma
-tese e o que apenas a indica. Ver [base-juridica/TAXONOMIA.md](base-juridica/TAXONOMIA.md).
+tese e o que apenas a indica. Ver [base-juridica/TAXONOMIA.md](../base-juridica/TAXONOMIA.md).
 
 ## Alucinação
 

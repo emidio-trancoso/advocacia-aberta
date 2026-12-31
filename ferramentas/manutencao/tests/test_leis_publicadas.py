@@ -2,10 +2,15 @@
 
 from __future__ import annotations
 
+import contextlib
+import io
+import json
 import sys
+import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -131,6 +136,16 @@ class Vigencia(unittest.TestCase):
         self.assertEqual((dia, limite), ("", date(2028, 1, 1)))
         self.assertEqual(quando(clausula, "1", "18-C"), "2027-01-01")
 
+    def test_veto_de_um_artigo_nao_derruba_o_inciso_da_clausula(self) -> None:
+        clausula = ("Esta Lei entra em vigor: I - (VETADO); II - em 1º de janeiro de 2028, quanto aos arts. 4º (VETADO) e 7º; "
+                    "e III - na data de sua publicação, quanto aos demais dispositivos.")
+        self.assertEqual([quando(clausula, pelo) for pelo in ("7", "3")], ["2028-01-01", "2026-10-21"])
+
+    def test_com_incisos_e_sem_demais_vale_a_data_dos_efeitos(self) -> None:
+        clausula = ("Esta Lei entra em vigor na data de sua publicação e produz efeitos a partir de 1º de janeiro de 2028, "
+                    "observado o seguinte: I - quanto ao art. 5º, a partir de 1º de janeiro de 2030.")
+        self.assertEqual([quando(clausula, pelo) for pelo in ("5", "3")], ["2030-01-01", "2028-01-01"])
+
 
 class OQueFica(unittest.TestCase):
     DIPLOMA = {"artigos": {"9": {"texto": "Texto. (Redação dada pela Lei nº 15.479, de 2026)"}, "10": {"texto": "Texto."}}}
@@ -144,6 +159,31 @@ class OQueFica(unittest.TestCase):
         self.assertFalse(self.fica("9", "2026-12-30"))
         self.assertTrue(self.fica("10", "2026-12-30"))
         self.assertFalse(self.fica("10", "2026-06-01"))
+
+
+class Rodada(unittest.TestCase):
+    def test_erro_sem_mensagem_nao_derruba_as_outras_leis(self) -> None:
+        with tempfile.TemporaryDirectory() as pasta:
+            saida = Path(pasta) / "leis_publicadas.json"
+            boa = {"codigo": "X", "artigo": "1", "norma": "Lei 2/2026", "vale_desde": "2027-01-01"}
+
+            def ler(chave: str, *_: object) -> list[dict[str, str]]:
+                if chave == "1":
+                    raise TimeoutError()
+                return [boa]
+
+            with (
+                mock.patch.object(leis, "SAIDA", saida), mock.patch.object(leis, "ler", ler),
+                mock.patch.object(leis, "lista_do_senado", lambda ano: [("1", "Lei 1/2026"), ("2", "Lei 2/2026")]),
+                mock.patch.object(leis, "acervo", lambda: {}), mock.patch.object(leis.auto, "rodar"),
+                mock.patch.object(sys, "argv", ["leis_publicadas.py"]),
+                contextlib.redirect_stderr(io.StringIO()) as erros, contextlib.redirect_stdout(io.StringIO()),
+            ):
+                leis.main()
+            gravado = json.loads(saida.read_text(encoding="utf-8"))
+        self.assertEqual(gravado["alteracoes"], [boa])
+        self.assertEqual(gravado["_meta"]["lidas"], ["2"])  # a que falhou volta na próxima rodada
+        self.assertIn("TimeoutError", erros.getvalue())
 
 
 if __name__ == "__main__":

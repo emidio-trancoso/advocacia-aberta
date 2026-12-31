@@ -142,6 +142,7 @@ def artigos_citados(texto: str) -> set[str]:
     numeros: set[str] = set()
     # "450, exceto os §§ 1º e 5º, 461" e "58, caput, 60, § 3º, 62": o pedaço do artigo não corta a lista.
     texto = re.sub(r"\s*,\s*(?:exceto\s+)?(?:os?\s+)?(?:§§?\s*\d+º(?:\s*(?:,|e)\s*\d+º)*|caput)(?=\s*(?:,|e\b|;))", "", texto)
+    texto = re.sub(r"\s*\(VETADO\)", "", texto)  # "arts. 4º (VETADO) e 7º": o veto a um não corta os outros
     um = r"\d[\d.]*\s*[º°o]?(?:\s?-\s?[A-Z]{1,2}\b)?"
     for grupo in re.finditer(rf"\barts?\.\s*({um}(?:\s*(?:,|e|a|ao)\s*(?:arts?\.\s*)?{um})*)", texto):
         anterior, ligacao = "", ""

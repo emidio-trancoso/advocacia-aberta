@@ -100,6 +100,13 @@ test("MCP anuncia cobertura e contagens derivadas dos dados", async () => {
     "todos",
   ]);
   expect(legislacao?.description).toContain("277 diplomas");
+  // A lista por extenso de todos os diplomas passava de 20 mil caracteres.
+  expect(legislacao!.description!.length).toBeLessThan(5000);
+  for (const codigo of CODIGOS_DISPONIVEIS) {
+    if (!/^(L|LC|D|DL)\d+A?$/.test(codigo)) {
+      expect(legislacao?.description, `sigla sem explicação: ${codigo}`).toContain(`${codigo}: `);
+    }
+  }
 
   const teses = tools!.find((tool) => tool.name === "buscar_tese");
   expect(teses?.description).toContain("3.526 teses de 284 edições");

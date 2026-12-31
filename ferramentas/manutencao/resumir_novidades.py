@@ -63,7 +63,10 @@ Se a mudança dos artigos veio de outra lei, e a {norma} só é citada neles, re
 
 O que você escreve vai direto ao leitor da página, que não vê estes textos: nada sobre "os textos",
 "o trecho" ou o que você recebeu. O título diz a regra ("jornada cai de 44 para 40 horas"), e nunca
-que regras mudaram. A comparação tem até seis linhas, da mais importante para a menos, cada lado em
+que regras mudaram. O título também precisa resistir a um advogado desconfiado: se a lei só escreve o
+que a prática já admitia, o verbo é "assegura" ou "prevê", e não "passa a ter"; mudança em etapas traz
+a etapa que vale agora e a data da próxima; perdão, isenção ou multa diz de quê; número de anos não
+pode ser lido como idade. A comparação tem até seis linhas, da mais importante para a menos, cada lado em
 até 200 caracteres. Quando não havia regra antes, "era" diz "não havia regra"; linha cujo texto
 anterior você não tem fica de fora. Português simples, frases afirmativas, sem adjetivo de efeito.
 

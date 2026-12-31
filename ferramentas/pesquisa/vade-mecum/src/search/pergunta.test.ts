@@ -47,6 +47,13 @@ describe("a pergunta diz a lei e o artigo", () => {
     }
   });
 
+  test("artigo com duas letras no fim não vira o de uma letra", () => {
+    expect(artigosCitados("art. 10-AA da Lei 9.613")).toEqual(["10-AA"]);
+    expect(achar("art. 10-A da Lei 9.613")).toEqual(["L9613 10-A"]);
+    expect(achar("art. 10-AA da Lei 9.613")).toEqual([]);
+    expect(buscarLegislacao("art. 10-AA", "L9613").map((r) => r.artigo.numero)).not.toContain("10-A");
+  });
+
   test("pergunta por palavras segue para a mesma busca de antes", () => {
     for (const p of ["responsabilidade civil dano", "aviso prévio de 30 dias", "prazo para contestação CPC"]) {
       expect(consultarLegislacao(p, "todos", 5).resultados).toEqual(buscarLegislacao(p, "todos", 5));

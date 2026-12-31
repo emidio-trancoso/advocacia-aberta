@@ -104,7 +104,7 @@ test("MCP anuncia cobertura e contagens derivadas dos dados", async () => {
   expect(legislacao!.description!.length).toBeLessThan(5000);
   for (const codigo of CODIGOS_DISPONIVEIS) {
     if (!/^(L|LC|D|DL)\d+A?$/.test(codigo)) {
-      expect(legislacao?.description, `sigla sem explicação: ${codigo}`).toContain(`${codigo}: `);
+      expect(legislacao?.description, `sigla sem explicação: ${codigo}`).toContain(` ${codigo}: `);
     }
   }
 

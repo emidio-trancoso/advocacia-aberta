@@ -1,7 +1,7 @@
 /**
  * Fábrica do servidor MCP do Vade Mecum.
  *
- * `buildServer()` monta um servidor com as 7 ferramentas de busca, a ferramenta de
+ * `buildServer()` monta um servidor com as 8 ferramentas de busca, a ferramenta de
  * cobertura declarada e seus handlers,
  * SEM conectar transporte. Os entrypoints escolhem o transporte:
  *   - index.ts  → stdio  (uso local: Claude Code, Codex sobre o repo)
@@ -61,6 +61,7 @@ import {
   normalizarCodigo,
 } from "./search/legislacao.js";
 import { consultarLegislacao } from "./search/pergunta.js";
+import { lerData, lerRegistro, LIMITE_PADRAO, responderLeisNovas } from "./search/novas_leis.js";
 import {
   formatCobertura,
   rodapeSnapshot,
@@ -119,6 +120,7 @@ export const FERRAMENTAS_MEDIDAS: ReadonlySet<string> = new Set([
   "buscar_informativo",
   "buscar_espelho",
   "buscar_legislacao",
+  "buscar_leis_novas",
   "cobertura_da_base",
 ]);
 
@@ -382,6 +384,38 @@ Use para verificar o texto exato de um dispositivo legal antes de citar.`,
           },
         },
         {
+          name: "buscar_leis_novas",
+          title: "Ver as leis novas, por data",
+          description: `Lista as leis federais novas que mudaram este acervo, da mais nova para a mais antiga: norma, data de publicação, resumo, como era e como ficou, desde quando vale (com a vacatio legis) e o link oficial. O registro é atualizado de hora em hora e começa em janeiro de 2026.
+
+Use quando a pessoa perguntar o que mudou na lei: "o que mudou esta semana?", "que lei saiu em 30 de julho?", "o que mudou no CPC em dezembro?", "quais são as últimas leis?". Sem datas, traz as mais recentes. Para um dia só, repita a mesma data em \`de\` e \`ate\`.
+
+Diga à pessoa quando a lei ainda não vale e que o resumo foi escrito por IA, com o link do texto oficial. Para o texto de um artigo, use buscar_legislacao.`,
+          annotations: { ...ANOTACOES_LEITURA, title: "Ver as leis novas, por data" },
+          inputSchema: {
+            type: "object",
+            properties: {
+              de: { type: "string", description: "Publicadas a partir deste dia (AAAA-MM-DD). Só o mês (AAAA-MM) também serve." },
+              ate: { type: "string", description: "Publicadas até este dia, inclusive (AAAA-MM-DD ou AAAA-MM)." },
+              query: {
+                type: "string",
+                description: "Opcional: assunto ('pensão alimentícia'), lei que mudou ('CPC') ou número da lei nova ('Lei 15.479').",
+              },
+              codigo: {
+                type: "string",
+                enum: [...CODIGOS_DISPONIVEIS, "todos"],
+                description: "Só as leis que mudaram este diploma. Default: 'todos'.",
+                default: "todos",
+              },
+              limit: {
+                type: "number",
+                description: `Máximo de leis. Até 5, cada uma vem com o antes e o depois. Default: ${LIMITE_PADRAO}.`,
+                default: LIMITE_PADRAO,
+              },
+            },
+          },
+        },
+        {
           name: "cobertura_da_base",
           title: "Ver o que o acervo cobre e de quando é",
           description: `Declara o que este acervo cobre e o que não cobre: famílias disponíveis, quantos registros, a data em que cada coleção foi capturada e as limitações conhecidas.
@@ -575,6 +609,26 @@ Use antes de concluir que algo "não existe": resultado vazio pode ser lacuna de
         .map(({ codigo: cod, artigo }) => formatArtigo(cod, artigo))
         .join("\n---\n\n")}\n${rodape}`;
       return { content: [{ type: "text", text }] };
+    }
+
+    if (name === "buscar_leis_novas") {
+      const erro = (text: string): CallToolResult => ({ content: [{ type: "text", text }], isError: true });
+      const registro = lerRegistro();
+      if (!registro) return erro("O registro de leis novas não está nesta instalação. Consulte em https://mcp.advocaciaaberta.org/mcp.");
+      const datas: { de?: string; ate?: string } = {};
+      for (const campo of ["de", "ate"] as const) {
+        const valor = String(args?.[campo] ?? "").trim();
+        if (!valor) continue;
+        const data = lerData(valor, campo === "ate");
+        if (!data) return erro(`Data não reconhecida em "${campo}": "${valor}". Use AAAA-MM-DD, como 2026-07-30.`);
+        datas[campo] = data;
+      }
+      const codigoInformado = String(args?.codigo ?? "todos");
+      const codigo = normalizarCodigo(codigoInformado);
+      if (!codigo) return erro(`Código de legislação indisponível: "${codigoInformado}". Use: ${[...CODIGOS_DISPONIVEIS, "todos"].join(", ")}.`);
+      const pedido = { ...datas, codigo, query: String(args?.query ?? "").trim() };
+      const limite = Math.max(1, Math.trunc(Number(args?.limit ?? LIMITE_PADRAO)) || LIMITE_PADRAO);
+      return { content: [{ type: "text", text: responderLeisNovas(registro, pedido, limite) }] };
     }
 
     if (name === "cobertura_da_base") {

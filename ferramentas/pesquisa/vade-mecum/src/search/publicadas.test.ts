@@ -1,0 +1,80 @@
+import { describe, expect, test } from "bun:test";
+
+import dados from "../../data/leis_publicadas.json";
+import { buscarArtigo, buscarLegislacao, formatArtigo, isCodigoDisponivel } from "./legislacao.js";
+import { formatarMudancas, resumirMudancas, type MudancaPublicada } from "./publicadas.js";
+
+const MUDANCA: MudancaPublicada = {
+  codigo: "CPC",
+  artigo: "913",
+  tipo: "redacao",
+  norma: "Lei 15.479/2026",
+  url: "https://www.planalto.gov.br/l15479.htm",
+  publicada_em: "2026-07-30",
+  prazo: "1 ano",
+  vale_desde: "2027-07-31",
+  clausula: "Art. 4º Esta Lei entra em vigor após decorrido 1 (um) ano de sua publicação oficial.",
+  texto: "Art. 913. [...]\n\nParágrafo único. Texto novo.",
+};
+
+describe("formatarMudancas", () => {
+  test("diz até quando o artigo vale e o que entra depois", () => {
+    const saida = formatarMudancas([MUDANCA], "Art. 913. Texto atual.", "2026-12-31");
+    expect(saida).toContain("Vale como está até 30/07/2027. A partir de 31/07/2027, entra o texto novo");
+    expect(saida).toContain("[Lei 15.479/2026](https://www.planalto.gov.br/l15479.htm), publicada em 30/07/2026");
+    expect(saida).toContain("após decorrido 1 (um) ano");
+    expect(saida).toContain("> Parágrafo único. Texto novo.");
+  });
+
+  test("o aviso muda sozinho no dia em que a lei passa a valer", () => {
+    expect(formatarMudancas([MUDANCA], "Texto atual.", "2027-07-30")).toContain("Vale como está até");
+    expect(formatarMudancas([MUDANCA], "Texto atual.", "2027-07-31")).toContain("Já mudou em 31/07/2027");
+    expect(resumirMudancas([MUDANCA], "2027-07-31")).toContain("este artigo já mudou");
+  });
+
+  test("artigo que só existe na lei nova ainda não vale", () => {
+    expect(formatarMudancas([MUDANCA], "", "2026-12-31")).toContain("Ainda não vale. Entra em vigor em 31/07/2027");
+  });
+
+  test("sem data calculável, mostra a cláusula e nenhuma data de início", () => {
+    const saida = formatarMudancas([{ ...MUDANCA, vale_desde: "", prazo: "" }], "Texto.", "2026-12-31");
+    expect(saida).toContain("A lei dá mais de uma data de início");
+    expect(saida).toContain(MUDANCA.clausula);
+    expect(saida).not.toContain("2027");
+  });
+
+  test("avisa quando o texto compilado já mistura o que ainda não vale", () => {
+    expect(formatarMudancas([MUDANCA], "Texto (Lei nº 15.479, de 2026)", "2026-12-31")).toContain(
+      "pode trazer trechos que ainda não valem",
+    );
+  });
+
+  test("artigo sem mudança publicada sai sem aviso", () => {
+    expect(formatarMudancas([], "Texto.", "2026-12-31")).toBe("");
+    expect(resumirMudancas([], "2026-12-31")).toBe("");
+  });
+});
+
+describe("leis_publicadas.json na consulta", () => {
+  const alteracoes = dados.alteracoes as MudancaPublicada[];
+
+  test("toda mudança do arquivo aparece na consulta do artigo que ela atinge", () => {
+    for (const { codigo, artigo, norma } of alteracoes) {
+      expect(isCodigoDisponivel(codigo)).toBe(true);
+      if (!isCodigoDisponivel(codigo)) continue;
+      const [achado] = buscarLegislacao(`art. ${artigo}`, codigo);
+      expect(achado?.artigo.numero).toBe(artigo);
+      expect(formatArtigo(codigo, achado.artigo)).toContain(norma);
+    }
+  });
+
+  test("busca por palavras acha o artigo que ainda não está no texto compilado", () => {
+    const nova = alteracoes.find(
+      (m) => m.tipo === "redacao" && isCodigoDisponivel(m.codigo) && !buscarArtigo(m.codigo, m.artigo),
+    );
+    if (!nova || !isCodigoDisponivel(nova.codigo)) return;
+    const consulta = nova.texto.split(/\s+/).slice(2, 14).join(" ");
+    const numeros = buscarLegislacao(consulta, nova.codigo).map(({ artigo }) => artigo.numero);
+    expect(numeros).toContain(nova.artigo);
+  });
+});

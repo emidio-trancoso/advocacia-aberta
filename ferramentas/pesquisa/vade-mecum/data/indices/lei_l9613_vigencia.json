@@ -23,14 +23,14 @@
     "fonte": {
       "arquivo": "lei_l9613.json",
       "colecao": "artigos",
-      "sha256": "5bc9da4f2f9e12326ead33910f361761848b7779b31728124382fd5eae24bd59",
-      "total_registros": 28,
-      "gerado_em": "2026-12-30T20:47:28+00:00"
+      "sha256": "a6ccbf59142d9bab5a1fe2df5bf205648d5ec3c7f3a4bef3445b1ebf3976b86a",
+      "total_registros": 29,
+      "gerado_em": "2026-12-31T05:02:49+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
-      "artigos_com_anotacao": 26,
+      "artigos_com_anotacao": 27,
       "anotacoes": 121,
       "anotacoes_sem_diploma_nomeado": 8
     }
@@ -1073,7 +1073,12 @@
           },
           "trecho": "…, forma e condições por ele estabelecidas, cabendo-lhe preservar, nos termos da lei, o sigilo das informações prestadas.",
           "literal": "(Incluído pela Lei nº 12.683, de 2012)"
-        },
+        }
+      ]
+    },
+    "10-A": {
+      "situacao": null,
+      "eventos": [
         {
           "tipo": "inclusao",
           "unidade": "caput",

@@ -1283,8 +1283,8 @@ export function buscarLegislacao(
   // capturava qualquer número em qualquer posição da consulta: "aviso prévio
   // de 30 dias" na CLT devolvia o art. 30 — revogado — como resultado único,
   // sem alternativa na tela. Número dentro de frase volta a ser texto.
-  const rotulado = query.match(/\bart(?:igo)?\.?\s*(\d+(?:-[A-Za-z]{1,2})?)\b/i);
-  const puro = query.trim().match(/^(\d+(?:-[A-Za-z]{1,2})?)[º°]?$/);
+  const rotulado = query.match(/\bart(?:igo)?\.?\s*(\d+(?:-[A-Za-z]{1,2}(?:-[A-Za-z])?)?)\b/i);
+  const puro = query.trim().match(/^(\d+(?:-[A-Za-z]{1,2}(?:-[A-Za-z])?)?)[º°]?$/);
   const numero = (rotulado?.[1] ?? puro?.[1])?.toUpperCase();
 
   if (numero !== undefined && codigos.length === 1) {

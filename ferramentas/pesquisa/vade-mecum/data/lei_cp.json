@@ -4,9 +4,9 @@
     "nome": "Código Penal",
     "lei": "Decreto-Lei 2.848/1940",
     "url_base": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm",
-    "total_artigos": 432,
+    "total_artigos": 434,
     "version": "2.0",
-    "gerado_em": "2026-12-30T21:32:48+00:00",
+    "gerado_em": "2026-12-31T05:02:53+00:00",
     "transformacao": "planalto_html_v1",
     "registros_retidos_sem_correspondencia": [
       "187",
@@ -12784,7 +12784,7 @@
     },
     "359-M": {
       "numero": "359-M",
-      "texto": "Art. 359-M. Tentar depor, por meio de violência ou grave ameaça, o governo legitimamente constituído: (Incluído pela Lei nº 14.197, de 2021) (Vigência)\n\nPena - reclusão, de 4 (quatro) a 12 (doze) anos, além da pena correspondente à violência. (Incluído pela Lei nº 14.197, de 2021) (Vigência)\n\nArt. 359-M-A. Quando os delitos deste Capítulo estão inseridos no mesmo contexto, a pena deverá ser aplicada, ainda que existente desígnio autônomo, na forma do concurso formal próprio de que trata a primeira parte do art. 70, vedando-se a aplicação do cômputo cumulativo previsto na segunda parte desse dispositivo e no art. 69, todos deste Código. (Incluído pela Lei nº 15.402, de 2026)\n\nArt. 359-M-B. Quando os crimes previstos neste Capítulo forem praticados em contexto de multidão, a pena será reduzida de 1/3 (um terço) a 2/3 (dois terços), desde que o agente não tenha praticado ato de financiamento ou exercido papel de liderança. (Incluído pela Lei nº 15.402, de 2026)",
+      "texto": "Art. 359-M. Tentar depor, por meio de violência ou grave ameaça, o governo legitimamente constituído: (Incluído pela Lei nº 14.197, de 2021) (Vigência)\n\nPena - reclusão, de 4 (quatro) a 12 (doze) anos, além da pena correspondente à violência. (Incluído pela Lei nº 14.197, de 2021) (Vigência)",
       "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/Del2848compilado.htm#:~:text=Art.%20359%2DM",
       "keywords": [
         "tentar depor governo",
@@ -12808,6 +12808,50 @@
         "section_name": null
       },
       "prev": "359-L",
+      "next": "359-M-A"
+    },
+    "359-M-A": {
+      "numero": "359-M-A",
+      "texto": "Art. 359-M-A. Quando os delitos deste Capítulo estão inseridos no mesmo contexto, a pena deverá ser aplicada, ainda que existente desígnio autônomo, na forma do concurso formal próprio de que trata a primeira parte do art. 70, vedando-se a aplicação do cômputo cumulativo previsto na segunda parte desse dispositivo e no art. 69, todos deste Código. (Incluído pela Lei nº 15.402, de 2026)",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20359%2DM%2DA.%20Quando%20os%20delitos%20deste%20Cap%C3%ADtulo%20est%C3%A3o%20inseridos%20no%20mesmo%20contexto%2C%20a%20pena%20dever%C3%A1%20ser%20aplicada%2C%20ainda%20que%20existente%20des%C3%ADgnio%20aut%C3%B4nomo%2C",
+      "keywords": [],
+      "hierarchy": {
+        "part": "ESPECIAL",
+        "part_name": "PARTE ESPECIAL",
+        "book": null,
+        "book_name": null,
+        "title": "XII",
+        "title_name": "DOS CRIMES CONTRA O ESTADO DEMOCRÁTICO DE DIREITO",
+        "subtitle": null,
+        "subtitle_name": null,
+        "chapter": "II",
+        "chapter_name": "DOS CRIMES CONTRA AS INSTITUIÇÕES DEMOCRÁTICAS",
+        "section": null,
+        "section_name": null
+      },
+      "prev": "359-M",
+      "next": "359-M-B"
+    },
+    "359-M-B": {
+      "numero": "359-M-B",
+      "texto": "Art. 359-M-B. Quando os crimes previstos neste Capítulo forem praticados em contexto de multidão, a pena será reduzida de 1/3 (um terço) a 2/3 (dois terços), desde que o agente não tenha praticado ato de financiamento ou exercido papel de liderança. (Incluído pela Lei nº 15.402, de 2026)",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm#:~:text=Art.%20359%2DM%2DB.%20Quando%20os%20crimes%20previstos%20neste%20Cap%C3%ADtulo%20forem%20praticados%20em%20contexto%20de%20multid%C3%A3o%2C%20a%20pena%20ser%C3%A1%20reduzida%20de%201%2F3%20%28um%20ter%C3%A7o%29",
+      "keywords": [],
+      "hierarchy": {
+        "part": "ESPECIAL",
+        "part_name": "PARTE ESPECIAL",
+        "book": null,
+        "book_name": null,
+        "title": "XII",
+        "title_name": "DOS CRIMES CONTRA O ESTADO DEMOCRÁTICO DE DIREITO",
+        "subtitle": null,
+        "subtitle_name": null,
+        "chapter": "II",
+        "chapter_name": "DOS CRIMES CONTRA AS INSTITUIÇÕES DEMOCRÁTICAS",
+        "section": null,
+        "section_name": null
+      },
+      "prev": "359-M-A",
       "next": "359-N"
     },
     "359-N": {
@@ -12836,7 +12880,7 @@
         "section": null,
         "section_name": null
       },
-      "prev": "359-M",
+      "prev": "359-M-B",
       "next": "359-O"
     },
     "359-O": {

@@ -1680,14 +1680,24 @@ class EspelhosStjTest(unittest.TestCase):
 
 
 class RotuloDeArtigoTest(unittest.TestCase):
-    def test_rotulo_com_dois_pontos_e_artigo_proprio(self) -> None:
-        self.assertEqual(pipeline.numero_artigo(pipeline.ARTIGO.match("Art. . 198 - É de 60 kg")), "198")
-        self.assertIsNone(pipeline.ARTIGO.match("Art. ... 198"))
+    def test_grafias_do_planalto(self) -> None:
+        for rotulo, numero in {
+            "Art. . 198 - É de 60 kg": "198", "At. 248. Ninguém poderá": "248", "Ar. 337. Participar": "337",
+            "Art. 22A. A contribuição": "22-A", "Art. 6ºA. As diferentes": "6-A", "Art. 359-M-A. Quando": "359-M-A",
+            "Art. 5o A lei": "5", "Art. 1º-A Fica": "1-A", "Art. 1.003. O prazo": "1003",
+        }.items():
+            self.assertEqual(pipeline.numero_artigo(pipeline.ARTIGO.match(rotulo)), numero, rotulo)
+        for texto in ("Art. ... 198", "At 248", "Artigo 5", "Arts. 187 a 191"):
+            self.assertIsNone(pipeline.ARTIGO.match(texto), texto)
 
-    def test_nenhum_artigo_da_clt_traz_o_seguinte_colado(self) -> None:
-        clt = Path(__file__).resolve().parents[2] / "pesquisa/vade-mecum/data/lei_clt.json"
-        for numero, artigo in json.loads(clt.read_text(encoding="utf-8"))["artigos"].items():
-            self.assertNotIn("\n\nArt. .", artigo["texto"], numero)
+    def test_nenhum_artigo_publicado_traz_outro_colado(self) -> None:
+        dados = Path(__file__).resolve().parents[2] / "pesquisa/vade-mecum/data"
+        for arquivo in dados.glob("lei_*.json"):
+            for numero, artigo in json.loads(arquivo.read_text(encoding="utf-8"))["artigos"].items():
+                for paragrafo in artigo["texto"].split("\n\n")[1:]:
+                    achado = pipeline.ARTIGO.match(paragrafo)
+                    if achado and pipeline.numero_artigo(achado) != numero:
+                        self.fail(f"{arquivo.name}, art. {numero}: {paragrafo[:60]}")
 
 
 class FragmentoDeTextoTest(unittest.TestCase):

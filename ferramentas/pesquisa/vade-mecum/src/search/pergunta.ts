@@ -11,12 +11,14 @@ import {
   type CodigoCodigo,
 } from "./legislacao.js";
 
-const NUMERO = String.raw`(?:\d{1,3}(?:\.\d{3})+|\d+)(?:\s?[º°])?(?:-[A-Za-z]{1,2})?(?![\w])`;
+const NUMERO = String.raw`(?:\d{1,3}(?:\.\d{3})+|\d+)(?:\s?[º°]|o(?![\w]))?(?:-?[A-Za-z]{1,2}(?:-[A-Za-z])?)?(?![\w])`;
 const UM = new RegExp(String.raw`\bart(?:igo)?\b\.?\s*(${NUMERO})`, "gi");
 const VARIOS = new RegExp(String.raw`\b(?:arts|artigos)\b\.?\s*(${NUMERO}(?:\s*(?:,\s*e\b|,|\be\b|\bou\b)\s*${NUMERO})*)`, "gi");
 const SOZINHO = new RegExp(String.raw`^${NUMERO}$`);
 
-const limpo = (numero: string) => numero.replace(/[.\sº°]/g, "").toUpperCase();
+/** "1.003" → "1003"; "22A" e "6ºA" → "22-A" e "6-A"; "5o" → "5". */
+const limpo = (numero: string) =>
+  numero.replace(/[.\sº°]/g, "").replace(/^(\d+)o$/i, "$1").toUpperCase().replace(/^(\d+)(?=[A-Z])/, "$1-");
 
 /** Os artigos citados com rótulo, na ordem: "art. 1.003", "arts. 186 e 927". */
 export function artigosCitados(pergunta: string): string[] {

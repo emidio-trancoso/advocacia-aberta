@@ -64,5 +64,7 @@ describe("a pergunta diz a lei e o artigo", () => {
     expect(artigosCitados("art. 1.036, § 5º, e artigo 48-a")).toEqual(["1036", "48-A"]);
     expect(artigosCitados("arts. 5º, 6º e 1.010")).toEqual(["5", "6", "1010"]);
     expect(artigosCitados("prazo de 30 dias")).toEqual([]);
+    expect(artigosCitados("art. 5o, art. 22A, art. 6ºA e art. 359-M-A")).toEqual(["5", "22-A", "6-A", "359-M-A"]);
+    expect(artigosCitados("art. 5 e o art. 7 da lei")).toEqual(["5", "7"]);
   });
 });

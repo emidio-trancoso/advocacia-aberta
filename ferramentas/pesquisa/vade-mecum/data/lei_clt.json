@@ -6,12 +6,9 @@
     "url_base": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
     "total_artigos": 1040,
     "version": "2.0",
-    "gerado_em": "2026-12-31T04:49:38+00:00",
+    "gerado_em": "2026-12-31T05:02:56+00:00",
     "transformacao": "planalto_html_v1",
-    "registros_retidos_sem_correspondencia": [
-      "401-A",
-      "401-B"
-    ]
+    "registros_retidos_sem_correspondencia": []
   },
   "artigos": {
     "1": {
@@ -11889,7 +11886,7 @@
     },
     "401": {
       "numero": "401",
-      "texto": "Art. 401 - Pela infração de qualquer dispositivo deste Capítulo, será imposta ao empregador a multa de cem a mil cruzeiros, aplicada, nesta Capital, pela autoridade competente de 1ª instância do Departamento Nacional do Trabalho, e, nos Estados e Território do Acre, pelas autoridades competentes do Ministério do Trabalho, Industria e Comercio ou por aquelas que exerçam funções delegadas.\n\n§ 1º - A penalidade será sempre aplicada no grau máximo\n\na) se ficar apurado o emprego de artifício ou simulação para fraudar a aplicação dos dispositivos deste Capítulo;\n\nb) nos casos de reincidência.\n\n§ 2º - O processo na verificação das infrações, bem como na aplicação e cobrança das multas, será o previsto no título \"Do Processo de Multas Administrativas\", observadas as disposições deste artigo.\n\nArt. 401A. (VETADO) (Incluído pela Lei nº 9.799, de 1999)\n\nArt. 401B. (VETADO) (Incluído pela Lei nº 9.799, de 1999)",
+      "texto": "Art. 401 - Pela infração de qualquer dispositivo deste Capítulo, será imposta ao empregador a multa de cem a mil cruzeiros, aplicada, nesta Capital, pela autoridade competente de 1ª instância do Departamento Nacional do Trabalho, e, nos Estados e Território do Acre, pelas autoridades competentes do Ministério do Trabalho, Industria e Comercio ou por aquelas que exerçam funções delegadas.\n\n§ 1º - A penalidade será sempre aplicada no grau máximo\n\na) se ficar apurado o emprego de artifício ou simulação para fraudar a aplicação dos dispositivos deste Capítulo;\n\nb) nos casos de reincidência.\n\n§ 2º - O processo na verificação das infrações, bem como na aplicação e cobrança das multas, será o previsto no título \"Do Processo de Multas Administrativas\", observadas as disposições deste artigo.",
       "url": "https://www.planalto.gov.br/ccivil_03/Decreto-Lei/Del5452compilado.htm#:~:text=Art.%20401%20%2D%20Pela%20infra%C3%A7%C3%A3o%20de%20qualquer%20dispositivo%20deste%20Cap%C3%ADtulo%2C%20ser%C3%A1%20imposta%20ao%20empregador%20a%20multa%20de%20cem%20a%20mil%20cruzeiros%2C%20aplicada%2C",
       "keywords": [
         "multa empregador",
@@ -11922,7 +11919,7 @@
     },
     "401-A": {
       "numero": "401-A",
-      "texto": "(VETADO na Lei nº 9.799, de 26/5/1999)",
+      "texto": "Art. 401A. (VETADO) (Incluído pela Lei nº 9.799, de 1999)",
       "url": "https://www.planalto.gov.br/ccivil_03/Decreto-Lei/Del5452compilado.htm#art401a",
       "keywords": [
         "mulher",
@@ -11942,16 +11939,15 @@
         "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA PROTEÇÃO DO TRABALHO DA MULHER",
-        "section": null,
-        "section_name": null
+        "section": "VI",
+        "section_name": "DAS PENALIDADES"
       },
       "prev": "401",
-      "next": "401-B",
-      "revogado": false
+      "next": "401-B"
     },
     "401-B": {
       "numero": "401-B",
-      "texto": "(VETADO na Lei nº 9.799, de 26/5/1999)",
+      "texto": "Art. 401B. (VETADO) (Incluído pela Lei nº 9.799, de 1999)",
       "url": "https://www.planalto.gov.br/ccivil_03/Decreto-Lei/Del5452compilado.htm#art401b",
       "keywords": [
         "protecao mulher",
@@ -11974,12 +11970,11 @@
         "subtitle_name": null,
         "chapter": "III",
         "chapter_name": "DA PROTEÇÃO DO TRABALHO DA MULHER",
-        "section": null,
-        "section_name": null
+        "section": "VI",
+        "section_name": "DAS PENALIDADES"
       },
       "prev": "401-A",
-      "next": "402",
-      "revogado": false
+      "next": "402"
     },
     "402": {
       "numero": "402",

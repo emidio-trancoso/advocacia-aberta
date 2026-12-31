@@ -4,9 +4,9 @@
     "nome": "Lei das Eleições",
     "lei": "Lei 9.504/1997",
     "url_base": "https://www.planalto.gov.br/ccivil_03/leis/l9504compilado.htm",
-    "total_artigos": 151,
+    "total_artigos": 152,
     "version": "2.0",
-    "gerado_em": "2026-12-30T20:47:08+00:00",
+    "gerado_em": "2026-12-31T05:02:49+00:00",
     "transformacao": "planalto_html_v1",
     "registros_retidos_sem_correspondencia": []
   },
@@ -2081,7 +2081,7 @@
     },
     "61": {
       "numero": "61",
-      "texto": "Art 61. A urna eletrônica contabilizará cada voto, assegurando-lhe o sigilo e inviolabilidade, garantida aos partidos políticos, coligações e candidatos ampla fiscalização.\n\nArt. 61A. (Revogada pela Lei nº 10.740, de 2003)",
+      "texto": "Art 61. A urna eletrônica contabilizará cada voto, assegurando-lhe o sigilo e inviolabilidade, garantida aos partidos políticos, coligações e candidatos ampla fiscalização.",
       "url": "https://www.planalto.gov.br/ccivil_03/leis/l9504compilado.htm#:~:text=Art%2061.%20A%20urna%20eletr%C3%B4nica%20contabilizar%C3%A1%20cada%20voto%2C%20assegurando%2Dlhe%20o%20sigilo%20e%20inviolabilidade%2C%20garantida%20aos%20partidos%20pol%C3%ADticos%2C%20coliga%C3%A7%C3%B5es%20e%20candidatos%20ampla%20fiscaliza%C3%A7%C3%A3o.",
       "keywords": [],
       "hierarchy": {
@@ -2099,6 +2099,28 @@
         "section_name": null
       },
       "prev": "60",
+      "next": "61-A"
+    },
+    "61-A": {
+      "numero": "61-A",
+      "texto": "Art. 61A. (Revogada pela Lei nº 10.740, de 2003)",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9504compilado.htm#:~:text=Art.%2061A.%20%28Revogada%20pela%20Lei%20n%C2%BA%2010.740%2C%20de%202003%29",
+      "keywords": [],
+      "hierarchy": {
+        "part": null,
+        "part_name": null,
+        "book": null,
+        "book_name": null,
+        "title": null,
+        "title_name": null,
+        "subtitle": null,
+        "subtitle_name": null,
+        "chapter": null,
+        "chapter_name": null,
+        "section": null,
+        "section_name": null
+      },
+      "prev": "61",
       "next": "62"
     },
     "62": {
@@ -2120,7 +2142,7 @@
         "section": null,
         "section_name": null
       },
-      "prev": "61",
+      "prev": "61-A",
       "next": "63"
     },
     "63": {

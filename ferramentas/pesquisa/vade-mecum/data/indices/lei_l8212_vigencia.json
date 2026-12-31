@@ -23,14 +23,14 @@
     "fonte": {
       "arquivo": "lei_l8212.json",
       "colecao": "artigos",
-      "sha256": "6ee8dc438970bead4f61c381a328f36945d08be92b476d2de3143cf4891b25ce",
-      "total_registros": 113,
-      "gerado_em": "2026-12-30T20:47:37+00:00"
+      "sha256": "25c6e03356b7d9db8a155300f32cb161534875be8c63a6be9c9d8ebe874d3e5c",
+      "total_registros": 116,
+      "gerado_em": "2026-12-31T05:02:49+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
-      "artigos_com_anotacao": 72,
+      "artigos_com_anotacao": 75,
       "anotacoes": 579,
       "anotacoes_sem_diploma_nomeado": 81
     }
@@ -1320,7 +1320,12 @@
           },
           "trecho": "…unicípio deverá estar em situação de regularidade quanto ao disposto no art. 60 da Lei nº 9.069, de 29 de junho de 1995.",
           "literal": "(Incluído pela Lei nº 14.973, de 2024)"
-        },
+        }
+      ]
+    },
+    "22-A": {
+      "situacao": null,
+      "eventos": [
         {
           "tipo": "inclusao",
           "unidade": "caput",
@@ -1437,7 +1442,12 @@
           },
           "trecho": "… dessa comercialização represente menos de um por cento de sua receita bruta proveniente da comercialização da produção.",
           "literal": "(Incluído pela Lei nº 10.684, de 2003)"
-        },
+        }
+      ]
+    },
+    "22-B": {
+      "situacao": null,
+      "eventos": [
         {
           "tipo": "inclusao",
           "unidade": "caput",
@@ -1814,7 +1824,12 @@
           },
           "trecho": "…o caráter interpretativo de que trata o art. 106 da Lei nº 5.172, de 25 de outubro de 1966 (Código Tributário Nacional).",
           "literal": "(Incluído pela Lei nº 13.986, de 2020)"
-        },
+        }
+      ]
+    },
+    "25-A": {
+      "situacao": null,
+      "eventos": [
         {
           "tipo": "inclusao",
           "unidade": "caput",

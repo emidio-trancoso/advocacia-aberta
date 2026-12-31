@@ -6,14 +6,10 @@
     "url_base": "https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm",
     "total_artigos": 387,
     "version": "2.0",
-    "gerado_em": "2026-12-30T21:32:44+00:00",
+    "gerado_em": "2026-12-31T05:02:52+00:00",
     "transformacao": "planalto_html_v1",
     "registros_retidos_sem_correspondencia": [
-      "247",
-      "248",
-      "337",
-      "352",
-      "373"
+      "247"
     ]
   },
   "artigos": {
@@ -7651,7 +7647,7 @@
     },
     "246": {
       "numero": "246",
-      "texto": "Art. 246. (Revogado pela Lei nº 9.504, de 30.9.1997) Art. 247. (Revogado pela Lei nº 9.504, de 30.9.1997)\n\nAt. 248. Ninguém poderá impedir a propaganda eleitoral, nem inutilizar, alterar ou perturbar os meios lícitos nela empregados.",
+      "texto": "Art. 246. (Revogado pela Lei nº 9.504, de 30.9.1997) Art. 247. (Revogado pela Lei nº 9.504, de 30.9.1997)",
       "url": "https://www.planalto.gov.br/ccivil_03/leis/L4737compilado.htm#:~:text=Art.%20246.",
       "keywords": [
         "propaganda partidaria",
@@ -7717,10 +7713,20 @@
     },
     "248": {
       "numero": "248",
-      "prev": "247",
-      "next": "249",
-      "texto": "Art. 248. Ninguém poderá impedir a propaganda eleitoral, nem inutilizar, alterar ou perturbar os meios lícitos nela empregados.",
+      "texto": "At. 248. Ninguém poderá impedir a propaganda eleitoral, nem inutilizar, alterar ou perturbar os meios lícitos nela empregados.",
       "url": "https://www.planalto.gov.br/ccivil_03/leis/L4737compilado.htm#:~:text=Art.%20248.",
+      "keywords": [
+        "propaganda eleitoral",
+        "impedir propaganda",
+        "inutilizar propaganda",
+        "alterar propaganda",
+        "perturbar propaganda",
+        "meios licitos propaganda",
+        "propaganda irregular",
+        "fiscalizacao propaganda",
+        "conduta vedada",
+        "denuncia propaganda"
+      ],
       "hierarchy": {
         "part": "QUINTA",
         "part_name": "DISPOSIÇÕES VÁRIAS",
@@ -7735,18 +7741,8 @@
         "section": null,
         "section_name": null
       },
-      "keywords": [
-        "propaganda eleitoral",
-        "impedir propaganda",
-        "inutilizar propaganda",
-        "alterar propaganda",
-        "perturbar propaganda",
-        "meios licitos propaganda",
-        "propaganda irregular",
-        "fiscalizacao propaganda",
-        "conduta vedada",
-        "denuncia propaganda"
-      ]
+      "prev": "247",
+      "next": "249"
     },
     "249": {
       "numero": "249",
@@ -10502,7 +10498,7 @@
     },
     "336": {
       "numero": "336",
-      "texto": "Art. 336. Na sentença que julgar ação penal pela infração de qualquer dos artigos. 322, 323, 324, 325, 326,328, 329, 331, 332, 333, 334 e 335, deve o juiz verificar, de acôrdo com o seu livre convencionamento, se diretório local do partido, por qualquer dos seus membros, concorreu para a prática de delito, ou dela se beneficiou conscientemente.\n\nParágrafo único. Nesse caso, imporá o juiz ao diretório responsável pena de suspensão de sua atividade eleitoral por prazo de 6 a 12 meses, agravada até o dôbro nas reincidências.\n\nAr. 337. Participar, o estrangeiro ou brasileiro que não estiver no gôzo dos seus direitos políticos, de atividades partidárias inclusive comícios e atos de propaganda em recintos fechados ou abertos:\n\nPena - detenção até seis meses e pagamento de 90 a 120 dias-multa.\n\nParágrafo único. Na mesma pena incorrerá o responsável pelas emissoras de rádio ou televisão que autorizar transmissões de que participem os mencionados neste artigo, bem como o diretor de jornal que lhes divulgar os pronunciamentos.",
+      "texto": "Art. 336. Na sentença que julgar ação penal pela infração de qualquer dos artigos. 322, 323, 324, 325, 326,328, 329, 331, 332, 333, 334 e 335, deve o juiz verificar, de acôrdo com o seu livre convencionamento, se diretório local do partido, por qualquer dos seus membros, concorreu para a prática de delito, ou dela se beneficiou conscientemente.\n\nParágrafo único. Nesse caso, imporá o juiz ao diretório responsável pena de suspensão de sua atividade eleitoral por prazo de 6 a 12 meses, agravada até o dôbro nas reincidências.",
       "url": "https://www.planalto.gov.br/ccivil_03/leis/L4737compilado.htm#:~:text=Art.%20336.",
       "keywords": [
         "crimes eleitorais",
@@ -10533,10 +10529,20 @@
     },
     "337": {
       "numero": "337",
-      "prev": "336",
-      "next": "338",
-      "texto": "Art. 337. Participar, o estrangeiro ou brasileiro que não estiver no gozo dos seus direitos políticos, de atividades partidárias, inclusive comícios e atos de propaganda em recintos fechados ou abertos:\nPena - detenção até seis meses e pagamento de 90 a 120 dias-multa.\nParágrafo único. Na mesma pena incorrerá o responsável pelas emissoras de rádio ou televisão que autorizar transmissões de que participem os mencionados neste artigo, bem como o diretor de jornal que lhes divulgar os pronunciamentos.",
+      "texto": "Ar. 337. Participar, o estrangeiro ou brasileiro que não estiver no gôzo dos seus direitos políticos, de atividades partidárias inclusive comícios e atos de propaganda em recintos fechados ou abertos:\n\nPena - detenção até seis meses e pagamento de 90 a 120 dias-multa.\n\nParágrafo único. Na mesma pena incorrerá o responsável pelas emissoras de rádio ou televisão que autorizar transmissões de que participem os mencionados neste artigo, bem como o diretor de jornal que lhes divulgar os pronunciamentos.",
       "url": "https://www.planalto.gov.br/ccivil_03/leis/L4737compilado.htm#:~:text=Art.%20337.",
+      "keywords": [
+        "estrangeiro atividades partidarias",
+        "direitos politicos",
+        "atos propaganda",
+        "emissoras radio televisao",
+        "transmissoes eleitorais",
+        "crimes eleitorais",
+        "propaganda eleitoral",
+        "divulgacao pronunciamentos",
+        "pena detencao",
+        "dias multa"
+      ],
       "hierarchy": {
         "part": "QUINTA",
         "part_name": "DISPOSIÇÕES VÁRIAS",
@@ -10551,38 +10557,8 @@
         "section": null,
         "section_name": null
       },
-      "keywords": [
-        "estrangeiro atividades partidarias",
-        "direitos politicos",
-        "atos propaganda",
-        "emissoras radio televisao",
-        "transmissoes eleitorais",
-        "crimes eleitorais",
-        "propaganda eleitoral",
-        "divulgacao pronunciamentos",
-        "pena detencao",
-        "dias multa"
-      ],
-      "paragrafos": {
-        "unico": {
-          "id": "unico",
-          "texto": "Na mesma pena incorrerá o responsável pelas emissoras de rádio ou televisão que autorizar transmissões de que participem os mencionados neste artigo, bem como o diretor de jornal que lhes divulgar os pronunciamentos.",
-          "keywords": [
-            "estrangeiro",
-            "direitos politicos",
-            "atividades partidarias",
-            "comicios",
-            "propaganda",
-            "emissora radio",
-            "emissora televisao",
-            "pronunciamentos",
-            "tse",
-            "tre",
-            "crime eleitoral",
-            "captacao ilicita"
-          ]
-        }
-      }
+      "prev": "336",
+      "next": "338"
     },
     "338": {
       "numero": "338",
@@ -10995,7 +10971,7 @@
     },
     "351": {
       "numero": "351",
-      "texto": "Art. 351. Equipara-se a documento (348,349 e 350) para os efeitos penais, a fotografia, o filme cinematográfico, o disco fonográfico ou fita de ditafone a que se incorpore declaração ou imagem destinada à prova de fato juridicamente relevante.\n\nAr. 352. Reconhecer, como verdadeira, no exercício da função pública, firma ou letra que o não seja, para fins eleitorais:\n\nPena - reclusão até cinco anos e pagamento de 5 a 15 dias-multa se o documento é público, e reclusão até três anos e pagamento de 3 a 10 dias-multa se o documento é particular.",
+      "texto": "Art. 351. Equipara-se a documento (348,349 e 350) para os efeitos penais, a fotografia, o filme cinematográfico, o disco fonográfico ou fita de ditafone a que se incorpore declaração ou imagem destinada à prova de fato juridicamente relevante.",
       "url": "https://www.planalto.gov.br/ccivil_03/leis/L4737compilado.htm#:~:text=Art.%20351.",
       "keywords": [
         "crimes eleitorais",
@@ -11028,10 +11004,19 @@
     },
     "352": {
       "numero": "352",
-      "prev": "351",
-      "next": "353",
-      "texto": "Art. 352. Reconhecer, como verdadeira, no exercício da função pública, firma ou letra que o não seja, para fins eleitorais:\nPena - reclusão até cinco anos e pagamento de 5 a 15 dias-multa se o documento é público, e reclusão até três anos e pagamento de 3 a 10 dias-multa se o documento é particular.",
+      "texto": "Ar. 352. Reconhecer, como verdadeira, no exercício da função pública, firma ou letra que o não seja, para fins eleitorais:\n\nPena - reclusão até cinco anos e pagamento de 5 a 15 dias-multa se o documento é público, e reclusão até três anos e pagamento de 3 a 10 dias-multa se o documento é particular.",
       "url": "https://www.planalto.gov.br/ccivil_03/leis/L4737compilado.htm#:~:text=Art.%20352.",
+      "keywords": [
+        "falsificacao documento eleitoral",
+        "firma falsa eleitoral",
+        "letra falsa eleitoral",
+        "crime eleitoral documento",
+        "funcao publica eleitoral",
+        "documento publico eleitoral",
+        "documento particular eleitoral",
+        "pena reclusao eleitoral",
+        "pagamento multa eleitoral"
+      ],
       "hierarchy": {
         "part": "QUINTA",
         "part_name": "DISPOSIÇÕES VÁRIAS",
@@ -11046,17 +11031,8 @@
         "section": null,
         "section_name": null
       },
-      "keywords": [
-        "falsificacao documento eleitoral",
-        "firma falsa eleitoral",
-        "letra falsa eleitoral",
-        "crime eleitoral documento",
-        "funcao publica eleitoral",
-        "documento publico eleitoral",
-        "documento particular eleitoral",
-        "pena reclusao eleitoral",
-        "pagamento multa eleitoral"
-      ]
+      "prev": "351",
+      "next": "353"
     },
     "353": {
       "numero": "353",
@@ -11703,7 +11679,7 @@
     },
     "372": {
       "numero": "372",
-      "texto": "Art. 372. Os tabeliães não poderão deixar de reconhecer nos documentos necessários à instrução dos requerimentos e recursos eleitorais, as firmas de pessoas de seu conhecimento, ou das que se apresentarem com 2 (dois) abonadores conhecidos.\n\nAr. 373. São isentos de sêlo os requerimentos e todos os papéis destinados a fins eleitorais e é gratuito o reconhecimento de firma pelos tabeliães, para os mesmos fins.\n\nParágrafo único. Nos processos -crimes e nos executivos fiscais referente a cobrança de multas serão pagas custas nos têrmos do Regimento de Custas de cada Estado, sendo as devidas à União pagas através de sêlos federais inutilizados nos autos.",
+      "texto": "Art. 372. Os tabeliães não poderão deixar de reconhecer nos documentos necessários à instrução dos requerimentos e recursos eleitorais, as firmas de pessoas de seu conhecimento, ou das que se apresentarem com 2 (dois) abonadores conhecidos.",
       "url": "https://www.planalto.gov.br/ccivil_03/leis/L4737compilado.htm#:~:text=Art.%20372.",
       "keywords": [
         "tabeliao reconhecimento firma",
@@ -11732,10 +11708,17 @@
     },
     "373": {
       "numero": "373",
-      "prev": "372",
-      "next": "374",
-      "texto": "Art. 373. São isentos de selo os requerimentos e todos os papéis destinados a fins eleitorais e é gratuito o reconhecimento de firma pelos tabeliães, para os mesmos fins.\nParágrafo único. Nos processos-crimes e nos executivos fiscais referentes à cobrança de multas serão pagas custas nos termos do Regimento de Custas de cada Estado, sendo as devidas à União pagas através de selos federais inutilizados nos autos.",
+      "texto": "Ar. 373. São isentos de sêlo os requerimentos e todos os papéis destinados a fins eleitorais e é gratuito o reconhecimento de firma pelos tabeliães, para os mesmos fins.\n\nParágrafo único. Nos processos -crimes e nos executivos fiscais referente a cobrança de multas serão pagas custas nos têrmos do Regimento de Custas de cada Estado, sendo as devidas à União pagas através de sêlos federais inutilizados nos autos.",
       "url": "https://www.planalto.gov.br/ccivil_03/leis/L4737compilado.htm#:~:text=Art.%20373.",
+      "keywords": [
+        "isencao selo",
+        "requerimentos eleitorais",
+        "reconhecimento firma",
+        "tabeliaes eleitorais",
+        "custas processos crimes",
+        "executivos fiscais multas",
+        "selos federais inutilizados"
+      ],
       "hierarchy": {
         "part": "QUINTA",
         "part_name": "DISPOSIÇÕES VÁRIAS",
@@ -11750,36 +11733,8 @@
         "section": null,
         "section_name": null
       },
-      "keywords": [
-        "isencao selo",
-        "requerimentos eleitorais",
-        "reconhecimento firma",
-        "tabeliaes eleitorais",
-        "custas processos crimes",
-        "executivos fiscais multas",
-        "selos federais inutilizados"
-      ],
-      "paragrafos": {
-        "unico": {
-          "id": "unico",
-          "texto": "Nos processos-crimes e nos executivos fiscais referentes à cobrança de multas serão pagas custas nos termos do Regimento de Custas de cada Estado, sendo as devidas à União pagas através de selos federais inutilizados nos autos.",
-          "keywords": [
-            "custas processuais",
-            "executivo fiscal",
-            "multas eleitorais",
-            "selos federais",
-            "regimento de custas",
-            "uniao",
-            "processos-crimes",
-            "pagamento custas",
-            "inutilizacao selos",
-            "tribunal regional eleitoral",
-            "crimes eleitorais",
-            "cobranca multas",
-            "estado"
-          ]
-        }
-      }
+      "prev": "372",
+      "next": "374"
     },
     "374": {
       "numero": "374",

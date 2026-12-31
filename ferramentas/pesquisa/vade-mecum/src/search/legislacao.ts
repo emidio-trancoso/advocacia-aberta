@@ -1,3 +1,4 @@
+import { IndiceBM25, type DocumentoBM25 } from "./bm25.js";
 import { createRequire } from "module";
 import { FONTE_OFICIAL, NATUREZAS_DOCUMENTAIS } from "./taxonomia.js";
 import {
@@ -1211,6 +1212,53 @@ export function carregarIndiceGerado(
 }
 
 
+const cacheBM25 = new Map<CodigoCodigo, IndiceBM25>();
+let bm25DeTodos: IndiceBM25 | null = null;
+
+function documentosDoCodigo(codigo: CodigoCodigo): DocumentoBM25[] {
+  const dados = loadCodigo(codigo);
+  // O índice curado é invertido (palavra → artigos) e é mais rico que a lista
+  // de palavras-chave de cada artigo: é dele que vem "requisitos" apontando
+  // para o art. 319 do CPC, que não escreve essa palavra.
+  const curadas = new Map<string, string[]>();
+  for (const [palavra, numeros] of Object.entries(dados.indexes?.keywords ?? {})) {
+    for (const numero of numeros) {
+      const chave = String(numero);
+      const lista = curadas.get(chave);
+      if (lista) lista.push(palavra);
+      else curadas.set(chave, [palavra]);
+    }
+  }
+  return Object.entries(dados.artigos).map(([chave, artigo]) => ({
+    id: `${codigo}:${chave}`,
+    texto: artigo.texto,
+    rotulos: [...new Set([...(artigo.keywords ?? []), ...(curadas.get(chave) ?? [])])],
+  }));
+}
+
+function indiceDoCodigo(codigo: CodigoCodigo): IndiceBM25 {
+  let indice = cacheBM25.get(codigo);
+  if (!indice) {
+    indice = new IndiceBM25(documentosDoCodigo(codigo));
+    cacheBM25.set(codigo, indice);
+  }
+  return indice;
+}
+
+/**
+ * Monta o índice de "todos" antes da primeira consulta. Ele lê o acervo
+ * inteiro e leva alguns segundos; sem isto, quem paga é a primeira pessoa que
+ * pergunta sem dizer o diploma — e "todos" é o padrão da ferramenta.
+ */
+export function aquecerBuscaDeLegislacao(): void {
+  indiceDeTodos();
+}
+
+function indiceDeTodos(): IndiceBM25 {
+  bm25DeTodos ??= new IndiceBM25(CODIGOS_DISPONIVEIS.flatMap(documentosDoCodigo));
+  return bm25DeTodos;
+}
+
 // ── Public API ─────────────────────────────────────────────────────────────
 
 export function isCodigoDisponivel(valor: string): valor is CodigoCodigo {
@@ -1268,37 +1316,31 @@ function artigoSoPublicado(codigo: CodigoCodigo, numero: string): Artigo | null 
   return mudanca ? { numero, texto: "", url: mudanca.url } : null;
 }
 
-export function buscarLegislacao(
+/** Quantos candidatos de cada ordenação entram na votação, no mínimo. */
+const CANDIDATOS = 30;
+/**
+ * Fusão por posição (reciprocal rank fusion): cada lista dá a um artigo
+ * peso / (AMORTECIMENTO + posição). Regulagem medida em 31/12/2026 no
+ * gabarito rejulgado; a nova vale uma vez e meia a antiga.
+ */
+const AMORTECIMENTO = 5;
+const PESO_DA_NOVA = 1.5;
+
+/**
+ * A ordenação que a busca usava sozinha até 31/12/2026, agora um dos dois
+ * votos. Devolve os identificadores `CÓDIGO:artigo`, do melhor para o pior.
+ */
+function ordenacaoAntiga(
   query: string,
-  codigo: CodigoCodigo | "todos",
-  limit = 5,
-): Array<{ codigo: CodigoCodigo; artigo: Artigo }> {
-  const codigos = resolverCodigos(codigo);
-
-  // Lookup direto em duas formas: com rótulo ("art. 702", "artigo 702") e com
-  // o número puro e isolado ("702"), inclusive com sufixo de dispositivo
-  // acrescentado ("48-A").
-  //
-  // A regex anterior tinha o rótulo opcional e não era ancorada, de modo que
-  // capturava qualquer número em qualquer posição da consulta: "aviso prévio
-  // de 30 dias" na CLT devolvia o art. 30 — revogado — como resultado único,
-  // sem alternativa na tela. Número dentro de frase volta a ser texto.
-  const rotulado = query.match(/\bart(?:igo)?\.?\s*(\d+(?:-[A-Za-z]{1,2}(?:-[A-Za-z])?)?)\b/i);
-  const puro = query.trim().match(/^(\d+(?:-[A-Za-z]{1,2}(?:-[A-Za-z])?)?)[º°]?$/);
-  const numero = (rotulado?.[1] ?? puro?.[1])?.toUpperCase();
-
-  if (numero !== undefined && codigos.length === 1) {
-    // Consulta por número nunca cai no índice textual: devolve o dispositivo
-    // pedido ou vazio, jamais outro artigo.
-    const art = buscarArtigo(codigos[0], numero) ?? artigoSoPublicado(codigos[0], numero);
-    return art ? [{ codigo: codigos[0], artigo: art }] : [];
-  }
-
+  codigos: readonly CodigoCodigo[],
+  limit: number,
+): string[] {
   // Busca por keywords
   const words = normalizeText(query)
     .split(/\s+/)
     .filter((word) => word.length > 2);
   if (words.length === 0) return [];
+
 
   const results: Array<{
     codigo: CodigoCodigo;
@@ -1389,6 +1431,77 @@ export function buscarLegislacao(
     }
   }
 
+  return results
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map(({ codigo: cod, artigo }) => `${cod}:${artigo.numero}`);
+}
+
+export function buscarLegislacao(
+  query: string,
+  codigo: CodigoCodigo | "todos",
+  limit = 5,
+): Array<{ codigo: CodigoCodigo; artigo: Artigo }> {
+  const codigos = resolverCodigos(codigo);
+
+  // Lookup direto em duas formas: com rótulo ("art. 702", "artigo 702") e com
+  // o número puro e isolado ("702"), inclusive com sufixo de dispositivo
+  // acrescentado ("48-A").
+  //
+  // A regex anterior tinha o rótulo opcional e não era ancorada, de modo que
+  // capturava qualquer número em qualquer posição da consulta: "aviso prévio
+  // de 30 dias" na CLT devolvia o art. 30 — revogado — como resultado único,
+  // sem alternativa na tela. Número dentro de frase volta a ser texto.
+  const rotulado = query.match(/\bart(?:igo)?\.?\s*(\d+(?:-[A-Za-z]{1,2}(?:-[A-Za-z])?)?)\b/i);
+  const puro = query.trim().match(/^(\d+(?:-[A-Za-z]{1,2}(?:-[A-Za-z])?)?)[º°]?$/);
+  const numero = (rotulado?.[1] ?? puro?.[1])?.toUpperCase();
+
+  if (numero !== undefined && codigos.length === 1) {
+    // Consulta por número nunca cai no índice textual: devolve o dispositivo
+    // pedido ou vazio, jamais outro artigo.
+    const art = buscarArtigo(codigos[0], numero) ?? artigoSoPublicado(codigos[0], numero);
+    return art ? [{ codigo: codigos[0], artigo: art }] : [];
+  }
+
+  // Busca por palavras (BASE-060). A ordenação nova pesa a palavra pela
+  // raridade e casa só radical igual (bm25.ts); a antiga soma pontos do índice
+  // curado e desempata pela ordem do diploma.
+  //
+  // Dentro de um diploma, as duas votam pela posição em cada lista: medidas em
+  // separado contra o gabarito rejulgado, cada uma acha artigos centrais que a
+  // outra perde, e juntas ficam acima das duas.
+  //
+  // Sem diploma indicado ("todos", o padrão da ferramenta), vale só a nova. No
+  // acervo inteiro a antiga não distingue palavra rara de palavra comum e se
+  // perde entre centenas de diplomas: em 22 perguntas julgadas às cegas ela
+  // trouxe 13 de 37 artigos centrais, contra 20 da nova, e somada à nova só
+  // piorou o resultado.
+  const indice =
+    codigo === "todos" ? indiceDeTodos() : indiceDoCodigo(codigos[0]);
+  // Quem pede mais que CANDIDATOS resultados recebe o que pediu.
+  const profundidade = Math.max(CANDIDATOS, limit);
+  const daNova = indice.buscar(query, profundidade).map(({ id }) => id);
+  let ordenados = daNova;
+  if (codigo !== "todos") {
+    const votos = new Map<string, number>();
+    const votar = (ids: readonly string[], peso: number) =>
+      ids.forEach((id, posicao) =>
+        votos.set(id, (votos.get(id) ?? 0) + peso / (AMORTECIMENTO + posicao + 1)),
+      );
+    votar(daNova, PESO_DA_NOVA);
+    votar(ordenacaoAntiga(query, codigos, profundidade), 1);
+    // Empate fica na ordem de entrada (a da nova primeiro): o sort é estável.
+    ordenados = [...votos.entries()].sort((a, b) => b[1] - a[1]).map(([id]) => id);
+  }
+  const achados = ordenados
+    .slice(0, limit)
+    .flatMap((id) => {
+      const corte = id.indexOf(":");
+      const cod = id.slice(0, corte) as CodigoCodigo;
+      const artigo = loadCodigo(cod).artigos[id.slice(corte + 1)];
+      return artigo ? [{ codigo: cod, artigo }] : [];
+    });
+
   const publicados = artigosSoPublicados(
     query,
     codigos,
@@ -1396,10 +1509,7 @@ export function buscarLegislacao(
   ).slice(0, limit);
 
   return [
-    ...results
-      .sort((a, b) => b.score - a.score)
-      .slice(0, limit)
-      .map(({ codigo: cod, artigo }) => ({ codigo: cod, artigo })),
+    ...achados,
     ...publicados.map(({ codigo: cod, artigo: numero }) => ({
       codigo: cod as CodigoCodigo,
       artigo: artigoSoPublicado(cod as CodigoCodigo, numero)!,

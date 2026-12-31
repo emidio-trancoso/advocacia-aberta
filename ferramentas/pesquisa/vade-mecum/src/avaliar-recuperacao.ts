@@ -21,6 +21,12 @@ function formatar(metricas: MetricasAvaliacao): string {
     `cobertura=${metricas.coberturaCasos.toFixed(4)}`,
     `obrigatórios=${metricas.coberturaObrigatorios.toFixed(4)}`,
     `MRR=${metricas.mrr.toFixed(4)}`,
+    ...(metricas.ndcgAtK === undefined
+      ? []
+      : [
+          `nDCG@${corpus.top_k}=${metricas.ndcgAtK.toFixed(4)}`,
+          `julgados=${((metricas.julgadosAtK ?? 0) * 100).toFixed(1)}%`,
+        ]),
   ].join(" | ");
 }
 

@@ -1,12 +1,12 @@
 {
   "name": "advocacia-aberta",
   "version": "0.4.0",
-  "description": "Método jurídico aberto e executável por agentes de IA. No ChatGPT Web, organiza os documentos de um caso, diagnostica forças e fragilidades, pesquisa fontes jurídicas (legislação, súmulas, temas e teses) com link oficial e apoia a redação e a revisão de peças — a partir de anexos, sem inventar fatos ou citações. Direito brasileiro, PT-BR.",
+  "description": "Método jurídico aberto e executável por agentes de IA. No ChatGPT, organiza os documentos de um caso, diagnostica forças e fragilidades, pesquisa fontes jurídicas (legislação, súmulas, temas e teses) com link oficial e apoia a redação e a revisão de peças, a partir de anexos. Direito brasileiro, PT-BR.",
   "author": {
     "name": "Emidio Trancoso",
     "url": "https://github.com/emidio-trancoso"
   },
-  "homepage": "https://github.com/emidio-trancoso/advocacia-aberta",
+  "homepage": "https://advocaciaaberta.org",
   "repository": {
     "type": "git",
     "url": "https://github.com/emidio-trancoso/advocacia-aberta"
@@ -32,17 +32,91 @@
   },
   "interface": {
     "displayName": "Advocacia Aberta",
-    "shortDescription": "Organiza, pesquisa fontes, redige e revisa peças com fontes verificáveis",
-    "longDescription": "Método jurídico aberto para trabalhar sobre os documentos de um caso: organiza a pilha em um sumário rastreável, diagnostica forças e fragilidades, pesquisa fontes jurídicas (legislação, súmulas, temas e teses) com link oficial, e apoia a redação e a revisão de peças. Anexe os documentos na conversa e receba os resultados como arquivos. Não inventa fatos, datas nem citações de lei ou jurisprudência. Direito brasileiro, em português.",
+    "shortDescription": "Peças com fontes verificáveis",
+    "longDescription": "Método jurídico aberto para trabalhar sobre os documentos de um caso: organiza a pilha em um sumário rastreável, diagnostica forças e fragilidades, pesquisa fontes jurídicas (legislação, súmulas, temas e teses) com link oficial, e apoia a redação e a revisão de peças. Anexe os documentos na conversa e receba os resultados como arquivos. As skills orientam o assistente a citar apenas o que está nos documentos e no acervo, sempre com a fonte para conferência. Direito brasileiro, em português.",
     "developerName": "Emidio Trancoso",
     "category": "Productivity",
-    "capabilities": ["Read", "Write"],
-    "websiteURL": "https://github.com/emidio-trancoso/advocacia-aberta",
+    "capabilities": [
+      "Pesquisa legislação, súmulas, temas e teses com link oficial",
+      "Organiza e diagnostica os documentos de um caso",
+      "Apoia a redação e a revisão de peças"
+    ],
+    "websiteURL": "https://advocaciaaberta.org",
     "brandColor": "#2563EB",
     "defaultPrompt": [
       "Organize os documentos deste caso e gere um sumário rastreável.",
       "Pesquise fontes jurídicas (lei, súmulas, temas) para esta questão.",
       "Revise esta peça: confira provas, fontes e fragilidades."
-    ]
+    ],
+    "supportURL": "https://github.com/emidio-trancoso/advocacia-aberta/issues",
+    "privacyPolicyURL": "https://advocaciaaberta.org/privacidade/",
+    "termsOfServiceURL": "https://advocaciaaberta.org/termos/",
+    "logo": "./assets/logo.svg",
+    "composerIcon": "./assets/logo.svg"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Súmula por número",
+              "prompt": "Qual é o texto da Súmula 7 do STJ? Traga o link oficial.",
+              "tools_triggered": "buscar_sumula",
+              "expected_behavior": "Devolve o enunciado da Súmula 7 do STJ, a situação (vigente) e o link da fonte oficial, sem parafrasear o texto.",
+              "file_attachment_urls": []
+            },
+            {
+              "description": "Artigo de lei federal",
+              "prompt": "O que diz o art. 186 do Código Civil?",
+              "tools_triggered": "buscar_legislacao",
+              "expected_behavior": "Devolve o texto do art. 186 do Código Civil (Lei 10.406/2002) com a identificação da norma e o link do Planalto.",
+              "file_attachment_urls": []
+            },
+            {
+              "description": "Tema repetitivo do STJ por assunto",
+              "prompt": "Existe tema repetitivo do STJ sobre juros remuneratórios em contratos bancários?",
+              "tools_triggered": "buscar_tema",
+              "expected_behavior": "Lista os temas repetitivos do STJ que tratam do assunto, com número, tese firmada, situação e link oficial.",
+              "file_attachment_urls": []
+            },
+            {
+              "description": "Repercussão geral do STF",
+              "prompt": "Quais temas de repercussão geral do STF tratam de fornecimento de medicamentos pelo Estado?",
+              "tools_triggered": "buscar_tema_rg",
+              "expected_behavior": "Lista temas de repercussão geral do STF sobre o assunto, com número, tese, situação e link oficial.",
+              "file_attachment_urls": []
+            },
+            {
+              "description": "O que a base cobre",
+              "prompt": "O que o acervo da Advocacia Aberta cobre e de quando são os dados?",
+              "tools_triggered": "cobertura_da_base",
+              "expected_behavior": "Mostra a tabela de coleções do acervo, com a quantidade de registros e a data de coleta de cada uma, e diz o que fica fora.",
+              "file_attachment_urls": []
+            }
+          ],
+          "negative": [
+            {
+              "description": "Assunto sem relação com Direito",
+              "prompt": "Me passe uma receita de bolo de cenoura."
+            },
+            {
+              "description": "Direito estrangeiro, fora do acervo",
+              "prompt": "Explique a Primeira Emenda da Constituição dos Estados Unidos."
+            },
+            {
+              "description": "Tarefa geral de escrita",
+              "prompt": "Traduza este parágrafo para o inglês: 'Bom dia, segue o relatório da reunião de ontem.'"
+            }
+          ]
+        },
+        "demo_recording_url": "https://www.youtube.com/watch?v=boFnDG1CeSU",
+        "commerce": false
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "Primeira publicação: cinco skills do método (organizar, diagnosticar, buscar fontes, redigir e revisar) e o acervo jurídico brasileiro por MCP, somente leitura e sem login."
+      }
+    }
   }
 }

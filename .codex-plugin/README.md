@@ -60,6 +60,28 @@ O servidor MCP (Vade Mecum) é um só, consumido pelos dois agentes a partir da 
   remoto é registrado como app com a URL + verificação de domínio em
   `/.well-known/openai-apps-challenge`.
 
+## Envio à loja de plugins da OpenAI
+
+O plugin foi enviado para análise em 30/12/2026, em `platform.openai.com/plugins`, na versão
+0.4.0. O pacote enviado sai deste diretório por um script, sem edição à mão:
+
+```bash
+ferramentas/manutencao/empacotar-plugin-openai.sh   # gera advocacia-aberta-plugin.zip
+```
+
+A plataforma pede uma disposição diferente da que o Codex lê do clone, e o script faz a
+conversão: as skills vão para `skills/<nome>/SKILL.md` na raiz do ZIP, o servidor MCP vai para
+`.mcp.json` com `"auth": {"type": "none"}`, e o manifesto passa a apontar para os dois. O
+bloco `interface` (ícone, site, suporte, privacidade, termos) e o bloco
+`extensions.com.openai` (cinco casos de teste positivos, três negativos, vídeo de demonstração
+e notas de versão) moram no `plugin.json` daqui e seguem iguais no pacote.
+
+Três regras da checagem automática que custaram um reenvio: `tools_triggered` é texto, e não
+lista; `shortDescription` tem no máximo 30 caracteres; e a descrição não pode prometer
+resultado ("não inventa citações" foi lido como garantia e trocado pela descrição do que as
+skills orientam o assistente a fazer). A posse do domínio se prova com o código do painel
+servido em `https://mcp.advocaciaaberta.org/.well-known/openai-apps-challenge`.
+
 ## Teste privado (sem submeter nada) — app desktop / Codex
 
 Plugins não publicados são **desktop-only**: só dá para instalá-los no app desktop do

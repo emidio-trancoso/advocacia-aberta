@@ -393,7 +393,7 @@ Use para verificar o texto exato de um dispositivo legal antes de citar.`,
 
 Use quando a pessoa perguntar por novidade: "o que mudou em Direito do Trabalho este mês?", "que lei saiu em 30 de julho?", "o que o STJ decidiu em tributário em dezembro?", "o que mudou no CPC?". Sem datas, traz as mais recentes. Para um dia só, repita a mesma data em \`de\` e \`ate\`.
 
-Diga à pessoa quando a lei ainda não vale, quando o tema ainda não tem tese e que o resumo da lei foi escrito por IA. Para o texto de um artigo, use buscar_legislacao.`,
+Cada item informa se a lei já vale e se o tema já tem tese. O resumo da lei é escrito por IA. O texto dos artigos está em buscar_legislacao.`,
           annotations: { ...ANOTACOES_LEITURA, title: "Ver o que mudou, por área e por data" },
           inputSchema: {
             type: "object",

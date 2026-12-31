@@ -3,7 +3,7 @@
     "descricao": "Limitações declaradas da base, espelhando os itens abertos de base-juridica/BACKLOG.md. Serve à ferramenta cobertura_da_base: quem consulta precisa saber o que a base NÃO cobre antes de interpretar um resultado vazio como ausência de norma ou de precedente.",
     "fonte": "base-juridica/BACKLOG.md",
     "regra": "Todo item aberto do backlog precisa aparecer aqui, inclusive os que não afetam cobertura — nesse caso com afetaCobertura=false e a razão. O teste cobertura.test.ts recusa omissão silenciosa.",
-    "atualizado_em": "2026-12-30"
+    "atualizado_em": "2026-12-31"
   },
   "itens": [
     {
@@ -144,6 +144,14 @@
         "informativo_stf"
       ],
       "resumo": "Desde dezembro de 2026 o portal do STF recusa o coletor do projeto. Em 14/12/2026 os temas de repercussão geral e o Informativo foram atualizados a partir dos arquivos oficiais baixados à mão; as súmulas e as súmulas vinculantes do STF tiveram só os catálogos conferidos (mesmos verbetes e estados), sem recoleta dos enunciados desde 23/11/2026. Veja o \"conferido em\" de cada família e confira no STF o que for posterior."
+    },
+    {
+      "id": "BASE-060",
+      "afetaCobertura": true,
+      "familias": [
+        "legislacao"
+      ],
+      "resumo": "Na busca em texto, artigos com as mesmas palavras da consulta empatam, e o empate é decidido pela ordem do artigo no diploma: o artigo que responde pode ficar fora dos primeiros resultados (no CPC, \"prazo contestação\" não devolve o art. 335 entre os seis primeiros). Se o artigo esperado não vier, refaça a consulta com as palavras do próprio dispositivo ou busque pelo número."
     }
   ]
 }

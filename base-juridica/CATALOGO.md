@@ -38,8 +38,8 @@ python3 ferramentas/manutencao/auditar_base_juridica.py --json
 | Informativo STF | 1 | 11.674 julgados | 1.230 edições do STF |
 | Espelhos de acórdãos | 1 | 15.797 acórdãos | 4 órgãos uniformizadores do STJ |
 | Índices auxiliares | 554 em `indices/` + 2 de súmulas + índices embutidos | derivados | palavras-chave, termos de busca e anotações de vigência |
-| Declarações de método | 2 | 17 limitações + 3 equivalências | `limitacoes.json` e `lexico_juridico.json`, curados |
-| Total em JSON | 289 | — | 107.354.312 bytes, cerca de 107 MB |
+| Declarações de método | 2 | 18 limitações + 3 equivalências | `limitacoes.json` e `lexico_juridico.json`, curados |
+| Total em JSON | 289 | — | 107.354.835 bytes, cerca de 107 MB |
 <!-- /gerado:visao-geral -->
 
 Os números acima são contados diretamente nos JSONs a cada atualização da base. `gerado_em` e `generatedAt`

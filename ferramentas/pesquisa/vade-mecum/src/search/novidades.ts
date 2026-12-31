@@ -1,0 +1,219 @@
+/**
+ * O que mudou em lei, no STJ e no STF, por data e por área do Direito.
+ *
+ * A área de cada registro vem de `base-juridica/areas.json`, que a rotina de hora em hora grava
+ * (classificar_areas.py). O texto vem da própria base: o resumo da lei, o tema e o informativo.
+ */
+
+import { readFileSync, statSync } from "node:fs";
+import {
+  diaDaLei, falaDe, formatLei, leisNovas, lerPergunta, periodoNaPergunta,
+  type PedidoDeLeis, type RegistroDeLeis, type ResumoDeLei,
+} from "./novas_leis.js";
+import { informativoPorId, SNAPSHOT_INFORMATIVO_STF } from "./informativo_stf.js";
+import { hojeEmBrasilia } from "./publicadas.js";
+import { descreverEfeitoTema, descreverEfeitoTemaRG } from "./taxonomia.js";
+import { buscarTemas, ehTemaDeRelevancia, SNAPSHOT_TEMAS_STJ } from "./temas.js";
+import { buscarTemasRG, SNAPSHOT_TEMAS_RG_STF } from "./temas_rg_stf.js";
+import { dataDoSnapshot, normalizeText } from "./utils.js";
+
+export const FONTES = ["lei", "stj", "stf"] as const;
+export type Fonte = (typeof FONTES)[number];
+
+/** A mesma lista de areas.json, na ordem de lá; um teste confere as duas. */
+export const AREAS = [
+  "Administrativo", "Ambiental", "Civil", "Constitucional", "Consumidor", "Eleitoral", "Empresarial",
+  "Família e infância", "Penal", "Previdenciário", "Processo civil", "Saúde", "Trabalho", "Tributário",
+] as const;
+export type Area = (typeof AREAS)[number];
+
+interface Classificado { readonly fonte: Fonte; readonly data: string; readonly areas: Partial<Record<Area, string>> }
+export interface RegistroDeAreas { readonly desde: string; readonly registros: Readonly<Record<string, Classificado>> }
+
+/** Até aqui cada lei sai com o antes e o depois; acima, a lista vem com o resumo de cada uma. */
+const COM_DETALHE = 5;
+export const LIMITE_PADRAO = 20;
+
+const ARQUIVO = new URL("../../../../../base-juridica/areas.json", import.meta.url).pathname;
+let guardado: { quando: number; registro: RegistroDeAreas } | undefined;
+
+/** `null` quando a instalação não traz o arquivo, como na imagem de container. */
+export function lerAreas(arquivo = ARQUIVO): RegistroDeAreas | null {
+  try {
+    const quando = statSync(arquivo).mtimeMs;
+    if (guardado?.quando !== quando) guardado = { quando, registro: JSON.parse(readFileSync(arquivo, "utf8")) };
+  } catch {
+    // Arquivo no meio da troca: segue valendo o último lido.
+  }
+  return guardado?.registro ?? null;
+}
+
+/** "Direito do Trabalho", "trabalhista" e "processual penal" chegam à área da lista. */
+export function lerArea(valor: string): Area | null {
+  const v = normalizeText(valor).replace(/\b(?:direito|d[aeo]s?)\b/g, " ").replace(/\s+/g, " ").trim();
+  if (!v) return null;
+  const exata = AREAS.find((a) => normalizeText(a) === v);
+  if (exata) return exata;
+  // Processual do trabalho e processual penal são da matéria, e não do processo civil.
+  const raizes: Array<[RegExp, Area]> = [
+    [/trabalh/, "Trabalho"], [/pena(?:l|is)|crimina/, "Penal"], [/process/, "Processo civil"], [/tribut/, "Tributário"],
+    [/previden/, "Previdenciário"], [/administrat/, "Administrativo"], [/constituc/, "Constitucional"], [/ambient|agrari/, "Ambiental"],
+    [/consumi/, "Consumidor"], [/eleitor/, "Eleitoral"], [/empresa|comercia|bancari|falencia/, "Empresarial"],
+    [/famil|infanc|crianca/, "Família e infância"], [/saude/, "Saúde"], [/^civil|imobiliari/, "Civil"],
+  ];
+  return raizes.find(([raiz]) => raiz.test(v))?.[1] ?? null;
+}
+
+/** O id que areas.json dá à lei: "Lei nº 15.619, de 2026" é `lei-15619-de-2026`. */
+export function idDaLei(norma: string): string {
+  return norma.toLowerCase().replace("nº ", "").replaceAll(".", "").replace(/[^\p{L}\p{N}_]+/gu, "-").replace(/^-|-$/g, "");
+}
+
+export interface Pedido extends PedidoDeLeis { area?: Area; fonte?: Fonte }
+
+interface Novidade {
+  readonly id: string;
+  readonly data: string;
+  readonly fonte: Fonte;
+  readonly areas: readonly Area[];
+  readonly nome: string;
+  readonly url: string;
+  readonly lei?: ResumoDeLei;
+  readonly texto?: string;
+}
+
+const linha = (texto: string | undefined) => (texto ?? "").replace(/\s+/g, " ").trim();
+const cortar = (texto: string, ate: number) => texto.length > ate ? `${texto.slice(0, ate).replace(/\s+\S*$/, "")}…` : texto;
+
+/** O tema ou o julgado, com o que a fonte publicou; `null` se a base carregada ainda não o tem. */
+function doTribunal(id: string, { data, fonte }: Classificado): { nome: string; url: string; texto: string; procurar: string[] } | null {
+  const [, numero] = /^st[jf]-tema-(\d+)$/.exec(id) ?? [];
+  const quando = dataDoSnapshot(data);
+  if (numero && fonte === "stj") {
+    const tema = buscarTemas(numero)[0];
+    if (!tema) return null;
+    // "*Aguardando a publicação do acórdão" ocupa o campo da tese e não é tese.
+    const tese = linha(tema.teseFirmada).replace(/^\*.*/, "");
+    const relevancia = ehTemaDeRelevancia(tema);
+    return {
+      nome: `Tema ${numero} do STJ${relevancia ? " (relevância)" : " (repetitivo)"}, ${tema.dataJulgamento ? "julgado" : "afetado"} em ${quando}`,
+      url: tema.links.paginaTema ?? "",
+      procurar: [tema.questao, tese, ...tema.assuntos],
+      texto: [
+        tema.questao && `**Questão:** ${tese ? cortar(linha(tema.questao), 400) : linha(tema.questao)}`,
+        tese ? `**Tese firmada:** ${tese}` : "**Tese:** ainda não publicada.",
+        `**Situação:** ${tema.situacao}. ${descreverEfeitoTema(tema.situacao, tese, relevancia)}`,
+      ].filter(Boolean).join("\n"),
+    };
+  }
+  if (numero) {
+    const tema = buscarTemasRG(numero)[0];
+    if (!tema) return null;
+    return {
+      nome: `Tema ${numero} do STF (repercussão geral), tese fixada em ${quando}`,
+      url: tema.links.paginaTema ?? "",
+      procurar: [tema.titulo, tema.tese],
+      texto: `**Questão:** ${cortar(linha(tema.titulo), 400)}\n**Tese firmada:** ${linha(tema.tese)}\n`
+        + `**Situação:** ${tema.situacao}. ${descreverEfeitoTemaRG(tema.situacao, tema.tese)}`,
+    };
+  }
+  const julgado = informativoPorId(id.toUpperCase().replaceAll("-", "_"));
+  if (!julgado) return null;
+  const tese = linha(julgado.teseJulgado);
+  return {
+    nome: `${julgado.classeProcesso} ${julgado.numeroProcesso}, julgado em ${quando} pelo STF (Informativo ${julgado.edicao})`,
+    url: julgado.links.edicao ?? "",
+    procurar: [julgado.titulo, tese, julgado.resumo, julgado.materia],
+    texto: `**${linha(julgado.titulo)}**\n${tese ? `**Tese do julgado:** ${tese}` : linha(julgado.resumo)}\n`
+      + `**Situação:** ${julgado.situacao}. Resumo do Informativo, que não vincula por si só; confira o inteiro teor.`,
+  };
+}
+
+export function novidades(leis: RegistroDeLeis, classificados: RegistroDeAreas, pedido: Pedido): Novidade[] {
+  const { de = "", ate = "9999", area, fonte } = pedido;
+  const areasDe = (id: string) => AREAS.filter((a) => classificados.registros[id]?.areas[a]);
+  const daArea = (n: Novidade) => !area || n.areas.includes(area);
+  const saida: Novidade[] = [];
+  if (!fonte || fonte === "lei") {
+    for (const lei of leisNovas(leis, pedido)) {
+      const id = idDaLei(lei.norma);
+      saida.push({ id, data: diaDaLei(lei), fonte: "lei", areas: areasDe(id), nome: lei.norma, url: lei.url, lei });
+    }
+  }
+  // Quem nomeia a lei nova ou o diploma mudado pergunta por lei; tribunal não entra na resposta.
+  const pergunta = lerPergunta(leis, pedido);
+  if (fonte !== "lei" && pergunta.normas.size === 0 && pergunta.codigo === "todos") {
+    for (const [id, c] of Object.entries(classificados.registros)) {
+      if (c.fonte === "lei" || (fonte && c.fonte !== fonte) || c.data < de || c.data > ate || (area && !c.areas[area])) continue;
+      const achado = doTribunal(id, c);
+      if (achado && falaDe(pergunta.palavras, achado.procurar)) saida.push({ id, data: c.data, fonte: c.fonte, areas: areasDe(id), ...achado });
+    }
+  }
+  return saida.filter(daArea).toSorted((a, b) => b.data.localeCompare(a.data));
+}
+
+function formatar(n: Novidade, hoje: string, detalhe: boolean): string {
+  const areas = n.areas.length > 0 ? n.areas.join(", ") : "sem área definida";
+  if (n.lei) return `${formatLei(n.lei, hoje, detalhe).trimEnd()}\n\n**Área:** ${areas}\n`;
+  return `### [${n.nome}](${n.url})\n${n.texto}\n**Área:** ${areas}\n`;
+}
+
+const NA_FONTE: Record<Fonte, string> = { lei: "na lei federal", stj: "no STJ", stf: "no STF" };
+
+export function responderNovidades(
+  leis: RegistroDeLeis,
+  classificados: RegistroDeAreas,
+  pedidoFeito: Pedido,
+  limite = LIMITE_PADRAO,
+  hoje = hojeEmBrasilia(),
+): string {
+  const semDatas = !pedidoFeito.de && !pedidoFeito.ate;
+  const pedido = { ...pedidoFeito, ...(semDatas ? periodoNaPergunta(pedidoFeito.query ?? "", hoje) : {}) };
+  const { de, ate, area, fonte } = pedido;
+  const pergunta = lerPergunta(leis, pedido);
+  const soLei = fonte === "lei" || pergunta.normas.size > 0 || pergunta.codigo !== "todos";
+  const achadas = novidades(leis, classificados, pedido);
+  const mostradas = achadas.slice(0, limite);
+  const periodo = de && ate
+    ? de === ate ? `em ${dataDoSnapshot(de)}` : `de ${dataDoSnapshot(de)} a ${dataDoSnapshot(ate)}`
+    : de ? `desde ${dataDoSnapshot(de)}` : ate ? `até ${dataDoSnapshot(ate)}` : "";
+  const filtro = [area, pedido.codigo && pedido.codigo !== "todos" ? pedido.codigo : "", pedido.query ? `"${pedido.query}"` : ""]
+    .filter(Boolean).join(", ");
+  const onde = soLei ? NA_FONTE.lei : fonte ? NA_FONTE[fonte] : "na lei federal, no STJ e no STF";
+  const recorte = `${filtro ? ` para ${filtro}` : ""} ${onde}${periodo ? `, ${periodo}` : ""}`;
+  const dentro = (data: string) => data >= (de ?? "") && data <= (ate ?? "9999");
+
+  // A lei que já mudou o acervo e ainda espera resumo aparece pelo nome: ela existe.
+  const esperando = leis.faltam.filter((f) => !filtro && (!fonte || fonte === "lei") && dentro(f.promovido_em.slice(0, 10)));
+  const semArea = area
+    ? Object.values(classificados.registros).filter((c) =>
+      dentro(c.data) && Object.keys(c.areas).length === 0 && (soLei ? c.fonte === "lei" : !fonte || c.fonte === fonte)).length
+    : 0;
+  const cobertura = [
+    soLei || !fonte ? "leis federais que mudaram os diplomas deste acervo" : "",
+    !soLei && fonte !== "stf" ? `temas repetitivos e de relevância do STJ (base de ${SNAPSHOT_TEMAS_STJ})` : "",
+    !soLei && fonte !== "stj" ? `Informativo e teses de repercussão geral do STF (bases de ${SNAPSHOT_INFORMATIVO_STF} e ${SNAPSHOT_TEMAS_RG_STF})` : "",
+  ].filter(Boolean).join("; ");
+  const rodape = [
+    esperando.length > 0
+      ? `**Já no acervo, ainda sem resumo:** ${esperando.map((f) => `[${f.norma}](${f.url})`).join("; ")}.` : "",
+    `> Hoje é ${dataDoSnapshot(hoje)}. O registro começa em ${dataDoSnapshot(classificados.desde)} e cobre: ${cobertura}. O que está fora disso pode ter mudado sem aparecer aqui.`,
+    mostradas.some((n) => n.lei)
+      ? "> Resumo, comparação e vigência das leis foram escritos por IA a partir do texto do Planalto; confira na lei, pelo link, antes de citar." : "",
+    area ? `> A área é classificação deste projeto, salvo o ramo que o Informativo do STF publica.${semArea > 0
+      ? ` ${semArea === 1 ? "Um registro do período está sem área e ficou" : `${semArea} registros do período estão sem área e ficaram`} fora deste filtro.` : ""}` : "",
+  ].filter(Boolean).join("\n\n");
+
+  if (achadas.length === 0) {
+    const anterior = de ? novidades(leis, classificados, { ...pedido, de: undefined, ate: de }).find((n) => n.data < de) : undefined;
+    const antes = anterior ? `A mais recente antes disso: [${anterior.nome}](${anterior.url})${anterior.lei ? `, de ${dataDoSnapshot(anterior.data)}: ${anterior.lei.titulo}` : ""}.\n\n` : "";
+    return `Nenhuma novidade registrada${recorte}.\n\n${antes}${rodape}`;
+  }
+  const quantasLeis = mostradas.filter((n) => n.lei).length;
+  const detalhe = quantasLeis <= COM_DETALHE && mostradas.length <= COM_DETALHE * 2;
+  const total = `${achadas.length} ${achadas.length === 1 ? "novidade" : "novidades"}${recorte}${achadas.length > 1 ? ", da mais nova para a mais antiga" : ""}.`;
+  const resto = achadas.length > mostradas.length
+    ? ` Aqui estão ${mostradas.length}; para ver as demais, aumente \`limit\` ou use \`ate\` com ${dataDoSnapshot(mostradas.at(-1)!.data)}.` : "";
+  const como = detalhe || quantasLeis === 0 ? "" : " Para ver como era e como ficou uma lei, pergunte pelo número dela.";
+  return `${total}${resto}${como}\n\n${mostradas.map((n) => formatar(n, hoje, detalhe)).join("\n---\n\n")}\n---\n\n${rodape}`;
+}

@@ -75,6 +75,10 @@ for (const item of Object.values(informativos)) {
 
 // ── Public API ─────────────────────────────────────────────────────────────
 
+export function informativoPorId(id: string): InformativoJulgado | undefined {
+  return informativos[id];
+}
+
 export function buscarInformativos(query: string, limit = 5): InformativoJulgado[] {
   // Lookup por edição: "informativo 1222", "inf 1222", "informativo stf 1222".
   const edicaoMatch = query.match(/inf(?:ormativo)?\s*(?:stf\s*)?n?[º°.]?\s*(\d+)/i);

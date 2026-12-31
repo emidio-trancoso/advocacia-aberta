@@ -73,6 +73,22 @@ depois; cada registro diz o modelo e a data. O texto da lei continua vindo da fo
 Quem escreve é [`resumir_novidades.py`](../ferramentas/manutencao/resumir_novidades.py), numa máquina
 com o Claude Code conectado. Para reescrever um: `--refazer "Lei nº 15.587, de 2026"`.
 
+### A área de cada novidade (`areas.json`)
+
+[`areas.json`](areas.json) diz a que áreas do Direito pertence cada lei com resumo, tema do STJ e
+julgado do STF desde janeiro de 2026. A lista é fechada, com 14 áreas, e serve ao conector
+(`buscar_novidades`) e à página de novidades do site. Cada área traz a origem: `oficial` é o ramo que o
+Informativo do STF publica; `resumo`, `regra` e `leitura` são classificação deste projeto. Registro sem
+sinal claro fica sem área e aparece em `sem_area`.
+
+Quem grava é [`classificar_areas.py`](../ferramentas/manutencao/classificar_areas.py), sem IA e sem rede,
+sempre que a rotina promove mudança ou publica resumo. Área escrita fora da lista é convertida; a que não
+tem conversão é mostrada no registro da rodada e não segura o resumo. Para corrigir um registro, ponha o id
+e as áreas em `lidas` e rode com `--escrever`: a correção vale mais que a regra e não apaga o ramo oficial.
+
+O assunto que o STJ publica é o do processo, e não o da questão: o Tema 1357 trata de remição da pena e
+está em "Pensão por Morte". Por isso a regra lê primeiro a questão e a tese.
+
 ## As etapas, uma a uma
 
 `coletar`, `transformar`, `validar`, `comparar` e `executar` escrevem somente em

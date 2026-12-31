@@ -1,7 +1,7 @@
 /**
  * Fábrica do servidor MCP do Vade Mecum.
  *
- * `buildServer()` monta um servidor com as 7 ferramentas de busca, a ferramenta de
+ * `buildServer()` monta um servidor com as 8 ferramentas de busca, a ferramenta de
  * cobertura declarada e seus handlers,
  * SEM conectar transporte. Os entrypoints escolhem o transporte:
  *   - index.ts  → stdio  (uso local: Claude Code, Codex sobre o repo)
@@ -62,6 +62,8 @@ import {
 } from "./search/legislacao.js";
 import { INSTRUCOES } from "./instrucoes.js";
 import { consultarLegislacao } from "./search/pergunta.js";
+import { lerData, lerRegistro } from "./search/novas_leis.js";
+import { AREAS, FONTES, lerArea, lerAreas, LIMITE_PADRAO, responderNovidades, type Fonte } from "./search/novidades.js";
 import {
   formatCobertura,
   rodapeSnapshot,
@@ -120,6 +122,7 @@ export const FERRAMENTAS_MEDIDAS: ReadonlySet<string> = new Set([
   "buscar_informativo",
   "buscar_espelho",
   "buscar_legislacao",
+  "buscar_novidades",
   "cobertura_da_base",
 ]);
 
@@ -384,6 +387,40 @@ Use para verificar o texto exato de um dispositivo legal antes de citar.`,
           },
         },
         {
+          name: "buscar_novidades",
+          title: "Ver o que mudou, por área e por data",
+          description: `Lista o que mudou no Direito desde janeiro de 2026, da mais nova para a mais antiga: leis federais (resumo, como era, como ficou, desde quando vale), temas do STJ e decisões do STF, com data, situação e link oficial. Filtra por área, período e fonte.
+
+Use quando a pessoa perguntar por novidade: "o que mudou em Direito do Trabalho este mês?", "que lei saiu em 30 de julho?", "o que o STJ decidiu em tributário em dezembro?", "o que mudou no CPC?". Sem datas, traz as mais recentes. Para um dia só, repita a mesma data em \`de\` e \`ate\`.
+
+Cada item informa se a lei já vale e se o tema já tem tese. O resumo da lei é escrito por IA. O texto dos artigos está em buscar_legislacao.`,
+          annotations: { ...ANOTACOES_LEITURA, title: "Ver o que mudou, por área e por data" },
+          inputSchema: {
+            type: "object",
+            properties: {
+              area: { type: "string", enum: [...AREAS], description: "Só esta área do Direito. Sem ela, traz todas." },
+              de: { type: "string", description: "A partir deste dia (AAAA-MM-DD). Só o mês (AAAA-MM) também serve." },
+              ate: { type: "string", description: "Até este dia, inclusive (AAAA-MM-DD ou AAAA-MM)." },
+              fonte: { type: "string", enum: [...FONTES, "todas"], description: "Só lei, só STJ ou só STF. Default: 'todas'.", default: "todas" },
+              query: {
+                type: "string",
+                description: "Opcional: assunto ('pensão alimentícia'), lei que mudou ('CPC') ou número da lei nova ('Lei 15.479'). Para a área, use `area`.",
+              },
+              codigo: {
+                type: "string",
+                enum: [...CODIGOS_DISPONIVEIS, "todos"],
+                description: "Só as leis que mudaram este diploma. Default: 'todos'.",
+                default: "todos",
+              },
+              limit: {
+                type: "number",
+                description: `Máximo de novidades. Com até 5 leis, cada uma vem com o antes e o depois. Default: ${LIMITE_PADRAO}.`,
+                default: LIMITE_PADRAO,
+              },
+            },
+          },
+        },
+        {
           name: "cobertura_da_base",
           title: "Ver o que o acervo cobre e de quando é",
           description: `Declara o que este acervo cobre e o que não cobre: famílias disponíveis, quantos registros, a data em que cada coleção foi capturada e as limitações conhecidas.
@@ -577,6 +614,33 @@ Use antes de concluir que algo "não existe": resultado vazio pode ser lacuna de
         .map(({ codigo: cod, artigo }) => formatArtigo(cod, artigo))
         .join("\n---\n\n")}\n${rodape}`;
       return { content: [{ type: "text", text }] };
+    }
+
+    if (name === "buscar_novidades") {
+      const erro = (text: string): CallToolResult => ({ content: [{ type: "text", text }], isError: true });
+      const registro = lerRegistro();
+      const areas = lerAreas();
+      if (!registro || !areas) return erro("O registro de novidades não está nesta instalação. Consulte em https://mcp.advocaciaaberta.org/mcp.");
+      const datas: { de?: string; ate?: string } = {};
+      for (const campo of ["de", "ate"] as const) {
+        const valor = String(args?.[campo] ?? "").trim();
+        if (!valor) continue;
+        const data = lerData(valor, campo === "ate");
+        if (!data) return erro(`Data não reconhecida em "${campo}": "${valor}". Use AAAA-MM-DD, como 2026-07-30.`);
+        datas[campo] = data;
+      }
+      const codigoInformado = String(args?.codigo ?? "todos");
+      const codigo = normalizarCodigo(codigoInformado);
+      if (!codigo) return erro(`Código de legislação indisponível: "${codigoInformado}". Use: ${[...CODIGOS_DISPONIVEIS, "todos"].join(", ")}.`);
+      const areaInformada = String(args?.area ?? "").trim();
+      const area = areaInformada ? lerArea(areaInformada) : undefined;
+      if (area === null) return erro(`Área fora da lista: "${areaInformada}". Use: ${AREAS.join(", ")}.`);
+      const fonteInformada = String(args?.fonte ?? "todas").trim().toLowerCase();
+      const fonte = FONTES.find((f) => f === fonteInformada) as Fonte | undefined;
+      if (!fonte && fonteInformada !== "todas") return erro(`Fonte indisponível: "${fonteInformada}". Use: ${FONTES.join(", ")} ou todas.`);
+      const pedido = { ...datas, area, fonte, codigo, query: String(args?.query ?? "").trim() };
+      const limite = Math.max(1, Math.trunc(Number(args?.limit ?? LIMITE_PADRAO)) || LIMITE_PADRAO);
+      return { content: [{ type: "text", text: responderNovidades(registro, areas, pedido, limite) }] };
     }
 
     if (name === "cobertura_da_base") {

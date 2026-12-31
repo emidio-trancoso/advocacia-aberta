@@ -1287,6 +1287,11 @@ export function dataDoDiploma(codigo: CodigoCodigo): string {
   return dataDoSnapshot(loadCodigo(codigo)._meta.gerado_em);
 }
 
+/** "lei_cpc.json" → "CPC": os registros da rotina guardam o arquivo, e não a sigla. */
+export function codigoDoArquivo(nome: string): CodigoCodigo | undefined {
+  return CODIGOS_DISPONIVEIS.find((codigo) => REGISTRO_CODIGOS[codigo].arquivo.endsWith(`/${nome}`));
+}
+
 export function listarLegislacaoDisponivel(): LegislacaoDisponivel[] {
   return CODIGOS_DISPONIVEIS.map((codigo) => {
     const dados = loadCodigo(codigo);

@@ -1,0 +1,959 @@
+{
+ "significado": "A área do Direito de cada novidade desde 1º de janeiro de 2026: lei com resumo, tema do STJ e julgado do STF. Gerado por ferramentas/manutencao/classificar_areas.py; só `lidas` se edita à mão.",
+ "desde": "2026-01-01",
+ "areas": {
+  "Administrativo": "servidores, concursos, licitações, regulação, trânsito, educação e orçamento público",
+  "Ambiental": "meio ambiente, questão agrária, mineração e povos indígenas",
+  "Civil": "contratos, imóveis, condomínio, responsabilidade civil, seguros e registros públicos",
+  "Constitucional": "organização do Estado, competências, processo legislativo e direitos fundamentais",
+  "Consumidor": "relações de consumo, inclusive com bancos e planos de saúde",
+  "Eleitoral": "eleições, partidos, candidaturas e direitos políticos",
+  "Empresarial": "sociedades, recuperação judicial e falência, bancos, títulos de crédito, marcas e patentes",
+  "Família e infância": "família, criança e adolescente, pessoa idosa e violência doméstica",
+  "Penal": "crimes, processo penal e execução da pena",
+  "Previdenciário": "INSS, regimes próprios, previdência complementar e benefício assistencial",
+  "Processo civil": "recursos, execução, honorários, prazos e custas",
+  "Saúde": "SUS, planos de saúde, medicamentos e vigilância sanitária",
+  "Trabalho": "relação de emprego, FGTS, sindicatos e processo do trabalho",
+  "Tributário": "impostos, contribuições, execução fiscal e aduana"
+ },
+ "origens": {
+  "oficial": "ramo do Direito publicado pelo STF no Informativo",
+  "resumo": "classificada por nós: escrita por IA com o resumo da lei e convertida para a lista",
+  "regra": "classificada por nós: palavras da questão e da tese ou, sem elas, assunto do processo",
+  "leitura": "classificada por nós: registro lido por IA e área fixada"
+ },
+ "sem_area": [],
+ "lidas": {
+  "emenda-constitucional-142-de-2026": [
+   "Constitucional",
+   "Eleitoral",
+   "Penal"
+  ],
+  "emenda-constitucional-143-de-2026": [
+   "Constitucional",
+   "Previdenciário",
+   "Processo civil"
+  ],
+  "inf-1204-001": [
+   "Administrativo"
+  ],
+  "inf-1206-002": [
+   "Constitucional"
+  ],
+  "inf-1206-003": [
+   "Administrativo"
+  ],
+  "inf-1207-004": [],
+  "inf-1209-004": [
+   "Constitucional"
+  ],
+  "inf-1209-006": [],
+  "inf-1210-006": [
+   "Consumidor"
+  ],
+  "inf-1212-002": [
+   "Administrativo"
+  ],
+  "inf-1212-003": [
+   "Constitucional"
+  ],
+  "inf-1214-001": [
+   "Ambiental"
+  ],
+  "inf-1215-002": [
+   "Administrativo",
+   "Constitucional"
+  ],
+  "inf-1215-003": [
+   "Previdenciário"
+  ],
+  "inf-1215-006": [
+   "Administrativo"
+  ],
+  "inf-1216-003": [
+   "Administrativo"
+  ],
+  "inf-1218-001": [
+   "Empresarial"
+  ],
+  "inf-1218-006": [
+   "Ambiental"
+  ],
+  "inf-1219-001": [
+   "Administrativo"
+  ],
+  "inf-1220-002": [
+   "Constitucional"
+  ],
+  "inf-1220-004": [],
+  "inf-1220-006": [
+   "Administrativo"
+  ],
+  "inf-1220-007": [
+   "Família e infância",
+   "Previdenciário",
+   "Trabalho"
+  ],
+  "inf-1221-003": [
+   "Administrativo",
+   "Processo civil"
+  ],
+  "inf-1222-003": [
+   "Administrativo",
+   "Tributário"
+  ],
+  "inf-1222-005": [
+   "Administrativo",
+   "Ambiental"
+  ],
+  "inf-1222-006": [
+   "Administrativo",
+   "Processo civil"
+  ],
+  "inf-1223-009": [
+   "Trabalho"
+  ],
+  "inf-1223-010": [
+   "Administrativo"
+  ],
+  "inf-1224-004": [
+   "Administrativo",
+   "Processo civil"
+  ],
+  "inf-1226-001": [],
+  "inf-1226-003": [
+   "Administrativo",
+   "Empresarial"
+  ],
+  "inf-1226-004": [
+   "Administrativo"
+  ],
+  "inf-1226-005": [],
+  "inf-1227-001": [
+   "Administrativo"
+  ],
+  "inf-1227-003": [
+   "Constitucional"
+  ],
+  "inf-1228-002": [
+   "Administrativo"
+  ],
+  "inf-1228-003": [
+   "Administrativo",
+   "Saúde"
+  ],
+  "inf-1229-003": [],
+  "inf-1229-007": [
+   "Civil"
+  ],
+  "inf-1230-001": [
+   "Ambiental",
+   "Saúde",
+   "Trabalho"
+  ],
+  "inf-1230-006": [],
+  "inf-1231-001": [],
+  "inf-1231-008": [
+   "Processo civil"
+  ],
+  "inf-1232-001": [
+   "Empresarial"
+  ],
+  "inf-1233-002": [
+   "Consumidor"
+  ],
+  "inf-1234-001": [],
+  "inf-1234-003": [
+   "Administrativo",
+   "Trabalho"
+  ],
+  "inf-1234-004": [
+   "Processo civil"
+  ],
+  "inf-1235-002": [],
+  "inf-1235-005": [],
+  "inf-1237-001": [
+   "Penal"
+  ],
+  "inf-1238-001": [
+   "Penal"
+  ],
+  "inf-1239-004": [
+   "Administrativo",
+   "Civil"
+  ],
+  "inf-1240-002": [
+   "Administrativo"
+  ],
+  "inf-1241-003": [
+   "Administrativo",
+   "Constitucional"
+  ],
+  "inf-1241-005": [
+   "Constitucional"
+  ],
+  "lei-15164-de-2025": [
+   "Administrativo"
+  ],
+  "lei-15327-de-2026": [
+   "Consumidor",
+   "Previdenciário"
+  ],
+  "lei-15348-de-2026": [
+   "Administrativo",
+   "Previdenciário"
+  ],
+  "lei-15352-de-2026": [
+   "Administrativo",
+   "Família e infância"
+  ],
+  "lei-15353-de-2026": [
+   "Penal"
+  ],
+  "lei-15367-de-2026": [
+   "Administrativo"
+  ],
+  "lei-15390-de-2026": [
+   "Saúde"
+  ],
+  "lei-15394-de-2026": [
+   "Tributário"
+  ],
+  "lei-15410-de-2026": [
+   "Família e infância",
+   "Penal"
+  ],
+  "lei-15432-de-2026": [
+   "Administrativo",
+   "Consumidor"
+  ],
+  "lei-15438-de-2026": [
+   "Família e infância",
+   "Penal"
+  ],
+  "lei-15440-de-2026": [
+   "Saúde"
+  ],
+  "lei-15472-de-2026": [
+   "Empresarial",
+   "Processo civil"
+  ],
+  "lei-15485-de-2026": [
+   "Administrativo",
+   "Civil"
+  ],
+  "lei-15486-de-2026": [
+   "Saúde",
+   "Tributário"
+  ],
+  "lei-15487-de-2026": [
+   "Família e infância",
+   "Penal"
+  ],
+  "lei-15498-de-2026": [
+   "Processo civil"
+  ],
+  "lei-15503-de-2026": [
+   "Administrativo"
+  ],
+  "lei-15504-de-2026": [
+   "Família e infância",
+   "Tributário"
+  ],
+  "lei-15525-de-2026": [
+   "Tributário"
+  ],
+  "lei-15556-de-2026": [
+   "Consumidor",
+   "Saúde"
+  ],
+  "lei-15573-de-2026": [
+   "Saúde"
+  ],
+  "lei-15601-de-2026": [
+   "Trabalho",
+   "Tributário"
+  ],
+  "lei-15619-de-2026": [
+   "Administrativo",
+   "Família e infância"
+  ],
+  "medida-provisória-1336-de-2026": [
+   "Administrativo",
+   "Saúde",
+   "Trabalho"
+  ],
+  "medida-provisória-1355-de-2026": [
+   "Consumidor",
+   "Empresarial",
+   "Previdenciário"
+  ],
+  "medida-provisória-1360-de-2026": [
+   "Administrativo"
+  ],
+  "medida-provisória-1382-de-2026": [
+   "Administrativo",
+   "Civil",
+   "Empresarial"
+  ],
+  "medida-provisória-1393-de-2026": [
+   "Administrativo",
+   "Consumidor",
+   "Empresarial"
+  ],
+  "medida-provisória-1405-de-2026": [
+   "Administrativo"
+  ],
+  "stf-tema-1209": [
+   "Previdenciário"
+  ],
+  "stf-tema-1289": [
+   "Previdenciário"
+  ],
+  "stf-tema-1412": [
+   "Família e infância",
+   "Penal"
+  ],
+  "stf-tema-1455": [],
+  "stf-tema-516": [],
+  "stf-tema-912": [
+   "Constitucional"
+  ],
+  "stj-tema-1169": [
+   "Administrativo",
+   "Processo civil"
+  ],
+  "stj-tema-1210": [
+   "Civil",
+   "Empresarial",
+   "Processo civil"
+  ],
+  "stj-tema-1211": [
+   "Civil",
+   "Consumidor"
+  ],
+  "stj-tema-1225": [
+   "Administrativo",
+   "Processo civil"
+  ],
+  "stj-tema-1280": [
+   "Ambiental",
+   "Civil",
+   "Consumidor"
+  ],
+  "stj-tema-1299": [
+   "Administrativo",
+   "Processo civil"
+  ],
+  "stj-tema-1338": [
+   "Processo civil"
+  ],
+  "stj-tema-1352": [
+   "Previdenciário"
+  ],
+  "stj-tema-1359": [
+   "Administrativo",
+   "Saúde"
+  ],
+  "stj-tema-1374": [
+   "Penal"
+  ],
+  "stj-tema-1384": [
+   "Administrativo",
+   "Processo civil"
+  ],
+  "stj-tema-1385": [
+   "Processo civil",
+   "Tributário"
+  ],
+  "stj-tema-1400": [
+   "Ambiental",
+   "Civil",
+   "Processo civil"
+  ],
+  "stj-tema-1402": [
+   "Administrativo",
+   "Processo civil"
+  ],
+  "stj-tema-1406": [
+   "Civil",
+   "Empresarial",
+   "Processo civil"
+  ],
+  "stj-tema-1415": [
+   "Tributário"
+  ],
+  "stj-tema-1418": [
+   "Civil",
+   "Previdenciário",
+   "Processo civil"
+  ],
+  "stj-tema-1419": [
+   "Processo civil",
+   "Tributário"
+  ],
+  "stj-tema-1424": [
+   "Processo civil"
+  ],
+  "stj-tema-1427": [
+   "Tributário"
+  ],
+  "stj-tema-1435": [
+   "Civil",
+   "Consumidor"
+  ],
+  "stj-tema-1436": [
+   "Administrativo",
+   "Consumidor"
+  ],
+  "stj-tema-1454": [
+   "Processo civil",
+   "Tributário"
+  ],
+  "stj-tema-1458": [
+   "Processo civil"
+  ],
+  "stj-tema-1461": [
+   "Administrativo"
+  ],
+  "stj-tema-1462": [
+   "Administrativo",
+   "Tributário"
+  ],
+  "stj-tema-1466": [
+   "Civil",
+   "Consumidor"
+  ],
+  "stj-tema-1467": [
+   "Civil",
+   "Consumidor",
+   "Saúde"
+  ],
+  "stj-tema-1468": [
+   "Administrativo",
+   "Processo civil",
+   "Tributário"
+  ],
+  "stj-tema-1469": [
+   "Administrativo"
+  ],
+  "stj-tema-1470": [
+   "Administrativo",
+   "Civil"
+  ],
+  "stj-tema-1471": [
+   "Civil",
+   "Previdenciário"
+  ],
+  "stj-tema-1472": [
+   "Administrativo",
+   "Previdenciário"
+  ],
+  "stj-tema-1474": [
+   "Civil",
+   "Consumidor",
+   "Empresarial"
+  ],
+  "stj-tema-1480": [
+   "Penal",
+   "Tributário"
+  ],
+  "stj-tema-1487": [
+   "Tributário"
+  ],
+  "stj-tema-1488": [
+   "Civil"
+  ],
+  "stj-tema-1490": [
+   "Civil",
+   "Consumidor",
+   "Empresarial"
+  ],
+  "stj-tema-1501": [
+   "Administrativo",
+   "Processo civil"
+  ],
+  "stj-tema-1509": [
+   "Família e infância",
+   "Penal",
+   "Processo civil"
+  ],
+  "stj-tema-50": [
+   "Civil",
+   "Processo civil"
+  ],
+  "stj-tema-51": [
+   "Civil",
+   "Processo civil"
+  ]
+ },
+ "registros": {
+  "lei-15619-de-2026": {"fonte": "lei", "data": "2026-12-30", "areas": {"Administrativo": "leitura", "Família e infância": "leitura"}},
+  "lei-15618-de-2026": {"fonte": "lei", "data": "2026-12-30", "areas": {"Administrativo": "resumo", "Trabalho": "resumo"}},
+  "lei-15607-de-2026": {"fonte": "lei", "data": "2026-12-29", "areas": {"Administrativo": "resumo"}},
+  "lei-15605-de-2026": {"fonte": "lei", "data": "2026-12-29", "areas": {"Penal": "resumo"}},
+  "lei-15602-de-2026": {"fonte": "lei", "data": "2026-12-29", "areas": {"Saúde": "resumo"}},
+  "lei-15601-de-2026": {"fonte": "lei", "data": "2026-12-29", "areas": {"Trabalho": "leitura", "Tributário": "leitura"}},
+  "lei-15600-de-2026": {"fonte": "lei", "data": "2026-12-29", "areas": {"Previdenciário": "resumo", "Trabalho": "resumo"}},
+  "stj-tema-1513": {"fonte": "stj", "data": "2026-12-22", "areas": {"Consumidor": "regra", "Saúde": "regra"}},
+  "stj-tema-1511": {"fonte": "stj", "data": "2026-12-21", "areas": {"Civil": "regra"}},
+  "stj-tema-1510": {"fonte": "stj", "data": "2026-12-21", "areas": {"Civil": "regra", "Empresarial": "regra"}},
+  "stj-tema-1509": {"fonte": "stj", "data": "2026-12-21", "areas": {"Família e infância": "leitura", "Penal": "leitura", "Processo civil": "leitura"}},
+  "stj-tema-1508": {"fonte": "stj", "data": "2026-12-21", "areas": {"Penal": "regra"}},
+  "stj-tema-1506": {"fonte": "stj", "data": "2026-12-21", "areas": {"Penal": "regra"}},
+  "stj-tema-1505": {"fonte": "stj", "data": "2026-12-21", "areas": {"Penal": "regra"}},
+  "stj-tema-1504": {"fonte": "stj", "data": "2026-12-21", "areas": {"Processo civil": "regra"}},
+  "stj-tema-1503": {"fonte": "stj", "data": "2026-12-21", "areas": {"Família e infância": "regra", "Penal": "regra"}},
+  "lei-complementar-242-de-2026": {"fonte": "lei", "data": "2026-12-18", "areas": {"Tributário": "resumo"}},
+  "stj-tema-1512": {"fonte": "stj", "data": "2026-12-16", "areas": {"Processo civil": "regra"}},
+  "stj-tema-1507": {"fonte": "stj", "data": "2026-12-16", "areas": {"Tributário": "regra"}},
+  "stj-tema-1471": {"fonte": "stj", "data": "2026-12-16", "areas": {"Civil": "leitura", "Previdenciário": "leitura"}},
+  "lei-15588-de-2026": {"fonte": "lei", "data": "2026-12-16", "areas": {"Tributário": "resumo"}},
+  "lei-15587-de-2026": {"fonte": "lei", "data": "2026-12-16", "areas": {"Ambiental": "resumo", "Penal": "resumo"}},
+  "stj-tema-1501": {"fonte": "stj", "data": "2026-12-15", "areas": {"Administrativo": "leitura", "Processo civil": "leitura"}},
+  "lei-15582-de-2026": {"fonte": "lei", "data": "2026-12-15", "areas": {"Família e infância": "resumo", "Saúde": "resumo"}},
+  "stj-tema-1500": {"fonte": "stj", "data": "2026-12-14", "areas": {"Penal": "regra"}},
+  "stj-tema-1499": {"fonte": "stj", "data": "2026-12-14", "areas": {"Penal": "regra"}},
+  "stj-tema-1498": {"fonte": "stj", "data": "2026-12-14", "areas": {"Família e infância": "regra", "Penal": "regra"}},
+  "emenda-constitucional-143-de-2026": {"fonte": "lei", "data": "2026-12-13", "areas": {"Constitucional": "leitura", "Previdenciário": "leitura", "Processo civil": "leitura"}},
+  "stj-tema-1497": {"fonte": "stj", "data": "2026-12-10", "areas": {"Penal": "regra"}},
+  "stj-tema-1496": {"fonte": "stj", "data": "2026-12-10", "areas": {"Administrativo": "regra"}},
+  "stj-tema-1491": {"fonte": "stj", "data": "2026-12-10", "areas": {"Empresarial": "regra", "Processo civil": "regra"}},
+  "lei-15579-de-2026": {"fonte": "lei", "data": "2026-12-10", "areas": {"Civil": "resumo", "Família e infância": "resumo"}},
+  "stj-tema-1427": {"fonte": "stj", "data": "2026-12-09", "areas": {"Tributário": "leitura"}},
+  "stj-tema-1362": {"fonte": "stj", "data": "2026-12-09", "areas": {"Tributário": "regra"}},
+  "stj-tema-1359": {"fonte": "stj", "data": "2026-12-09", "areas": {"Administrativo": "leitura", "Saúde": "leitura"}},
+  "stj-tema-1351": {"fonte": "stj", "data": "2026-12-09", "areas": {"Penal": "regra"}},
+  "stj-tema-1341": {"fonte": "stj", "data": "2026-12-09", "areas": {"Previdenciário": "regra"}},
+  "inf-1241-002": {"fonte": "stf", "data": "2026-12-09", "areas": {"Ambiental": "regra", "Constitucional": "oficial"}},
+  "inf-1241-001": {"fonte": "stf", "data": "2026-12-09", "areas": {"Administrativo": "oficial", "Constitucional": "oficial"}},
+  "lei-complementar-241-de-2026": {"fonte": "lei", "data": "2026-12-08", "areas": {"Administrativo": "resumo", "Tributário": "resumo"}},
+  "lei-complementar-240-de-2026": {"fonte": "lei", "data": "2026-12-07", "areas": {"Administrativo": "resumo"}},
+  "lei-15573-de-2026": {"fonte": "lei", "data": "2026-12-07", "areas": {"Saúde": "leitura"}},
+  "lei-15571-de-2026": {"fonte": "lei", "data": "2026-12-07", "areas": {"Saúde": "resumo"}},
+  "lei-15570-de-2026": {"fonte": "lei", "data": "2026-12-07", "areas": {"Administrativo": "resumo"}},
+  "medida-provis\u00f3ria-1405-de-2026": {"fonte": "lei", "data": "2026-12-04", "areas": {"Administrativo": "leitura"}},
+  "stj-tema-1415": {"fonte": "stj", "data": "2026-12-03", "areas": {"Tributário": "leitura"}},
+  "stj-tema-1370": {"fonte": "stj", "data": "2026-12-03", "areas": {"Previdenciário": "regra"}},
+  "emenda-constitucional-142-de-2026": {"fonte": "lei", "data": "2026-12-03", "areas": {"Constitucional": "leitura", "Eleitoral": "leitura", "Penal": "leitura"}},
+  "inf-1241-003": {"fonte": "stf", "data": "2026-12-02", "areas": {"Administrativo": "leitura", "Ambiental": "oficial", "Constitucional": "leitura"}},
+  "stj-tema-1492": {"fonte": "stj", "data": "2026-11-30", "areas": {"Tributário": "regra"}},
+  "lei-15556-de-2026": {"fonte": "lei", "data": "2026-11-30", "areas": {"Consumidor": "leitura", "Saúde": "leitura"}},
+  "inf-1241-005": {"fonte": "stf", "data": "2026-11-30", "areas": {"Constitucional": "leitura", "Penal": "oficial"}},
+  "inf-1241-004": {"fonte": "stf", "data": "2026-11-30", "areas": {"Constitucional": "oficial", "Tributário": "oficial"}},
+  "lei-15555-de-2026": {"fonte": "lei", "data": "2026-11-27", "areas": {"Administrativo": "resumo", "Família e infância": "resumo"}},
+  "stj-tema-1490": {"fonte": "stj", "data": "2026-11-26", "areas": {"Civil": "leitura", "Consumidor": "leitura", "Empresarial": "leitura"}},
+  "inf-1240-003": {"fonte": "stf", "data": "2026-11-26", "areas": {"Administrativo": "oficial"}},
+  "inf-1240-002": {"fonte": "stf", "data": "2026-11-26", "areas": {"Administrativo": "leitura", "Constitucional": "oficial"}},
+  "stj-tema-1423": {"fonte": "stj", "data": "2026-11-25", "areas": {"Processo civil": "regra"}},
+  "inf-1240-001": {"fonte": "stf", "data": "2026-11-25", "areas": {"Trabalho": "oficial"}},
+  "stj-tema-1489": {"fonte": "stj", "data": "2026-11-24", "areas": {"Administrativo": "regra"}},
+  "lei-complementar-239-de-2026": {"fonte": "lei", "data": "2026-11-24", "areas": {"Administrativo": "resumo", "Tributário": "resumo"}},
+  "inf-1240-004": {"fonte": "stf", "data": "2026-11-23", "areas": {"Administrativo": "oficial", "Processo civil": "regra"}},
+  "inf-1239-003": {"fonte": "stf", "data": "2026-11-23", "areas": {"Constitucional": "oficial", "Penal": "oficial"}},
+  "stj-tema-1495": {"fonte": "stj", "data": "2026-11-18", "areas": {"Processo civil": "regra"}},
+  "stj-tema-1494": {"fonte": "stj", "data": "2026-11-18", "areas": {"Processo civil": "regra"}},
+  "stj-tema-1493": {"fonte": "stj", "data": "2026-11-18", "areas": {"Processo civil": "regra"}},
+  "inf-1239-005": {"fonte": "stf", "data": "2026-11-18", "areas": {"Família e infância": "regra", "Penal": "oficial"}},
+  "inf-1239-004": {"fonte": "stf", "data": "2026-11-18", "areas": {"Administrativo": "leitura", "Civil": "leitura", "Constitucional": "oficial"}},
+  "inf-1239-002": {"fonte": "stf", "data": "2026-11-18", "areas": {"Administrativo": "oficial", "Constitucional": "oficial", "Processo civil": "regra", "Tributário": "regra"}},
+  "stj-tema-1487": {"fonte": "stj", "data": "2026-11-16", "areas": {"Tributário": "leitura"}},
+  "stj-tema-1486": {"fonte": "stj", "data": "2026-11-16", "areas": {"Tributário": "regra"}},
+  "inf-1239-001": {"fonte": "stf", "data": "2026-11-13", "areas": {"Administrativo": "oficial", "Constitucional": "oficial"}},
+  "stj-tema-1502": {"fonte": "stj", "data": "2026-11-11", "areas": {"Penal": "regra"}},
+  "stj-tema-1488": {"fonte": "stj", "data": "2026-11-11", "areas": {"Civil": "leitura"}},
+  "stj-tema-1469": {"fonte": "stj", "data": "2026-11-11", "areas": {"Administrativo": "leitura"}},
+  "stj-tema-1431": {"fonte": "stj", "data": "2026-11-11", "areas": {"Penal": "regra"}},
+  "stj-tema-1426": {"fonte": "stj", "data": "2026-11-11", "areas": {"Processo civil": "regra"}},
+  "stj-tema-1412": {"fonte": "stj", "data": "2026-11-11", "areas": {"Tributário": "regra"}},
+  "stj-tema-1400": {"fonte": "stj", "data": "2026-11-11", "areas": {"Ambiental": "leitura", "Civil": "leitura", "Processo civil": "leitura"}},
+  "stj-tema-1352": {"fonte": "stj", "data": "2026-11-11", "areas": {"Previdenciário": "leitura"}},
+  "stj-tema-1334": {"fonte": "stj", "data": "2026-11-11", "areas": {"Trabalho": "regra"}},
+  "stj-tema-1322": {"fonte": "stj", "data": "2026-11-11", "areas": {"Administrativo": "regra"}},
+  "inf-1238-006": {"fonte": "stf", "data": "2026-11-10", "areas": {"Constitucional": "oficial", "Processo civil": "oficial", "Tributário": "regra"}},
+  "inf-1238-005": {"fonte": "stf", "data": "2026-11-10", "areas": {"Administrativo": "regra", "Constitucional": "oficial"}},
+  "inf-1238-004": {"fonte": "stf", "data": "2026-11-10", "areas": {"Constitucional": "oficial"}},
+  "inf-1238-002": {"fonte": "stf", "data": "2026-11-10", "areas": {"Administrativo": "oficial", "Constitucional": "oficial"}},
+  "inf-1238-001": {"fonte": "stf", "data": "2026-11-10", "areas": {"Constitucional": "oficial", "Penal": "leitura"}},
+  "stj-tema-1485": {"fonte": "stj", "data": "2026-11-05", "areas": {"Administrativo": "regra", "Previdenciário": "regra"}},
+  "inf-1237-001": {"fonte": "stf", "data": "2026-11-05", "areas": {"Constitucional": "oficial", "Penal": "leitura"}},
+  "stj-tema-1180": {"fonte": "stj", "data": "2026-11-04", "areas": {"Processo civil": "regra"}},
+  "stj-tema-1484": {"fonte": "stj", "data": "2026-11-03", "areas": {"Processo civil": "regra"}},
+  "inf-1237-006": {"fonte": "stf", "data": "2026-11-03", "areas": {"Administrativo": "oficial", "Constitucional": "oficial"}},
+  "inf-1237-005": {"fonte": "stf", "data": "2026-11-03", "areas": {"Ambiental": "regra", "Tributário": "oficial"}},
+  "inf-1237-004": {"fonte": "stf", "data": "2026-11-03", "areas": {"Administrativo": "regra", "Constitucional": "oficial"}},
+  "inf-1237-002": {"fonte": "stf", "data": "2026-10-29", "areas": {"Previdenciário": "oficial", "Tributário": "regra"}},
+  "stj-tema-1483": {"fonte": "stj", "data": "2026-10-27", "areas": {"Tributário": "regra"}},
+  "stj-tema-1243": {"fonte": "stj", "data": "2026-10-27", "areas": {"Processo civil": "regra", "Tributário": "regra"}},
+  "stj-tema-1481": {"fonte": "stj", "data": "2026-10-26", "areas": {"Penal": "regra"}},
+  "stj-tema-1480": {"fonte": "stj", "data": "2026-10-26", "areas": {"Penal": "leitura", "Tributário": "leitura"}},
+  "inf-1237-003": {"fonte": "stf", "data": "2026-10-23", "areas": {"Administrativo": "oficial", "Constitucional": "oficial"}},
+  "inf-1236-003": {"fonte": "stf", "data": "2026-10-23", "areas": {"Administrativo": "oficial", "Processo civil": "oficial"}},
+  "stj-tema-1482": {"fonte": "stj", "data": "2026-10-21", "areas": {"Civil": "regra", "Consumidor": "regra", "Empresarial": "regra"}},
+  "stj-tema-1285": {"fonte": "stj", "data": "2026-10-21", "areas": {"Processo civil": "regra"}},
+  "lei-complementar-238-de-2026": {"fonte": "lei", "data": "2026-10-21", "areas": {"Administrativo": "resumo", "Tributário": "resumo"}},
+  "inf-1236-004": {"fonte": "stf", "data": "2026-10-21", "areas": {"Tributário": "oficial"}},
+  "inf-1236-002": {"fonte": "stf", "data": "2026-10-21", "areas": {"Administrativo": "oficial", "Constitucional": "oficial"}},
+  "inf-1236-001": {"fonte": "stf", "data": "2026-10-21", "areas": {"Administrativo": "oficial"}},
+  "inf-1235-005": {"fonte": "stf", "data": "2026-10-19", "areas": {"Tributário": "oficial"}},
+  "inf-1235-003": {"fonte": "stf", "data": "2026-10-19", "areas": {"Administrativo": "oficial", "Constitucional": "oficial"}},
+  "inf-1235-002": {"fonte": "stf", "data": "2026-10-19", "areas": {"Constitucional": "oficial", "Tributário": "oficial"}},
+  "inf-1235-001": {"fonte": "stf", "data": "2026-10-19", "areas": {"Administrativo": "oficial", "Constitucional": "oficial", "Penal": "regra"}},
+  "stj-tema-1478": {"fonte": "stj", "data": "2026-10-16", "areas": {"Civil": "regra", "Processo civil": "regra"}},
+  "stj-tema-1477": {"fonte": "stj", "data": "2026-10-16", "areas": {"Tributário": "regra"}},
+  "emenda-constitucional-141-de-2026": {"fonte": "lei", "data": "2026-10-16", "areas": {"Constitucional": "resumo", "Trabalho": "resumo"}},
+  "emenda-constitucional-140-de-2026": {"fonte": "lei", "data": "2026-10-16", "areas": {"Administrativo": "resumo", "Previdenciário": "resumo"}},
+  "stj-tema-1476": {"fonte": "stj", "data": "2026-10-15", "areas": {"Administrativo": "regra", "Processo civil": "regra"}},
+  "stj-tema-1475": {"fonte": "stj", "data": "2026-10-15", "areas": {"Previdenciário": "regra"}},
+  "inf-1234-003": {"fonte": "stf", "data": "2026-10-15", "areas": {"Administrativo": "leitura", "Constitucional": "oficial", "Trabalho": "leitura"}},
+  "inf-1234-002": {"fonte": "stf", "data": "2026-10-15", "areas": {"Tributário": "oficial"}},
+  "inf-1234-001": {"fonte": "stf", "data": "2026-10-15", "areas": {"Administrativo": "oficial"}},
+  "stj-tema-1479": {"fonte": "stj", "data": "2026-10-14", "areas": {"Consumidor": "regra", "Saúde": "regra"}},
+  "stj-tema-1432": {"fonte": "stj", "data": "2026-10-14", "areas": {"Administrativo": "regra"}},
+  "stj-tema-1386": {"fonte": "stj", "data": "2026-10-14", "areas": {"Administrativo": "regra", "Previdenciário": "regra"}},
+  "stj-tema-1379": {"fonte": "stj", "data": "2026-10-14", "areas": {"Tributário": "regra"}},
+  "stj-tema-1364": {"fonte": "stj", "data": "2026-10-14", "areas": {"Tributário": "regra"}},
+  "stj-tema-1324": {"fonte": "stj", "data": "2026-10-14", "areas": {"Administrativo": "regra"}},
+  "inf-1234-004": {"fonte": "stf", "data": "2026-10-14", "areas": {"Constitucional": "oficial", "Processo civil": "leitura"}},
+  "stj-tema-1403": {"fonte": "stj", "data": "2026-10-08", "areas": {"Penal": "regra"}},
+  "stj-tema-1270": {"fonte": "stj", "data": "2026-10-08", "areas": {"Penal": "regra"}},
+  "stj-tema-1211": {"fonte": "stj", "data": "2026-10-08", "areas": {"Civil": "leitura", "Consumidor": "leitura"}},
+  "inf-1233-002": {"fonte": "stf", "data": "2026-10-08", "areas": {"Constitucional": "oficial", "Consumidor": "leitura"}},
+  "inf-1233-004": {"fonte": "stf", "data": "2026-10-07", "areas": {"Tributário": "oficial"}},
+  "inf-1233-001": {"fonte": "stf", "data": "2026-10-07", "areas": {"Administrativo": "oficial"}},
+  "stf-tema-1071": {"fonte": "stf", "data": "2026-09-30", "areas": {"Administrativo": "regra", "Previdenciário": "oficial"}},
+  "inf-1232-001": {"fonte": "stf", "data": "2026-09-30", "areas": {"Empresarial": "leitura", "Tributário": "oficial"}},
+  "lei-15525-de-2026": {"fonte": "lei", "data": "2026-09-29", "areas": {"Tributário": "leitura"}},
+  "lei-15524-de-2026": {"fonte": "lei", "data": "2026-09-29", "areas": {"Administrativo": "resumo", "Saúde": "resumo"}},
+  "inf-1232-003": {"fonte": "stf", "data": "2026-09-29", "areas": {"Administrativo": "oficial"}},
+  "stf-tema-1113": {"fonte": "stf", "data": "2026-09-28", "areas": {"Administrativo": "oficial", "Tributário": "oficial"}},
+  "inf-1228-004": {"fonte": "stf", "data": "2026-09-28", "areas": {"Administrativo": "oficial"}},
+  "medida-provis\u00f3ria-1393-de-2026": {"fonte": "lei", "data": "2026-09-25", "areas": {"Administrativo": "leitura", "Consumidor": "leitura", "Empresarial": "leitura"}},
+  "inf-1231-002": {"fonte": "stf", "data": "2026-09-25", "areas": {"Administrativo": "oficial"}},
+  "inf-1231-001": {"fonte": "stf", "data": "2026-09-25", "areas": {"Tributário": "oficial"}},
+  "inf-1231-004": {"fonte": "stf", "data": "2026-09-24", "areas": {"Tributário": "oficial"}},
+  "lei-15517-de-2026": {"fonte": "lei", "data": "2026-09-23", "areas": {"Penal": "resumo"}},
+  "lei-15512-de-2026": {"fonte": "lei", "data": "2026-09-23", "areas": {"Ambiental": "resumo", "Família e infância": "resumo"}},
+  "inf-1231-008": {"fonte": "stf", "data": "2026-09-23", "areas": {"Processo civil": "leitura", "Tributário": "oficial"}},
+  "inf-1231-003": {"fonte": "stf", "data": "2026-09-23", "areas": {"Administrativo": "oficial", "Constitucional": "oficial", "Trabalho": "regra"}},
+  "lei-15511-de-2026": {"fonte": "lei", "data": "2026-09-22", "areas": {"Administrativo": "resumo"}},
+  "lei-15509-de-2026": {"fonte": "lei", "data": "2026-09-22", "areas": {"Administrativo": "resumo", "Civil": "resumo"}},
+  "inf-1230-006": {"fonte": "stf", "data": "2026-09-18", "areas": {"Administrativo": "oficial", "Constitucional": "oficial"}},
+  "inf-1230-005": {"fonte": "stf", "data": "2026-09-18", "areas": {"Constitucional": "oficial"}},
+  "inf-1230-004": {"fonte": "stf", "data": "2026-09-18", "areas": {"Administrativo": "oficial"}},
+  "inf-1230-003": {"fonte": "stf", "data": "2026-09-18", "areas": {"Administrativo": "regra", "Constitucional": "oficial"}},
+  "inf-1230-002": {"fonte": "stf", "data": "2026-09-18", "areas": {"Administrativo": "oficial", "Constitucional": "oficial"}},
+  "inf-1230-001": {"fonte": "stf", "data": "2026-09-18", "areas": {"Ambiental": "leitura", "Constitucional": "oficial", "Saúde": "leitura", "Trabalho": "leitura"}},
+  "stj-tema-1474": {"fonte": "stj", "data": "2026-09-16", "areas": {"Civil": "leitura", "Consumidor": "leitura", "Empresarial": "leitura"}},
+  "stj-tema-929": {"fonte": "stj", "data": "2026-09-15", "areas": {"Consumidor": "regra"}},
+  "stj-tema-51": {"fonte": "stj", "data": "2026-09-15", "areas": {"Civil": "leitura", "Processo civil": "leitura"}},
+  "stj-tema-50": {"fonte": "stj", "data": "2026-09-15", "areas": {"Civil": "leitura", "Processo civil": "leitura"}},
+  "stj-tema-1230": {"fonte": "stj", "data": "2026-09-15", "areas": {"Processo civil": "regra"}},
+  "stj-tema-1225": {"fonte": "stj", "data": "2026-09-15", "areas": {"Administrativo": "leitura", "Processo civil": "leitura"}},
+  "lei-complementar-237-de-2026": {"fonte": "lei", "data": "2026-09-15", "areas": {"Administrativo": "resumo", "Tributário": "resumo"}},
+  "lei-15504-de-2026": {"fonte": "lei", "data": "2026-09-15", "areas": {"Família e infância": "leitura", "Tributário": "leitura"}},
+  "lei-15503-de-2026": {"fonte": "lei", "data": "2026-09-14", "areas": {"Administrativo": "leitura"}},
+  "inf-1229-005": {"fonte": "stf", "data": "2026-09-14", "areas": {"Administrativo": "regra", "Constitucional": "oficial"}},
+  "inf-1229-004": {"fonte": "stf", "data": "2026-09-14", "areas": {"Tributário": "oficial"}},
+  "inf-1229-003": {"fonte": "stf", "data": "2026-09-14", "areas": {"Eleitoral": "oficial"}},
+  "inf-1229-001": {"fonte": "stf", "data": "2026-09-14", "areas": {"Tributário": "oficial"}},
+  "stj-tema-1455": {"fonte": "stj", "data": "2026-09-09", "areas": {"Tributário": "regra"}},
+  "stj-tema-1399": {"fonte": "stj", "data": "2026-09-09", "areas": {"Processo civil": "regra"}},
+  "stj-tema-1384": {"fonte": "stj", "data": "2026-09-09", "areas": {"Administrativo": "leitura", "Processo civil": "leitura"}},
+  "stj-tema-1327": {"fonte": "stj", "data": "2026-09-09", "areas": {"Administrativo": "regra"}},
+  "stj-tema-1281": {"fonte": "stj", "data": "2026-09-09", "areas": {"Processo civil": "regra"}},
+  "stj-tema-1276": {"fonte": "stj", "data": "2026-09-09", "areas": {"Tributário": "regra"}},
+  "stf-tema-1258": {"fonte": "stf", "data": "2026-09-08", "areas": {"Tributário": "regra"}},
+  "lei-complementar-236-de-2026": {"fonte": "lei", "data": "2026-09-04", "areas": {"Tributário": "resumo"}},
+  "lei-15498-de-2026": {"fonte": "lei", "data": "2026-09-04", "areas": {"Processo civil": "leitura"}},
+  "inf-1229-007": {"fonte": "stf", "data": "2026-09-04", "areas": {"Civil": "leitura", "Constitucional": "oficial"}},
+  "inf-1229-006": {"fonte": "stf", "data": "2026-09-04", "areas": {"Eleitoral": "oficial"}},
+  "stj-tema-1119": {"fonte": "stj", "data": "2026-09-03", "areas": {"Consumidor": "regra", "Empresarial": "regra"}},
+  "inf-1228-002": {"fonte": "stf", "data": "2026-09-03", "areas": {"Administrativo": "leitura", "Constitucional": "oficial"}},
+  "inf-1228-001": {"fonte": "stf", "data": "2026-09-03", "areas": {"Constitucional": "oficial", "Processo civil": "oficial", "Trabalho": "oficial"}},
+  "stj-tema-1406": {"fonte": "stj", "data": "2026-09-02", "areas": {"Civil": "leitura", "Empresarial": "leitura", "Processo civil": "leitura"}},
+  "stf-tema-1309": {"fonte": "stf", "data": "2026-09-02", "areas": {"Tributário": "oficial"}},
+  "stj-tema-1473": {"fonte": "stj", "data": "2026-08-31", "areas": {"Tributário": "regra"}},
+  "stj-tema-1472": {"fonte": "stj", "data": "2026-08-31", "areas": {"Administrativo": "leitura", "Previdenciário": "leitura"}},
+  "lei-complementar-235-de-2026": {"fonte": "lei", "data": "2026-08-28", "areas": {"Administrativo": "resumo", "Tributário": "resumo"}},
+  "inf-1228-003": {"fonte": "stf", "data": "2026-08-28", "areas": {"Administrativo": "leitura", "Constitucional": "oficial", "Saúde": "leitura"}},
+  "stj-tema-1470": {"fonte": "stj", "data": "2026-08-25", "areas": {"Administrativo": "leitura", "Civil": "leitura"}},
+  "inf-1227-006": {"fonte": "stf", "data": "2026-08-21", "areas": {"Constitucional": "oficial"}},
+  "inf-1227-005": {"fonte": "stf", "data": "2026-08-21", "areas": {"Constitucional": "oficial", "Empresarial": "regra", "Tributário": "oficial"}},
+  "inf-1227-004": {"fonte": "stf", "data": "2026-08-21", "areas": {"Administrativo": "oficial"}},
+  "inf-1227-003": {"fonte": "stf", "data": "2026-08-21", "areas": {"Administrativo": "oficial", "Constitucional": "leitura"}},
+  "inf-1227-002": {"fonte": "stf", "data": "2026-08-21", "areas": {"Administrativo": "oficial", "Constitucional": "oficial"}},
+  "inf-1227-001": {"fonte": "stf", "data": "2026-08-21", "areas": {"Administrativo": "leitura", "Constitucional": "oficial"}},
+  "stj-tema-1429": {"fonte": "stj", "data": "2026-08-20", "areas": {"Processo civil": "regra", "Tributário": "regra"}},
+  "stj-tema-1419": {"fonte": "stj", "data": "2026-08-20", "areas": {"Processo civil": "leitura", "Tributário": "leitura"}},
+  "stj-tema-1393": {"fonte": "stj", "data": "2026-08-20", "areas": {"Processo civil": "regra", "Tributário": "regra"}},
+  "stj-tema-1372": {"fonte": "stj", "data": "2026-08-20", "areas": {"Tributário": "regra"}},
+  "stj-tema-1228": {"fonte": "stj", "data": "2026-08-20", "areas": {"Tributário": "regra"}},
+  "stj-tema-1177": {"fonte": "stj", "data": "2026-08-20", "areas": {"Processo civil": "regra"}},
+  "stj-tema-1280": {"fonte": "stj", "data": "2026-08-19", "areas": {"Ambiental": "leitura", "Civil": "leitura", "Consumidor": "leitura"}},
+  "stj-tema-1250": {"fonte": "stj", "data": "2026-08-19", "areas": {"Empresarial": "regra", "Processo civil": "regra"}},
+  "stj-tema-1212": {"fonte": "stj", "data": "2026-08-19", "areas": {"Empresarial": "regra"}},
+  "stf-tema-1412": {"fonte": "stf", "data": "2026-08-19", "areas": {"Constitucional": "oficial", "Família e infância": "leitura", "Penal": "leitura"}},
+  "inf-1226-005": {"fonte": "stf", "data": "2026-08-18", "areas": {"Administrativo": "oficial"}},
+  "inf-1226-004": {"fonte": "stf", "data": "2026-08-18", "areas": {"Administrativo": "leitura", "Constitucional": "oficial"}},
+  "inf-1226-003": {"fonte": "stf", "data": "2026-08-18", "areas": {"Administrativo": "leitura", "Civil": "oficial", "Constitucional": "oficial", "Empresarial": "leitura"}},
+  "inf-1226-002": {"fonte": "stf", "data": "2026-08-18", "areas": {"Administrativo": "regra", "Constitucional": "oficial"}},
+  "inf-1226-001": {"fonte": "stf", "data": "2026-08-18", "areas": {"Constitucional": "oficial", "Tributário": "oficial"}},
+  "inf-1225-005": {"fonte": "stf", "data": "2026-08-13", "areas": {"Ambiental": "regra", "Constitucional": "oficial"}},
+  "stj-tema-1383": {"fonte": "stj", "data": "2026-08-12", "areas": {"Penal": "regra"}},
+  "stj-tema-1374": {"fonte": "stj", "data": "2026-08-12", "areas": {"Penal": "leitura"}},
+  "stj-tema-1260": {"fonte": "stj", "data": "2026-08-12", "areas": {"Penal": "regra"}},
+  "inf-1225-002": {"fonte": "stf", "data": "2026-08-12", "areas": {"Ambiental": "oficial", "Tributário": "oficial"}},
+  "lei-15487-de-2026": {"fonte": "lei", "data": "2026-08-07", "areas": {"Família e infância": "leitura", "Penal": "leitura"}},
+  "lei-15486-de-2026": {"fonte": "lei", "data": "2026-08-07", "areas": {"Saúde": "leitura", "Tributário": "leitura"}},
+  "stj-tema-1468": {"fonte": "stj", "data": "2026-08-06", "areas": {"Administrativo": "leitura", "Processo civil": "leitura", "Tributário": "leitura"}},
+  "stf-tema-1455": {"fonte": "stf", "data": "2026-08-06", "areas": {"Processo civil": "oficial", "Tributário": "oficial"}},
+  "lei-15485-de-2026": {"fonte": "lei", "data": "2026-08-06", "areas": {"Administrativo": "leitura", "Civil": "leitura"}},
+  "inf-1225-004": {"fonte": "stf", "data": "2026-08-06", "areas": {"Administrativo": "oficial", "Constitucional": "oficial", "Previdenciário": "regra"}},
+  "inf-1224-004": {"fonte": "stf", "data": "2026-08-05", "areas": {"Administrativo": "leitura", "Constitucional": "oficial", "Processo civil": "leitura"}},
+  "inf-1224-001": {"fonte": "stf", "data": "2026-08-05", "areas": {"Administrativo": "oficial", "Constitucional": "oficial"}},
+  "stj-tema-1467": {"fonte": "stj", "data": "2026-08-04", "areas": {"Civil": "leitura", "Consumidor": "leitura", "Saúde": "leitura"}},
+  "stj-tema-1466": {"fonte": "stj", "data": "2026-08-04", "areas": {"Civil": "leitura", "Consumidor": "leitura"}},
+  "stj-tema-1465": {"fonte": "stj", "data": "2026-08-04", "areas": {"Civil": "regra", "Consumidor": "regra"}},
+  "stj-tema-1464": {"fonte": "stj", "data": "2026-08-04", "areas": {"Civil": "regra", "Consumidor": "regra"}},
+  "lei-15484-de-2026": {"fonte": "lei", "data": "2026-08-04", "areas": {"Processo civil": "resumo"}},
+  "stj-tema-1463": {"fonte": "stj", "data": "2026-08-03", "areas": {"Consumidor": "regra", "Saúde": "regra"}},
+  "inf-1224-002": {"fonte": "stf", "data": "2026-08-03", "areas": {"Tributário": "oficial"}},
+  "medida-provis\u00f3ria-1382-de-2026": {"fonte": "lei", "data": "2026-08-01", "areas": {"Administrativo": "leitura", "Civil": "leitura", "Empresarial": "leitura"}},
+  "lei-15479-de-2026": {"fonte": "lei", "data": "2026-07-30", "areas": {"Família e infância": "resumo", "Processo civil": "resumo"}},
+  "lei-15474-de-2026": {"fonte": "lei", "data": "2026-07-24", "areas": {"Administrativo": "resumo", "Penal": "resumo"}},
+  "lei-15472-de-2026": {"fonte": "lei", "data": "2026-07-22", "areas": {"Empresarial": "leitura", "Processo civil": "leitura"}},
+  "lei-15471-de-2026": {"fonte": "lei", "data": "2026-07-21", "areas": {"Administrativo": "resumo", "Saúde": "resumo"}},
+  "lei-15468-de-2026": {"fonte": "lei", "data": "2026-07-14", "areas": {"Administrativo": "resumo"}},
+  "lei-15462-de-2026": {"fonte": "lei", "data": "2026-07-09", "areas": {"Administrativo": "resumo"}},
+  "stj-tema-1462": {"fonte": "stj", "data": "2026-07-02", "areas": {"Administrativo": "leitura", "Tributário": "leitura"}},
+  "lei-15455-de-2026": {"fonte": "lei", "data": "2026-07-02", "areas": {"Penal": "resumo", "Trabalho": "resumo"}},
+  "stj-tema-1461": {"fonte": "stj", "data": "2026-07-01", "areas": {"Administrativo": "leitura"}},
+  "lei-15452-de-2026": {"fonte": "lei", "data": "2026-07-01", "areas": {"Administrativo": "resumo"}},
+  "lei-15450-de-2026": {"fonte": "lei", "data": "2026-07-01", "areas": {"Família e infância": "resumo", "Saúde": "resumo"}},
+  "inf-1225-001": {"fonte": "stf", "data": "2026-07-01", "areas": {"Administrativo": "oficial"}},
+  "stj-tema-1460": {"fonte": "stj", "data": "2026-06-29", "areas": {"Administrativo": "regra", "Processo civil": "regra"}},
+  "stj-tema-1459": {"fonte": "stj", "data": "2026-06-29", "areas": {"Administrativo": "regra"}},
+  "lei-15440-de-2026": {"fonte": "lei", "data": "2026-06-29", "areas": {"Saúde": "leitura"}},
+  "stj-tema-1458": {"fonte": "stj", "data": "2026-06-26", "areas": {"Processo civil": "leitura"}},
+  "stj-tema-1457": {"fonte": "stj", "data": "2026-06-26", "areas": {"Penal": "regra"}},
+  "inf-1223-010": {"fonte": "stf", "data": "2026-06-26", "areas": {"Administrativo": "leitura", "Constitucional": "oficial"}},
+  "inf-1223-007": {"fonte": "stf", "data": "2026-06-26", "areas": {"Administrativo": "oficial", "Civil": "regra"}},
+  "inf-1223-005": {"fonte": "stf", "data": "2026-06-26", "areas": {"Constitucional": "oficial", "Eleitoral": "regra"}},
+  "inf-1223-004": {"fonte": "stf", "data": "2026-06-26", "areas": {"Constitucional": "oficial", "Saúde": "regra"}},
+  "inf-1223-003": {"fonte": "stf", "data": "2026-06-26", "areas": {"Tributário": "oficial"}},
+  "inf-1223-002": {"fonte": "stf", "data": "2026-06-26", "areas": {"Constitucional": "oficial", "Tributário": "oficial"}},
+  "inf-1223-001": {"fonte": "stf", "data": "2026-06-26", "areas": {"Administrativo": "regra", "Constitucional": "oficial"}},
+  "stj-tema-1424": {"fonte": "stj", "data": "2026-06-23", "areas": {"Processo civil": "leitura"}},
+  "stj-tema-1456": {"fonte": "stj", "data": "2026-06-22", "areas": {"Administrativo": "regra", "Processo civil": "regra"}},
+  "stj-tema-1454": {"fonte": "stj", "data": "2026-06-19", "areas": {"Processo civil": "leitura", "Tributário": "leitura"}},
+  "lei-15438-de-2026": {"fonte": "lei", "data": "2026-06-19", "areas": {"Família e infância": "leitura", "Penal": "leitura"}},
+  "inf-1223-009": {"fonte": "stf", "data": "2026-06-19", "areas": {"Constitucional": "oficial", "Trabalho": "leitura"}},
+  "inf-1223-008": {"fonte": "stf", "data": "2026-06-19", "areas": {"Administrativo": "oficial", "Constitucional": "oficial"}},
+  "stj-tema-1453": {"fonte": "stj", "data": "2026-06-18", "areas": {"Civil": "regra", "Processo civil": "regra"}},
+  "stj-tema-1357": {"fonte": "stj", "data": "2026-06-18", "areas": {"Penal": "regra"}},
+  "stj-tema-1354": {"fonte": "stj", "data": "2026-06-18", "areas": {"Penal": "regra"}},
+  "stj-tema-1337": {"fonte": "stj", "data": "2026-06-18", "areas": {"Penal": "regra"}},
+  "stj-tema-1241": {"fonte": "stj", "data": "2026-06-18", "areas": {"Penal": "regra"}},
+  "stj-tema-1154": {"fonte": "stj", "data": "2026-06-18", "areas": {"Penal": "regra"}},
+  "inf-1222-007": {"fonte": "stf", "data": "2026-06-18", "areas": {"Penal": "oficial"}},
+  "inf-1222-008": {"fonte": "stf", "data": "2026-06-17", "areas": {"Civil": "regra", "Constitucional": "oficial"}},
+  "inf-1222-001": {"fonte": "stf", "data": "2026-06-17", "areas": {"Administrativo": "regra", "Constitucional": "oficial"}},
+  "inf-1222-006": {"fonte": "stf", "data": "2026-06-15", "areas": {"Administrativo": "leitura", "Constitucional": "oficial", "Processo civil": "leitura"}},
+  "inf-1222-005": {"fonte": "stf", "data": "2026-06-15", "areas": {"Administrativo": "leitura", "Ambiental": "leitura", "Constitucional": "oficial"}},
+  "inf-1222-004": {"fonte": "stf", "data": "2026-06-15", "areas": {"Administrativo": "regra", "Constitucional": "oficial"}},
+  "inf-1222-003": {"fonte": "stf", "data": "2026-06-15", "areas": {"Administrativo": "leitura", "Constitucional": "oficial", "Tributário": "leitura"}},
+  "inf-1222-002": {"fonte": "stf", "data": "2026-06-15", "areas": {"Ambiental": "oficial", "Constitucional": "oficial"}},
+  "lei-15432-de-2026": {"fonte": "lei", "data": "2026-06-14", "areas": {"Administrativo": "leitura", "Consumidor": "leitura"}},
+  "stj-tema-1448": {"fonte": "stj", "data": "2026-06-11", "areas": {"Processo civil": "regra"}},
+  "stj-tema-1421": {"fonte": "stj", "data": "2026-06-10", "areas": {"Previdenciário": "regra"}},
+  "stj-tema-1413": {"fonte": "stj", "data": "2026-06-10", "areas": {"Processo civil": "regra", "Tributário": "regra"}},
+  "stj-tema-1369": {"fonte": "stj", "data": "2026-06-10", "areas": {"Tributário": "regra"}},
+  "stj-tema-1355": {"fonte": "stj", "data": "2026-06-10", "areas": {"Penal": "regra"}},
+  "stj-tema-1353": {"fonte": "stj", "data": "2026-06-10", "areas": {"Penal": "regra"}},
+  "stj-tema-1339": {"fonte": "stj", "data": "2026-06-10", "areas": {"Tributário": "regra"}},
+  "stj-tema-1447": {"fonte": "stj", "data": "2026-06-09", "areas": {"Administrativo": "regra", "Ambiental": "regra"}},
+  "stj-tema-1446": {"fonte": "stj", "data": "2026-06-09", "areas": {"Administrativo": "regra", "Tributário": "regra"}},
+  "stj-tema-1445": {"fonte": "stj", "data": "2026-06-09", "areas": {"Administrativo": "regra"}},
+  "inf-1221-003": {"fonte": "stf", "data": "2026-06-09", "areas": {"Administrativo": "leitura", "Constitucional": "oficial", "Processo civil": "leitura"}},
+  "inf-1221-002": {"fonte": "stf", "data": "2026-06-09", "areas": {"Administrativo": "regra", "Previdenciário": "oficial"}},
+  "inf-1221-001": {"fonte": "stf", "data": "2026-06-09", "areas": {"Ambiental": "regra", "Constitucional": "oficial"}},
+  "inf-1220-005": {"fonte": "stf", "data": "2026-06-09", "areas": {"Constitucional": "oficial"}},
+  "lei-15426-de-2026": {"fonte": "lei", "data": "2026-06-08", "areas": {"Administrativo": "resumo", "Família e infância": "resumo"}},
+  "lei-15425-de-2026": {"fonte": "lei", "data": "2026-06-08", "areas": {"Penal": "resumo"}},
+  "lei-15423-de-2026": {"fonte": "lei", "data": "2026-06-08", "areas": {"Administrativo": "resumo", "Família e infância": "resumo"}},
+  "lei-15428-de-2026": {"fonte": "lei", "data": "2026-06-05", "areas": {"Administrativo": "resumo"}},
+  "stj-tema-1444": {"fonte": "stj", "data": "2026-06-03", "areas": {"Administrativo": "regra", "Processo civil": "regra"}},
+  "inf-1220-001": {"fonte": "stf", "data": "2026-06-03", "areas": {"Previdenciário": "oficial"}},
+  "stj-tema-1443": {"fonte": "stj", "data": "2026-06-01", "areas": {"Civil": "regra"}},
+  "stj-tema-1442": {"fonte": "stj", "data": "2026-06-01", "areas": {"Processo civil": "regra"}},
+  "stj-tema-1441": {"fonte": "stj", "data": "2026-05-29", "areas": {"Penal": "regra"}},
+  "stj-tema-1440": {"fonte": "stj", "data": "2026-05-29", "areas": {"Penal": "regra"}},
+  "stj-tema-1439": {"fonte": "stj", "data": "2026-05-29", "areas": {"Penal": "regra"}},
+  "stj-tema-1438": {"fonte": "stj", "data": "2026-05-29", "areas": {"Penal": "regra"}},
+  "inf-1220-007": {"fonte": "stf", "data": "2026-05-29", "areas": {"Constitucional": "oficial", "Família e infância": "leitura", "Previdenciário": "leitura", "Trabalho": "leitura"}},
+  "inf-1220-006": {"fonte": "stf", "data": "2026-05-29", "areas": {"Administrativo": "leitura", "Ambiental": "oficial", "Constitucional": "oficial"}},
+  "inf-1220-004": {"fonte": "stf", "data": "2026-05-29", "areas": {"Ambiental": "oficial", "Constitucional": "oficial"}},
+  "inf-1220-003": {"fonte": "stf", "data": "2026-05-29", "areas": {"Administrativo": "regra", "Constitucional": "oficial"}},
+  "inf-1220-002": {"fonte": "stf", "data": "2026-05-29", "areas": {"Administrativo": "oficial", "Constitucional": "leitura"}},
+  "inf-1219-002": {"fonte": "stf", "data": "2026-05-27", "areas": {"Trabalho": "oficial"}},
+  "lei-15415-de-2026": {"fonte": "lei", "data": "2026-05-26", "areas": {"Previdenciário": "resumo"}},
+  "inf-1219-001": {"fonte": "stf", "data": "2026-05-26", "areas": {"Administrativo": "leitura", "Constitucional": "oficial"}},
+  "stf-tema-912": {"fonte": "stf", "data": "2026-05-25", "areas": {"Constitucional": "leitura"}},
+  "stf-tema-516": {"fonte": "stf", "data": "2026-05-25", "areas": {"Tributário": "oficial"}},
+  "lei-15413-de-2026": {"fonte": "lei", "data": "2026-05-22", "areas": {"Família e infância": "resumo", "Saúde": "resumo"}},
+  "inf-1218-004": {"fonte": "stf", "data": "2026-05-22", "areas": {"Administrativo": "oficial", "Constitucional": "oficial", "Consumidor": "regra"}},
+  "inf-1218-003": {"fonte": "stf", "data": "2026-05-22", "areas": {"Administrativo": "regra", "Tributário": "oficial"}},
+  "lei-15412-de-2026": {"fonte": "lei", "data": "2026-05-21", "areas": {"Família e infância": "resumo", "Processo civil": "resumo"}},
+  "lei-15411-de-2026": {"fonte": "lei", "data": "2026-05-21", "areas": {"Família e infância": "resumo", "Penal": "resumo"}},
+  "lei-15410-de-2026": {"fonte": "lei", "data": "2026-05-21", "areas": {"Família e infância": "leitura", "Penal": "leitura"}},
+  "inf-1218-002": {"fonte": "stf", "data": "2026-05-21", "areas": {"Ambiental": "regra", "Constitucional": "oficial"}},
+  "stj-tema-1437": {"fonte": "stj", "data": "2026-05-20", "areas": {"Penal": "regra"}},
+  "stj-tema-1436": {"fonte": "stj", "data": "2026-05-20", "areas": {"Administrativo": "leitura", "Consumidor": "leitura"}},
+  "inf-1218-001": {"fonte": "stf", "data": "2026-05-20", "areas": {"Constitucional": "oficial", "Consumidor": "oficial", "Empresarial": "leitura"}},
+  "medida-provis\u00f3ria-1360-de-2026": {"fonte": "lei", "data": "2026-05-19", "areas": {"Administrativo": "leitura"}},
+  "inf-1218-006": {"fonte": "stf", "data": "2026-05-19", "areas": {"Ambiental": "leitura", "Trabalho": "oficial"}},
+  "stj-tema-1435": {"fonte": "stj", "data": "2026-05-18", "areas": {"Civil": "leitura", "Consumidor": "leitura"}},
+  "stj-tema-1434": {"fonte": "stj", "data": "2026-05-18", "areas": {"Penal": "regra"}},
+  "inf-1217-002": {"fonte": "stf", "data": "2026-05-15", "areas": {"Administrativo": "regra", "Constitucional": "oficial"}},
+  "stj-tema-1433": {"fonte": "stj", "data": "2026-05-14", "areas": {"Administrativo": "regra", "Processo civil": "regra"}},
+  "inf-1217-001": {"fonte": "stf", "data": "2026-05-14", "areas": {"Constitucional": "oficial", "Trabalho": "oficial"}},
+  "stj-tema-1391": {"fonte": "stj", "data": "2026-05-13", "areas": {"Civil": "regra", "Empresarial": "regra"}},
+  "lei-15407-de-2026": {"fonte": "lei", "data": "2026-05-12", "areas": {"Penal": "resumo"}},
+  "inf-1216-003": {"fonte": "stf", "data": "2026-05-11", "areas": {"Administrativo": "leitura", "Constitucional": "oficial"}},
+  "inf-1216-002": {"fonte": "stf", "data": "2026-05-11", "areas": {"Civil": "regra", "Constitucional": "oficial"}},
+  "lei-15402-de-2026": {"fonte": "lei", "data": "2026-05-08", "areas": {"Penal": "resumo"}},
+  "stj-tema-1410": {"fonte": "stj", "data": "2026-05-07", "areas": {"Administrativo": "regra"}},
+  "stj-tema-1408": {"fonte": "stj", "data": "2026-05-07", "areas": {"Administrativo": "regra", "Processo civil": "regra"}},
+  "stj-tema-1401": {"fonte": "stj", "data": "2026-05-07", "areas": {"Administrativo": "regra", "Tributário": "regra"}},
+  "stj-tema-1394": {"fonte": "stj", "data": "2026-05-07", "areas": {"Penal": "regra"}},
+  "stj-tema-1380": {"fonte": "stj", "data": "2026-05-07", "areas": {"Tributário": "regra"}},
+  "stj-tema-1367": {"fonte": "stj", "data": "2026-05-07", "areas": {"Penal": "regra"}},
+  "stj-tema-1325": {"fonte": "stj", "data": "2026-05-07", "areas": {"Processo civil": "regra", "Tributário": "regra"}},
+  "stj-tema-1307": {"fonte": "stj", "data": "2026-05-07", "areas": {"Previdenciário": "regra"}},
+  "stj-tema-1210": {"fonte": "stj", "data": "2026-05-07", "areas": {"Civil": "leitura", "Empresarial": "leitura", "Processo civil": "leitura"}},
+  "stj-tema-1169": {"fonte": "stj", "data": "2026-05-07", "areas": {"Administrativo": "leitura", "Processo civil": "leitura"}},
+  "stj-tema-1157": {"fonte": "stj", "data": "2026-05-07", "areas": {"Previdenciário": "regra"}},
+  "emenda-constitucional-139-de-2026": {"fonte": "lei", "data": "2026-05-06", "areas": {"Administrativo": "resumo", "Constitucional": "resumo"}},
+  "lei-15399-de-2026": {"fonte": "lei", "data": "2026-05-05", "areas": {"Administrativo": "resumo", "Previdenciário": "resumo"}},
+  "medida-provis\u00f3ria-1355-de-2026": {"fonte": "lei", "data": "2026-05-04", "areas": {"Consumidor": "leitura", "Empresarial": "leitura", "Previdenciário": "leitura"}},
+  "lei-15397-de-2026": {"fonte": "lei", "data": "2026-05-04", "areas": {"Penal": "resumo"}},
+  "inf-1216-001": {"fonte": "stf", "data": "2026-05-04", "areas": {"Constitucional": "oficial", "Consumidor": "regra", "Saúde": "regra"}},
+  "inf-1215-006": {"fonte": "stf", "data": "2026-04-30", "areas": {"Administrativo": "leitura", "Constitucional": "oficial"}},
+  "inf-1215-004": {"fonte": "stf", "data": "2026-04-30", "areas": {"Administrativo": "oficial", "Constitucional": "oficial"}},
+  "inf-1215-002": {"fonte": "stf", "data": "2026-04-30", "areas": {"Administrativo": "leitura", "Constitucional": "leitura", "Tributário": "oficial"}},
+  "stj-tema-1430": {"fonte": "stj", "data": "2026-04-29", "areas": {"Penal": "regra"}},
+  "inf-1215-001": {"fonte": "stf", "data": "2026-04-29", "areas": {"Constitucional": "oficial", "Processo civil": "oficial"}},
+  "inf-1215-003": {"fonte": "stf", "data": "2026-04-28", "areas": {"Administrativo": "oficial", "Constitucional": "oficial", "Previdenciário": "leitura"}},
+  "lei-15394-de-2026": {"fonte": "lei", "data": "2026-04-23", "areas": {"Tributário": "leitura"}},
+  "inf-1214-007": {"fonte": "stf", "data": "2026-04-23", "areas": {"Administrativo": "oficial", "Constitucional": "oficial"}},
+  "inf-1214-006": {"fonte": "stf", "data": "2026-04-23", "areas": {"Constitucional": "oficial", "Empresarial": "regra"}},
+  "inf-1214-003": {"fonte": "stf", "data": "2026-04-23", "areas": {"Constitucional": "oficial", "Consumidor": "regra"}},
+  "inf-1214-001": {"fonte": "stf", "data": "2026-04-23", "areas": {"Ambiental": "leitura", "Civil": "oficial", "Constitucional": "oficial"}},
+  "stj-tema-1107": {"fonte": "stj", "data": "2026-04-19", "areas": {"Penal": "regra"}},
+  "stj-tema-1428": {"fonte": "stj", "data": "2026-04-17", "areas": {"Tributário": "regra"}},
+  "inf-1213-001": {"fonte": "stf", "data": "2026-04-17", "areas": {"Administrativo": "oficial", "Constitucional": "oficial"}},
+  "lei-15390-de-2026": {"fonte": "lei", "data": "2026-04-16", "areas": {"Saúde": "leitura"}},
+  "inf-1213-007": {"fonte": "stf", "data": "2026-04-16", "areas": {"Administrativo": "oficial"}},
+  "medida-provis\u00f3ria-1350-de-2026": {"fonte": "lei", "data": "2026-04-15", "areas": {"Civil": "resumo", "Empresarial": "resumo"}},
+  "inf-1212-003": {"fonte": "stf", "data": "2026-04-14", "areas": {"Constitucional": "leitura", "Penal": "oficial"}},
+  "stj-tema-1425": {"fonte": "stj", "data": "2026-04-13", "areas": {"Penal": "regra"}},
+  "inf-1212-002": {"fonte": "stf", "data": "2026-04-13", "areas": {"Administrativo": "leitura", "Constitucional": "oficial"}},
+  "inf-1212-001": {"fonte": "stf", "data": "2026-04-13", "areas": {"Constitucional": "oficial"}},
+  "lei-15384-de-2026": {"fonte": "lei", "data": "2026-04-10", "areas": {"Família e infância": "resumo", "Penal": "resumo"}},
+  "lei-15383-de-2026": {"fonte": "lei", "data": "2026-04-10", "areas": {"Família e infância": "resumo", "Penal": "resumo"}},
+  "inf-1211-002": {"fonte": "stf", "data": "2026-04-08", "areas": {"Administrativo": "oficial", "Constitucional": "oficial"}},
+  "inf-1211-001": {"fonte": "stf", "data": "2026-04-08", "areas": {"Administrativo": "oficial", "Constitucional": "oficial"}},
+  "lei-15380-de-2026": {"fonte": "lei", "data": "2026-04-07", "areas": {"Família e infância": "resumo", "Penal": "resumo"}},
+  "lei-15379-de-2026": {"fonte": "lei", "data": "2026-04-07", "areas": {"Saúde": "resumo"}},
+  "stj-tema-1422": {"fonte": "stj", "data": "2026-04-06", "areas": {"Penal": "regra"}},
+  "lei-15377-de-2026": {"fonte": "lei", "data": "2026-04-06", "areas": {"Trabalho": "resumo"}},
+  "lei-15371-de-2026": {"fonte": "lei", "data": "2026-04-01", "areas": {"Previdenciário": "resumo", "Trabalho": "resumo"}},
+  "lei-15369-de-2026": {"fonte": "lei", "data": "2026-04-01", "areas": {"Administrativo": "resumo"}},
+  "lei-15367-de-2026": {"fonte": "lei", "data": "2026-03-31", "areas": {"Administrativo": "leitura"}},
+  "lei-15364-de-2026": {"fonte": "lei", "data": "2026-03-27", "areas": {"Administrativo": "resumo", "Empresarial": "resumo"}},
+  "lei-15363-de-2026": {"fonte": "lei", "data": "2026-03-27", "areas": {"Previdenciário": "resumo"}},
+  "inf-1210-007": {"fonte": "stf", "data": "2026-03-27", "areas": {"Administrativo": "regra", "Constitucional": "oficial", "Consumidor": "regra", "Empresarial": "regra"}},
+  "inf-1210-006": {"fonte": "stf", "data": "2026-03-27", "areas": {"Constitucional": "oficial", "Consumidor": "leitura"}},
+  "inf-1210-005": {"fonte": "stf", "data": "2026-03-27", "areas": {"Ambiental": "oficial", "Constitucional": "oficial"}},
+  "inf-1210-004": {"fonte": "stf", "data": "2026-03-27", "areas": {"Ambiental": "regra", "Civil": "oficial", "Constitucional": "oficial"}},
+  "stj-tema-1420": {"fonte": "stj", "data": "2026-03-26", "areas": {"Civil": "regra", "Consumidor": "regra"}},
+  "lei-15360-de-2026": {"fonte": "lei", "data": "2026-03-26", "areas": {"Administrativo": "resumo"}},
+  "inf-1210-008": {"fonte": "stf", "data": "2026-03-26", "areas": {"Constitucional": "oficial"}},
+  "stf-tema-976": {"fonte": "stf", "data": "2026-03-25", "areas": {"Administrativo": "oficial", "Constitucional": "oficial"}},
+  "stf-tema-966": {"fonte": "stf", "data": "2026-03-25", "areas": {"Administrativo": "oficial", "Constitucional": "oficial"}},
+  "lei-15358-de-2026": {"fonte": "lei", "data": "2026-03-25", "areas": {"Penal": "resumo"}},
+  "inf-1210-001": {"fonte": "stf", "data": "2026-03-25", "areas": {"Administrativo": "oficial", "Constitucional": "oficial"}},
+  "stj-tema-1418": {"fonte": "stj", "data": "2026-03-23", "areas": {"Civil": "leitura", "Previdenciário": "leitura", "Processo civil": "leitura"}},
+  "stj-tema-1417": {"fonte": "stj", "data": "2026-03-23", "areas": {"Administrativo": "regra"}},
+  "lei-complementar-228-de-2026": {"fonte": "lei", "data": "2026-03-20", "areas": {"Tributário": "resumo"}},
+  "inf-1209-005": {"fonte": "stf", "data": "2026-03-20", "areas": {"Tributário": "oficial"}},
+  "inf-1209-004": {"fonte": "stf", "data": "2026-03-20", "areas": {"Administrativo": "oficial", "Constitucional": "leitura"}},
+  "inf-1209-003": {"fonte": "stf", "data": "2026-03-20", "areas": {"Ambiental": "oficial", "Constitucional": "oficial"}},
+  "inf-1209-002": {"fonte": "stf", "data": "2026-03-20", "areas": {"Constitucional": "oficial"}},
+  "inf-1209-001": {"fonte": "stf", "data": "2026-03-20", "areas": {"Administrativo": "regra", "Constitucional": "oficial"}},
+  "stj-tema-1338": {"fonte": "stj", "data": "2026-03-18", "areas": {"Processo civil": "leitura"}},
+  "stj-tema-1416": {"fonte": "stj", "data": "2026-03-16", "areas": {"Tributário": "regra"}},
+  "stj-tema-1146": {"fonte": "stj", "data": "2026-03-16", "areas": {"Processo civil": "regra"}},
+  "inf-1208-004": {"fonte": "stf", "data": "2026-03-13", "areas": {"Administrativo": "regra", "Constitucional": "oficial"}},
+  "inf-1208-003": {"fonte": "stf", "data": "2026-03-13", "areas": {"Administrativo": "oficial"}},
+  "inf-1208-002": {"fonte": "stf", "data": "2026-03-13", "areas": {"Constitucional": "oficial", "Processo civil": "regra"}},
+  "inf-1208-001": {"fonte": "stf", "data": "2026-03-13", "areas": {"Administrativo": "regra", "Constitucional": "oficial"}},
+  "stf-tema-1253": {"fonte": "stf", "data": "2026-03-12", "areas": {"Constitucional": "oficial", "Família e infância": "regra"}},
+  "lei-15355-de-2026": {"fonte": "lei", "data": "2026-03-12", "areas": {"Ambiental": "resumo", "Penal": "resumo"}},
+  "inf-1209-006": {"fonte": "stf", "data": "2026-03-12", "areas": {"Tributário": "oficial"}},
+  "stj-tema-1405": {"fonte": "stj", "data": "2026-03-11", "areas": {"Penal": "regra"}},
+  "stj-tema-1402": {"fonte": "stj", "data": "2026-03-11", "areas": {"Administrativo": "leitura", "Processo civil": "leitura"}},
+  "stj-tema-1373": {"fonte": "stj", "data": "2026-03-11", "areas": {"Tributário": "regra"}},
+  "stj-tema-1365": {"fonte": "stj", "data": "2026-03-11", "areas": {"Civil": "regra", "Consumidor": "regra", "Saúde": "regra"}},
+  "stj-tema-1360": {"fonte": "stj", "data": "2026-03-11", "areas": {"Previdenciário": "regra"}},
+  "stj-tema-1312": {"fonte": "stj", "data": "2026-03-11", "areas": {"Tributário": "regra"}},
+  "stj-tema-1299": {"fonte": "stj", "data": "2026-03-11", "areas": {"Administrativo": "leitura", "Processo civil": "leitura"}},
+  "stj-tema-1295": {"fonte": "stj", "data": "2026-03-11", "areas": {"Consumidor": "regra", "Saúde": "regra"}},
+  "lei-15353-de-2026": {"fonte": "lei", "data": "2026-03-08", "areas": {"Penal": "leitura"}},
+  "stj-tema-1414": {"fonte": "stj", "data": "2026-03-06", "areas": {"Civil": "regra", "Consumidor": "regra"}},
+  "inf-1207-009": {"fonte": "stf", "data": "2026-03-06", "areas": {"Tributário": "oficial"}},
+  "inf-1207-008": {"fonte": "stf", "data": "2026-03-06", "areas": {"Tributário": "oficial"}},
+  "inf-1207-007": {"fonte": "stf", "data": "2026-03-06", "areas": {"Processo civil": "oficial"}},
+  "inf-1207-003": {"fonte": "stf", "data": "2026-03-06", "areas": {"Administrativo": "regra", "Constitucional": "oficial"}},
+  "inf-1207-001": {"fonte": "stf", "data": "2026-03-06", "areas": {"Eleitoral": "oficial"}},
+  "stj-tema-1316": {"fonte": "stj", "data": "2026-03-05", "areas": {"Consumidor": "regra", "Saúde": "regra"}},
+  "stj-tema-1315": {"fonte": "stj", "data": "2026-03-05", "areas": {"Consumidor": "regra"}},
+  "stj-tema-1047": {"fonte": "stj", "data": "2026-03-05", "areas": {"Consumidor": "regra", "Saúde": "regra"}},
+  "inf-1207-002": {"fonte": "stf", "data": "2026-03-05", "areas": {"Ambiental": "regra", "Constitucional": "oficial"}},
+  "stj-tema-1296": {"fonte": "stj", "data": "2026-03-04", "areas": {"Processo civil": "regra"}},
+  "inf-1207-004": {"fonte": "stf", "data": "2026-03-04", "areas": {"Tributário": "oficial"}},
+  "inf-1206-003": {"fonte": "stf", "data": "2026-02-27", "areas": {"Administrativo": "leitura", "Constitucional": "oficial"}},
+  "inf-1206-002": {"fonte": "stf", "data": "2026-02-27", "areas": {"Administrativo": "oficial", "Constitucional": "leitura"}},
+  "inf-1206-001": {"fonte": "stf", "data": "2026-02-26", "areas": {"Administrativo": "oficial", "Constitucional": "oficial"}},
+  "stf-tema-1217": {"fonte": "stf", "data": "2026-02-25", "areas": {"Tributário": "regra"}},
+  "lei-15352-de-2026": {"fonte": "lei", "data": "2026-02-25", "areas": {"Administrativo": "leitura", "Família e infância": "leitura"}},
+  "stj-tema-1411": {"fonte": "stj", "data": "2026-02-24", "areas": {"Administrativo": "regra"}},
+  "stj-tema-1409": {"fonte": "stj", "data": "2026-02-20", "areas": {"Processo civil": "regra"}},
+  "inf-1206-004": {"fonte": "stf", "data": "2026-02-19", "areas": {"Administrativo": "oficial", "Saúde": "regra"}},
+  "stf-tema-1289": {"fonte": "stf", "data": "2026-02-18", "areas": {"Administrativo": "oficial", "Previdenciário": "leitura"}},
+  "stf-tema-1209": {"fonte": "stf", "data": "2026-02-18", "areas": {"Constitucional": "oficial", "Previdenciário": "leitura"}},
+  "stf-tema-1180": {"fonte": "stf", "data": "2026-02-18", "areas": {"Administrativo": "oficial", "Constitucional": "oficial"}},
+  "lei-15348-de-2026": {"fonte": "lei", "data": "2026-02-13", "areas": {"Administrativo": "leitura", "Previdenciário": "leitura"}},
+  "inf-1205-001": {"fonte": "stf", "data": "2026-02-13", "areas": {"Ambiental": "oficial"}},
+  "stj-tema-1407": {"fonte": "stj", "data": "2026-02-11", "areas": {"Penal": "regra"}},
+  "stj-tema-1390": {"fonte": "stj", "data": "2026-02-11", "areas": {"Tributário": "regra"}},
+  "stj-tema-1385": {"fonte": "stj", "data": "2026-02-11", "areas": {"Processo civil": "leitura", "Tributário": "leitura"}},
+  "stf-tema-837": {"fonte": "stf", "data": "2026-02-11", "areas": {"Civil": "oficial", "Constitucional": "oficial"}},
+  "stf-tema-1260": {"fonte": "stf", "data": "2026-02-09", "areas": {"Administrativo": "regra", "Constitucional": "oficial", "Eleitoral": "regra", "Penal": "regra"}},
+  "stf-tema-1167": {"fonte": "stf", "data": "2026-02-09", "areas": {"Administrativo": "oficial", "Previdenciário": "regra"}},
+  "medida-provis\u00f3ria-1336-de-2026": {"fonte": "lei", "data": "2026-02-06", "areas": {"Administrativo": "leitura", "Saúde": "leitura", "Trabalho": "leitura"}},
+  "stj-tema-1081": {"fonte": "stj", "data": "2026-02-05", "areas": {"Previdenciário": "regra", "Processo civil": "regra"}},
+  "inf-1204-002": {"fonte": "stf", "data": "2026-02-05", "areas": {"Constitucional": "oficial", "Penal": "oficial"}},
+  "inf-1204-001": {"fonte": "stf", "data": "2026-02-05", "areas": {"Administrativo": "leitura", "Constitucional": "oficial"}},
+  "lei-complementar-227-de-2026": {"fonte": "lei", "data": "2026-01-14", "areas": {"Tributário": "resumo"}},
+  "lei-complementar-225-de-2026": {"fonte": "lei", "data": "2026-01-09", "areas": {"Penal": "resumo", "Tributário": "resumo"}},
+  "lei-15335-de-2026": {"fonte": "lei", "data": "2026-01-09", "areas": {"Administrativo": "resumo", "Trabalho": "resumo"}},
+  "lei-15333-de-2026": {"fonte": "lei", "data": "2026-01-08", "areas": {"Administrativo": "resumo"}},
+  "lei-15327-de-2026": {"fonte": "lei", "data": "2026-01-07", "areas": {"Consumidor": "leitura", "Previdenciário": "leitura"}},
+  "lei-15326-de-2026": {"fonte": "lei", "data": "2026-01-07", "areas": {"Administrativo": "resumo"}},
+  "lei-15324-de-2026": {"fonte": "lei", "data": "2026-01-07", "areas": {"Administrativo": "resumo", "Empresarial": "resumo"}},
+  "lei-15164-de-2025": {"fonte": "lei", "data": "2025-07-15", "areas": {"Administrativo": "leitura"}}
+ }
+}

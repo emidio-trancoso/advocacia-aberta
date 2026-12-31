@@ -62,8 +62,9 @@ O servidor MCP (Vade Mecum) é um só, consumido pelos dois agentes a partir da 
 
 ## Envio à loja de plugins da OpenAI
 
-A versão em análise é a 0.4.1, enviada em 31/12/2026 em `platform.openai.com/plugins`. Ela
-substitui a 0.4.0, enviada em 30/12 e cancelada antes da análise para trocar as descrições.
+A versão em análise é a 0.4.2, enviada em 31/12/2026 em `platform.openai.com/plugins`. As duas
+anteriores foram canceladas antes da análise: a 0.4.0, para trocar as descrições, e a 0.4.1, para
+entrar com a marca nova.
 Depois de aprovada, a versão só aparece na loja quando alguém clica em "Publish plugin" no
 painel. O pacote enviado sai deste diretório por um script, sem edição à mão:
 

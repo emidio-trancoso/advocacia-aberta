@@ -300,9 +300,19 @@ repositório, uma pasta por conjunto na raiz (`informativo_stf/`, `temas_rg_stf/
 Quem deposita grava só nesse ramo, nunca na `main`. Sem o ramo, ou sem depósito
 novo, o passo não faz nada.
 
-Só entram por depósito os conjuntos de **arquivo único** (`temas_rg_stf` e
-`informativo_stf`). As regras de quem baixa são as mesmas desta seção: navegador
-comum, sem trocar identificação, sem resolver desafio e sem insistir em recusa.
+Só entram por depósito, como conteúdo, os conjuntos de **arquivo único**
+(`temas_rg_stf` e `informativo_stf`). As regras de quem baixa são as mesmas desta
+seção: navegador comum, sem trocar identificação, sem resolver desafio e sem
+insistir em recusa.
+
+As súmulas do STF (`sumulas_stf` e `sumulas_vinculantes`) aceitam depósito de uma
+página só, o `catalogo.html` de cada uma, e ele vale como **sinal**, não como
+recoleta. A rotina compara o catálogo com a base verbete a verbete — quem entrou,
+quem saiu e quem trocou de estado —, registra `metodo: sinal` com a hora do
+download e devolve no relato os números a conferir. Não promove nada e não mexe em
+`recoletado_em`: o catálogo não traz enunciado, e a conferência forte dessas duas
+famílias continua sendo a recoleta desta seção, declarada com a data em que foi
+feita. Abrir as páginas de detalhe uma a uma pelo navegador continua fora.
 
 Por isso a rotina da nuvem **pula** essas famílias. As duas do SCON do STJ são atualizadas
 pelo mesmo script, de uma máquina em rede aceita, também de hora em hora:

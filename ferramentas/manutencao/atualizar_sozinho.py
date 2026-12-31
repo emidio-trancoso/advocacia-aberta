@@ -132,8 +132,16 @@ def depois_de_promover(antes: Path, publicados: Path, agora: datetime) -> list[d
     return lotes
 
 
-def depositos_novos(pasta: Path, ids: list[str], registro: dict[str, Any]) -> dict[str, str]:
-    """Conjuntos com arquivo depositado depois da última recoleta registrada.
+ADAPTADORES_SO_COM_SINAL = {"sumulas_stf_html_v1"}
+
+
+def depositos_novos(
+    pasta: Path, ids: list[str], registro: dict[str, Any], campo: str = "recoletado_em"
+) -> dict[str, str]:
+    """Conjuntos com arquivo depositado depois da última conferência registrada.
+
+    `campo` diz qual conferência conta: a recoleta, para arquivo que traz o conjunto
+    inteiro, ou `conferido_em`, para o catálogo que só dá sinal.
 
     O depósito já processado fica na pasta até o próximo download: sem esta
     comparação, cada rodada o processaria de novo e renovaria a conferência com um
@@ -146,7 +154,7 @@ def depositos_novos(pasta: Path, ids: list[str], registro: dict[str, Any]) -> di
             continue
         baixado = str(json.loads(caminho.read_text(encoding="utf-8")).get("baixado_em") or "")
         quando = base.instante_utc(baixado)
-        visto = base.instante_utc((registro.get(conjunto) or {}).get("recoletado_em") or "")
+        visto = base.instante_utc((registro.get(conjunto) or {}).get(campo) or "")
         if quando is not None and (visto is None or quando > visto):
             novos[conjunto] = quando.isoformat(timespec="seconds")
     return novos
@@ -176,20 +184,49 @@ def atualizar_do_deposito(
         )
     resultado = base.resultado_da_comparacao(relatorio)
     resultado["verificado_em"] = baixado_em
+    registrar_no_download(resultado, metodo="recoleta")
+    return mudou
+
+
+def registrar_no_download(resultado: dict[str, Any], metodo: str) -> None:
+    """Registra a conferência na hora do download, sem a data do registro andar para trás."""
     gerado_antes = json.loads(base.VERIFICACOES_PADRAO.read_text(encoding="utf-8")).get("gerado_em") or ""
-    registrado = base.registrar_verificacao(resultado, base.VERIFICACOES_PADRAO, metodo="recoleta")
-    # O download é anterior à rodada: a data do arquivo de registro não pode andar para trás.
+    registrado = base.registrar_verificacao(resultado, base.VERIFICACOES_PADRAO, metodo=metodo)
     if gerado_antes > registrado.get("gerado_em", ""):
         registrado["gerado_em"] = gerado_antes
         base.salvar_json(base.VERIFICACOES_PADRAO, registrado)
-    return mudou
+
+
+def sinal_do_deposito(
+    conjunto: str, dados: dict[str, Any], publicados: Path, pasta: Path
+) -> dict[str, Any]:
+    """Lê o catálogo depositado das súmulas do STF e registra o sinal.
+
+    Não promove nada e não conta como recoleta: o catálogo não traz enunciado. O que
+    ele aponta — verbete novo ou com estado trocado — sai no relato, com os números.
+    """
+    baixado_em, itens = base.sinal_do_deposito(
+        conjunto, dados["conjuntos"][conjunto], pasta, publicados
+    )
+    registrar_no_download(
+        {"verificado_em": baixado_em, "conjuntos": {conjunto: itens}}, metodo="sinal"
+    )
+    return {
+        "situacao": itens[0]["situacao"], "detalhe": itens[0]["detalhe"],
+        "verbetes": itens[0].get("verbetes", []), "baixado_em": baixado_em,
+    }
 
 
 def rodada_do_deposito(args: argparse.Namespace, dados: dict[str, Any], publicados: Path, ids: list[str]) -> int:
     """A rodada dos conjuntos que a rotina não alcança na fonte (`BASE-057`)."""
     registro = json.loads(base.VERIFICACOES_PADRAO.read_text(encoding="utf-8"))["conjuntos"]
-    novos = depositos_novos(args.deposito, ids, registro)
-    print(f"depósitos novos: {', '.join(novos) or 'nenhum'}", flush=True)
+    so_sinal = [
+        c for c in ids if dados["conjuntos"][c].get("adaptador") in ADAPTADORES_SO_COM_SINAL
+    ]
+    novos = depositos_novos(args.deposito, [c for c in ids if c not in so_sinal], registro)
+    catalogos = depositos_novos(args.deposito, so_sinal, registro, campo="conferido_em")
+    print(f"depósitos novos: {', '.join([*novos, *catalogos]) or 'nenhum'}", flush=True)
+    sinais: dict[str, dict[str, Any]] = {}
     agora = datetime.now(timezone.utc)
     promovidos: list[str] = []
     falhas: dict[str, str] = {}
@@ -208,17 +245,26 @@ def rodada_do_deposito(args: argparse.Namespace, dados: dict[str, Any], publicad
                 print(f"{conjunto}: o depósito não entrou: {erro}", file=sys.stderr)
         if promovidos:
             lotes = depois_de_promover(antes, publicados, agora)
+    for conjunto in catalogos:
+        try:
+            sinais[conjunto] = sinal_do_deposito(conjunto, dados, publicados, args.deposito)
+            print(f"{conjunto}: {sinais[conjunto]['situacao']} — {sinais[conjunto]['detalhe']}")
+        except (OSError, ValueError, KeyError, RuntimeError) as erro:
+            falhas[conjunto] = str(erro)
+            print(f"{conjunto}: o depósito não entrou: {erro}", file=sys.stderr)
 
     print(f"promovidos: {', '.join(promovidos) or 'nenhum'}; falhas: {json.dumps(falhas, ensure_ascii=False)}")
     if args.relato:
         args.relato.write_text(
-            json.dumps({"promovidos": promovidos, "falhas": falhas}, ensure_ascii=False), encoding="utf-8"
+            json.dumps({"promovidos": promovidos, "falhas": falhas, "sinais": sinais}, ensure_ascii=False),
+            encoding="utf-8",
         )
-    conferidos = [c for c in novos if c not in falhas]
+    horas = {**novos, **catalogos}
+    conferidos = [c for c in horas if c not in falhas]
     if args.publicar and conferidos:
         publicar(mensagem_do_commit(lotes, promovidos, falhas))
         for conjunto in conferidos:
-            publicar_hora([conjunto], {}, novos[conjunto])
+            publicar_hora([conjunto], {}, horas[conjunto])
     return 0
 
 

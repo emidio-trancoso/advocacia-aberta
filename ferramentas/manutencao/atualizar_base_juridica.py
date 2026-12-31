@@ -599,31 +599,23 @@ ASSINATURAS_DE_DEPOSITO = {
 }
 
 
-def importar_deposito(
+def conferir_deposito(
     conjunto_id: str,
     config: dict[str, Any],
     deposito: Path,
-    execucao_dir: Path,
-    recibo: dict[str, Any],
     agora: datetime | None = None,
-) -> None:
-    """Põe em `bruto/` o arquivo que outra máquina baixou da fonte oficial.
+) -> tuple[datetime, str, list[tuple[dict[str, Any], Path, int, str]]]:
+    """Confere o que outra máquina baixou da fonte oficial antes de qualquer uso.
 
-    O STF recusa o coletor e oferece os mesmos arquivos para download no navegador
-    (`BASE-057`). Quem baixa deposita o arquivo com um `manifesto.json` ao lado; aqui
-    o depósito é conferido antes de virar bruto: conjunto, endereço oficial, nome,
-    tamanho, SHA-256, começo do arquivo e idade. Depósito vencido é recusado, para
-    que arquivo antigo não conte como conferência de hoje. O que entra segue por
-    transformar, validar, comparar e promover como qualquer coleta.
+    Devolve a hora do download, como ele foi feito e, por fonte, o arquivo com o
+    tamanho e o SHA-256 conferidos. Recusa: manifesto de outro conjunto, data
+    ilegível, sem fuso, no futuro ou vencida; arquivo a mais ou a menos; endereço
+    que não é o da fonte; tamanho ou SHA-256 diferentes do declarado; e arquivo que
+    não começa como a sua extensão (página de erro salva com o nome certo).
 
     O SHA-256 prova que o arquivo não mudou no caminho, não que veio do tribunal:
-    essa confiança é de quem baixou, e fica registrada em `deposito` no recibo.
+    essa confiança é de quem baixou, e fica declarada em `como`.
     """
-    if config.get("adaptador") in ADAPTADORES_COM_PAGINAS:
-        raise RuntimeError(
-            f"{conjunto_id}: a coleta deste conjunto abre uma página por registro e "
-            "não entra por depósito"
-        )
     origem = deposito / conjunto_id
     caminho_manifesto = origem / "manifesto.json"
     if not caminho_manifesto.exists():
@@ -654,8 +646,7 @@ def importar_deposito(
         raise RuntimeError(
             f"{conjunto_id}: o depósito traz {sorted(declarados)} e a fonte pede {sorted(esperados)}"
         )
-    bruto = execucao_dir / "bruto" / conjunto_id
-    downloads: list[dict[str, Any]] = []
+    conferidos: list[tuple[dict[str, Any], Path, int, str]] = []
     for fonte in fontes:
         nome = fonte["arquivo_bruto"]
         item = declarados[nome]
@@ -674,7 +665,38 @@ def importar_deposito(
             inicio = aberto.read(64).lstrip()
         if assinaturas and not inicio.startswith(assinaturas):
             raise RuntimeError(f"{conjunto_id}: {nome} não começa como um arquivo {arquivo.suffix}")
-        destino = bruto / nome
+        conferidos.append((fonte, arquivo, tamanho, resumo))
+    return baixado_em.astimezone(timezone.utc), str(declarado.get("como") or "não declarado"), conferidos
+
+
+def importar_deposito(
+    conjunto_id: str,
+    config: dict[str, Any],
+    deposito: Path,
+    execucao_dir: Path,
+    recibo: dict[str, Any],
+    agora: datetime | None = None,
+) -> None:
+    """Põe em `bruto/` o arquivo que outra máquina baixou da fonte oficial.
+
+    O STF recusa o coletor e oferece os mesmos arquivos para download no navegador
+    (`BASE-057`). O depósito passa por `conferir_deposito` antes de virar bruto, e
+    o que entra segue por transformar, validar, comparar e promover como qualquer
+    coleta. Depósito vencido é recusado, para que arquivo antigo não conte como
+    conferência de hoje.
+    """
+    if config.get("adaptador") in ADAPTADORES_COM_PAGINAS:
+        raise RuntimeError(
+            f"{conjunto_id}: a coleta deste conjunto abre uma página por registro e "
+            "não entra por depósito"
+        )
+    agora = agora or datetime.now(timezone.utc)
+    baixado_em, como, conferidos = conferir_deposito(conjunto_id, config, deposito, agora)
+    quando = baixado_em.isoformat(timespec="seconds")
+    bruto = execucao_dir / "bruto" / conjunto_id
+    downloads: list[dict[str, Any]] = []
+    for fonte, arquivo, tamanho, resumo in conferidos:
+        destino = bruto / fonte["arquivo_bruto"]
         destino.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(arquivo, destino)
         downloads.append(
@@ -682,23 +704,37 @@ def importar_deposito(
                 "url": fonte["url"],
                 "url_efetiva": fonte["url"],
                 "arquivo": str(destino),
-                "coletado_em": baixado_em.astimezone(timezone.utc).isoformat(timespec="seconds"),
+                "coletado_em": quando,
                 "bytes": tamanho,
                 "sha256": resumo,
                 "etag": None,
                 "last_modified": None,
                 "content_type": None,
-                "deposito": {
-                    "como": str(declarado.get("como") or "não declarado"),
-                    "importado_em": agora.isoformat(timespec="seconds"),
-                },
+                "deposito": {"como": como, "importado_em": agora.isoformat(timespec="seconds")},
             }
         )
-    recibo["conjuntos"][conjunto_id] = {
-        "coleta_concluida_em": baixado_em.astimezone(timezone.utc).isoformat(timespec="seconds"),
-        "downloads": downloads,
-    }
+    recibo["conjuntos"][conjunto_id] = {"coleta_concluida_em": quando, "downloads": downloads}
     salvar_json(execucao_dir / "execucao.json", recibo)
+
+
+def sinal_do_deposito(
+    conjunto_id: str,
+    config: dict[str, Any],
+    deposito: Path,
+    publicados: Path,
+    agora: datetime | None = None,
+) -> tuple[str, list[dict[str, Any]]]:
+    """O sinal das súmulas do STF, lido do catálogo que outra máquina baixou.
+
+    As súmulas pedem uma página por verbete, e raspar centenas delas pelo navegador
+    não é opção (ver ATUALIZACAO.md). O catálogo é uma página só: comparado com a
+    base, diz se entrou verbete ou mudou a situação de algum. É conferência fraca —
+    não vê alteração de enunciado — e é registrada como sinal, nunca como recoleta.
+    """
+    if config.get("adaptador") != "sumulas_stf_html_v1":
+        raise RuntimeError(f"{conjunto_id}: não há sinal por depósito para este conjunto")
+    baixado_em, _, conferidos = conferir_deposito(conjunto_id, config, deposito, agora)
+    return baixado_em.isoformat(timespec="seconds"), sinal_do_catalogo_stf(config, publicados, conferidos[0][1])
 
 
 def fonte_por_destino(config: dict[str, Any], destino: str) -> dict[str, Any]:
@@ -2984,6 +3020,13 @@ def monitorar_sumulas_stf(
     fonte = config["fontes"][0]
     catalogo = temp / "catalogo.html"
     baixar(fonte["url"], catalogo)
+    return sinal_do_catalogo_stf(config, publicados, catalogo)
+
+
+def sinal_do_catalogo_stf(
+    config: dict[str, Any], publicados: Path, catalogo: Path
+) -> list[dict[str, Any]]:
+    """Compara o catálogo de súmulas do STF com a base, venha ele de onde vier."""
     itens_catalogo = extrair_catalogo_stf(
         decodificar_html(catalogo), bool(config.get("vinculante"))
     )
@@ -3008,16 +3051,30 @@ def monitorar_sumulas_stf(
                 f"{rotulo}: {contagem_fonte[status]} na fonte vs "
                 f"{contagem_publicada[status]} no snapshot"
             )
+    # Verbete a verbete: quem entrou, quem saiu do catálogo e quem trocou de estado.
+    # Uma cancelada e uma restabelecida na mesma semana deixam as contagens iguais.
+    na_fonte = {str(item["numero"]): item["status"] for item in itens_catalogo}
+    na_base = {str(chave): str(item.get("status", "")) for chave, item in registros.items()}
+    verbetes = sorted(
+        (n for n in set(na_fonte) | set(na_base) if na_fonte.get(n) != na_base.get(n)),
+        key=lambda n: (not n.isdigit(), int(n) if n.isdigit() else 0, n),
+    )
+    if verbetes and not diferencas:
+        diferencas.append("estado diferente em verbetes com contagens iguais")
     if diferencas:
         situacao = "mudou"
-        detalhe = "; ".join(diferencas)
+        detalhe = "; ".join(diferencas) + "; verbetes a conferir: " + ", ".join(verbetes[:40])
+        if len(verbetes) > 40:
+            detalhe += f" e mais {len(verbetes) - 40}"
     else:
         situacao = "sem_mudanca"
         detalhe = (
-            f"contagens por estado iguais ({len(itens_catalogo)} súmulas); "
+            f"estado igual verbete a verbete ({len(itens_catalogo)} súmulas); "
             "alterações de enunciado não são detectadas por este sinal"
         )
-    return [{"alvo": "catalogo", "situacao": situacao, "detalhe": detalhe}]
+    return [
+        {"alvo": "catalogo", "situacao": situacao, "detalhe": detalhe, "verbetes": verbetes}
+    ]
 
 
 def monitorar_jt(

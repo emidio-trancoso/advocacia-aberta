@@ -1679,5 +1679,15 @@ class EspelhosStjTest(unittest.TestCase):
         self.assertNotIn("jurisprudencia", registro["links"])
 
 
+class FragmentoDeTextoTest(unittest.TestCase):
+    def test_hifen_vai_codificado_no_link_para_o_trecho(self) -> None:
+        self.assertEqual(pipeline.fragmento_texto("Art. 29-A. Regem-se, pelas"), "Art.%2029%2DA.%20Regem%2Dse%2C%20pelas")
+
+    def test_nenhum_link_publicado_tem_hifen_cru(self) -> None:
+        dados = Path(__file__).resolve().parents[2] / "pesquisa/vade-mecum/data"
+        for arquivo in [*dados.glob("lei_*.json"), dados / "jt_stj.json"]:
+            self.assertNotRegex(arquivo.read_text(encoding="utf-8"), r"#:~:text=[^\"\s-]*-", arquivo.name)
+
+
 if __name__ == "__main__":
     unittest.main()

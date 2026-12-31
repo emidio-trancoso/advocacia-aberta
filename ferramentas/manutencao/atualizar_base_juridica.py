@@ -808,7 +808,9 @@ def chave_artigo(valor: str) -> tuple[int, str]:
 def fragmento_texto(texto: str) -> str:
     trecho = re.sub(r"^\d+\)\s*", "", texto_normalizado(texto))
     palavras = trecho.split()
-    return quote(" ".join(palavras[:22]), safe="")
+    # `quote` deixa o hífen passar, mas em `#:~:text=` ele é sinal reservado: cru, o navegador
+    # ignora o trecho e abre a página no topo.
+    return quote(" ".join(palavras[:22]), safe="").replace("-", "%2D")
 
 
 def rotulo_inicial_em_link(no: Elemento) -> bool:

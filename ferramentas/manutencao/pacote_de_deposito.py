@@ -29,7 +29,6 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from socketserver import TCPServer
 from typing import Any
 
 CHAVES = Path(__file__).resolve().parents[2] / "implantacao" / "chaves-de-deposito"
@@ -117,13 +116,6 @@ def guardar(pacote: bytes, conjunto: str, pasta: Path, chaves: Path = CHAVES) ->
     return manifesto
 
 
-class Servidor(ThreadingHTTPServer):
-    def server_bind(self) -> None:
-        # O servidor padrão consulta o DNS para saber o próprio nome, e aqui a rede é bloqueada: eram 30 s parado.
-        TCPServer.server_bind(self)
-        self.server_name, self.server_port = self.server_address[:2]
-
-
 def atendente(pasta: Path, chaves: Path) -> type[BaseHTTPRequestHandler]:
     vez = threading.Lock()
 
@@ -209,7 +201,7 @@ def main() -> int:
         if args.relato:
             args.relato.write_text(json.dumps({"promovidos": [], "falhas": falhas}, ensure_ascii=False), encoding="utf-8")
     else:
-        Servidor(("127.0.0.1", args.porta), atendente(args.pasta, CHAVES)).serve_forever()
+        ThreadingHTTPServer(("127.0.0.1", args.porta), atendente(args.pasta, CHAVES)).serve_forever()
     return 0
 
 

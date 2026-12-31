@@ -11,6 +11,7 @@ Restart=on-failure
 RestartSec=3
 
 # Usuário próprio, que só escreve na pasta dos pacotes e só fala com o Caddy.
+# Com DynamicUser o serviço leva até 30 s para atender depois de iniciar (medido em 31/12/2026).
 DynamicUser=yes
 StateDirectory=caixa-de-entrada
 Environment=PYTHONDONTWRITEBYTECODE=1

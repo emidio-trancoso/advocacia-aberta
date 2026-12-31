@@ -73,7 +73,8 @@ que a prática já admitia, o verbo é "assegura" ou "prevê", e não "passa a t
 a etapa que vale agora e a data da próxima; perdão, isenção ou multa diz de quê; número de anos não
 pode ser lido como idade. A comparação tem até seis linhas, da mais importante para a menos, cada lado em
 até 200 caracteres. Quando não havia regra antes, "era" diz "não havia regra"; data que ainda não chegou é "passa a valer em", e nunca "vale desde"; linha cujo texto
-anterior você não tem fica de fora. Português simples, frases afirmativas, sem adjetivo de efeito.
+anterior você não tem fica de fora. Termo técnico só no sentido do foro: a conduta que ganha tipo penal
+separado vira "crime autônomo"; "crime próprio" é o que exige qualidade do autor, como o peculato. Português simples, frases afirmativas, sem adjetivo de efeito.
 
 """
 

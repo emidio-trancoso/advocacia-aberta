@@ -1,7 +1,7 @@
 {
  "_meta": {
   "significado": "Leis já publicadas cujo texto novo ainda não vale, ou ainda não está no texto compilado da base. texto e clausula são cópia da lei; vale_desde vazio quer dizer que a lei não permite calcular a data.",
-  "gerado_em": "2026-12-31T09:53:03+00:00",
+  "gerado_em": "2026-12-31T11:51:02+00:00",
   "fonte": "Senado Federal (lista das normas) e Planalto (texto publicado)",
   "lidas": [
    "EMC-136-2025",
@@ -2539,20 +2539,6 @@
    "ajustada_por": [],
    "clausula": "Art. 14. Esta Lei entra em vigor no dia 1º de janeiro de 2027 .",
    "texto": "Art. 72 [...]\n\n§ 1º-A. As microempresas e as pequenas empresas receberão, em prazo razoável, reembolso do valor do salário-maternidade pago às empregadas que lhes prestem serviço, nos termos de regulamento [...]"
-  },
-  {
-   "codigo": "LBPS",
-   "artigo": "73-A",
-   "tipo": "redacao",
-   "norma": "Lei 15.371/2026",
-   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15371.htm",
-   "publicada_em": "2026-04-01",
-   "prazo": "",
-   "vale_desde": "2027-01-01",
-   "limite": "2027-01-01",
-   "ajustada_por": [],
-   "clausula": "Art. 14. Esta Lei entra em vigor no dia 1º de janeiro de 2027 .",
-   "texto": "Art. 73-A. O salário-paternidade é devido ao segurado da Previdência Social, na forma da lei, observadas, quando aplicáveis, as mesmas situações e condições previstas na legislação, no que concerne à proteção à maternidade.\n\n§ 1º O salário-paternidade, no que couber, observará as mesmas regras do salário-maternidade, para fins de reconhecimento de direito e de concessão de benefício.\n\n§ 2º O pagamento do salário-paternidade é condicionado à apresentação da certidão de nascimento do filho, do termo de adoção ou do termo de guarda judicial para fins de adoção, nos termos de regulamento."
   },
   {
    "codigo": "LBPS",

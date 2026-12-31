@@ -249,7 +249,7 @@ def rodada_do_deposito(args: argparse.Namespace, dados: dict[str, Any], publicad
         try:
             sinais[conjunto] = sinal_do_deposito(conjunto, dados, publicados, args.deposito)
             print(f"{conjunto}: {sinais[conjunto]['situacao']} — {sinais[conjunto]['detalhe']}")
-        except (OSError, ValueError, KeyError, RuntimeError) as erro:
+        except (OSError, ValueError, KeyError, TypeError, RuntimeError) as erro:
             falhas[conjunto] = str(erro)
             print(f"{conjunto}: o depósito não entrou: {erro}", file=sys.stderr)
 

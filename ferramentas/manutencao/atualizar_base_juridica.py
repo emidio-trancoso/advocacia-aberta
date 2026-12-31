@@ -621,6 +621,8 @@ def conferir_deposito(
     if not caminho_manifesto.exists():
         raise RuntimeError(f"{conjunto_id}: não há manifesto em {origem}")
     declarado = carregar_json(caminho_manifesto)
+    if not isinstance(declarado, dict):
+        raise RuntimeError(f"{conjunto_id}: o manifesto não é um objeto")
     if declarado.get("conjunto") != conjunto_id:
         raise RuntimeError(f"{conjunto_id}: o manifesto é de {declarado.get('conjunto')!r}")
     try:
@@ -640,7 +642,10 @@ def conferir_deposito(
         )
 
     fontes = config.get("fontes", [])
-    declarados = {str(item.get("nome")): item for item in declarado.get("arquivos", [])}
+    arquivos = declarado.get("arquivos")
+    if not isinstance(arquivos, list) or not all(isinstance(item, dict) for item in arquivos):
+        raise RuntimeError(f"{conjunto_id}: o manifesto não traz a lista de arquivos")
+    declarados = {str(item.get("nome")): item for item in arquivos}
     esperados = {fonte["arquivo_bruto"] for fonte in fontes}
     if set(declarados) != esperados:
         raise RuntimeError(

@@ -202,6 +202,16 @@ class SinalDoDeposito(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "não contém súmulas"):
             self.sinal()
 
+    def test_manifesto_sem_lista_de_arquivos_e_recusado_sem_derrubar(self) -> None:
+        self.depositar(catalogo("Súmula 1"))
+        caminho = self.deposito / "sumulas_stf" / "manifesto.json"
+        manifesto = json.loads(caminho.read_text(encoding="utf-8"))
+        for ruim in (None, "catalogo.html", ["catalogo.html"]):
+            manifesto["arquivos"] = ruim
+            caminho.write_text(json.dumps(manifesto), encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, "lista de arquivos"):
+                self.sinal()
+
     def test_conjunto_de_arquivo_unico_nao_tem_sinal_por_deposito(self) -> None:
         with self.assertRaisesRegex(RuntimeError, "não há sinal"):
             self.sinal(CONFIG)

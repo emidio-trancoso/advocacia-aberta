@@ -549,13 +549,8 @@ def coletar_conjunto(
     if adaptador == "jt_stj_html_v1":
         fonte = config["fontes"][0]
         indice = decodificar_html(bruto / fonte["arquivo_bruto"])
-        numeros = [int(valor) for valor in re.findall(r"(?:numeroSumula|value)[^>]*>?(\d+)", indice)]
-        numeros.extend(int(valor) for valor in re.findall(r"doc\.jsp\?livre=['%27]*(\d+)", indice))
-        if not numeros:
-            raise RuntimeError("não foi possível determinar a edição mais recente do STJ")
-        for numero in range(1, max(numeros) + 1):
-            url = f"https://processo.stj.jus.br/SCON/jt/doc.jsp?livre=%27{numero}%27.tit."
-            downloads.append(baixar(url, bruto / "edicoes" / f"{numero}.html"))
+        for numero in range(1, ultima_edicao_do_indice(indice) + 1):
+            downloads.append(baixar(url_da_edicao(numero), bruto / "edicoes" / f"{numero}.html"))
 
     if adaptador == "espelhos_stj_ckan_v1":
         # Cada fonte é o package_show CKAN de um órgão; dele saem os JSONs
@@ -589,7 +584,8 @@ def coletar_conjunto(
 
 VALIDADE_DO_DEPOSITO_HORAS = 48
 # Adaptadores cuja coleta abre uma página por registro, além do arquivo da fonte.
-ADAPTADORES_COM_PAGINAS = {"sumulas_stf_html_v1", "jt_stj_html_v1", "espelhos_stj_ckan_v1"}
+# As teses do STJ abrem uma página por edição, e o depósito traz todas (`paginas_de_edicao`).
+ADAPTADORES_COM_PAGINAS = {"sumulas_stf_html_v1", "espelhos_stj_ckan_v1"}
 # Começo de arquivo que cada extensão tem de ter: página de erro salva com o nome
 # certo não passa por planilha nem por exportação.
 ASSINATURAS_DE_DEPOSITO = {
@@ -597,6 +593,34 @@ ASSINATURAS_DE_DEPOSITO = {
     ".xls": (b"<", b"\xef\xbb\xbf<", b"\xd0\xcf\x11\xe0"),
     ".html": (b"<", b"\xef\xbb\xbf<"),
 }
+
+
+def ultima_edicao_do_indice(indice: str) -> int:
+    numeros = [int(valor) for valor in re.findall(r"(?:numeroSumula|value)[^>]*>?(\d+)", indice)]
+    numeros.extend(int(valor) for valor in re.findall(r"doc\.jsp\?livre=['%27]*(\d+)", indice))
+    if not numeros:
+        raise RuntimeError("não foi possível determinar a edição mais recente do STJ")
+    return max(numeros)
+
+
+def url_da_edicao(numero: int) -> str:
+    return f"https://processo.stj.jus.br/SCON/jt/doc.jsp?livre=%27{numero}%27.tit."
+
+
+def paginas_de_edicao(conjunto_id: str, indice: Path) -> list[dict[str, Any]]:
+    """As páginas que o depósito das teses tem de trazer: uma por edição que o índice anuncia."""
+    if not indice.is_file():
+        raise RuntimeError(f"{conjunto_id}: {indice.name} não está no depósito")
+    ultima = ultima_edicao_do_indice(decodificar_html(indice))
+    return [
+        {
+            "id": f"edicao-{numero}",
+            "url": url_da_edicao(numero),
+            "arquivo_bruto": f"edicao-{numero}.html",
+            "destino": f"edicoes/{numero}.html",
+        }
+        for numero in range(1, ultima + 1)
+    ]
 
 
 def conferir_deposito(
@@ -646,6 +670,8 @@ def conferir_deposito(
     if not isinstance(arquivos, list) or not all(isinstance(item, dict) for item in arquivos):
         raise RuntimeError(f"{conjunto_id}: o manifesto não traz a lista de arquivos")
     declarados = {str(item.get("nome")): item for item in arquivos}
+    if config.get("adaptador") == "jt_stj_html_v1":
+        fontes = [*fontes, *paginas_de_edicao(conjunto_id, origem / fontes[0]["arquivo_bruto"])]
     esperados = {fonte["arquivo_bruto"] for fonte in fontes}
     if set(declarados) != esperados:
         raise RuntimeError(
@@ -656,7 +682,9 @@ def conferir_deposito(
         nome = fonte["arquivo_bruto"]
         item = declarados[nome]
         validar_url_oficial(fonte["url"])
-        if item.get("url_oficial", declarado.get("url_oficial")) != fonte["url"]:
+        # A página de edição tem endereço próprio, que sai do número dela; o manifesto declara o do índice.
+        declarada = fonte["url"] if "destino" in fonte else declarado.get("url_oficial")
+        if item.get("url_oficial", declarada) != fonte["url"]:
             raise RuntimeError(f"{conjunto_id}: {nome} não declara o endereço oficial da fonte")
         arquivo = origem / nome
         if not arquivo.is_file():
@@ -701,7 +729,7 @@ def importar_deposito(
     bruto = execucao_dir / "bruto" / conjunto_id
     downloads: list[dict[str, Any]] = []
     for fonte, arquivo, tamanho, resumo in conferidos:
-        destino = bruto / fonte["arquivo_bruto"]
+        destino = bruto / fonte.get("destino", fonte["arquivo_bruto"])
         destino.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(arquivo, destino)
         downloads.append(

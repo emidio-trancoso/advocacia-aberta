@@ -63,7 +63,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           python3 ferramentas/manutencao/atualizar_sozinho.py \
-            --conjunto temas_rg_stf,informativo_stf,sumulas_stj,sumulas_stf,sumulas_vinculantes --deposito "$RUNNER_TEMP/deposito" \
+            --conjunto temas_rg_stf,informativo_stf,sumulas_stj,jurisprudencia_teses_stj,sumulas_stf,sumulas_vinculantes --deposito "$RUNNER_TEMP/deposito" \
             --relato "$RUNNER_TEMP/relato-deposito.json" --publicar
 
       - name: Publicar os resumos das leis novas

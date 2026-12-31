@@ -76,6 +76,10 @@ bloco `interface` (ícone, site, suporte, privacidade, termos) e o bloco
 `extensions.com.openai` (cinco casos de teste positivos, três negativos, vídeo de demonstração
 e notas de versão) moram no `plugin.json` daqui e seguem iguais no pacote.
 
+As regras da loja recusam descrição que mande acionar a ferramenta além do que a pessoa
+pediu. A da skill `buscar-fontes` e as instruções do conector ficam dentro do propósito
+("toda pergunta de direito brasileiro"), sem "mesmo que a pessoa não peça".
+
 Três regras da checagem automática que custaram um reenvio: `tools_triggered` é texto, e não
 lista; `shortDescription` tem no máximo 30 caracteres; e a descrição não pode prometer
 resultado ("não inventa citações" foi lido como garantia e trocado pela descrição do que as

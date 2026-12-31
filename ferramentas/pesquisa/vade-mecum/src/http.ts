@@ -27,6 +27,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from "node:ht
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { isInitializeRequest } from "@modelcontextprotocol/sdk/types.js";
 import { buildServer } from "./server.js";
+import { aquecerBuscaDeLegislacao } from "./search/legislacao.js";
 import { identificarAtor } from "./identidade.js";
 import { JANELA_MS, LimiteDeTaxa } from "./limite.js";
 import { contador, instalarDescarga } from "./telemetria.js";
@@ -280,6 +281,17 @@ const httpServer = createServer(async (req, res) => {
     }
   }
 });
+
+// Antes de abrir a porta: montar o índice de "todos" ocupa o processo por
+// alguns segundos, e /health só deve responder quando a busca já responde.
+// Se a montagem falhar, o processo cai aqui, sem abrir a porta: servidor que
+// atende /health e não busca é pior que servidor fora do ar, que o serviço
+// reinicia e a conferência da implantação acusa.
+if (!process.env.VADE_MECUM_SEM_AQUECIMENTO) {
+  const inicio = Date.now();
+  aquecerBuscaDeLegislacao();
+  console.log(`Índice da busca de legislação pronto em ${Date.now() - inicio} ms`);
+}
 
 httpServer.listen(PORT, () => {
   console.log(

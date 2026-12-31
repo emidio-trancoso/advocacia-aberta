@@ -35,6 +35,22 @@ export interface CasoAvaliacao {
   readonly relevantes: readonly string[];
   readonly obrigatorios: readonly string[];
   readonly justificativa: string;
+  /**
+   * Julgamento graduado, feito às cegas sobre a união dos resultados de
+   * várias ordenações (BASE-060): 2 responde direto, 1 complementa, 0 é
+   * coincidência de palavra; meio ponto é divergência entre os julgadores.
+   * Resultado ausente daqui é **não julgado**: no nDCG conta como zero, e a
+   * fração julgada dos resultados sai ao lado da nota, para se ver quanto da
+   * medida foi de fato olhado por alguém.
+   */
+  readonly notas?: Readonly<Record<string, number>>;
+  /**
+   * Obrigatórios que a busca ainda não traz entre os `top_k` primeiros. Ficam no gabarito, e não fora
+   * dele, para a falta continuar à vista: a verificação falha se um
+   * obrigatório fora desta lista sumir (regressão) e também se um daqui
+   * passar a aparecer (a lista tem de encolher junto com o defeito).
+   */
+  readonly em_aberto?: readonly string[];
 }
 
 export interface CorpusAvaliacao {
@@ -48,6 +64,8 @@ export interface CorpusAvaliacao {
     readonly cobertura_casos: number;
     readonly cobertura_obrigatorios: number;
     readonly mrr: number;
+    /** nDCG@k mínimo dos casos com julgamento graduado. */
+    readonly ndcg_graduado?: number;
   };
   readonly limiares_precisao_por_grupo: Record<GrupoAvaliacao, number>;
   readonly casos: readonly CasoAvaliacao[];
@@ -69,6 +87,10 @@ export interface ResultadoCaso {
   readonly precisaoAtK: number;
   readonly recallJulgadoAtK: number;
   readonly reciprocalRank: number;
+  /** nDCG@k sobre as notas; ausente em caso sem julgamento graduado. */
+  readonly ndcgAtK?: number;
+  /** Quantos dos retornados têm nota (0, 1 ou 2). */
+  readonly julgadosAtK?: number;
 }
 
 export interface MetricasAvaliacao {
@@ -81,6 +103,10 @@ export interface MetricasAvaliacao {
   readonly coberturaCasos: number;
   readonly coberturaObrigatorios: number;
   readonly mrr: number;
+  /** Média do nDCG@k nos casos graduados; ausente quando não há nenhum. */
+  readonly ndcgAtK?: number;
+  /** Fração dos retornados que tem nota, nos casos graduados. */
+  readonly julgadosAtK?: number;
 }
 
 export interface RelatorioAvaliacao {
@@ -140,6 +166,30 @@ export function validarCorpus(corpus: CorpusAvaliacao): void {
     }
     if (duplicados(caso.obrigatorios).length > 0) {
       throw new Error(`${caso.id}: há IDs obrigatórios duplicados`);
+    }
+    if (caso.notas) {
+      const notaInvalida = Object.entries(caso.notas).find(
+        ([, nota]) => !(nota >= 0 && nota <= 2),
+      );
+      if (notaInvalida) {
+        throw new Error(`${caso.id}: nota fora de 0 a 2 em ${notaInvalida[0]}`);
+      }
+      const positivos = Object.entries(caso.notas)
+        .filter(([, nota]) => nota >= 1)
+        .map(([id]) => id);
+      const fora = [
+        ...positivos.filter((id) => !caso.relevantes.includes(id)),
+        ...caso.relevantes.filter((id) => !positivos.includes(id)),
+      ];
+      if (fora.length > 0) {
+        throw new Error(`${caso.id}: notas e relevantes divergem em ${fora.join(", ")}`);
+      }
+    }
+    const abertoInvalido = (caso.em_aberto ?? []).find(
+      (id) => !caso.obrigatorios.includes(id),
+    );
+    if (abertoInvalido) {
+      throw new Error(`${caso.id}: em_aberto ${abertoInvalido} não é obrigatório`);
     }
     const relevantes = new Set(caso.relevantes);
     const obrigatorioInvalido = caso.obrigatorios.find((id) => !relevantes.has(id));
@@ -235,6 +285,31 @@ export function avaliarCaso(caso: CasoAvaliacao, topK: number): ResultadoCaso {
     precisaoAtK: retornados.length === 0 ? 0 : acertos.length / retornados.length,
     recallJulgadoAtK: acertosNaJanela.length / caso.relevantes.length,
     reciprocalRank: primeiraPosicao < 0 ? 0 : 1 / (primeiraPosicao + 1),
+    ...graduar(caso, retornados, topK),
+  };
+}
+
+// O ganho é a própria nota e o desconto é o logaritmo da posição. O ideal é o
+// melhor arranjo possível das notas do caso, então consulta com um único
+// artigo certo chega a 1 quando ele vem em primeiro — coisa que a precisão,
+// com o top_k sempre cheio, não deixa.
+function graduar(
+  caso: CasoAvaliacao,
+  retornados: readonly string[],
+  topK: number,
+): { ndcgAtK?: number; julgadosAtK?: number } {
+  if (!caso.notas) return {};
+  const notas = caso.notas;
+  const dcg = (valores: readonly number[]) =>
+    valores.reduce((total, nota, i) => total + nota / Math.log2(i + 2), 0);
+  const ideal = dcg(
+    Object.values(notas)
+      .sort((a, b) => b - a)
+      .slice(0, topK),
+  );
+  return {
+    ndcgAtK: ideal === 0 ? 0 : dcg(retornados.map((id) => notas[id] ?? 0)) / ideal,
+    julgadosAtK: retornados.filter((id) => id in notas).length,
   };
 }
 
@@ -265,7 +340,21 @@ function agregarMetricas(
     (resultado) => resultado.obrigatoriosAusentes.length === 0,
   ).length;
 
+  const graduados = resultados.filter((r) => r.ndcgAtK !== undefined);
+  const retornadosGraduados = graduados.reduce((t, r) => t + r.retornados.length, 0);
+
   return {
+    ...(graduados.length > 0
+      ? {
+          ndcgAtK:
+            graduados.reduce((t, r) => t + (r.ndcgAtK ?? 0), 0) / graduados.length,
+          julgadosAtK:
+            retornadosGraduados === 0
+              ? 1
+              : graduados.reduce((t, r) => t + (r.julgadosAtK ?? 0), 0) /
+                retornadosGraduados,
+        }
+      : {}),
     casos: casos.length,
     retornados,
     relevantesJulgados,
@@ -336,6 +425,13 @@ export function verificarLimiares(
     corpus.limiares.cobertura_obrigatorios,
   );
   comparar("MRR", relatorio.metricas.mrr, corpus.limiares.mrr);
+  if (corpus.limiares.ndcg_graduado !== undefined) {
+    comparar(
+      "nDCG@k graduado",
+      relatorio.metricas.ndcgAtK ?? 0,
+      corpus.limiares.ndcg_graduado,
+    );
+  }
 
   for (const grupo of GRUPOS_AVALIACAO) {
     comparar(
@@ -345,10 +441,19 @@ export function verificarLimiares(
     );
   }
 
+  const emAberto = new Map(
+    corpus.casos.map((caso) => [caso.id, new Set(caso.em_aberto ?? [])]),
+  );
   for (const resultado of relatorio.resultados) {
-    if (resultado.obrigatoriosAusentes.length > 0) {
+    const conhecidos = emAberto.get(resultado.id) ?? new Set<string>();
+    const novos = resultado.obrigatoriosAusentes.filter((id) => !conhecidos.has(id));
+    if (novos.length > 0) {
+      falhas.push(`${resultado.id}: obrigatórios ausentes ${novos.join(", ")}`);
+    }
+    const resolvidos = [...conhecidos].filter((id) => resultado.retornados.includes(id));
+    if (resolvidos.length > 0) {
       falhas.push(
-        `${resultado.id}: obrigatórios ausentes ${resultado.obrigatoriosAusentes.join(", ")}`,
+        `${resultado.id}: ${resolvidos.join(", ")} já aparece; tire de em_aberto`,
       );
     }
   }

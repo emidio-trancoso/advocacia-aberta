@@ -151,7 +151,7 @@
       "familias": [
         "legislacao"
       ],
-      "resumo": "Na busca em texto, artigos com as mesmas palavras da consulta empatam, e o empate é decidido pela ordem do artigo no diploma: o artigo que responde pode ficar fora dos primeiros resultados (no CPC, \"prazo contestação\" não devolve o art. 335 entre os seis primeiros). Se o artigo esperado não vier, refaça a consulta com as palavras do próprio dispositivo ou busque pelo número."
+      "resumo": "Na busca de legislação por palavras, o artigo que responde pode não vir entre os primeiros quando a lei usa outra palavra para o mesmo assunto: perguntar por \"prazo para apelação\" ou \"prazo agravo de instrumento\" no CPC não traz o art. 1.003, que fala em \"recurso\". A busca sem diploma indicado acerta menos que a busca dentro de um diploma: em \"prisão preventiva\" ou \"dano moral\", o artigo-base pode não vir entre os primeiros. Se o artigo esperado não vier, indique o diploma, refaça a consulta com o termo que a lei usa ou peça o artigo pelo número."
     }
   ]
 }

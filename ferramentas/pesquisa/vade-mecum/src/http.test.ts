@@ -65,7 +65,7 @@ beforeAll(async () => {
   processo = Bun.spawn(["bun", "run", "src/http.ts"], {
     cwd: new URL("..", import.meta.url).pathname,
     // O teto por IP baixo só alcança quem manda X-Openai-Subject: os outros testes não mandam.
-    env: { ...process.env, PORT: String(PORTA), MCP_PATH: "/mcp", RATE_LIMIT_RPM: "60", RATE_LIMIT_IP_RPM: "6" },
+    env: { ...process.env, PORT: String(PORTA), MCP_PATH: "/mcp", RATE_LIMIT_RPM: "60", RATE_LIMIT_IP_RPM: "6", VADE_MECUM_SEM_AQUECIMENTO: "1" },
     stdout: "ignore",
     stderr: "inherit",
   });

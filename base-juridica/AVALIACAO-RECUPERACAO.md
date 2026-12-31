@@ -24,12 +24,12 @@ julgados nas promoções respectivas:
 | Súmulas STJ | 4 |
 | Súmulas STF | 3 |
 | Súmulas vinculantes | 4 |
-| Jurisprudência em Teses STJ | 4 |
+| Jurisprudência em Teses STJ | 5 |
 | Temas repetitivos STJ | 3 |
-| Temas de repercussão geral STF | 4 |
+| Temas de repercussão geral STF | 5 |
 | Informativo STF | 3 |
 | Espelhos de acórdãos STJ | 3 |
-| Legislação | 69 |
+| Legislação | 119 (97 com diploma indicado, 22 sem) |
 
 Cada caso registra consulta, filtro, justificativa, conjunto de resultados relevantes
 e resultados canônicos obrigatórios. Os julgamentos foram feitos sobre o conteúdo do
@@ -89,9 +89,100 @@ relevante julgado contribui no máximo 1/5 enquanto o motor completar a janela. 
 está em 0,76 desde 18/10/2026, com a nota no próprio corpus — ele volta a subir quando o
 motor parar de completar a janela em consulta estreita.
 
-## Linha de base
+## Rejulgamento da legislação (31/12/2026)
 
-Medida em 18/10/2026, sobre 103 consultas julgadas (69 → 73 em legislação com as quatro
+Até esta data, os relevantes de cada caso de legislação tinham sido escolhidos olhando o
+que a ordenação da época devolvia. Qualquer ordenação diferente era punida, mesmo quando
+trazia artigo pertinente que ninguém tinha julgado: três correções do `BASE-060` foram
+medidas e recusadas por isso. O gabarito foi refeito assim:
+
+1. **União de candidatos.** Para cada uma das 73 consultas antigas e de 24 novas, todas com diploma indicado, juntaram-se
+   os oito primeiros resultados de quatro ordenações (a antiga e três variantes da nova), os
+   relevantes e obrigatórios antigos e o artigo esperado nas consultas novas: 1.025 pares
+   consulta-artigo.
+2. **Julgamento às cegas.** Os pares foram embaralhados, sem indicação de origem, posição ou
+   julgamento anterior, e julgados em separado por dois modelos de fornecedores diferentes
+   (Codex e Gemini), com o texto do artigo à vista. Nota 2 responde direto à consulta, 1
+   complementa, 0 é coincidência de palavra. Os dois deram a mesma nota em 859 pares (84%) e
+   nunca divergiram por mais de um grau.
+3. **Nota e obrigatório.** A nota do caso é a média dos dois (campo `notas`); relevante é
+   nota a partir de 1; obrigatório é o artigo que os dois marcaram como central. Nove artigos
+   que os dois apontaram, cada um por si, como faltando na lista entraram com nota 2.
+4. **O que não foi julgado conta zero, sem ser julgamento de irrelevância.** A avaliação
+   mostra ao lado o percentual julgado entre os resultados devolvidos; queda de nota com
+   muito resultado não julgado pede novo julgamento antes de se concluir que piorou.
+
+Não houve julgamento por advogado. É um gabarito de regressão melhor que o anterior, não
+uma medida de acerto jurídico.
+
+A medida principal da legislação passa a ser o **nDCG@5** sobre as notas: ele premia a
+resposta direta nas primeiras posições e não pune a consulta que só tem um artigo certo.
+Os obrigatórios que a busca ainda não traz ficam no campo `em_aberto` do caso. A verificação
+falha se um obrigatório fora dessa lista sumir e também se um da lista passar a aparecer,
+para a lista encolher junto com o defeito.
+
+### O caminho padrão: busca sem diploma indicado
+
+A ferramenta, quando ninguém diz o diploma, procura em todos de uma vez. Esse caminho não
+tinha nenhum caso. No mesmo dia entraram 22 perguntas sem diploma ("habeas corpus",
+"indenização por dano moral", "prazo para contestar"), julgadas pelo mesmo método: 288 pares
+da união de três ordenações, dois julgadores em separado, mesma nota em 254 pares (88%) e
+nenhuma divergência de mais de um grau. Oito artigos que os dois apontaram, cada um por si,
+como faltando entraram com nota 2 e como obrigatórios.
+
+### O que foi medido e o que ficou
+
+Três ordenações no mesmo gabarito (nDCG@5 e obrigatórios entre os cinco primeiros):
+
+| Ordenação | Com diploma (97 casos) | Sem diploma (22 casos) |
+|---|---:|---:|
+| Antiga | 0,7910 · 119 de 134 | 0,3503 · 13 de 37 |
+| Nova sozinha (`bm25.ts`) | 0,8365 · 120 de 134 | 0,7136 · 20 de 37 |
+| As duas votando pela posição | 0,8505 · 123 de 134 | 0,6452 · 20 de 37 |
+
+Ficou o melhor de cada coluna: **com diploma, as duas votam; sem diploma, só a nova.** Com
+diploma, cada ordenação acha artigos centrais que a outra perde. No acervo inteiro, a antiga
+não distingue palavra rara de palavra comum e puxa a votação para baixo.
+
+Nos 119 casos de legislação a busca mede hoje precisão@5 0,6743, MRR 0,9356 e nDCG@5
+0,8253, com 143 de 171 obrigatórios entre os cinco primeiros (a avaliação imprime 0,8235,
+que é a média por caso, e não a razão entre os dois totais); a antiga, no mesmo gabarito, nDCG@5 0,7095 e
+132 de 171. Global, 149 casos: precisão@5 0,6929, recall julgado 0,7960, obrigatórios 0,8591,
+MRR 0,9485. Os limiares do corpus foram refeitos logo abaixo desses números; os antigos não
+valem como comparação, porque mediam outra coisa.
+
+### O que a mudança não resolveu, com nome
+
+Vinte e oito obrigatórios não aparecem entre os cinco primeiros e estão em `em_aberto`, caso
+a caso. Vinte e um já faltavam na ordenação antiga. **Sete a antiga trazia e a mudança
+perdeu:**
+
+- com diploma: art. 320 do CPC em "requisitos da petição inicial" (era 4º) e
+  art. 5º da Lei 8.245 em "despejo denúncia vazia retomada locação" (era 2º);
+- sem diploma: art. 320 do CPC em "requisitos da petição inicial"; art. 23 do Código Penal em
+  "legítima defesa"; art. 7º da Constituição em "aviso prévio" e em "horas extras adicional";
+  art. 59 da CLT em "horas extras adicional".
+
+Em troca, entraram 18 que a antiga não trazia (seis com diploma, doze sem), entre eles o
+art. 186 do Código Civil em "ato ilícito reparar dano", o art. 482 da CLT em "justa causa", o
+art. 174 do CTN em "prescrição crédito tributário" e, sem diploma, o art. 300 do CPC em
+"tutela de urgência", o art. 49 do CDC no arrependimento e o art. 50 do Código Civil na
+desconsideração da personalidade jurídica.
+
+O defeito que abriu o `BASE-060` melhorou sem fechar: em "prazo contestação" no CPC, o
+art. 335 saiu da 16ª posição para a 7ª, ainda fora dos cinco; sem diploma, "prazo para
+contestar" traz o art. 335 entre os cinco.
+
+A regulagem foi feita nos mesmos 97 casos com diploma em que é medida. A grade inteira de
+parâmetros move o nDCG@5 entre 0,82 e 0,85, e por isso ficaram valores do meio, sem escolher
+o melhor ponto. Os 22 casos sem diploma não ajustaram nenhum parâmetro numérico, mas escolheram a
+ordenação desse caminho. Nenhum dos dois conjuntos é, portanto, validação independente da
+escolha que ajudou a fazer; a comparação segura é a de cada ordenação com a antiga, no mesmo
+gabarito.
+
+## Linha de base anterior
+
+Mantida como registro. Medida em 18/10/2026, sobre 103 consultas julgadas (69 → 73 em legislação com as quatro
 consultas do conteúdo novo de 18/10).
 
 | Escopo | Precisão@5 | Recall julgado | Cobertura | Obrigatórios | MRR |

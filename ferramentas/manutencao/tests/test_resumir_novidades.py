@@ -25,6 +25,18 @@ class ResumirTest(unittest.TestCase):
         self.assertEqual(grupos["Lei nº 1, de 2026"]["promovido_em"], "2026-12-30")
         self.assertEqual([i["diploma"] for i in grupos["Lei nº 1, de 2026"]["itens"]], ["CLT", "Custeio"])
 
+    def test_lei_publicada_que_ainda_nao_vale_tambem_pede_resumo(self):
+        mudanca = {"codigo": "CPC", "artigo": "913", "tipo": "redacao", "norma": "Lei 1/2026", "publicada_em": "2026-07-30",
+                   "vale_desde": "2027-07-31", "clausula": "Entra em vigor após 1 (um) ano.", "texto": "novo"}
+        with tempfile.TemporaryDirectory() as pasta, mock.patch.object(resumir, "LEIS", Path(pasta) / "leis.json"):
+            resumir.LEIS.write_text(json.dumps({"alteracoes": [mudanca, {**mudanca, "norma": "Lei 2/2025", "publicada_em": "2025-12-30"}]}))
+            grupos = resumir.leis_por_valer()
+        self.assertEqual(list(grupos), ["Lei nº 1, de 2026"])
+        grupo = grupos["Lei nº 1, de 2026"]
+        self.assertIn("Art. 913", grupo["itens"][0]["antes"]["texto"])
+        self.assertEqual(resumir.data_unica(grupo), "2027-07-31")
+        self.assertEqual(resumir.data_unica({**grupo, "clausula": "I – em 2027; II – em 2028"}), "")
+
     def test_texto_anterior_e_o_da_ultima_versao_sem_a_lei(self):
         versoes = (
             {"7": {"texto": "40 horas (Redação dada pela Emenda Constitucional nº 141, de 2026)"}},

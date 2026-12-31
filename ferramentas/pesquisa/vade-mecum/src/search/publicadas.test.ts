@@ -32,13 +32,21 @@ describe("formatarMudancas", () => {
     expect(resumirMudancas([MUDANCA], "2027-07-31")).toContain("este artigo já mudou");
   });
 
+  test("com duas mudanças, só a mais próxima diz até quando o artigo fica como está", () => {
+    const depois = { ...MUDANCA, norma: "Lei 1/2026", vale_desde: "2033-01-01", ajustada_por: ["Lei 2/2026"] };
+    const saida = formatarMudancas([depois, MUDANCA], "Texto atual.", "2026-12-31");
+    expect(saida.match(/Vale como está até/g)).toHaveLength(1);
+    expect(saida.indexOf("30/07/2027")).toBeLessThan(saida.indexOf("A partir de 01/01/2033, também"));
+    expect(saida).toContain("com ajustes da Lei 2/2026");
+  });
+
   test("artigo que só existe na lei nova ainda não vale", () => {
     expect(formatarMudancas([MUDANCA], "", "2026-12-31")).toContain("Ainda não vale. Entra em vigor em 31/07/2027");
   });
 
   test("sem data calculável, mostra a cláusula e nenhuma data de início", () => {
     const saida = formatarMudancas([{ ...MUDANCA, vale_desde: "", prazo: "" }], "Texto.", "2026-12-31");
-    expect(saida).toContain("A lei dá mais de uma data de início");
+    expect(saida).toContain("depende da cláusula abaixo");
     expect(saida).toContain(MUDANCA.clausula);
     expect(saida).not.toContain("2027");
   });

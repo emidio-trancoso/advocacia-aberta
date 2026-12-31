@@ -1261,11 +1261,10 @@ export function buscarArtigo(
 }
 
 // Artigo que a lei já publicou e o texto compilado ainda não tem: sai sem texto atual, e
-// `formatArtigo` diz que ele ainda não vale. Quantos entram numa busca por palavras, além do limite.
-const MAX_SO_PUBLICADOS = 2;
+// `formatArtigo` diz que ele ainda não vale. Na busca por palavras, vem depois dos que já valem.
 
 function artigoSoPublicado(codigo: CodigoCodigo, numero: string): Artigo | null {
-  const [mudanca] = mudancasPublicadas(codigo, numero);
+  const mudanca = mudancasPublicadas(codigo, numero).find((m) => m.tipo === "redacao");
   return mudanca ? { numero, texto: "", url: mudanca.url } : null;
 }
 
@@ -1284,8 +1283,8 @@ export function buscarLegislacao(
   // capturava qualquer número em qualquer posição da consulta: "aviso prévio
   // de 30 dias" na CLT devolvia o art. 30 — revogado — como resultado único,
   // sem alternativa na tela. Número dentro de frase volta a ser texto.
-  const rotulado = query.match(/\bart(?:igo)?\.?\s*(\d+(?:-[A-Za-z])?)/i);
-  const puro = query.trim().match(/^(\d+(?:-[A-Za-z])?)[º°]?$/);
+  const rotulado = query.match(/\bart(?:igo)?\.?\s*(\d+(?:-[A-Za-z]{1,2})?)\b/i);
+  const puro = query.trim().match(/^(\d+(?:-[A-Za-z]{1,2})?)[º°]?$/);
   const numero = (rotulado?.[1] ?? puro?.[1])?.toUpperCase();
 
   if (numero !== undefined && codigos.length === 1) {
@@ -1394,7 +1393,7 @@ export function buscarLegislacao(
     query,
     codigos,
     (cod, numero) => buscarArtigo(cod as CodigoCodigo, numero) !== null,
-  ).slice(0, MAX_SO_PUBLICADOS);
+  ).slice(0, limit);
 
   return [
     ...results

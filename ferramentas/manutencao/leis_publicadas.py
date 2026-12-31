@@ -72,8 +72,14 @@ def paragrafos(bruto: str) -> list[str]:
     return [linha for linha in linhas if linha]
 
 
+ABRE = ("“", "‘", "\"")
+# Depois das aspas ainda vêm o (NR), a anotação do Planalto e o rótulo do link de vigência.
+FIM_DE_CITACAO = re.compile(r"([”’\"])\s*(?:\([^)]*\)\s*)*(?:Vigência|Produção de efeitos?)?\s*[.;]?\s*$")
+DIVISAO = re.compile(r"^[“‘\"\s]*(?:LIVRO|TÍTULO|CAPÍTULO|SEÇÃO|SUBSEÇÃO)\s+[IVXLC]+(?:-[A-Z]+)?\b", re.IGNORECASE)
+
+
 def numero_do_artigo(linha: str) -> str:
-    achado = ARTIGO.match(linha.lstrip("“\"' "))
+    achado = ARTIGO.match(linha.lstrip("“‘\"' "))
     if not achado:
         return ""
     return achado.group(1).replace(".", "") + re.sub(r"\s", "", achado.group(2)).upper()
@@ -82,21 +88,28 @@ def numero_do_artigo(linha: str) -> str:
 def partes(linhas: list[str]) -> list[dict[str, Any]]:
     """Os artigos da própria lei, cada um com o que ele diz e os trechos que cita entre aspas."""
     artigos: list[dict[str, Any]] = []
-    aberta = False
+    aberta = simples = False
     for linha in linhas:
         if re.match(r"(Brasília,|Este texto não substitui)", linha):
             break
-        abre, fecha = linha.count("“"), linha.count("”")
-        numero = numero_do_artigo(linha)
+        citando = aberta or linha.startswith(ABRE)
         # Artigo citado abre aspas; e, dentro de aspas abertas, tudo é citação.
-        if not aberta and not linha.startswith(("“", "\"")) and numero:
-            artigos.append({"numero": numero, "proprio": [linha], "citado": []})
+        if not citando and numero_do_artigo(linha):
+            artigos.append({"numero": numero_do_artigo(linha), "proprio": [linha], "citado": []})
         elif artigos:
-            citando = aberta or linha.startswith("“")
             artigos[-1]["citado" if citando else "proprio"].append(linha)
-        aberta = (aberta or abre > 0) and abre >= fecha if abre != fecha else aberta
-        if fecha > abre or re.search(r"”\s*(\(NR\))?\s*$", linha):
-            aberta = False
+        # O termo entre aspas no meio da frase abre e fecha na mesma linha, e não encerra a citação.
+        abre = linha.count("“") + linha.startswith(("‘", "\""))
+        if linha.startswith(ABRE):
+            simples = bool(re.match(r"“?\s*‘", linha))
+        fim = FIM_DE_CITACAO.search(linha)
+        if fim and fim.group(1) == "’" and not simples:
+            fim = None  # aspa simples solta no meio de um artigo citado entre aspas duplas
+        fecha = linha.count("”") + bool(fim and fim.group(1) != "”")
+        if citando:
+            aberta = not (fim and (fecha > abre or (not aberta and fecha >= abre)))
+        else:
+            aberta = abre > fecha
     return artigos
 
 
@@ -107,7 +120,8 @@ def limpar_citacao(linhas: list[str]) -> str:
     ]
     texto = "\n\n".join(linha for linha in limpas if linha)
     texto = re.sub(r"\s*\.(?:\s*\.){4,}\s*", " [...]\n\n", texto).strip()
-    texto = re.sub(r"[\s“”\"]*(?:\(NR\)?)?[\s“”\"]*$", "", texto).lstrip("“\" ")
+    texto = re.sub(r"[\s“”‘’\"]*(?:\(NR\)?)?[\s“”‘’\"]*$", "", texto).lstrip("“‘\" ")
+    texto = re.sub(r"[”’]\s*\(NR\)|(?m:^[\s“”‘’\"]+$)", "", texto)
     return re.sub(r"\n{3,}", "\n\n", re.sub(r"(?:\[\.\.\.\]\s*){2,}", "[...]\n\n", texto)).strip()
 
 
@@ -136,8 +150,12 @@ def artigos_citados(texto: str) -> set[str]:
                 ligacao = "a"
                 continue
             numero = re.sub(r"[\s.º°o]", "", item.group(1))
-            if ligacao and anterior.isdigit() and numero.isdigit():
-                numeros |= {str(n) for n in range(int(anterior), int(numero))}
+            if ligacao:
+                # "1º a 5º-A" passa pelo 5; "168-A a 168-C" passa pelo 168-B.
+                (de, letra_de), (ate, letra_ate) = (n.partition("-")[::2] for n in (anterior, numero))
+                numeros |= {str(n) for n in range(int(de) + 1, int(ate) + (1 if letra_ate and de != ate else 0))}
+                if de == ate and len(letra_de) == len(letra_ate) == 1:
+                    numeros |= {f"{de}-{chr(n)}" for n in range(ord(letra_de), ord(letra_ate))}
             numeros.add(numero)
             anterior, ligacao = numero, ""
     return numeros
@@ -154,12 +172,13 @@ def alteracoes(artigos: list[dict[str, Any]]) -> list[dict[str, str]]:
             numero = ""
             for linha in [*artigo["citado"], ""]:
                 novo = numero_do_artigo(linha)
-                if (novo or not linha) and numero:
+                divisao = DIVISAO.match(linha)
+                if (novo or divisao or not linha) and numero:
                     achadas.append({"alvo": alvo, "artigo": numero, "pelo": artigo["numero"], "tipo": "redacao",
                                     "texto": limpar_citacao(atual)})
                     atual = []
-                if novo:
-                    numero = novo
+                if novo or divisao:
+                    numero, atual = novo, []
                 atual.append(linha)
         elif re.search(r"\b[Ff]icam? revogad|\b[Rr]evogam-se|\b[Rr]evoga-se", comando):
             for trecho in re.split(r"(?=\b[IVXL]+\s*[-–]\s)", comando):
@@ -238,7 +257,10 @@ def itens_da_clausula(clausula: str) -> tuple[str, list[str]]:
     por_numero: dict[str, str] = {}
     for item in pedacos[1:]:
         por_numero[re.match(r"[IVX]+", item).group(0)] = item
-    return pedacos[0], [item for item in por_numero.values() if "VETADO" not in item]
+    return pedacos[0], [
+        item for item in por_numero.values()
+        if not re.fullmatch(r"[IVX]+\s*[-–]\s*\(?VETADO\)?[\s;.]*e?\s*", item)
+    ]
 
 
 def em_parte(item: str, numero: str) -> bool:
@@ -290,7 +312,8 @@ def vigencia(clausula: str, publicada: date | None, alteracao: dict[str, str]) -
             (duvidosos if em_parte(item, pelo) else certos).append(data)
         elif not citados:
             duvidosos.append(data)  # "Capítulo IV", "Seções I e II": só lendo a lei
-    resto = demais or [data_da_expressao(cabeca, publicada)]
+    da_cabeca = data_da_expressao(efeitos[-1], publicada)
+    resto = demais or [da_cabeca if da_cabeca[0] else data_da_expressao(cabeca, publicada)]
     if len(certos) == 1 and not duvidosos:
         return certa(certos[0])
     if not certos and not duvidosos:
@@ -365,6 +388,16 @@ def decodificar(caminho: Path) -> str:
         return bruto.decode("cp1252", "replace")
 
 
+def ajustada_por(texto: str, norma: str) -> list[str]:
+    """As leis que já mexeram neste texto novo depois de publicado, pelas anotações do Planalto."""
+    leis = {
+        f"{m.group(1)} {m.group(2)}/{m.group(3)}"
+        for m in re.finditer(r"\((?:Redação dada|Incluíd[oa]|Acrescid[oa]) pela\s+(Lei Complementar|Lei|Medida Provisória|"
+                             r"Emenda Constitucional)\s+nº\s*([\d.]+),\s+de\s+(\d{4})\)", texto)
+    }
+    return sorted(leis - {norma})
+
+
 def do_acervo(
     norma: str, url: str, lida: dict[str, Any], diplomas: dict[str, dict[str, Any]], hoje: date
 ) -> list[dict[str, str]]:
@@ -372,13 +405,17 @@ def do_acervo(
     linhas: dict[tuple[str, ...], dict[str, str]] = {}
     for mudanca in lida["alteracoes"]:
         diploma = diplomas.get(mudanca["alvo"])
+        if re.fullmatch(r"Art\.?\s*[\dº°o.\-A-Z]+\s*\(?VETADO\)?\.?", mudanca["texto"]):
+            continue  # o veto não cria nem muda artigo
         if not diploma or not por_vir(mudanca, norma, diploma, hoje):
+            continue
+        if mudanca["tipo"] == "revogacao" and mudanca["artigo"] not in diploma["artigos"]:
             continue
         chave = (diploma["_meta"]["codigo"], mudanca["artigo"], mudanca["tipo"], mudanca["texto"])
         linhas.setdefault(chave, {
             "codigo": chave[0], "artigo": mudanca["artigo"], "tipo": mudanca["tipo"], "norma": norma, "url": url,
             "publicada_em": lida["publicada_em"], "prazo": mudanca["prazo"], "vale_desde": mudanca["vale_desde"],
-            "limite": mudanca["limite"], "clausula": lida["clausula"], "texto": mudanca["texto"],
+            "limite": mudanca["limite"], "ajustada_por": ajustada_por(mudanca["texto"], norma), "clausula": lida["clausula"], "texto": mudanca["texto"],
         })
     return list(linhas.values())
 
@@ -391,7 +428,8 @@ def por_vir(mudanca: dict[str, str], norma: str, diploma: dict[str, Any], hoje: 
     if not data or data < (hoje - timedelta(days=CONSOLIDACAO)).isoformat():
         return False
     artigo = diploma["artigos"].get(mudanca["artigo"])
-    return not (artigo and norma.split("/")[0].rsplit(" ", 1)[1] in artigo["texto"])
+    especie, numero = norma.split("/")[0].rsplit(" ", 1)
+    return not (artigo and re.search(rf"{especie}\s+n?[º°o.]*\s*{re.escape(numero)}(?!\d)", artigo["texto"]))
 
 
 def ler(chave: str, norma: str, diplomas: dict[str, dict[str, Any]], pasta: Path, hoje: date) -> list[dict[str, str]]:
@@ -412,9 +450,12 @@ def main() -> int:
 
     hoje = datetime.now(timezone(timedelta(hours=-3))).date()
     anterior = json.loads(SAIDA.read_text(encoding="utf-8")) if SAIDA.exists() else {"_meta": {}, "alteracoes": []}
-    lidas = set() if args.tudo else set(anterior["_meta"].get("lidas", []))
+    # A lei que ainda vai valer é lida de novo a cada rodada: ela pode ser retificada antes disso.
+    esperando = {m["norma"] for m in anterior["alteracoes"]}
+    ja_lidas = set() if args.tudo else set(anterior["_meta"].get("lidas", []))
     normas = dict(n for ano in (hoje.year - 1, hoje.year) for n in lista_do_senado(ano))
-    faltam = {chave: norma for chave, norma in normas.items() if chave not in lidas}
+    faltam = {chave: norma for chave, norma in normas.items() if chave not in ja_lidas or norma in esperando}
+    lidas = set(ja_lidas)
     diplomas = acervo()
     por_codigo = {d["_meta"]["codigo"]: d for d in diplomas.values()}
 
@@ -427,9 +468,9 @@ def main() -> int:
                 novas += tarefa.result()
                 lidas.add(chave)
             except Exception as erro:  # a página que falhou volta na próxima rodada
-                falhas[faltam[chave]] = str(erro).strip().splitlines()[-1][:200]
+                falhas[faltam[chave]] = (str(erro).strip().splitlines() or [type(erro).__name__])[-1][:200]
 
-    relidas = {m["norma"] for m in novas} | {faltam[c] for c in faltam if c in lidas}
+    relidas = {norma for norma in faltam.values() if norma not in falhas}
     mantidas = [
         m for m in anterior["alteracoes"]
         if m["norma"] not in relidas and m["codigo"] in por_codigo and por_vir(m, m["norma"], por_codigo[m["codigo"]], hoje)
@@ -446,10 +487,11 @@ def main() -> int:
                   "fonte": "Senado Federal (lista das normas) e Planalto (texto publicado)", "lidas": ids},
         "alteracoes": mudancas,
     }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    auto.rodar(str(auto.MANUTENCAO / "gerar_catalogo.py"), "--escrever")
     print(f"{len(relidas)} leis lidas; {len(mudancas)} mudanças de artigo ainda por valer ou por consolidar")
     if args.publicar:
-        nomes = sorted(relidas)
-        auto.publicar("leis publicadas: " + (", ".join(nomes[:3]) or "o que já entrou em vigor sai da lista")
+        nomes = sorted(normas[c] for c in lidas - ja_lidas if c in normas)
+        auto.publicar("leis publicadas: " + (", ".join(nomes[:3]) or "o que mudou nas leis que ainda vão valer")
                       + (f" e mais {len(nomes) - 3}" if len(nomes) > 3 else ""))
     return 0
 

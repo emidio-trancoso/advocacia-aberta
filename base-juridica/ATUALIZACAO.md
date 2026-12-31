@@ -329,6 +329,8 @@ O resumo das leis novas chega pelo mesmo caminho, no conjunto `resumos`: um `res
 `{"resumos": [...]}` e estes campos de [`resumos.json`](resumos.json): `norma`, `promovido_em` (o da lei
 em `novidades.json`, que prova que o resumo é do estado atual), `publicada_em`, `vacatio_legis`,
 `titulo`, `resumo`, `vigencia`, `atencao`, `areas`, `comparacao` (cada linha com `vale_desde`) e `noticias`. O resto sai da base.
+O que falta escrever está em `faltam`, no próprio `resumos.json`, com `norma`, `promovido_em` e `url`. A lei que ainda não
+vale entra nessa lista no dia em que é publicada, com a data da publicação em `promovido_em`.
 
 Entram por depósito, como conteúdo, `temas_rg_stf`, `informativo_stf` e `sumulas_stj`, de arquivo
 único, e `jurisprudencia_teses_stj`, com `indice.html` e uma página por edição que ele anuncia

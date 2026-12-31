@@ -52,11 +52,43 @@ class Leitura(unittest.TestCase):
         achadas = [(m["alvo"], m["artigo"]) for m in leis.alteracoes(artigos)]
         self.assertEqual(achadas, [("Lei 10.637", n) for n in ("1", "2", "3", "32")])
 
+    def test_aspas_dentro_de_aspas_e_titulo_entre_os_artigos(self) -> None:
+        artigos = leis.partes([
+            "Art. 2º A Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1943, passa a vigorar assim:",
+            "“Art. 134. .........................", "§ 4º Regra das férias, a chamada “emenda”", "§ 5º Outra regra.” (NR)",
+            "“‘Seção V", "Da Proteção à Maternidade e à Paternidade’", "‘Art. 391-A. Texto da estabilidade.’ (NR)",
+            "‘Art. 392. Texto da licença.’”",
+            "Art. 3º Esta Lei entra em vigor na data de sua publicação.",
+        ])
+        achadas = {m["artigo"]: m["texto"] for m in leis.alteracoes(artigos)}
+        self.assertEqual(achadas, {
+            "134": "Art. 134. [...]\n\n§ 4º Regra das férias, a chamada “emenda”\n\n§ 5º Outra regra.".replace("134. [", "134 ["),
+            "391-A": "Art. 391-A. Texto da estabilidade.",
+            "392": "Art. 392. Texto da licença.",
+        })
+        self.assertEqual([a["numero"] for a in artigos], ["2", "3"])
+
     def test_lei_sem_clausula_segue_a_regra_geral_de_45_dias(self) -> None:
         lei = LEI.replace("<p>Art. 3º Esta L e i entra e m vigor após decorrido 1 (um) ano de sua publicação oficial.</p>", "")
         lida = leis.ler_lei(lei)
         self.assertEqual(lida["clausula"], leis.SEM_CLAUSULA)
         self.assertEqual(lida["alteracoes"][0]["vale_desde"], "2026-09-13")
+
+
+    def test_intervalo_que_acaba_em_artigo_com_letra(self) -> None:
+        self.assertEqual(leis.artigos_citados("os arts. 1º a 5º-A; e o art. 168-A"), {"1", "2", "3", "4", "5", "5-A", "168-A"})
+        self.assertEqual(leis.artigos_citados("os arts. 73-A a 73-C"), {"73-A", "73-B", "73-C"})
+
+    def test_artigo_vetado_nao_vira_artigo_novo(self) -> None:
+        diploma = {"_meta": {"codigo": "X"}, "artigos": {}}
+        mudanca = {"alvo": "Lei 1", "artigo": "19-Z", "tipo": "redacao", "texto": "Art. 19-Z. (VETADO).", "prazo": "",
+                   "vale_desde": "2027-04-17", "limite": "2027-04-17"}
+        lida = {"publicada_em": "2026-04-16", "clausula": "", "alteracoes": [mudanca]}
+        self.assertEqual(leis.do_acervo("Lei 2/2026", "", lida, {"Lei 1": diploma}, date(2026, 12, 31)), [])
+
+    def test_diz_que_outra_lei_ja_ajustou_o_texto_novo(self) -> None:
+        texto = "IX - IBS; (Incluído pela Lei Complementar nº 227, de 2026)"
+        self.assertEqual(leis.ajustada_por(texto, "Lei Complementar 214/2025"), ["Lei Complementar 227/2026"])
 
 
 class Vigencia(unittest.TestCase):

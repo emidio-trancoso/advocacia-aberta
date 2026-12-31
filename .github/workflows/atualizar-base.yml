@@ -47,7 +47,7 @@ jobs:
             --excluir "$EXCLUIR" $RECOLETAR --relato "$RUNNER_TEMP/relato.json" --publicar
 
       # A lei no dia em que sai: lista do Senado, texto do Planalto. É o que deixa a consulta dizer
-      # até quando um artigo vale e o que entra depois. Domingo, lê de novo os dois últimos anos.
+      # até quando um artigo vale e o que entra depois. A lei que ainda vai valer é relida a cada rodada.
       - name: Ler as leis publicadas
         if: ${{ !cancelled() }}
         env:

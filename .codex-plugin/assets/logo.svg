@@ -1,12 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Advocacia Aberta">
-  <rect width="64" height="64" rx="14" fill="#FAFAF8"/>
-  <rect x="10" y="9" width="8" height="46" rx="3" fill="#2563EB"/>
-  <path
-    d="M30 13h25v38H30"
-    fill="none"
-    stroke="#111111"
-    stroke-width="6"
-    stroke-linecap="square"
-    stroke-linejoin="miter"
-  />
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Advocacia Aberta"><rect width="64" height="64" rx="14" fill="#FAFAF8"/><g transform="translate(5.28 2.96) scale(0.8)"><path d="M24.7 12h20.3v7h-20.3z" fill="#EA2D29"/><path d="M5 12h20v7h-20z" fill="#F28423"/><path d="M5 19h7v13.3h-7z" fill="#F7E614"/><path d="M5 32h7v13h-7z" fill="#46AE4B"/><path d="M5 45h20.3v7h-20.3z" fill="#2B76B9"/><path d="M25 45h20v7h-20z" fill="#6C388B"/><path d="M45 12L61.79 13.80V60.66L45 52z" fill="#111111"/></g></svg>

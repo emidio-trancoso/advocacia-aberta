@@ -198,6 +198,11 @@ def resumir(norma: str, grupo: dict[str, Any]) -> dict[str, Any]:
     if saida.returncode:
         raise RuntimeError((saida.stderr or saida.stdout)[-300:])
     dados = ler_json(json.loads(saida.stdout)["result"])
+    return montar(norma, grupo, dados, MODELO, endereco_da_lei(norma) if lei else "")
+
+
+def montar(norma: str, grupo: dict[str, Any], dados: dict[str, Any], autor: str, url: str) -> dict[str, Any]:
+    """O registro publicado: o texto é de quem escreveu, o resto sai da base."""
     if dados.get("sem_mudanca"):
         return {"norma": norma, "promovido_em": grupo["promovido_em"], "sem_mudanca": True}
     onde: dict[str, list[str]] = {}
@@ -206,20 +211,41 @@ def resumir(norma: str, grupo: dict[str, Any]) -> dict[str, Any]:
     return {
         "norma": norma,
         "promovido_em": grupo["promovido_em"],
-        "url": endereco_da_lei(norma) if lei else "",
+        "url": url,
         **{c: dados.get(c) or "" for c in ("titulo", "resumo", "vigencia", "atencao")},
         "areas": dados.get("areas") or [],
         "comparacao": dados["comparacao"],
         "noticias": [n for n in dados.get("noticias") or [] if responde(str(n.get("url", "")))],
         "artigos": onde,
-        "escrito_por": MODELO,
+        "escrito_por": autor,
         "escrito_em": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
+
+
+def recebidos(pasta: Path) -> dict[str, dict[str, Any]]:
+    """Os resumos que o Muse depositou, por lei; registro fora do formato fica de fora."""
+    caminho = pasta / "resumos" / "resumos.json"
+    if not caminho.exists():
+        return {}
+    bons = {}
+    for r in json.loads(caminho.read_text(encoding="utf-8"))["resumos"]:
+        textos = all(isinstance(r.get(c), str) and r[c].strip() for c in ("titulo", "resumo", "vigencia"))
+        linhas = r.get("comparacao")
+        tabela = isinstance(linhas, list) and linhas and all(
+            isinstance(x, dict) and all(isinstance(x.get(c), str) for c in ("tema", "onde", "era", "ficou"))
+            for x in linhas
+        )
+        if r.get("sem_mudanca") is True or (textos and tabela):
+            bons[r["norma"]] = r
+        else:
+            print(f"{r.get('norma')}: o resumo recebido está fora do formato", file=sys.stderr)
+    return bons
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refazer", action="append", default=[], help="nome da norma, como em resumos.json")
+    parser.add_argument("--receber", type=Path, help="usa os resumos desta pasta de depósito, sem chamar a IA daqui")
     parser.add_argument("--publicar", action="store_true")
     args = parser.parse_args()
 
@@ -234,9 +260,16 @@ def main() -> int:
     ]
     print(f"a resumir: {', '.join(faltam) or 'nada'}", flush=True)
 
+    prontos = recebidos(args.receber) if args.receber else {}
+    if args.receber:
+        print(f"esperando resumo: {', '.join(n for n in faltam if n not in prontos) or 'nada'}", flush=True)
+        faltam = [n for n in faltam if n in prontos]
+
     def tentar(norma: str) -> tuple[str, dict[str, Any] | None, str]:
         for _ in range(2):
             try:
+                if norma in prontos:
+                    return norma, montar(norma, grupos[norma], prontos[norma], "Muse (Meta)", endereco_da_lei(norma)), ""
                 return norma, resumir(norma, grupos[norma]), ""
             except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError) as erro:
                 falha = str(erro)

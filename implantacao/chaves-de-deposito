@@ -1,0 +1,3 @@
+# Quem pode depositar na caixa de entrada, no formato allowed_signers do ssh-keygen.
+# Só a chave pública entra aqui; a privada nasce e fica na máquina de quem envia.
+muse namespaces="deposito-advocacia-aberta" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICgHlwkl4sPTJoKd9aeqeChM3k48GYmayI24TgB3anm3 muse-deposito

@@ -40,7 +40,7 @@ python3 ferramentas/manutencao/auditar_base_juridica.py --json
 | Índices auxiliares | 554 em `indices/` + 2 de súmulas + índices embutidos | derivados | palavras-chave, termos de busca e anotações de vigência |
 | Declarações de método | 2 | 18 limitações + 3 equivalências | `limitacoes.json` e `lexico_juridico.json`, curados |
 | Leis publicadas | 1 | 195 mudanças de artigo | o que já foi publicado e ainda não vale ou não foi consolidado |
-| Total em JSON | 290 | — | 107.715.774 bytes, cerca de 108 MB |
+| Total em JSON | 290 | — | 107.715.786 bytes, cerca de 108 MB |
 <!-- /gerado:visao-geral -->
 
 Os números acima são contados diretamente nos JSONs a cada atualização da base. `gerado_em` e `generatedAt`

@@ -23,15 +23,15 @@
     "fonte": {
       "arquivo": "lei_clt.json",
       "colecao": "artigos",
-      "sha256": "66344c63a0f10da5ff80084a34c3244894bae58c1823d05047afc1fdf2dc484c",
+      "sha256": "332b4b34766753bd0d8f10c6b13e755810d0c7b05e64417c6f1c4b172bd84a71",
       "total_registros": 1040,
-      "gerado_em": "2026-12-30T21:32:47+00:00"
+      "gerado_em": "2026-12-31T04:49:38+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
-      "artigos_com_anotacao": 614,
-      "anotacoes": 2113,
+      "artigos_com_anotacao": 627,
+      "anotacoes": 2125,
       "anotacoes_sem_diploma_nomeado": 194
     }
   },
@@ -4257,6 +4257,22 @@
         }
       ]
     },
+    "154": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "redacao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "6.514",
+            "ano": 1977
+          },
+          "trecho": "…cípios em que se situem os respectivos estabelecimentos, bem como daquelas oriundas de convenções coletivas de trabalho.",
+          "literal": "(Redação dada pela Lei nº 6.514, de 22.12.1977)"
+        }
+      ]
+    },
     "155": {
       "situacao": null,
       "eventos": [
@@ -5197,10 +5213,15 @@
           },
           "trecho": "…afo único - A ventilação artificial será obrigatória sempre que a natural não preencha as condições de conforto térmico.",
           "literal": "(Incluído pela Lei nº 6.514, de 22.12.1977)"
-        },
+        }
+      ]
+    },
+    "177": {
+      "situacao": null,
+      "eventos": [
         {
           "tipo": "redacao",
-          "unidade": "parágrafo único",
+          "unidade": "caput",
           "diploma": {
             "especie": "Lei",
             "numero": "6.514",
@@ -5208,10 +5229,15 @@
           },
           "trecho": "…las, isolamento térmico e recursos similares, de forma que os empregados fiquem protegidos contra as radiações térmicas.",
           "literal": "(Redação dada pela Lei nº 6.514, de 22.12.1977)"
-        },
+        }
+      ]
+    },
+    "178": {
+      "situacao": null,
+      "eventos": [
         {
           "tipo": "redacao",
-          "unidade": "parágrafo único",
+          "unidade": "caput",
           "diploma": {
             "especie": "Lei",
             "numero": "6.514",
@@ -5235,7 +5261,12 @@
           },
           "trecho": "…lativamente a instalações elétricas, em qualquer das fases de produção, transmissão, distribuição ou consumo de energia.",
           "literal": "(Redação dada pela Lei nº 6.514, de 22.12.1977)"
-        },
+        }
+      ]
+    },
+    "180": {
+      "situacao": null,
+      "eventos": [
         {
           "tipo": "redacao",
           "unidade": "caput",
@@ -5246,7 +5277,12 @@
           },
           "trecho": "Art. . 180 - Somente profissional qualificado poderá instalar, operar, inspecionar ou reparar instalações elétricas.",
           "literal": "(Redação dada pela Lei nº 6.514, de 22.12.1977)"
-        },
+        }
+      ]
+    },
+    "181": {
+      "situacao": null,
+      "eventos": [
         {
           "tipo": "redacao",
           "unidade": "caput",
@@ -5256,6 +5292,82 @@
             "ano": 1977
           },
           "trecho": "…icidade ou instalações elétricas devem estar familiarizados com os métodos de socorro a acidentados por choque elétrico.",
+          "literal": "(Redação dada pela Lei nº 6.514, de 22.12.1977)"
+        }
+      ]
+    },
+    "182": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "redacao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "6.514",
+            "ano": 1977
+          },
+          "trecho": "Art. . 182 - O Ministério do Trabalho estabelecerá normas sobre:",
+          "literal": "(Redação dada pela Lei nº 6.514, de 22.12.1977)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "6.514",
+            "ano": 1977
+          },
+          "trecho": "…speciais a que estão sujeitas a operação e a manutenção desses equipamentos, inclusive exigências de pessoal habilitado;",
+          "literal": "(Incluído pela Lei nº 6.514, de 22.12.1977)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "6.514",
+            "ano": 1977
+          },
+          "trecho": "…ições de segurança e higiene relativas aos recipientes e locais de armazenagem e os equipamentos de proteção individual;",
+          "literal": "(Incluído pela Lei nº 6.514, de 22.12.1977)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "6.514",
+            "ano": 1977
+          },
+          "trecho": "…lo de perigo, segundo padronização internacional, nos rótulos dos materiais ou substâncias armazenados ou transportados.",
+          "literal": "(Incluído pela Lei nº 6.514, de 22.12.1977)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "parágrafo único",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "6.514",
+            "ano": 1977
+          },
+          "trecho": "…relativas ao transporte de materiais aplicam-se, também, no que couber, ao transporte de pessoas nos locais de trabalho.",
+          "literal": "(Incluído pela Lei nº 6.514, de 22.12.1977)"
+        }
+      ]
+    },
+    "183": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "redacao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "6.514",
+            "ano": 1977
+          },
+          "trecho": "…balharem na movimentação de materiais deverão estar familiarizados com os métodos raciocinais de levantamento de cargas.",
           "literal": "(Redação dada pela Lei nº 6.514, de 22.12.1977)"
         }
       ]
@@ -5343,10 +5455,15 @@
           },
           "trecho": "… prejudiciais à saúde, e demais instalações ou equipamentos necessários à execução segura das tarefas de cada empregado.",
           "literal": "(Redação dada pela Lei nº 6.514, de 22.12.1977)"
-        },
+        }
+      ]
+    },
+    "188": {
+      "situacao": null,
+      "eventos": [
         {
           "tipo": "redacao",
-          "unidade": "parágrafo único",
+          "unidade": "caput",
           "diploma": {
             "especie": "Lei",
             "numero": "6.514",
@@ -5387,6 +5504,49 @@
           },
           "trecho": "… sob pressão deverão ser submetidos à aprovação prévia do órgão regional competente em matéria de segurança do trabalho.",
           "literal": "(Incluído pela Lei nº 6.514, de 22.12.1977)"
+        }
+      ]
+    },
+    "189": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "redacao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "6.514",
+            "ano": 1977
+          },
+          "trecho": "… limites de tolerância fixados em razão da natureza e da intensidade do agente e do tempo de exposição aos seus efeitos.",
+          "literal": "(Redação dada pela Lei nº 6.514, de 22.12.1977)"
+        }
+      ]
+    },
+    "190": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "redacao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "6.514",
+            "ano": 1977
+          },
+          "trecho": "…ites de tolerância aos agentes agressivos, meios de proteção e o tempo máximo de exposição do empregado a esses agentes.",
+          "literal": "(Redação dada pela Lei nº 6.514, de 22.12.1977)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "parágrafo único",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "6.514",
+            "ano": 1977
+          },
+          "trecho": "…ção do organismo do trabalhador nas operações que produzem aerodispersóides tóxicos, irritantes, alérgicos ou incômodos.",
+          "literal": "(Redação dada pela Lei nº 6.514, de 22.12.1977)"
         }
       ]
     },
@@ -5572,7 +5732,12 @@
           },
           "trecho": "…o do risco à sua saúde ou integridade física, nos termos desta Seção e das normas expedidas pelo Ministério do Trabalho.",
           "literal": "(Redação dada pela Lei nº 6.514, de 22.12.1977)"
-        },
+        }
+      ]
+    },
+    "195": {
+      "situacao": null,
+      "eventos": [
         {
           "tipo": "redacao",
           "unidade": "caput",
@@ -5632,7 +5797,12 @@
           },
           "trecho": "…da inclusão da respectiva atividade nos quadros aprovados pelo Ministro do Trabalho, respeitadas as normas do artigo 11.",
           "literal": "(Redação dada pela Lei nº 6.514, de 22.12.1977)"
-        },
+        }
+      ]
+    },
+    "197": {
+      "situacao": null,
+      "eventos": [
         {
           "tipo": "redacao",
           "unidade": "caput",
@@ -5653,6 +5823,33 @@
             "ano": 1977
           },
           "trecho": "…trabalho atingidas, avisos ou cartazes, com advertência quanto aos materiais e substâncias perigosos ou nocivos à saúde.",
+          "literal": "(Redação dada pela Lei nº 6.514, de 22.12.1977)"
+        }
+      ]
+    },
+    "198": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "redacao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "6.514",
+            "ano": 1977
+          },
+          "trecho": "…empregado pode remover individualmente, ressalvadas as disposições especiais relativas ao trabalho do menor e da mulher.",
+          "literal": "(Redação dada pela Lei nº 6.514, de 22.12.1977)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "parágrafo único",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "6.514",
+            "ano": 1977
+          },
+          "trecho": "…balho, em tais casos, fixar limites diversos, que evitem sejam exigidos do empregado serviços superiores às suas forças.",
           "literal": "(Redação dada pela Lei nº 6.514, de 22.12.1977)"
         }
       ]

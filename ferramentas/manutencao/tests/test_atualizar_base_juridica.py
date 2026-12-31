@@ -1679,6 +1679,17 @@ class EspelhosStjTest(unittest.TestCase):
         self.assertNotIn("jurisprudencia", registro["links"])
 
 
+class RotuloDeArtigoTest(unittest.TestCase):
+    def test_rotulo_com_dois_pontos_e_artigo_proprio(self) -> None:
+        self.assertEqual(pipeline.numero_artigo(pipeline.ARTIGO.match("Art. . 198 - É de 60 kg")), "198")
+        self.assertIsNone(pipeline.ARTIGO.match("Art. ... 198"))
+
+    def test_nenhum_artigo_da_clt_traz_o_seguinte_colado(self) -> None:
+        clt = Path(__file__).resolve().parents[2] / "pesquisa/vade-mecum/data/lei_clt.json"
+        for numero, artigo in json.loads(clt.read_text(encoding="utf-8"))["artigos"].items():
+            self.assertNotIn("\n\nArt. .", artigo["texto"], numero)
+
+
 class FragmentoDeTextoTest(unittest.TestCase):
     def test_hifen_vai_codificado_no_link_para_o_trecho(self) -> None:
         self.assertEqual(pipeline.fragmento_texto("Art. 29-A. Regem-se, pelas"), "Art.%2029%2DA.%20Regem%2Dse%2C%20pelas")

@@ -5,6 +5,8 @@
    "norma": "Lei nº 15.619, de 2026",
    "promovido_em": "2026-12-30T20:09:52+00:00",
    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15619.htm",
+   "publicada_em": "2026-12-30",
+   "vacatio_legis": "",
    "titulo": "Operadoras deverão enviar alerta gratuito no celular sobre pessoas desaparecidas",
    "resumo": "Operadoras de celular deverão enviar alerta imediato e gratuito aos usuários da região onde desapareceu criança, adolescente, pessoa idosa ou pessoa com deficiência. O poder público buscará convênios também com rádio, TV e provedores de aplicações de internet, como mensageiros e redes sociais. Uma autoridade a definir pelo Executivo coordenará os alertas de operadoras e provedores, e o uso das informações do mecanismo do art. 10 da Lei 13.812 depende de autorização da segurança pública que as requisitou.",
    "vigencia": "Desde 30 de dezembro de 2026, data da publicação.",
@@ -18,31 +20,36 @@
      "tema": "Alerta no celular: criança e adolescente",
      "onde": "art. 208, § 4º, do ECA",
      "era": "não havia regra no ECA",
-     "ficou": "A notificação do desaparecimento vai também às operadoras, que enviarão alerta imediato e gratuito aos usuários da região."
+     "ficou": "A notificação do desaparecimento vai também às operadoras, que enviarão alerta imediato e gratuito aos usuários da região.",
+     "vale_desde": "2026-12-30"
     },
     {
      "tema": "Alerta no celular: pessoa idosa",
      "onde": "art. 46-A, parágrafo único, do Estatuto da Pessoa Idosa",
      "era": "não havia regra no Estatuto",
-     "ficou": "A notificação do desaparecimento vai também às operadoras, que enviarão alerta imediato e gratuito aos usuários da região."
+     "ficou": "A notificação do desaparecimento vai também às operadoras, que enviarão alerta imediato e gratuito aos usuários da região.",
+     "vale_desde": "2026-12-30"
     },
     {
      "tema": "Alerta no celular: pessoa com deficiência",
      "onde": "art. 10-A, parágrafo único, do Estatuto da Pessoa com Deficiência",
      "era": "não havia regra no Estatuto",
-     "ficou": "A notificação do desaparecimento vai também às operadoras, que enviarão alerta imediato e gratuito aos usuários da região."
+     "ficou": "A notificação do desaparecimento vai também às operadoras, que enviarão alerta imediato e gratuito aos usuários da região.",
+     "vale_desde": "2026-12-30"
     },
     {
      "tema": "Investigação do desaparecimento de idoso",
      "onde": "art. 46-A, caput, do Estatuto da Pessoa Idosa",
      "era": "não havia regra no Estatuto",
-     "ficou": "Investigação imediata após notificação; os órgãos avisam portos, aeroportos, Polícia Rodoviária e transportadoras interestaduais e internacionais, com os dados de identificação."
+     "ficou": "Investigação imediata após notificação; os órgãos avisam portos, aeroportos, Polícia Rodoviária e transportadoras interestaduais e internacionais, com os dados de identificação.",
+     "vale_desde": "2026-12-30"
     },
     {
      "tema": "Investigação do desaparecimento de pessoa com deficiência",
      "onde": "art. 10-A, caput, do Estatuto da Pessoa com Deficiência",
      "era": "não havia regra no Estatuto",
-     "ficou": "Investigação imediata após notificação; os órgãos avisam portos, aeroportos, Polícia Rodoviária e transportadoras interestaduais e internacionais, com os dados de identificação."
+     "ficou": "Investigação imediata após notificação; os órgãos avisam portos, aeroportos, Polícia Rodoviária e transportadoras interestaduais e internacionais, com os dados de identificação.",
+     "vale_desde": "2026-12-30"
     }
    ],
    "noticias": [
@@ -77,6 +84,8 @@
    "norma": "Lei nº 15.618, de 2026",
    "promovido_em": "2026-12-30T20:09:52+00:00",
    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15618.htm",
+   "publicada_em": "2026-12-30",
+   "vacatio_legis": "",
    "titulo": "Segurança e saúde do motorista profissional passam a seguir especificações do fabricante",
    "resumo": "O Código de Trânsito agora usa as especificações dos fabricantes, conforme homologadas pela autoridade competente, como parâmetro de segurança e saúde quanto à construção e à técnica dos veículos conduzidos por motoristas profissionais. As demais normas de segurança e saúde no trabalho continuam valendo, e a regra interessa a motoristas, transportadoras e outros empregadores.",
    "vigencia": "Desde 30 de dezembro de 2026, data da publicação.",
@@ -90,13 +99,15 @@
      "tema": "Parâmetro de segurança e saúde quanto ao veículo",
      "onde": "art. 67-F do Código de Trânsito Brasileiro",
      "era": "não havia regra",
-     "ficou": "Especificações dos fabricantes, de acordo com o homologado pela autoridade competente, para as características construtivas e técnicas dos veículos."
+     "ficou": "Especificações dos fabricantes, de acordo com o homologado pela autoridade competente, para as características construtivas e técnicas dos veículos.",
+     "vale_desde": "2026-12-30"
     },
     {
      "tema": "Outras normas de segurança e saúde no trabalho",
      "onde": "art. 67-F do Código de Trânsito Brasileiro",
      "era": "não havia regra",
-     "ficou": "O novo artigo preserva expressamente as demais normas de segurança e saúde no trabalho."
+     "ficou": "O novo artigo preserva expressamente as demais normas de segurança e saúde no trabalho.",
+     "vale_desde": "2026-12-30"
     }
    ],
    "noticias": [
@@ -119,6 +130,8 @@
    "norma": "Lei nº 15.607, de 2026",
    "promovido_em": "2026-12-30T20:09:52+00:00",
    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15607.htm",
+   "publicada_em": "2026-12-29",
+   "vacatio_legis": "",
    "titulo": "Educação financeira entra no currículo do ensino fundamental e médio como tema transversal",
    "resumo": "A Lei de Diretrizes e Bases passa a prever a educação financeira como componente curricular do ensino fundamental e do ensino médio, na forma de tema transversal e integrador. A mudança alcança os currículos das escolas e, com eles, os sistemas de ensino e os estudantes dessas duas etapas.",
    "vigencia": "Desde 29/12/2026, data da publicação no Diário Oficial da União.",
@@ -131,7 +144,8 @@
      "tema": "Educação financeira no currículo",
      "onde": "art. 26, § 12, da Lei 9.394 (LDB)",
      "era": "não havia regra",
-     "ficou": "Componente curricular do ensino fundamental e do ensino médio, como tema transversal e integrador."
+     "ficou": "Componente curricular do ensino fundamental e do ensino médio, como tema transversal e integrador.",
+     "vale_desde": "2026-12-29"
     }
    ],
    "noticias": [
@@ -160,6 +174,8 @@
    "norma": "Lei nº 15.605, de 2026",
    "promovido_em": "2026-12-30T20:09:52+00:00",
    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15605.htm",
+   "publicada_em": "2026-12-29",
+   "vacatio_legis": "",
    "titulo": "CPP assegura a sustentação oral em habeas corpus e a estende ao agravo interno",
    "resumo": "O CPP agora assegura sustentação oral no julgamento do habeas corpus, se o impetrante a requerer na impetração, e no agravo interno contra decisão monocrática que extinga o habeas corpus ou lhe negue seguimento. A mudança afeta advogados e demais impetrantes, e também revoga o parágrafo do art. 664 que tratava da votação e do empate.",
    "vigencia": "Desde a publicação, em 29 de dezembro de 2026.",
@@ -172,25 +188,29 @@
      "tema": "Sustentação oral no habeas corpus",
      "onde": "art. 664, § 1º, do CPP",
      "era": "não havia regra no CPP",
-     "ficou": "Se o impetrante requerer na impetração, será intimado da data do julgamento, no qual terá assegurada a sustentação oral."
+     "ficou": "Se o impetrante requerer na impetração, será intimado da data do julgamento, no qual terá assegurada a sustentação oral.",
+     "vale_desde": "2026-12-29"
     },
     {
      "tema": "Sustentação oral no agravo interno",
      "onde": "art. 664, § 2º, do CPP",
      "era": "não havia regra no CPP",
-     "ficou": "Cabe no agravo interno contra decisão monocrática que extinga o habeas corpus ou lhe negue seguimento, ainda que analisada a concessão de ofício (art. 654, § 2º)."
+     "ficou": "Cabe no agravo interno contra decisão monocrática que extinga o habeas corpus ou lhe negue seguimento, ainda que analisada a concessão de ofício (art. 654, § 2º).",
+     "vale_desde": "2026-12-29"
     },
     {
      "tema": "Aplicação do CPC",
      "onde": "art. 664, § 3º, do CPP",
      "era": "não havia regra no CPP",
-     "ficou": "Aplica-se o art. 937 do CPC ao julgamento do habeas corpus e do agravo interno contra a decisão monocrática que o extinga ou lhe negue seguimento."
+     "ficou": "Aplica-se o art. 937 do CPC ao julgamento do habeas corpus e do agravo interno contra a decisão monocrática que o extinga ou lhe negue seguimento.",
+     "vale_desde": "2026-12-29"
     },
     {
      "tema": "Votação e empate",
      "onde": "art. 664, parágrafo único, do CPP",
      "era": "Maioria de votos. No empate, o presidente que não tivesse votado desempatava; se já tivesse votado, prevalecia a decisão mais favorável ao paciente.",
-     "ficou": "Parágrafo revogado."
+     "ficou": "Parágrafo revogado.",
+     "vale_desde": "2026-12-29"
     }
    ],
    "noticias": [
@@ -219,6 +239,8 @@
    "norma": "Lei nº 15.602, de 2026",
    "promovido_em": "2026-12-30T20:09:52+00:00",
    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15602.htm",
+   "publicada_em": "2026-12-29",
+   "vacatio_legis": "",
    "titulo": "SUS passa a ter de ofertar cordão de girassóis a pessoas com deficiências ocultas",
    "resumo": "O Estatuto da Pessoa com Deficiência passa a incluir, entre o que a saúde pública deve assegurar, a oferta do cordão de fita com desenhos de girassóis, que identifica pessoas com deficiências ocultas. A oferta segue as normas vigentes do Ministério da Saúde, e a lei foi promulgada pelo Presidente do Senado após o Congresso rejeitar o veto total ao projeto.",
    "vigencia": "Vale desde a publicação, em 29 de dezembro de 2026.",
@@ -232,7 +254,8 @@
      "tema": "Cordão de girassóis no SUS",
      "onde": "art. 18, § 4º, XI, da Lei 13.146",
      "era": "Oferta de órteses, próteses, meios auxiliares de locomoção, medicamentos, insumos e fórmulas nutricionais, conforme as normas do Ministério da Saúde.",
-     "ficou": "A mesma lista passa a incluir o cordão de fita com desenhos de girassóis para identificar pessoas com deficiências ocultas, conforme as normas do Ministério da Saúde."
+     "ficou": "A mesma lista passa a incluir o cordão de fita com desenhos de girassóis para identificar pessoas com deficiências ocultas, conforme as normas do Ministério da Saúde.",
+     "vale_desde": "2026-12-29"
     }
    ],
    "noticias": [
@@ -261,6 +284,8 @@
    "norma": "Lei nº 15.601, de 2026",
    "promovido_em": "2026-12-30T20:09:52+00:00",
    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15601.htm",
+   "publicada_em": "2026-12-29",
+   "vacatio_legis": "",
    "titulo": "CLT cria contrato de primeiro emprego para jovens de 18 a 29 anos, com FGTS de 2% a 6%",
    "resumo": "A CLT passa a ter um contrato por prazo determinado para pessoas de 18 a 29 anos sem vínculo formal anterior, com FGTS reduzido e contribuição patronal de 10%. As empresas só podem usá-lo em novos postos e dentro de um limite de vagas. MEIs e optantes do Simples Nacional não têm a redução da contribuição social.",
    "vigencia": "Desde 29/12/2026, data da publicação.",
@@ -274,37 +299,43 @@
      "tema": "Quem pode ser contratado",
      "onde": "art. 441-A da CLT",
      "era": "não havia regra",
-     "ficou": "18 a 29 anos, sem vínculo formal anterior, que estude, tenha concluído ensino superior ou técnico, ou não o tenha concluído e esteja fora da sala de aula (neste caso, deve voltar à escola)."
+     "ficou": "18 a 29 anos, sem vínculo formal anterior, que estude, tenha concluído ensino superior ou técnico, ou não o tenha concluído e esteja fora da sala de aula (neste caso, deve voltar à escola).",
+     "vale_desde": "2026-12-29"
     },
     {
      "tema": "FGTS",
      "onde": "art. 441-F da CLT",
      "era": "não havia alíquota própria para primeiro emprego",
-     "ficou": "2% para microempresa; 4% para empresa de pequeno porte, entidade sem fins lucrativos ou filantrópica, associação ou sindicato; 6% para as demais."
+     "ficou": "2% para microempresa; 4% para empresa de pequeno porte, entidade sem fins lucrativos ou filantrópica, associação ou sindicato; 6% para as demais.",
+     "vale_desde": "2026-12-29"
     },
     {
      "tema": "Contribuição patronal",
      "onde": "art. 23-A da Lei 8.212 e art. 441-G da CLT",
      "era": "sem regra própria; aplicava-se a contribuição do art. 22, I, da Lei 8.212",
-     "ficou": "10% sobre as remunerações desses empregados, em substituição à do art. 22, I. A redução não vale para MEI nem para optantes do Simples Nacional."
+     "ficou": "10% sobre as remunerações desses empregados, em substituição à do art. 22, I. A redução não vale para MEI nem para optantes do Simples Nacional.",
+     "vale_desde": "2026-12-29"
     },
     {
      "tema": "Limite de vagas",
      "onde": "arts. 441-B e 441-C da CLT",
      "era": "não havia regra",
-     "ficou": "Só novos postos, até 10% da média de empregados do ano anterior. Até 10 empregados: 1 vaga; de 11 a 20: 2. A média de empregados deve ser mantida no ano seguinte ao da base de cálculo."
+     "ficou": "Só novos postos, até 10% da média de empregados do ano anterior. Até 10 empregados: 1 vaga; de 11 a 20: 2. A média de empregados deve ser mantida no ano seguinte ao da base de cálculo.",
+     "vale_desde": "2026-12-29"
     },
     {
      "tema": "Duração do contrato",
      "onde": "art. 441-D da CLT",
      "era": "não havia regra",
-     "ficou": "De 6 a 24 meses, com até 3 renovações dentro desse teto. Pode virar contrato por prazo indeterminado com consentimento do empregado, sem devolução dos benefícios."
+     "ficou": "De 6 a 24 meses, com até 3 renovações dentro desse teto. Pode virar contrato por prazo indeterminado com consentimento do empregado, sem devolução dos benefícios.",
+     "vale_desde": "2026-12-29"
     },
     {
      "tema": "Extinção do contrato",
      "onde": "art. 441-H da CLT",
      "era": "não havia regra",
-     "ficou": "São devidas a indenização sobre o saldo do FGTS e as demais verbas. Não se aplica a indenização do art. 479; vale o direito recíproco de rescisão do art. 481."
+     "ficou": "São devidas a indenização sobre o saldo do FGTS e as demais verbas. Não se aplica a indenização do art. 479; vale o direito recíproco de rescisão do art. 481.",
+     "vale_desde": "2026-12-29"
     }
    ],
    "noticias": [
@@ -348,6 +379,8 @@
    "norma": "Lei nº 15.588, de 2026",
    "promovido_em": "2026-12-30T20:09:52+00:00",
    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15588.htm",
+   "publicada_em": "2026-12-16",
+   "vacatio_legis": "",
    "titulo": "Big techs pagam CIDE de 5% e CSLL dos bancos sobe de 20% para 25%",
    "resumo": "A lei cria a CIDE-Digital, de 5% sobre a receita de grandes empresas com publicidade digital, intermediação em plataformas e exploração de dados, e eleva a CSLL dos bancos. Pessoas físicas passam a pagar 5% de IR na fonte sobre LCI, LCA, CRI, CRA e LIG. A lei também fixa alíquotas e regras do Imposto Seletivo sobre produtos como veículos, cigarros e bebidas.",
    "vigencia": "Varia por tema: CIDE-Digital e nova CSLL a partir de 1º de abril de 2027; IR sobre títulos a partir de 1º de janeiro de 2027; Imposto Seletivo a partir de 2 de fevereiro de 2027; regras de perdas com créditos inadimplidos desde a publicação, em 16 de dezembro de 2026.",
@@ -361,25 +394,29 @@
      "tema": "CIDE-Digital",
      "onde": "arts. 1º, 2º, 7º e 9º da Lei 15.588",
      "era": "não havia regra",
-     "ficou": "5% sobre a receita bruta mensal de serviços digitais, para grupos com receita global a partir de € 750 milhões e R$ 100 milhões em serviços digitais ligados ao Brasil, no ano anterior."
+     "ficou": "5% sobre a receita bruta mensal de serviços digitais, para grupos com receita global a partir de € 750 milhões e R$ 100 milhões em serviços digitais ligados ao Brasil, no ano anterior.",
+     "vale_desde": "2027-04-01"
     },
     {
      "tema": "CSLL dos bancos",
      "onde": "art. 3º, II-A, da Lei 7.689",
      "era": "20%",
-     "ficou": "25%"
+     "ficou": "25%",
+     "vale_desde": "2027-04-01"
     },
     {
      "tema": "IR de pessoa física sobre títulos",
      "onde": "arts. 36 a 38 da Lei 15.588",
      "era": "Títulos isentos.",
-     "ficou": "5% na fonte sobre LCI, CRI, LCA, CRA e LIG. Títulos emitidos e integralizados até 31 de dezembro de 2026 seguem as regras anteriores, mesmo se vendidos depois."
+     "ficou": "5% na fonte sobre LCI, CRI, LCA, CRA e LIG. Títulos emitidos e integralizados até 31 de dezembro de 2026 seguem as regras anteriores, mesmo se vendidos depois.",
+     "vale_desde": "2027-01-01"
     },
     {
      "tema": "Perdas com créditos inadimplidos",
      "onde": "arts. 6º-A e 6º-B da Lei 14.467",
      "era": "não havia opção por crédito compensável",
-     "ficou": "A instituição pode converter o saldo de perdas em crédito para compensar tributos federais, com limite anual de 5% (2027 a 2030) e de 8% (2031 a 2040)."
+     "ficou": "A instituição pode converter o saldo de perdas em crédito para compensar tributos federais, com limite anual de 5% (2027 a 2030) e de 8% (2031 a 2040).",
+     "vale_desde": "2026-12-16"
     }
    ],
    "noticias": [
@@ -414,6 +451,8 @@
    "norma": "Lei nº 15.587, de 2026",
    "promovido_em": "2026-12-30T20:09:52+00:00",
    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15587.htm",
+   "publicada_em": "2026-12-16",
+   "vacatio_legis": "",
    "titulo": "Tráfico de animais silvestres vira crime próprio, com reclusão de 2 a 5 anos",
    "resumo": "O comércio, a guarda e o transporte ilegais de animais passam a ter crime próprio, com reclusão de 2 a 5 anos e multa, ou de 3 a 8 anos nas formas qualificadas. Caça sem autorização e maus-tratos a animais silvestres nativos ou em rota migratória e a equídeos também passam a ter reclusão de 2 a 5 anos, o que atinge investigados, réus e quem mantém esses animais. O manejo e o controle de fauna exótica invasora nociva, feitos conforme a lei, ficam ressalvados.",
    "vigencia": "Desde a publicação, em 16/12/2026.",
@@ -427,37 +466,43 @@
      "tema": "Tráfico de animais",
      "onde": "art. 29, § 1º, III, e art. 29-A da Lei 9.605",
      "era": "Vender, adquirir, guardar ou transportar animais, ovos ou produtos sem autorização: detenção de 6 meses a 1 ano e multa.",
-     "ficou": "Crime próprio, que inclui anunciar, permutar, importar e transportar, ainda que de graça, e alcança fauna exótica: reclusão de 2 a 5 anos e multa."
+     "ficou": "Crime próprio, que inclui anunciar, permutar, importar e transportar, ainda que de graça, e alcança fauna exótica: reclusão de 2 a 5 anos e multa.",
+     "vale_desde": "2026-12-16"
     },
     {
      "tema": "Tráfico qualificado",
      "onde": "art. 29-A, § 2º, da Lei 9.605",
      "era": "Pena aumentada de metade em casos como espécie rara ou ameaçada, crime à noite ou em unidade de conservação (art. 29, § 4º).",
-     "ficou": "Reclusão de 3 a 8 anos e multa em dez casos, como espécie ameaçada, fim de lucro, tráfico entre Estados, arma de fogo, morte do animal ou indícios de transnacionalidade."
+     "ficou": "Reclusão de 3 a 8 anos e multa em dez casos, como espécie ameaçada, fim de lucro, tráfico entre Estados, arma de fogo, morte do animal ou indícios de transnacionalidade.",
+     "vale_desde": "2026-12-16"
     },
     {
      "tema": "Matar, caçar ou apanhar animal silvestre",
      "onde": "art. 29 da Lei 9.605",
      "era": "Detenção de 6 meses a 1 ano e multa.",
-     "ficou": "Reclusão de 2 a 5 anos e multa."
+     "ficou": "Reclusão de 2 a 5 anos e multa.",
+     "vale_desde": "2026-12-16"
     },
     {
      "tema": "Maus-tratos a silvestres e equídeos",
      "onde": "art. 32, §§ 1º-D e 1º-E, da Lei 9.605",
      "era": "Detenção de 3 meses a 1 ano e multa.",
-     "ficou": "Silvestres nativos ou em rota migratória: reclusão de 2 a 5 anos e multa. Equídeos: a mesma pena, com proibição da guarda."
+     "ficou": "Silvestres nativos ou em rota migratória: reclusão de 2 a 5 anos e multa. Equídeos: a mesma pena, com proibição da guarda.",
+     "vale_desde": "2026-12-16"
     },
     {
      "tema": "Guarda doméstica de animal silvestre",
      "onde": "art. 29, § 2º, da Lei 9.605",
      "era": "O juiz podia deixar de aplicar a pena na guarda doméstica de espécie não ameaçada de extinção, conforme as circunstâncias.",
-     "ficou": "Dispositivo revogado."
+     "ficou": "Dispositivo revogado.",
+     "vale_desde": "2026-12-16"
     },
     {
      "tema": "Exportar peles e introduzir animais",
      "onde": "arts. 29-A, 30 e 31 da Lei 9.605",
      "era": "Exportar peles e couros brutos de anfíbios e répteis: reclusão de 1 a 3 anos. Introduzir animal no País sem parecer e licença: detenção de 3 meses a 1 ano.",
-     "ficou": "Exportação de peles e couros: reclusão de 2 a 5 anos. O art. 31 foi revogado, e introduzir animal sem autorização entra no art. 29-A, com 2 a 5 anos."
+     "ficou": "Exportação de peles e couros: reclusão de 2 a 5 anos. O art. 31 foi revogado, e introduzir animal sem autorização entra no art. 29-A, com 2 a 5 anos.",
+     "vale_desde": "2026-12-16"
     }
    ],
    "noticias": [
@@ -493,389 +538,11 @@
    "escrito_em": "2026-12-31T01:10:22+00:00"
   },
   {
-   "norma": "Lei nº 15.450, de 2026",
-   "promovido_em": "2026-12-30T20:09:52+00:00",
-   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15450.htm",
-   "titulo": "Campanhas de saúde devem tratar do uso excessivo de psicofármacos por crianças",
-   "resumo": "O art. 14 do ECA passa a incluir, nas campanhas de educação sanitária do SUS, a prevenção do uso indiscriminado, desnecessário ou excessivo de psicofármacos em crianças e adolescentes. As campanhas previstas no artigo são voltadas a pais, educadores e alunos.",
-   "vigencia": "Desde 28 de dezembro de 2026, 180 dias após a publicação oficial, feita em 1º de julho de 2026.",
-   "atencao": "",
-   "areas": [
-    "Criança e Adolescente",
-    "Saúde"
-   ],
-   "comparacao": [
-    {
-     "tema": "Psicofármacos nas campanhas de saúde",
-     "onde": "art. 14, § 6º, do ECA",
-     "era": "não havia regra",
-     "ficou": "A prevenção do uso indiscriminado, desnecessário ou excessivo de psicofármacos em crianças e adolescentes é tema das campanhas de educação sanitária do caput do art. 14."
-    }
-   ],
-   "noticias": [
-    {
-     "titulo": "Lei prevê campanha contra o uso excessivo de psicofármacos por menores",
-     "veiculo": "Agência Senado",
-     "url": "https://www12.senado.leg.br/noticias/materias/2026/07/01/lei-preve-campanha-contra-o-uso-excessivo-de-psicofarmacos-por-menores",
-     "data": "2026-07-01"
-    },
-    {
-     "titulo": "Lei prevê campanha contra o uso excessivo de psicofármacos por crianças e adolescentes",
-     "veiculo": "Agência Câmara",
-     "url": "https://www.camara.leg.br/noticias/1286976-lei-preve-campanha-contra-o-uso-excessivo-de-psicofarmacos-por-criancas-e-adolescentes/",
-     "data": "2026-07-02"
-    }
-   ],
-   "artigos": {
-    "lei_eca.json": [
-     "14"
-    ]
-   },
-   "escrito_por": "claude-sonnet-5-6",
-   "escrito_em": "2026-12-31T01:10:48+00:00"
-  },
-  {
-   "norma": "Lei nº 15.164, de 2025",
-   "promovido_em": "2026-12-30T20:09:52+00:00",
-   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15164.htm",
-   "titulo": "Fundo Social do pré-sal passa a financiar habitação social e resposta a calamidades",
-   "resumo": "O Fundo Social ganha novos destinos, pode abastecer linhas de financiamento e passa a ser fonte do Minha Casa, Minha Vida. A União também fica autorizada a leiloar direitos no pré-sal, o que interessa a empresas de petróleo, agentes financeiros, entes em calamidade e famílias atendidas pelo programa.",
-   "vigencia": "Vale desde a publicação, em 15 de julho de 2025. As isenções e alíquotas zero valem de 1º de janeiro de 2026 a 31 de dezembro de 2030. A destinação de 5% depende de lei específica e dura 5 exercícios financeiros.",
-   "atencao": "A MP 1.382, de 2026, que alterou ou revogou regras do FGHab, perdeu a vigência; em operações feitas enquanto ela valeu, confira qual redação se aplica.",
-   "areas": [
-    "Administrativo",
-    "Tributário"
-   ],
-   "comparacao": [
-    {
-     "tema": "Destinos do Fundo Social",
-     "onde": "art. 47 da Lei 12.351",
-     "era": "não havia regra para linhas de financiamento em calamidade pública nem para a gestão do Suas",
-     "ficou": "Inclui habitação social, infraestrutura social e hídrica, segurança alimentar, povos indígenas, calamidades, gestão do Suas e crédito em ente em estado de calamidade."
-    },
-    {
-     "tema": "Educação pública e saúde",
-     "onde": "art. 6º da Lei 15.164",
-     "era": "não havia regra",
-     "ficou": "O orçamento destinará o equivalente a 5% do montante do exercício, com recursos do Fundo Social, por 5 exercícios, nos termos de lei específica e sem prejuízo da Lei 12.858."
-    },
-    {
-     "tema": "Leilão de direitos no pré-sal",
-     "onde": "arts. 46-A a 46-C da Lei 12.351",
-     "era": "não havia regra",
-     "ficou": "A União pode leiloar direitos e obrigações de acordos de individualização em áreas não concedidas ou não partilhadas. Vence o maior lance, pago na assinatura ou, conforme o edital, em até 90 dias."
-    },
-    {
-     "tema": "Linhas de financiamento",
-     "onde": "art. 59-A da Lei 12.351",
-     "era": "não havia regra",
-     "ficou": "Recursos do Fundo Social podem abastecer linhas de fundos ou políticas públicas previstas em lei, sem uso para garantias e sem a União assumir o risco de crédito."
-    },
-    {
-     "tema": "Benefícios fiscais",
-     "onde": "art. 60-A da Lei 12.351 e art. 5º da Lei 15.164",
-     "era": "não havia regra",
-     "ficou": "Isenção de IRPJ e CSLL e alíquota zero de PIS/Pasep e Cofins para operações reembolsáveis com recursos do Fundo Social e para receitas do Fundo Rio Doce, de 2026 a 2030."
-    },
-    {
-     "tema": "Garantia para melhorias habitacionais",
-     "onde": "art. 20, IV, da Lei 11.977",
-     "era": "não havia regra",
-     "ficou": "O FGHab pode garantir parte do risco de crédito para melhorias em áreas urbanas, para mutuários nas faixas de renda das alíneas “a” e “b” do art. 5º, I, da Lei 14.620."
-    }
-   ],
-   "noticias": [
-    {
-     "titulo": "Sancionada com vetos lei que amplia destinação do Fundo Social do Pré-Sal",
-     "veiculo": "Agência Senado",
-     "url": "https://www12.senado.leg.br/noticias/materias/2025/07/15/sancionada-com-vetos-lei-que-amplia-destinacao-do-fundo-social-do-pre-sal",
-     "data": "2025-07-15"
-    },
-    {
-     "titulo": "Sancionada lei que amplia uso do Fundo Social do pré-sal",
-     "veiculo": "Congresso em Foco",
-     "url": "https://www.congressoemfoco.com.br/noticia/110223/sancionada-lei-que-amplia-uso-do-fundo-social-do-pre-sal",
-     "data": ""
-    }
-   ],
-   "artigos": {
-    "lei_l11977.json": [
-     "20",
-     "20",
-     "24",
-     "27-A",
-     "30-A"
-    ]
-   },
-   "escrito_por": "claude-sonnet-5-6",
-   "escrito_em": "2026-12-31T01:10:39+00:00"
-  },
-  {
-   "norma": "Lei Complementar nº 237, de 2026",
-   "promovido_em": "2026-12-30T20:09:52+00:00",
-   "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp237.htm",
-   "titulo": "Municípios de até 65 mil habitantes não precisam provar quitação para receber repasses",
-   "resumo": "Municípios com até 65.000 habitantes ficam dispensados de comprovar, para receber transferências voluntárias, que estão em dia com tributos, empréstimos, financiamentos e prestações de contas perante o ente que repassa. A lei também inclui datacenters, programas de apoio a pessoas com câncer e com deficiência e resseguradoras locais (IRPJ e CSLL) nas exceções a restrições para benefícios tributários em 2026, desde que compatíveis com a meta de resultado primário e previstos na lei orçamentária anual.",
-   "vigencia": "Dispensa para os municípios: desde 23/12/2026, com a publicação da parte antes vetada. Exceções para benefícios tributários: desde 15/09/2026.",
-   "atencao": "A exceção para benefícios tributários se limita aos concedidos no exercício de 2026, que termina em 31/12/2026.",
-   "areas": [
-    "Direito Financeiro",
-    "Direito Tributário"
-   ],
-   "comparacao": [
-    {
-     "tema": "Adimplência e prestação de contas em transferências voluntárias",
-     "onde": "art. 25, § 4º, da LC 101 (LRF)",
-     "era": "Todo beneficiário precisava comprovar estar em dia com tributos, empréstimos, financiamentos e prestação de contas perante o ente transferidor.",
-     "ficou": "Municípios com até 65.000 habitantes ficam dispensados dessa comprovação. O texto do § 4º alcança só a alínea “a” do inciso IV do § 1º."
-    }
-   ],
-   "noticias": [
-    {
-     "titulo": "Cidades com até 65 mil habitantes não precisarão comprovar regularidade fiscal",
-     "veiculo": "ConJur",
-     "url": "https://conjur.com.br/2026-dez-18/cidades-com-ate-65-mil-habitantes-nao-precisarao-comprovar-regularidade-fiscal/",
-     "data": "2026-12-18"
-    },
-    {
-     "titulo": "Lei facilita corte de impostos para data centers e programas contra câncer",
-     "veiculo": "Agência Senado",
-     "url": "https://www12.senado.leg.br/noticias/materias/2026/09/16/lei-facilita-corte-de-impostos-para-data-centers-e-programas-contra-cancer",
-     "data": "2026-09-16"
-    }
-   ],
-   "artigos": {
-    "lei_lrf.json": [
-     "25"
-    ]
-   },
-   "escrito_por": "claude-sonnet-5-6",
-   "escrito_em": "2026-12-31T01:10:06+00:00"
-  },
-  {
-   "norma": "Emenda Constitucional nº 141, de 2026",
-   "promovido_em": "2026-12-30T20:09:52+00:00",
-   "url": "https://www.planalto.gov.br/ccivil_03/constituicao/Emendas/Emc/emc141.htm",
-   "titulo": "Jornada semanal cai para 42 horas em 16/12/2026 e 40 em 16/12/2027, com 2 dias de repouso",
-   "resumo": "A Constituição passa a limitar a jornada normal a 8 horas diárias e 40 semanais, com 2 dias de repouso semanal remunerado, sendo a queda para 40 horas feita em duas etapas. A mudança alcança os contratos de trabalho em vigor, sem redução nominal, proporcional ou de qualquer outra espécie nos salários e pisos. Jornadas já fixadas em 40 horas ou menos não sofrem redução proporcional, mas seguem a regra dos 2 dias de repouso.",
-   "vigencia": "Publicada em 16/10/2026: 2 dias de repouso e limite de 42 horas a partir de 16/12/2026; limite de 40 horas a partir de 16/12/2027. Os demais dispositivos valem desde 16/10/2026, observados os prazos próprios.",
-   "atencao": "Há liminar do STF de 12/11/2026 (ADIs 8.041 e 8.042), pendente de julgamento pelo Plenário, que reduz para 180 dias o prazo de adaptação dos contratos administrativos e, sem norma coletiva até 15/12/2026, admite 42 horas em cinco dias de até 8h24 sem adicional pelos 24 minutos excedentes, por isso confira o andamento antes de aplicar os prazos.",
-   "areas": [
-    "Direito do Trabalho",
-    "Direito Constitucional"
-   ],
-   "comparacao": [
-    {
-     "tema": "Jornada semanal",
-     "onde": "art. 7º, XIII, da Constituição e art. 6º da EC",
-     "era": "Até 8 horas diárias e 44 semanais.",
-     "ficou": "Até 8 horas diárias e 40 semanais, com etapa de 42 horas a partir de 16/12/2026 e de 40 horas a partir de 16/12/2027."
-    },
-    {
-     "tema": "Repouso semanal",
-     "onde": "art. 7º, XV, da Constituição",
-     "era": "Repouso semanal remunerado, preferencialmente aos domingos.",
-     "ficou": "Repouso semanal remunerado de 2 dias, um deles preferencialmente aos domingos."
-    },
-    {
-     "tema": "Regime compensatório do repouso",
-     "onde": "art. 7º, § 2º, da Constituição",
-     "era": "não havia regra",
-     "ficou": "Excepcionalmente, norma coletiva pode garantir média de 2 dias de repouso por semana no mês-calendário, com pelo menos 1 dia dentro do período máximo de 1 semana de trabalho."
-    },
-    {
-     "tema": "Empregado de nível superior e alta renda",
-     "onde": "art. 8º da EC",
-     "era": "não havia regra na Constituição",
-     "ficou": "Com remuneração mensal a partir de 2,5 vezes o teto do RGPS, fica fora das regras de jornada e ponto, salvo exceções. Mantém o repouso. Não vale para empregados públicos."
-    },
-    {
-     "tema": "Cláusulas coletivas incompatíveis",
-     "onde": "art. 3º da EC",
-     "era": "não havia regra",
-     "ficou": "Cláusulas sobre jornada e repouso incompatíveis com a EC ficam sem efeito após 2 meses da publicação."
-    },
-    {
-     "tema": "Contratos da administração pública com mão de obra",
-     "onde": "art. 9º da EC",
-     "era": "não havia regra",
-     "ficou": "Nos contratos vigentes em 16/10/2026, a redução da jornada depende de aditamento para reequilíbrio econômico-financeiro, a formalizar em até 1 ano, quando passa a valer mesmo sem aditivo."
-    }
-   ],
-   "noticias": [
-    {
-     "titulo": "Congresso promulga emenda que acaba com escala 6x1 e estabelece jornada máxima de 40 horas semanais",
-     "veiculo": "Agência Câmara",
-     "url": "https://www.camara.leg.br/noticias/1311797-congresso-promulga-emenda-que-acaba-com-escala-6x1-e-estabelece-jornada-maxima-de-40-horas-semanais",
-     "data": "2026-10-16"
-    },
-    {
-     "titulo": "O fim da escala 6x1: O que a EC 141/26, o decreto, a portaria e o STF já definiram e o que ainda está em aberto",
-     "veiculo": "Migalhas",
-     "url": "https://www.migalhas.com.br/depeso/469573/o-fim-da-escala-6x1-o-que-a-ec-141-26-a-portaria-e-stf-ja-definiram",
-     "data": "2026-12-01"
-    },
-    {
-     "titulo": "2026 foi o ano em que o Congresso redefiniu os limites da jornada",
-     "veiculo": "ConJur",
-     "url": "https://conjur.com.br/2026-dez-13/2026-foi-o-ano-em-que-o-congresso-redefiniu-os-limites-da-jornada/",
-     "data": "2026-12-13"
-    }
-   ],
-   "artigos": {
-    "lei_cf.json": [
-     "7"
-    ]
-   },
-   "escrito_por": "claude-sonnet-5-6",
-   "escrito_em": "2026-12-31T01:11:52+00:00"
-  },
-  {
-   "norma": "Medida Provisória nº 1.405, de 2026",
-   "promovido_em": "2026-12-14T21:18:31+00:00",
-   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1405.htm",
-   "titulo": "Segurança pública sai da Justiça e ganha ministério próprio, com PF e PRF",
-   "resumo": "O Ministério da Justiça e Segurança Pública foi dividido em Ministério da Justiça e Ministério da Segurança Pública, que passa a responder por PF, PRF, Polícia Penal Federal, política penal, Fundo Nacional de Segurança Pública e Fundo Penitenciário Nacional. O Ministério da Justiça recebe a ABIN, fica com o Fundo Nacional Antidrogas (Funad) e assume atribuições da Senad na destinação de bens perdidos em processos da Lei de Drogas.",
-   "vigencia": "Desde a publicação no Diário Oficial da União, em 4/12/2026.",
-   "atencao": "Em processos da Lei de Drogas com condenação transitada em julgado, a relação dos bens, direitos e valores perdidos deve ser remetida ao Ministério da Justiça, e não mais à Senad.",
-   "areas": [
-    "Administrativo",
-    "Penal"
-   ],
-   "comparacao": [
-    {
-     "tema": "Estrutura ministerial",
-     "onde": "arts. 17, 35 e 45-A da Lei 14.600",
-     "era": "Um só órgão: Ministério da Justiça e Segurança Pública.",
-     "ficou": "Dois órgãos: Ministério da Justiça e Ministério da Segurança Pública, este com PF, PRF, Polícia Penal Federal e coordenação do Sistema Único de Segurança Pública."
-    },
-    {
-     "tema": "Bens perdidos após condenação definitiva",
-     "onde": "art. 63, § 4º, da Lei 11.343",
-     "era": "O juiz remetia à Senad a relação dos bens, direitos e valores perdidos em favor da União.",
-     "ficou": "O juiz remete essa relação ao Ministério da Justiça, de ofício ou a requerimento do Ministério Público."
-    },
-    {
-     "tema": "Destinação de bens não leiloados antes",
-     "onde": "art. 63-C, caput, da Lei 11.343",
-     "era": "Cabia à Senad, do Ministério da Justiça e Segurança Pública.",
-     "ficou": "Cabe ao Ministério da Justiça destinar os bens apreendidos, não leiloados em caráter cautelar, com perdimento decretado em favor da União."
-    },
-    {
-     "tema": "Imóveis perdidos em favor da União",
-     "onde": "art. 63, § 4º-A, II, da Lei 11.343",
-     "era": "O juiz determinava à Secretaria de Coordenação e Governança do Patrimônio da União a incorporação e entrega do imóvel.",
-     "ficou": "A ordem de incorporação e entrega vai à Secretaria do Patrimônio da União, do Ministério da Gestão, quando não for o caso de alienação."
-    },
-    {
-     "tema": "Convênios sobre drogas",
-     "onde": "art. 64 da Lei 11.343",
-     "era": "A União atuava por meio da Senad e podia liberar equipamentos e recursos arrecadados por ela.",
-     "ficou": "A União atua pelos Ministérios da Justiça e da Segurança Pública, cada um em sua competência, e pode liberar equipamentos e recursos do Funad."
-    },
-    {
-     "tema": "Convênios para destinar bens",
-     "onde": "art. 63-C, § 7º, da Lei 11.343",
-     "era": "A Senad podia celebrar convênios com entes públicos e comunidades terapêuticas acolhedoras.",
-     "ficou": "A celebração desses convênios passa ao Ministério da Justiça."
-    }
-   ],
-   "noticias": [
-    {
-     "titulo": "País volta a ter Ministério da Segurança Pública",
-     "veiculo": "Agência Senado",
-     "url": "https://www12.senado.leg.br/noticias/materias/2026/12/04/pais-volta-a-ter-ministerio-da-seguranca-publica",
-     "data": "2026-12-04"
-    },
-    {
-     "titulo": "Medida provisória recria Ministério da Segurança Pública",
-     "veiculo": "Agência Câmara",
-     "url": "https://www.camara.leg.br/noticias/1326663-medida-provisoria-recria-ministerio-da-seguranca-publica",
-     "data": "2026-12-07"
-    },
-    {
-     "titulo": "Promulgada Emenda da Segurança Pública e Lula cria ministério para a área",
-     "veiculo": "Agência Senado",
-     "url": "https://www12.senado.leg.br/noticias/materias/2026/12/03/promulgada-emenda-da-seguranca-publica-e-lula-cria-ministerio-para-a-area",
-     "data": "2026-12-03"
-    }
-   ],
-   "artigos": {
-    "lei_ld.json": [
-     "63",
-     "63-C",
-     "64"
-    ]
-   },
-   "escrito_por": "claude-sonnet-5-6",
-   "escrito_em": "2026-12-31T01:11:48+00:00"
-  },
-  {
-   "norma": "Medida Provisória nº 1.382, de 2026",
-   "promovido_em": "2026-12-14T21:18:31+00:00",
-   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1382.htm",
-   "titulo": "MP que previa R$ 750 milhões ao FGHab e revia suas garantias perde a validade",
-   "resumo": "A medida autorizava a União a pôr até R$ 2 bilhões a mais no FGI e até R$ 750 milhões no FGO, além de R$ 750 milhões adicionais no FGHab. Também revogava regras de cobertura do FGHab e renovava por 24 meses o prazo do art. 8º-A, § 4º, da Lei 11.977, com efeito sobre bancos, mutuários e agentes do Minha Casa, Minha Vida. Ela perdeu a validade sem votação no Congresso.",
-   "vigencia": "Vigorou desde a publicação, em 1º/8/2026, até perder a validade em 28/11/2026. A dispensa de comissão em certas garantias do Peac-FGI alcançava desembolsos a partir de 3/8/2026.",
-   "atencao": "Se o Congresso não editar decreto legislativo em 60 dias da perda de validade (até 27/1/2027, contados de 28/11/2026), os atos praticados e as relações constituídas na vigência da MP continuam regidos por ela (art. 62, §§ 3º e 11, da Constituição).",
-   "areas": [
-    "Direito Imobiliário",
-    "Direito Bancário"
-   ],
-   "comparacao": [
-    {
-     "tema": "Risco de crédito e condições da garantia",
-     "onde": "art. 27 da Lei 11.977",
-     "era": "Cobertura limitada conforme a renda, carência, retorno das prestações honradas e risco dividido em 95% para o FGHab e 5% para os agentes financeiros.",
-     "ficou": "A MP revogava o artigo e remetia condições e limites a ato conjunto da Fazenda e das Cidades. Com a perda de validade, a revogação deixou de valer."
-    },
-    {
-     "tema": "Operações cobertas pelo FGHab",
-     "onde": "art. 30 da Lei 11.977",
-     "era": "Imóveis urbanos, requalificação em áreas consolidadas e moradia rural, com cobertura de um único imóvel por mutuário no SFH e cláusula expressa no contrato.",
-     "ficou": "A MP revogava o artigo e previa cobertura de crédito habitacional na forma de ato conjunto. Com a perda de validade, a revogação deixou de valer."
-    },
-    {
-     "tema": "Patrimônio de afetação do FGHab",
-     "onde": "art. 21 da Lei 11.977",
-     "era": "Facultado para a cobertura do art. 20, caput, II, separado do restante do fundo, impenhorável por outras obrigações e registrado em cartório de títulos e documentos.",
-     "ficou": "A MP levava a regra ao art. 20, §§ 7º e 8º, para situações previstas em ato conjunto. Com a perda de validade, a revogação do art. 21 deixou de valer."
-    }
-   ],
-   "noticias": [
-    {
-     "titulo": "MP que modificava Desenrola e Minha Casa, Minha Vida perde validade",
-     "veiculo": "Congresso em Foco",
-     "url": "https://congressoemfoco.com.br/noticia/132224/mp-que-modificava-desenrola-e-minha-casa-minha-vida-perde-validade",
-     "data": "2026-12-07"
-    },
-    {
-     "titulo": "Medida provisória reforça crédito e habitação e altera programas Desenrola e Minha Casa, Minha Vida",
-     "veiculo": "Agência Câmara",
-     "url": "https://www.camara.leg.br/noticias/1294803-medida-provisoria-reforca-credito-e-habitacao-e-altera-programas-desenrola-e-minha-casa-minha-vida",
-     "data": ""
-    },
-    {
-     "titulo": "Governo federal libera R$ 3,5 bilhões para fundos de crédito e habitação",
-     "veiculo": "O Tempo",
-     "url": "https://www.otempo.com.br/politica/2026/8/1/governo-federal-libera-r-35-bilhoes-para-fundos-de-credito-e-habitacao",
-     "data": "2026-08-01"
-    }
-   ],
-   "artigos": {
-    "lei_l11977.json": [
-     "21",
-     "27",
-     "30"
-    ]
-   },
-   "escrito_por": "claude-sonnet-5-6",
-   "escrito_em": "2026-12-31T01:12:32+00:00"
-  },
-  {
    "norma": "Medida Provisória nº 1.350, de 2026",
    "promovido_em": "2026-12-14T21:18:31+00:00",
    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1350.htm",
+   "publicada_em": "",
+   "vacatio_legis": "",
    "titulo": "Garantia do FGHab em crédito para reforma alcançou mais faixas de renda urbana",
    "resumo": "A medida provisória permitiu que o Fundo Garantidor da Habitação Popular (FGHab) cobrisse parte do risco do crédito para melhorias em moradias urbanas de mutuários com a renda do art. 5º, I e § 1º-A, da Lei 14.620, e não só das alíneas \"a\" e \"b\" do inciso I. A mudança interessa a famílias que buscam crédito para reforma e a bancos que o concedem, mas a medida perdeu a vigência sem virar lei.",
    "vigencia": "Em vigor desde a publicação, em abril de 2026, com vigência encerrada em 10 de dezembro de 2026. Nesse intervalo, a MP 1.382 a revogou em agosto e perdeu a eficácia em novembro.",
@@ -889,7 +556,8 @@
      "tema": "Renda do mutuário na garantia de crédito para melhorias urbanas",
      "onde": "art. 20, IV, da Lei 11.977",
      "era": "Renda familiar mensal das alíneas \"a\" e \"b\" do inciso I do caput do art. 5º da Lei 14.620/2023.",
-     "ficou": "Na vigência da MP: renda familiar mensal do art. 5º, caput, inciso I, e § 1º-A, da Lei 14.620/2023."
+     "ficou": "Na vigência da MP: renda familiar mensal do art. 5º, caput, inciso I, e § 1º-A, da Lei 14.620/2023.",
+     "vale_desde": ""
     }
    ],
    "noticias": [
@@ -921,355 +589,11 @@
    "escrito_em": "2026-12-31T01:12:14+00:00"
   },
   {
-   "norma": "Lei nº 15.579, de 2026",
-   "promovido_em": "2026-12-14T21:18:31+00:00",
-   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15579.htm",
-   "titulo": "Prazo para reparação por crime sexual na infância é de 20 anos após a vítima fazer 18",
-   "resumo": "O Código Civil passa a fixar em 20 anos o prazo para a reparação civil de crianças e adolescentes vítimas de crimes contra a dignidade sexual, contados da data em que a vítima completa 18 anos. A mudança afeta vítimas, pessoas demandadas a indenizar e advogados que atuam em ações de reparação.",
-   "vigencia": "Desde 10/12/2026, data da publicação no Diário Oficial da União.",
-   "atencao": "A lei não traz regra de transição, por isso, em fatos anteriores a 10/12/2026, verifique se o prazo antigo já havia terminado e avalie a aplicação da lei no tempo antes de propor ou contestar a ação.",
-   "areas": [
-    "Direito Civil",
-    "Direito da Criança e do Adolescente"
-   ],
-   "comparacao": [
-    {
-     "tema": "Prazo de prescrição",
-     "onde": "art. 206, § 3º, V, e § 6º, do Código Civil",
-     "era": "3 anos para a pretensão de reparação civil, na regra geral.",
-     "ficou": "20 anos para a reparação civil de crianças e adolescentes vítimas de crimes contra a dignidade sexual."
-    },
-    {
-     "tema": "Início da contagem",
-     "onde": "art. 206, § 6º, do Código Civil",
-     "era": "não havia regra específica no art. 206 para essas vítimas",
-     "ficou": "O prazo conta da data em que a vítima completa 18 anos."
-    },
-    {
-     "tema": "Crimes abrangidos",
-     "onde": "art. 206, § 6º, do Código Civil",
-     "era": "não havia regra específica no art. 206 para esses crimes",
-     "ficou": "Crimes contra a dignidade sexual previstos no Código Penal, no Estatuto da Criança e do Adolescente ou em legislação especial."
-    }
-   ],
-   "noticias": [
-    {
-     "titulo": "Lei estende para 20 anos prazo de reparação civil para abuso sexual",
-     "veiculo": "Agência Senado",
-     "url": "https://www12.senado.leg.br/noticias/materias/2026/12/10/lei-estende-para-20-anos-prazo-de-reparacao-civil-para-abuso-sexual",
-     "data": "2026-12-10"
-    },
-    {
-     "titulo": "Nova lei fixa prazo maior para pedido de reparação por crime sexual contra crianças e adolescentes",
-     "veiculo": "Agência Câmara",
-     "url": "https://www.camara.leg.br/noticias/1328177-nova-lei-fixa-prazo-maior-para-pedido-de-reparacao-por-crime-sexual-contra-criancas-e-adolescentes",
-     "data": "2026-12-10"
-    },
-    {
-     "titulo": "Prescrição da reparação por crimes sexuais contra menores",
-     "veiculo": "Migalhas",
-     "url": "https://www.migalhas.com.br/coluna/migalhas-de-responsabilidade-civil/470987/prescricao-da-reparacao-por-crimes-sexuais-contra-menores",
-     "data": "2026-12-22"
-    }
-   ],
-   "artigos": {
-    "lei_cc.json": [
-     "206"
-    ]
-   },
-   "escrito_por": "claude-sonnet-5-6",
-   "escrito_em": "2026-12-31T01:12:53+00:00"
-  },
-  {
-   "norma": "Lei nº 15.571, de 2026",
-   "promovido_em": "2026-12-14T21:18:31+00:00",
-   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15571.htm",
-   "titulo": "SUS passa a ter entre seus objetivos o estímulo ao autocuidado responsável",
-   "resumo": "O estímulo ao autocuidado responsável entra nos objetivos do SUS, na assistência às pessoas, e um regulamento instituirá diretrizes nacionais para promovê-lo. A lei também cria o Dia Nacional do Autocuidado, em 24 de julho, com atividades voltadas a profissionais de saúde e ao público em geral.",
-   "vigencia": "Desde 7 de dezembro de 2026, data da publicação no Diário Oficial da União.",
-   "atencao": "",
-   "areas": [
-    "Direito da Saúde"
-   ],
-   "comparacao": [
-    {
-     "tema": "Objetivos do SUS",
-     "onde": "art. 5º, III, da Lei 8.080",
-     "era": "Assistência por ações de promoção, proteção e recuperação da saúde, com ações assistenciais e atividades preventivas integradas.",
-     "ficou": "A mesma assistência, agora também com o estímulo ao autocuidado responsável."
-    },
-    {
-     "tema": "Diretrizes nacionais",
-     "onde": "art. 4º da Lei 15.571",
-     "era": "não havia regra",
-     "ficou": "O regulamento instituirá diretrizes nacionais para a promoção do autocuidado responsável."
-    },
-    {
-     "tema": "Conceito de autocuidado",
-     "onde": "art. 2º da Lei 15.571",
-     "era": "não havia regra",
-     "ficou": "Capacidade de indivíduos, famílias e comunidades de promover e manter a saúde, prevenir e lidar com doenças e incapacidades, com ou sem apoio de profissional de saúde."
-    },
-    {
-     "tema": "Práticas incluídas",
-     "onde": "art. 2º, parágrafo único, da Lei 15.571",
-     "era": "não havia regra",
-     "ficou": "Automonitoramento, autoteste, autogestão, reconhecimento e gestão de sintomas, uso responsável de medicamentos, aplicação de tratamentos recebidos e hábitos saudáveis."
-    },
-    {
-     "tema": "Data nacional",
-     "onde": "art. 1º da Lei 15.571",
-     "era": "não havia regra",
-     "ficou": "Dia Nacional do Autocuidado em 24 de julho, com palestras, campanhas de conscientização e treinamentos para profissionais de saúde e o público em geral."
-    }
-   ],
-   "noticias": [
-    {
-     "titulo": "Lei cria Dia Nacional do Autocuidado em 24 de julho e inclui o tema nas ações do SUS",
-     "veiculo": "A Crítica de Campo Grande",
-     "url": "https://acritica.net/nacional/lei-dia-nacional-do-autocuidado-24-julho-sus/",
-     "data": ""
-    },
-    {
-     "titulo": "Brasil institui Dia Nacional do Autocuidado",
-     "veiculo": "Guaíra News",
-     "url": "https://www.guairanews.com/2026/12/07/lei-dia-nacional-do-autocuidado-24-julho/",
-     "data": "2026-12-07"
-    },
-    {
-     "titulo": "Lei sancionada institui o Dia Nacional do Autocuidado, em 24 de julho, e inclui o tema nas ações do SUS",
-     "veiculo": "Atlas Público",
-     "url": "https://atlaspublico.com.br/noticias/lei-sancionada-institui-o-dia-nacional-do-autocuidado-em-24-108331",
-     "data": ""
-    }
-   ],
-   "artigos": {
-    "lei_l8080.json": [
-     "5"
-    ]
-   },
-   "escrito_por": "claude-sonnet-5-6",
-   "escrito_em": "2026-12-31T01:11:55+00:00"
-  },
-  {
-   "norma": "Lei nº 15.555, de 2026",
-   "promovido_em": "2026-12-14T21:18:31+00:00",
-   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15555.htm",
-   "titulo": "Educação básica obrigatória e gratuita no ECA vai dos 4 aos 17 anos",
-   "resumo": "O ECA passa a garantir educação básica obrigatória e gratuita dos 4 aos 17 anos, no lugar da obrigatoriedade centrada no ensino fundamental. Os programas suplementares alcançam todas as etapas da educação básica, e os dirigentes de todos os estabelecimentos dessa educação devem fazer as comunicações ao Conselho Tutelar.",
-   "vigencia": "Desde 27 de novembro de 2026, data da publicação no Diário Oficial da União.",
-   "atencao": "",
-   "areas": [
-    "Direito da Criança e do Adolescente",
-    "Direito Educacional"
-   ],
-   "comparacao": [
-    {
-     "tema": "Ensino obrigatório e gratuito",
-     "onde": "art. 54, I, do ECA",
-     "era": "Ensino fundamental obrigatório e gratuito, inclusive para os que a ele não tiveram acesso na idade própria.",
-     "ficou": "Educação básica obrigatória e gratuita dos 4 aos 17 anos, assegurada sua oferta gratuita a todos que a ela não tiveram acesso na idade própria."
-    },
-    {
-     "tema": "Ensino médio",
-     "onde": "art. 54, II, do ECA",
-     "era": "Progressiva extensão da obrigatoriedade e gratuidade ao ensino médio.",
-     "ficou": "Inciso revogado."
-    },
-    {
-     "tema": "Programas suplementares",
-     "onde": "art. 54, VII, do ECA",
-     "era": "Material didático-escolar, transporte, alimentação e assistência à saúde no ensino fundamental.",
-     "ficou": "Material didático-escolar, transporte, alimentação e assistência à saúde em todas as etapas da educação básica."
-    },
-    {
-     "tema": "Comunicação ao Conselho Tutelar",
-     "onde": "art. 56 do ECA",
-     "era": "Dever dos dirigentes de estabelecimentos de ensino fundamental.",
-     "ficou": "Dever dos dirigentes de estabelecimentos de educação básica."
-    },
-    {
-     "tema": "Recenseamento, chamada e frequência",
-     "onde": "art. 54, § 3º, do ECA",
-     "era": "O poder público recenseava os educandos no ensino fundamental, fazia a chamada e zelava pela frequência junto aos pais ou responsável.",
-     "ficou": "O dever recai sobre os educandos da educação básica obrigatória e gratuita dos 4 aos 17 anos, com zelo pela frequência junto com os pais ou o responsável."
-    },
-    {
-     "tema": "Inserção de excluídos",
-     "onde": "art. 57 do ECA",
-     "era": "Estímulo a pesquisas e propostas para inserir crianças e adolescentes excluídos do ensino fundamental obrigatório.",
-     "ficou": "Estímulo a pesquisas e propostas para inserir crianças e adolescentes excluídos da educação básica obrigatória."
-    }
-   ],
-   "noticias": [
-    {
-     "titulo": "Nova lei atualiza ECA para garantir educação básica obrigatória",
-     "veiculo": "Agência Câmara",
-     "url": "https://www.camara.leg.br/noticias/1323921-nova-lei-atualiza-eca-para-garantir-educacao-basica-obrigatoria",
-     "data": "2026-11-30"
-    },
-    {
-     "titulo": "Lula sanciona atualização do ECA sobre ensino obrigatório dos 4 aos 17 anos",
-     "veiculo": "Migalhas",
-     "url": "https://www.migalhas.com.br/quentes/469410/lula-sanciona-atualizacao-do-eca-sobre-ensino-obrigatorio-dos-4-aos-17-anos",
-     "data": "2026-11-27"
-    },
-    {
-     "titulo": "Lei que atualiza ECA para garantir educação básica obrigatória é sancionada",
-     "veiculo": "Agência Senado",
-     "url": "https://www12.senado.leg.br/noticias/audios/2026/12/lei-que-atualiza-eca-para-garantir-educacao-basica-obrigatoria-e-sancionada",
-     "data": "2026-12-01"
-    }
-   ],
-   "artigos": {
-    "lei_eca.json": [
-     "54",
-     "56",
-     "57"
-    ]
-   },
-   "escrito_por": "claude-sonnet-5-6",
-   "escrito_em": "2026-12-31T01:12:21+00:00"
-  },
-  {
-   "norma": "Lei Complementar nº 241, de 2026",
-   "promovido_em": "2026-12-14T21:18:31+00:00",
-   "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp241.htm",
-   "titulo": "ANP só dá outorga a quem autorizar acesso permanente às suas notas fiscais",
-   "resumo": "A ANP passa a acessar dados de NF-e, NFC-e e CT-e das operações comerciais dos agentes regulados para fiscalizar e regular o setor, com sigilo fiscal mantido. Quem pede outorga precisa autorizar o acesso antes, e quem já tem outorga precisa autorizar para mantê-la válida.",
-   "vigencia": "Desde 8 de dezembro de 2026, data da publicação. Regulamentos, acordos e convênios devem ser expedidos em até 180 dias da publicação, prazo que termina em 6 de junho de 2027.",
-   "atencao": "Quem já tinha outorga em 8 de dezembro de 2026 deve acompanhar o regulamento, que fixará a forma e o prazo para autorizar o acesso, condição para manter o ato válido.",
-   "areas": [
-    "Regulatório",
-    "Tributário"
-   ],
-   "comparacao": [
-    {
-     "tema": "Novas outorgas",
-     "onde": "art. 1º da LC 241",
-     "era": "não havia regra",
-     "ficou": "A ANP só concede concessão ou autorização a quem previamente autorizar, de forma permanente, o acesso aos dados de NF-e, NFC-e e CT-e necessários às atribuições da Agência."
-    },
-    {
-     "tema": "Outorgas já existentes",
-     "onde": "art. 1º, parágrafo único, da LC 241",
-     "era": "não havia regra",
-     "ficou": "O agente deve autorizar o acesso para manter válido o ato e continuar a atividade, na forma e no prazo definidos em regulamento."
-    },
-    {
-     "tema": "Acesso junto aos Fiscos",
-     "onde": "art. 2º da LC 241 e art. 8º, XXXIX, da Lei 9.478",
-     "era": "A ANP podia exigir dos agentes regulados o envio de informações sobre suas operações (art. 8º, XVII, da Lei 9.478).",
-     "ficou": "A ANP também pode obter os dados das notas junto aos Fiscos federal, estaduais e do DF, incluídas informações sob responsabilidade do Comitê Gestor do IBS."
-    },
-    {
-     "tema": "Processo sancionador",
-     "onde": "art. 4º da LC 241",
-     "era": "não havia regra",
-     "ficou": "A ANP deve comunicar à Receita Federal e às Fazendas estaduais e do DF a abertura de processo sancionador que possa ter repercussão tributária no respectivo ente."
-    },
-    {
-     "tema": "Custos do acesso",
-     "onde": "art. 2º, § 3º, da LC 241",
-     "era": "não havia regra",
-     "ficou": "A ANP arca com todos os custos de operacionalização, sem ônus às autoridades fiscais, conforme regulamento."
-    }
-   ],
-   "noticias": [
-    {
-     "titulo": "Lei autoriza ANP a usar notas fiscais no combate a fraudes em combustíveis",
-     "veiculo": "Agência Senado",
-     "url": "https://www12.senado.leg.br/noticias/materias/2026/12/08/lei-autoriza-anp-a-usar-notas-fiscais-no-combate-a-fraudes-em-combustiveis",
-     "data": "2026-12-08"
-    },
-    {
-     "titulo": "Distribuidoras veem avanço em lei que libera notas fiscais à ANP",
-     "veiculo": "Agência iNFRA",
-     "url": "https://agenciainfra.com/blog/distribuidoras-veem-avanco-em-lei-que-libera-notas-fiscais-a-anp/",
-     "data": "2026-12-08"
-    },
-    {
-     "titulo": "Lei vincula autorizações da ANP ao acesso a NF-e, NFC-e e CT-e de agentes regulados",
-     "veiculo": "Contábeis",
-     "url": "https://www.contabeis.com.br/noticias/81720/anp-tera-acesso-a-notas-fiscais-de-empresas-reguladas/",
-     "data": "2026-12-11"
-    }
-   ],
-   "artigos": {
-    "lei_l9478.json": [
-     "8"
-    ]
-   },
-   "escrito_por": "claude-sonnet-5-6",
-   "escrito_em": "2026-12-31T01:11:22+00:00"
-  },
-  {
-   "norma": "Lei Complementar nº 239, de 2026",
-   "promovido_em": "2026-12-14T21:18:31+00:00",
-   "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp239.htm",
-   "titulo": "Executivo pode limitar a compensação de tributos federais quando contiver despesas",
-   "resumo": "O governo federal ganhou instrumentos para conter gastos e, quando usar a contenção autorizada pela nova regra, poderá reduzir a compensação de tributos administrados pela Receita. A lei também muda a redução de benefícios fiscais: isenção e alíquota zero passam a pagar 20% da alíquota padrão, e créditos ficam limitados a 80% do valor original. Contribuintes que compensam créditos ou usam esses benefícios sentem o efeito.",
-   "vigencia": "Em vigor desde 24 de novembro de 2026. As mudanças nos benefícios fiscais produzem efeitos em 1º de março de 2027 para os tributos sujeitos à noventena e em 1º de janeiro de 2027 para os demais.",
-   "atencao": "Quem usa benefícios fiscais deve revisar a apuração já, pois a redução produz efeitos em 1º de janeiro de 2027 ou, para os tributos sujeitos à noventena, em 1º de março de 2027.",
-   "areas": [
-    "Tributário",
-    "Financeiro"
-   ],
-   "comparacao": [
-    {
-     "tema": "Compensação de tributos federais",
-     "onde": "art. 6º-F da LC 200/2023",
-     "era": "não havia regra",
-     "ficou": "Adotada a contenção do art. 6º-C, o Executivo pode reduzir a compensação, até o limite previsto e em percentuais fixados em ato. Ficam fora créditos de PIS/Cofins usados contra débitos de CBS."
-    },
-    {
-     "tema": "Contenção de despesas dentro da tolerância da meta",
-     "onde": "art. 6º-C da LC 200/2023",
-     "era": "não havia regra",
-     "ficou": "O Executivo pode limitar empenho quando o relatório bimestral apontar resultado primário no intervalo inferior de tolerância da meta, desde que o resultado se mantenha nesse intervalo."
-    },
-    {
-     "tema": "Teto de crescimento real da despesa",
-     "onde": "art. 5º, § 5º, da LC 200/2023",
-     "era": "não havia regra",
-     "ficou": "A partir de 2027, no exercício com as medidas do art. 9º da LRF e do art. 6º-C da LC 200, o crescimento real não passa de 2% ao ano."
-    },
-    {
-     "tema": "Compensação financeira entre regimes de previdência",
-     "onde": "art. 8º-C da Lei 9.796",
-     "era": "A despesa federal anual ficava limitada à dotação orçamentária existente na publicação de cada lei orçamentária anual.",
-     "ficou": "De 2027 a 2030, há também o limite de R$ 3.000.000.000,00 ao ano, corrigidos pelo crescimento anual do limite de despesa do art. 3º da LC 200/2023."
-    }
-   ],
-   "noticias": [
-    {
-     "titulo": "Sancionada Lei Complementar nº 239/2026 que traz novas ferramentas para a gestão das contas públicas",
-     "veiculo": "Planalto",
-     "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/11/sancionada-lei-complementar-no-239-2026-que-traz-novas-ferramentas-para-a-gestao-das-contas-publicas",
-     "data": "2026-11-25"
-    },
-    {
-     "titulo": "Lei Complementar Nº 239/2026: novo arcabouço de ajuste fiscal autoriza a limitação das compensações tributárias e institui corte linear de benefícios fiscais",
-     "veiculo": "Cescon Barrieu",
-     "url": "https://cesconbarrieu.com.br/lei-complementar-no-239-2026-novo-arcabouco-de-ajuste-fiscal-autoriza-a-limitacao-das-compensacoes-tributarias-e-institui-corte-linear-de-beneficios-fiscais/",
-     "data": "2026-12-04"
-    }
-   ],
-   "artigos": {
-    "lei_lrf.json": [
-     "17"
-    ],
-    "lei_l9796.json": [
-     "8-C"
-    ]
-   },
-   "escrito_por": "claude-sonnet-5-6",
-   "escrito_em": "2026-12-31T01:11:23+00:00"
-  },
-  {
    "norma": "Emenda Constitucional nº 143, de 2026",
    "promovido_em": "2026-12-14T21:18:31+00:00",
    "url": "https://www.planalto.gov.br/ccivil_03/constituicao/Emendas/Emc/emc143.htm",
+   "publicada_em": "2026-12-13",
+   "vacatio_legis": "",
    "titulo": "União pode barrar precatório por incidente de conformidade a ser julgado no CNJ",
    "resumo": "A emenda permite suspender o pagamento ou barrar o envio de precatórios e fixa regras para perícias, provas e início do pagamento de benefícios, o que atinge credores, segurados e a Fazenda Pública. Também permite doações de empresas a campanhas, nos termos da lei, manda a União criar contribuição sobre serviços digitais de grande porte e prevê limites de despesas quando a dívida pública crescer.",
    "vigencia": "Desde a publicação, em 13/12/2026. Os limites de despesa valem a partir do orçamento de 2027, e o mínimo de 8% do Fundeb para matrículas em tempo integral, a partir do exercício de 2027.",
@@ -1283,37 +607,43 @@
      "tema": "Conferência de precatórios",
      "onde": "art. 100, §§ 5º-A a 5º-C, da CF e art. 3º da EC",
      "era": "não havia regra",
-     "ficou": "Incidente no CNJ pode barrar o envio ou suspender o pagamento. Até ato do CNJ com diretrizes, a AGU pode propô-lo em casos como indícios de fraude, erro de cálculo ou duplicidade."
+     "ficou": "Incidente no CNJ pode barrar o envio ou suspender o pagamento. Até ato do CNJ com diretrizes, a AGU pode propô-lo em casos como indícios de fraude, erro de cálculo ou duplicidade.",
+     "vale_desde": "2026-12-13"
     },
     {
      "tema": "Benefícios na via judicial e administrativa",
      "onde": "art. 195, §§ 21 a 25, da CF",
      "era": "não havia regra",
-     "ficou": "Pagamento conta do requerimento administrativo; perícia judicial segue os critérios administrativos; documento ou fato determinante novo suspende o processo para reanálise em até 60 dias."
+     "ficou": "Pagamento conta do requerimento administrativo; perícia judicial segue os critérios administrativos; documento ou fato determinante novo suspende o processo para reanálise em até 60 dias.",
+     "vale_desde": "2026-12-13"
     },
     {
      "tema": "Foro das ações contra a União",
      "onde": "art. 109, § 2º, da CF",
      "era": "Domicílio do autor, local do ato ou fato, situação da coisa ou, ainda, Distrito Federal.",
-     "ficou": "Domicílio do autor, local do ato ou fato ou situação da coisa. A opção geral pelo Distrito Federal foi retirada."
+     "ficou": "Domicílio do autor, local do ato ou fato ou situação da coisa. A opção geral pelo Distrito Federal foi retirada.",
+     "vale_desde": "2026-12-13"
     },
     {
      "tema": "Dívidas em concessões e PPPs",
      "onde": "art. 175-A da CF",
      "era": "não havia regra",
-     "ficou": "Pagamento na forma e nos prazos do contrato, fora do regime de precatórios. Sem dotação ou pagamento, há prazo judicial para recomposição e, esgotado sem ela, sequestro da quantia."
+     "ficou": "Pagamento na forma e nos prazos do contrato, fora do regime de precatórios. Sem dotação ou pagamento, há prazo judicial para recomposição e, esgotado sem ela, sequestro da quantia.",
+     "vale_desde": "2026-12-13"
     },
     {
      "tema": "Precatórios federais de elevado valor",
      "onde": "art. 100, §§ 5º-D e 5º-E, da CF",
      "era": "não havia regra",
-     "ficou": "Antes do orçamento, passam por câmara de conciliação para acordo direto, com deságio mínimo por faixa de valor e natureza do crédito. Sem acordo até 30 de junho, o pagamento é adiado."
+     "ficou": "Antes do orçamento, passam por câmara de conciliação para acordo direto, com deságio mínimo por faixa de valor e natureza do crédito. Sem acordo até 30 de junho, o pagamento é adiado.",
+     "vale_desde": "2026-12-13"
     },
     {
      "tema": "Limites quando a dívida pública cresce",
      "onde": "art. 166, §§ 21 a 23, da CF",
      "era": "não havia regra",
-     "ficou": "Se a dívida bruta subir em % do PIB, há limites como 70% para custeio administrativo, 80% para gastos tributários e 90% para emendas não impositivas, a partir do orçamento de 2027."
+     "ficou": "Se a dívida bruta subir em % do PIB, há limites como 70% para custeio administrativo, 80% para gastos tributários e 90% para emendas não impositivas, a partir do orçamento de 2027.",
+     "vale_desde": "2027-01-01"
     }
    ],
    "noticias": [
@@ -1361,9 +691,321 @@
    "escrito_em": "2026-12-31T01:12:33+00:00"
   },
   {
+   "norma": "Lei nº 15.579, de 2026",
+   "promovido_em": "2026-12-14T21:18:31+00:00",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15579.htm",
+   "publicada_em": "2026-12-10",
+   "vacatio_legis": "",
+   "titulo": "Prazo para reparação por crime sexual na infância é de 20 anos após a vítima fazer 18",
+   "resumo": "O Código Civil passa a fixar em 20 anos o prazo para a reparação civil de crianças e adolescentes vítimas de crimes contra a dignidade sexual, contados da data em que a vítima completa 18 anos. A mudança afeta vítimas, pessoas demandadas a indenizar e advogados que atuam em ações de reparação.",
+   "vigencia": "Desde 10/12/2026, data da publicação no Diário Oficial da União.",
+   "atencao": "A lei não traz regra de transição, por isso, em fatos anteriores a 10/12/2026, verifique se o prazo antigo já havia terminado e avalie a aplicação da lei no tempo antes de propor ou contestar a ação.",
+   "areas": [
+    "Direito Civil",
+    "Direito da Criança e do Adolescente"
+   ],
+   "comparacao": [
+    {
+     "tema": "Prazo de prescrição",
+     "onde": "art. 206, § 3º, V, e § 6º, do Código Civil",
+     "era": "3 anos para a pretensão de reparação civil, na regra geral.",
+     "ficou": "20 anos para a reparação civil de crianças e adolescentes vítimas de crimes contra a dignidade sexual.",
+     "vale_desde": "2026-12-10"
+    },
+    {
+     "tema": "Início da contagem",
+     "onde": "art. 206, § 6º, do Código Civil",
+     "era": "não havia regra específica no art. 206 para essas vítimas",
+     "ficou": "O prazo conta da data em que a vítima completa 18 anos.",
+     "vale_desde": "2026-12-10"
+    },
+    {
+     "tema": "Crimes abrangidos",
+     "onde": "art. 206, § 6º, do Código Civil",
+     "era": "não havia regra específica no art. 206 para esses crimes",
+     "ficou": "Crimes contra a dignidade sexual previstos no Código Penal, no Estatuto da Criança e do Adolescente ou em legislação especial.",
+     "vale_desde": "2026-12-10"
+    }
+   ],
+   "noticias": [
+    {
+     "titulo": "Lei estende para 20 anos prazo de reparação civil para abuso sexual",
+     "veiculo": "Agência Senado",
+     "url": "https://www12.senado.leg.br/noticias/materias/2026/12/10/lei-estende-para-20-anos-prazo-de-reparacao-civil-para-abuso-sexual",
+     "data": "2026-12-10"
+    },
+    {
+     "titulo": "Nova lei fixa prazo maior para pedido de reparação por crime sexual contra crianças e adolescentes",
+     "veiculo": "Agência Câmara",
+     "url": "https://www.camara.leg.br/noticias/1328177-nova-lei-fixa-prazo-maior-para-pedido-de-reparacao-por-crime-sexual-contra-criancas-e-adolescentes",
+     "data": "2026-12-10"
+    },
+    {
+     "titulo": "Prescrição da reparação por crimes sexuais contra menores",
+     "veiculo": "Migalhas",
+     "url": "https://www.migalhas.com.br/coluna/migalhas-de-responsabilidade-civil/470987/prescricao-da-reparacao-por-crimes-sexuais-contra-menores",
+     "data": "2026-12-22"
+    }
+   ],
+   "artigos": {
+    "lei_cc.json": [
+     "206"
+    ]
+   },
+   "escrito_por": "claude-sonnet-5-6",
+   "escrito_em": "2026-12-31T01:12:53+00:00"
+  },
+  {
+   "norma": "Lei Complementar nº 241, de 2026",
+   "promovido_em": "2026-12-14T21:18:31+00:00",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp241.htm",
+   "publicada_em": "2026-12-08",
+   "vacatio_legis": "",
+   "titulo": "ANP só dá outorga a quem autorizar acesso permanente às suas notas fiscais",
+   "resumo": "A ANP passa a acessar dados de NF-e, NFC-e e CT-e das operações comerciais dos agentes regulados para fiscalizar e regular o setor, com sigilo fiscal mantido. Quem pede outorga precisa autorizar o acesso antes, e quem já tem outorga precisa autorizar para mantê-la válida.",
+   "vigencia": "Desde 8 de dezembro de 2026, data da publicação. Regulamentos, acordos e convênios devem ser expedidos em até 180 dias da publicação, prazo que termina em 6 de junho de 2027.",
+   "atencao": "Quem já tinha outorga em 8 de dezembro de 2026 deve acompanhar o regulamento, que fixará a forma e o prazo para autorizar o acesso, condição para manter o ato válido.",
+   "areas": [
+    "Regulatório",
+    "Tributário"
+   ],
+   "comparacao": [
+    {
+     "tema": "Novas outorgas",
+     "onde": "art. 1º da LC 241",
+     "era": "não havia regra",
+     "ficou": "A ANP só concede concessão ou autorização a quem previamente autorizar, de forma permanente, o acesso aos dados de NF-e, NFC-e e CT-e necessários às atribuições da Agência.",
+     "vale_desde": "2026-12-08"
+    },
+    {
+     "tema": "Outorgas já existentes",
+     "onde": "art. 1º, parágrafo único, da LC 241",
+     "era": "não havia regra",
+     "ficou": "O agente deve autorizar o acesso para manter válido o ato e continuar a atividade, na forma e no prazo definidos em regulamento.",
+     "vale_desde": "2026-12-08"
+    },
+    {
+     "tema": "Acesso junto aos Fiscos",
+     "onde": "art. 2º da LC 241 e art. 8º, XXXIX, da Lei 9.478",
+     "era": "A ANP podia exigir dos agentes regulados o envio de informações sobre suas operações (art. 8º, XVII, da Lei 9.478).",
+     "ficou": "A ANP também pode obter os dados das notas junto aos Fiscos federal, estaduais e do DF, incluídas informações sob responsabilidade do Comitê Gestor do IBS.",
+     "vale_desde": "2026-12-08"
+    },
+    {
+     "tema": "Processo sancionador",
+     "onde": "art. 4º da LC 241",
+     "era": "não havia regra",
+     "ficou": "A ANP deve comunicar à Receita Federal e às Fazendas estaduais e do DF a abertura de processo sancionador que possa ter repercussão tributária no respectivo ente.",
+     "vale_desde": "2026-12-08"
+    },
+    {
+     "tema": "Custos do acesso",
+     "onde": "art. 2º, § 3º, da LC 241",
+     "era": "não havia regra",
+     "ficou": "A ANP arca com todos os custos de operacionalização, sem ônus às autoridades fiscais, conforme regulamento.",
+     "vale_desde": "2026-12-08"
+    }
+   ],
+   "noticias": [
+    {
+     "titulo": "Lei autoriza ANP a usar notas fiscais no combate a fraudes em combustíveis",
+     "veiculo": "Agência Senado",
+     "url": "https://www12.senado.leg.br/noticias/materias/2026/12/08/lei-autoriza-anp-a-usar-notas-fiscais-no-combate-a-fraudes-em-combustiveis",
+     "data": "2026-12-08"
+    },
+    {
+     "titulo": "Distribuidoras veem avanço em lei que libera notas fiscais à ANP",
+     "veiculo": "Agência iNFRA",
+     "url": "https://agenciainfra.com/blog/distribuidoras-veem-avanco-em-lei-que-libera-notas-fiscais-a-anp/",
+     "data": "2026-12-08"
+    },
+    {
+     "titulo": "Lei vincula autorizações da ANP ao acesso a NF-e, NFC-e e CT-e de agentes regulados",
+     "veiculo": "Contábeis",
+     "url": "https://www.contabeis.com.br/noticias/81720/anp-tera-acesso-a-notas-fiscais-de-empresas-reguladas/",
+     "data": "2026-12-11"
+    }
+   ],
+   "artigos": {
+    "lei_l9478.json": [
+     "8"
+    ]
+   },
+   "escrito_por": "claude-sonnet-5-6",
+   "escrito_em": "2026-12-31T01:11:22+00:00"
+  },
+  {
+   "norma": "Lei nº 15.571, de 2026",
+   "promovido_em": "2026-12-14T21:18:31+00:00",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15571.htm",
+   "publicada_em": "2026-12-07",
+   "vacatio_legis": "",
+   "titulo": "SUS passa a ter entre seus objetivos o estímulo ao autocuidado responsável",
+   "resumo": "O estímulo ao autocuidado responsável entra nos objetivos do SUS, na assistência às pessoas, e um regulamento instituirá diretrizes nacionais para promovê-lo. A lei também cria o Dia Nacional do Autocuidado, em 24 de julho, com atividades voltadas a profissionais de saúde e ao público em geral.",
+   "vigencia": "Desde 7 de dezembro de 2026, data da publicação no Diário Oficial da União.",
+   "atencao": "",
+   "areas": [
+    "Direito da Saúde"
+   ],
+   "comparacao": [
+    {
+     "tema": "Objetivos do SUS",
+     "onde": "art. 5º, III, da Lei 8.080",
+     "era": "Assistência por ações de promoção, proteção e recuperação da saúde, com ações assistenciais e atividades preventivas integradas.",
+     "ficou": "A mesma assistência, agora também com o estímulo ao autocuidado responsável.",
+     "vale_desde": "2026-12-07"
+    },
+    {
+     "tema": "Diretrizes nacionais",
+     "onde": "art. 4º da Lei 15.571",
+     "era": "não havia regra",
+     "ficou": "O regulamento instituirá diretrizes nacionais para a promoção do autocuidado responsável.",
+     "vale_desde": "2026-12-07"
+    },
+    {
+     "tema": "Conceito de autocuidado",
+     "onde": "art. 2º da Lei 15.571",
+     "era": "não havia regra",
+     "ficou": "Capacidade de indivíduos, famílias e comunidades de promover e manter a saúde, prevenir e lidar com doenças e incapacidades, com ou sem apoio de profissional de saúde.",
+     "vale_desde": "2026-12-07"
+    },
+    {
+     "tema": "Práticas incluídas",
+     "onde": "art. 2º, parágrafo único, da Lei 15.571",
+     "era": "não havia regra",
+     "ficou": "Automonitoramento, autoteste, autogestão, reconhecimento e gestão de sintomas, uso responsável de medicamentos, aplicação de tratamentos recebidos e hábitos saudáveis.",
+     "vale_desde": "2026-12-07"
+    },
+    {
+     "tema": "Data nacional",
+     "onde": "art. 1º da Lei 15.571",
+     "era": "não havia regra",
+     "ficou": "Dia Nacional do Autocuidado em 24 de julho, com palestras, campanhas de conscientização e treinamentos para profissionais de saúde e o público em geral.",
+     "vale_desde": "2026-12-07"
+    }
+   ],
+   "noticias": [
+    {
+     "titulo": "Lei cria Dia Nacional do Autocuidado em 24 de julho e inclui o tema nas ações do SUS",
+     "veiculo": "A Crítica de Campo Grande",
+     "url": "https://acritica.net/nacional/lei-dia-nacional-do-autocuidado-24-julho-sus/",
+     "data": ""
+    },
+    {
+     "titulo": "Brasil institui Dia Nacional do Autocuidado",
+     "veiculo": "Guaíra News",
+     "url": "https://www.guairanews.com/2026/12/07/lei-dia-nacional-do-autocuidado-24-julho/",
+     "data": "2026-12-07"
+    },
+    {
+     "titulo": "Lei sancionada institui o Dia Nacional do Autocuidado, em 24 de julho, e inclui o tema nas ações do SUS",
+     "veiculo": "Atlas Público",
+     "url": "https://atlaspublico.com.br/noticias/lei-sancionada-institui-o-dia-nacional-do-autocuidado-em-24-108331",
+     "data": ""
+    }
+   ],
+   "artigos": {
+    "lei_l8080.json": [
+     "5"
+    ]
+   },
+   "escrito_por": "claude-sonnet-5-6",
+   "escrito_em": "2026-12-31T01:11:55+00:00"
+  },
+  {
+   "norma": "Medida Provisória nº 1.405, de 2026",
+   "promovido_em": "2026-12-14T21:18:31+00:00",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1405.htm",
+   "publicada_em": "2026-12-04",
+   "vacatio_legis": "",
+   "titulo": "Segurança pública sai da Justiça e ganha ministério próprio, com PF e PRF",
+   "resumo": "O Ministério da Justiça e Segurança Pública foi dividido em Ministério da Justiça e Ministério da Segurança Pública, que passa a responder por PF, PRF, Polícia Penal Federal, política penal, Fundo Nacional de Segurança Pública e Fundo Penitenciário Nacional. O Ministério da Justiça recebe a ABIN, fica com o Fundo Nacional Antidrogas (Funad) e assume atribuições da Senad na destinação de bens perdidos em processos da Lei de Drogas.",
+   "vigencia": "Desde a publicação no Diário Oficial da União, em 4/12/2026.",
+   "atencao": "Em processos da Lei de Drogas com condenação transitada em julgado, a relação dos bens, direitos e valores perdidos deve ser remetida ao Ministério da Justiça, e não mais à Senad.",
+   "areas": [
+    "Administrativo",
+    "Penal"
+   ],
+   "comparacao": [
+    {
+     "tema": "Estrutura ministerial",
+     "onde": "arts. 17, 35 e 45-A da Lei 14.600",
+     "era": "Um só órgão: Ministério da Justiça e Segurança Pública.",
+     "ficou": "Dois órgãos: Ministério da Justiça e Ministério da Segurança Pública, este com PF, PRF, Polícia Penal Federal e coordenação do Sistema Único de Segurança Pública.",
+     "vale_desde": "2026-12-04"
+    },
+    {
+     "tema": "Bens perdidos após condenação definitiva",
+     "onde": "art. 63, § 4º, da Lei 11.343",
+     "era": "O juiz remetia à Senad a relação dos bens, direitos e valores perdidos em favor da União.",
+     "ficou": "O juiz remete essa relação ao Ministério da Justiça, de ofício ou a requerimento do Ministério Público.",
+     "vale_desde": "2026-12-04"
+    },
+    {
+     "tema": "Destinação de bens não leiloados antes",
+     "onde": "art. 63-C, caput, da Lei 11.343",
+     "era": "Cabia à Senad, do Ministério da Justiça e Segurança Pública.",
+     "ficou": "Cabe ao Ministério da Justiça destinar os bens apreendidos, não leiloados em caráter cautelar, com perdimento decretado em favor da União.",
+     "vale_desde": "2026-12-04"
+    },
+    {
+     "tema": "Imóveis perdidos em favor da União",
+     "onde": "art. 63, § 4º-A, II, da Lei 11.343",
+     "era": "O juiz determinava à Secretaria de Coordenação e Governança do Patrimônio da União a incorporação e entrega do imóvel.",
+     "ficou": "A ordem de incorporação e entrega vai à Secretaria do Patrimônio da União, do Ministério da Gestão, quando não for o caso de alienação.",
+     "vale_desde": "2026-12-04"
+    },
+    {
+     "tema": "Convênios sobre drogas",
+     "onde": "art. 64 da Lei 11.343",
+     "era": "A União atuava por meio da Senad e podia liberar equipamentos e recursos arrecadados por ela.",
+     "ficou": "A União atua pelos Ministérios da Justiça e da Segurança Pública, cada um em sua competência, e pode liberar equipamentos e recursos do Funad.",
+     "vale_desde": "2026-12-04"
+    },
+    {
+     "tema": "Convênios para destinar bens",
+     "onde": "art. 63-C, § 7º, da Lei 11.343",
+     "era": "A Senad podia celebrar convênios com entes públicos e comunidades terapêuticas acolhedoras.",
+     "ficou": "A celebração desses convênios passa ao Ministério da Justiça.",
+     "vale_desde": "2026-12-04"
+    }
+   ],
+   "noticias": [
+    {
+     "titulo": "País volta a ter Ministério da Segurança Pública",
+     "veiculo": "Agência Senado",
+     "url": "https://www12.senado.leg.br/noticias/materias/2026/12/04/pais-volta-a-ter-ministerio-da-seguranca-publica",
+     "data": "2026-12-04"
+    },
+    {
+     "titulo": "Medida provisória recria Ministério da Segurança Pública",
+     "veiculo": "Agência Câmara",
+     "url": "https://www.camara.leg.br/noticias/1326663-medida-provisoria-recria-ministerio-da-seguranca-publica",
+     "data": "2026-12-07"
+    },
+    {
+     "titulo": "Promulgada Emenda da Segurança Pública e Lula cria ministério para a área",
+     "veiculo": "Agência Senado",
+     "url": "https://www12.senado.leg.br/noticias/materias/2026/12/03/promulgada-emenda-da-seguranca-publica-e-lula-cria-ministerio-para-a-area",
+     "data": "2026-12-03"
+    }
+   ],
+   "artigos": {
+    "lei_ld.json": [
+     "63",
+     "63-C",
+     "64"
+    ]
+   },
+   "escrito_por": "claude-sonnet-5-6",
+   "escrito_em": "2026-12-31T01:11:48+00:00"
+  },
+  {
    "norma": "Emenda Constitucional nº 142, de 2026",
    "promovido_em": "2026-12-14T21:18:31+00:00",
    "url": "https://www.planalto.gov.br/ccivil_03/constituicao/Emendas/Emc/emc142.htm",
+   "publicada_em": "2026-12-03",
+   "vacatio_legis": "",
    "titulo": "Prisão provisória passa a suspender direitos políticos durante o recolhimento",
    "resumo": "A Constituição passa a suspender os direitos políticos de quem está em prisão provisória e manda a lei criar regime mais severo para organizações criminosas e certos crimes violentos. Também cria polícias municipais, inclui o Sistema Único de Segurança Pública e o Sistema de Políticas Penais e reforça os fundos de segurança e penitenciário. A polícia ferroviária federal sai da Constituição, e seus profissionais vão para a polícia rodoviária federal, na forma da lei, com opção pelo cargo ou função atual.",
    "vigencia": "Desde 3/12/2026, data da publicação. O repasse aos fundos de 10% do superávit financeiro do Fundo Social entra à razão de 1/3 ao ano a partir do exercício de 2027 e fica integral em 2029.",
@@ -1377,37 +1019,43 @@
      "tema": "Direitos políticos do preso provisório",
      "onde": "art. 15, III-A, da Constituição",
      "era": "A prisão provisória não estava entre os casos de perda ou suspensão; a condenação criminal exigia trânsito em julgado.",
-     "ficou": "Há também o caso de prisão provisória, durante o período de recolhimento."
+     "ficou": "Há também o caso de prisão provisória, durante o período de recolhimento.",
+     "vale_desde": "2026-12-03"
     },
     {
      "tema": "Organizações criminosas e crimes violentos",
      "onde": "art. 5º, XLVI-A, da Constituição",
      "era": "não havia regra",
-     "ficou": "Lei fixará regime mais severo, com prisão em segurança máxima ou especial, restrição ou vedação de benefícios e expropriação de bens sem indenização."
+     "ficou": "Lei fixará regime mais severo, com prisão em segurança máxima ou especial, restrição ou vedação de benefícios e expropriação de bens sem indenização.",
+     "vale_desde": "2026-12-03"
     },
     {
      "tema": "Direitos da vítima e rigor da pena",
      "onde": "art. 5º, LXXX e LXXXI, da Constituição",
      "era": "não havia regra",
-     "ficou": "Vítimas têm tutela judicial efetiva, com participação no processo penal, na forma da lei. A pena será imposta e executada com o rigor necessário para justiça, reparação e proteção social."
+     "ficou": "Vítimas têm tutela judicial efetiva, com participação no processo penal, na forma da lei. A pena será imposta e executada com o rigor necessário para justiça, reparação e proteção social.",
+     "vale_desde": "2026-12-03"
     },
     {
      "tema": "Controle sobre atos do CNJ e do CNMP",
      "onde": "arts. 49, V-A, 103-B e 130-A da Constituição",
      "era": "CNJ e CNMP podiam expedir atos regulamentares em sua competência, sem essas ressalvas expressas.",
-     "ficou": "Congresso pode sustar atos que exorbitem em segurança pública e em direito penal, processual penal e penitenciário. Os conselhos não podem atentar contra competências do Congresso."
+     "ficou": "Congresso pode sustar atos que exorbitem em segurança pública e em direito penal, processual penal e penitenciário. Os conselhos não podem atentar contra competências do Congresso.",
+     "vale_desde": "2026-12-03"
     },
     {
      "tema": "Polícias municipais",
      "onde": "art. 144, VII e § 8º-A, da Constituição",
      "era": "Municípios podiam constituir guardas para proteger bens, serviços e instalações.",
-     "ficou": "Podem criar também polícia municipal para policiamento ostensivo e comunitário, com requisitos como receita própria suficiente. É vedado haver órgãos municipais com atribuições sobrepostas."
+     "ficou": "Podem criar também polícia municipal para policiamento ostensivo e comunitário, com requisitos como receita própria suficiente. É vedado haver órgãos municipais com atribuições sobrepostas.",
+     "vale_desde": "2026-12-03"
     },
     {
      "tema": "Pensão de servidores",
      "onde": "art. 40, § 7º, da Constituição",
      "era": "Pensão por morte, quando única renda formal do dependente; a lei trataria de forma diferenciada a morte de policiais e agentes por agressão ligada à função.",
-     "ficou": "Abrange morte ou invalidez, sem a condição de única renda; a lei poderá tratar de forma mais favorável a morte de policiais e agentes ligada à função."
+     "ficou": "Abrange morte ou invalidez, sem a condição de única renda; a lei poderá tratar de forma mais favorável a morte de policiais e agentes ligada à função.",
+     "vale_desde": "2026-12-03"
     }
    ],
    "noticias": [
@@ -1456,9 +1104,388 @@
    "escrito_em": "2026-12-31T01:12:36+00:00"
   },
   {
+   "norma": "Lei nº 15.555, de 2026",
+   "promovido_em": "2026-12-14T21:18:31+00:00",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15555.htm",
+   "publicada_em": "2026-11-27",
+   "vacatio_legis": "",
+   "titulo": "Educação básica obrigatória e gratuita no ECA vai dos 4 aos 17 anos",
+   "resumo": "O ECA passa a garantir educação básica obrigatória e gratuita dos 4 aos 17 anos, no lugar da obrigatoriedade centrada no ensino fundamental. Os programas suplementares alcançam todas as etapas da educação básica, e os dirigentes de todos os estabelecimentos dessa educação devem fazer as comunicações ao Conselho Tutelar.",
+   "vigencia": "Desde 27 de novembro de 2026, data da publicação no Diário Oficial da União.",
+   "atencao": "",
+   "areas": [
+    "Direito da Criança e do Adolescente",
+    "Direito Educacional"
+   ],
+   "comparacao": [
+    {
+     "tema": "Ensino obrigatório e gratuito",
+     "onde": "art. 54, I, do ECA",
+     "era": "Ensino fundamental obrigatório e gratuito, inclusive para os que a ele não tiveram acesso na idade própria.",
+     "ficou": "Educação básica obrigatória e gratuita dos 4 aos 17 anos, assegurada sua oferta gratuita a todos que a ela não tiveram acesso na idade própria.",
+     "vale_desde": "2026-11-27"
+    },
+    {
+     "tema": "Ensino médio",
+     "onde": "art. 54, II, do ECA",
+     "era": "Progressiva extensão da obrigatoriedade e gratuidade ao ensino médio.",
+     "ficou": "Inciso revogado.",
+     "vale_desde": "2026-11-27"
+    },
+    {
+     "tema": "Programas suplementares",
+     "onde": "art. 54, VII, do ECA",
+     "era": "Material didático-escolar, transporte, alimentação e assistência à saúde no ensino fundamental.",
+     "ficou": "Material didático-escolar, transporte, alimentação e assistência à saúde em todas as etapas da educação básica.",
+     "vale_desde": "2026-11-27"
+    },
+    {
+     "tema": "Comunicação ao Conselho Tutelar",
+     "onde": "art. 56 do ECA",
+     "era": "Dever dos dirigentes de estabelecimentos de ensino fundamental.",
+     "ficou": "Dever dos dirigentes de estabelecimentos de educação básica.",
+     "vale_desde": "2026-11-27"
+    },
+    {
+     "tema": "Recenseamento, chamada e frequência",
+     "onde": "art. 54, § 3º, do ECA",
+     "era": "O poder público recenseava os educandos no ensino fundamental, fazia a chamada e zelava pela frequência junto aos pais ou responsável.",
+     "ficou": "O dever recai sobre os educandos da educação básica obrigatória e gratuita dos 4 aos 17 anos, com zelo pela frequência junto com os pais ou o responsável.",
+     "vale_desde": "2026-11-27"
+    },
+    {
+     "tema": "Inserção de excluídos",
+     "onde": "art. 57 do ECA",
+     "era": "Estímulo a pesquisas e propostas para inserir crianças e adolescentes excluídos do ensino fundamental obrigatório.",
+     "ficou": "Estímulo a pesquisas e propostas para inserir crianças e adolescentes excluídos da educação básica obrigatória.",
+     "vale_desde": "2026-11-27"
+    }
+   ],
+   "noticias": [
+    {
+     "titulo": "Nova lei atualiza ECA para garantir educação básica obrigatória",
+     "veiculo": "Agência Câmara",
+     "url": "https://www.camara.leg.br/noticias/1323921-nova-lei-atualiza-eca-para-garantir-educacao-basica-obrigatoria",
+     "data": "2026-11-30"
+    },
+    {
+     "titulo": "Lula sanciona atualização do ECA sobre ensino obrigatório dos 4 aos 17 anos",
+     "veiculo": "Migalhas",
+     "url": "https://www.migalhas.com.br/quentes/469410/lula-sanciona-atualizacao-do-eca-sobre-ensino-obrigatorio-dos-4-aos-17-anos",
+     "data": "2026-11-27"
+    },
+    {
+     "titulo": "Lei que atualiza ECA para garantir educação básica obrigatória é sancionada",
+     "veiculo": "Agência Senado",
+     "url": "https://www12.senado.leg.br/noticias/audios/2026/12/lei-que-atualiza-eca-para-garantir-educacao-basica-obrigatoria-e-sancionada",
+     "data": "2026-12-01"
+    }
+   ],
+   "artigos": {
+    "lei_eca.json": [
+     "54",
+     "56",
+     "57"
+    ]
+   },
+   "escrito_por": "claude-sonnet-5-6",
+   "escrito_em": "2026-12-31T01:12:21+00:00"
+  },
+  {
+   "norma": "Lei Complementar nº 239, de 2026",
+   "promovido_em": "2026-12-14T21:18:31+00:00",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp239.htm",
+   "publicada_em": "2026-11-24",
+   "vacatio_legis": "",
+   "titulo": "Executivo pode limitar a compensação de tributos federais quando contiver despesas",
+   "resumo": "O governo federal ganhou instrumentos para conter gastos e, quando usar a contenção autorizada pela nova regra, poderá reduzir a compensação de tributos administrados pela Receita. A lei também muda a redução de benefícios fiscais: isenção e alíquota zero passam a pagar 20% da alíquota padrão, e créditos ficam limitados a 80% do valor original. Contribuintes que compensam créditos ou usam esses benefícios sentem o efeito.",
+   "vigencia": "Em vigor desde 24 de novembro de 2026. As mudanças nos benefícios fiscais produzem efeitos em 1º de março de 2027 para os tributos sujeitos à noventena e em 1º de janeiro de 2027 para os demais.",
+   "atencao": "Quem usa benefícios fiscais deve revisar a apuração já, pois a redução produz efeitos em 1º de janeiro de 2027 ou, para os tributos sujeitos à noventena, em 1º de março de 2027.",
+   "areas": [
+    "Tributário",
+    "Financeiro"
+   ],
+   "comparacao": [
+    {
+     "tema": "Compensação de tributos federais",
+     "onde": "art. 6º-F da LC 200/2023",
+     "era": "não havia regra",
+     "ficou": "Adotada a contenção do art. 6º-C, o Executivo pode reduzir a compensação, até o limite previsto e em percentuais fixados em ato. Ficam fora créditos de PIS/Cofins usados contra débitos de CBS.",
+     "vale_desde": "2026-11-24"
+    },
+    {
+     "tema": "Contenção de despesas dentro da tolerância da meta",
+     "onde": "art. 6º-C da LC 200/2023",
+     "era": "não havia regra",
+     "ficou": "O Executivo pode limitar empenho quando o relatório bimestral apontar resultado primário no intervalo inferior de tolerância da meta, desde que o resultado se mantenha nesse intervalo.",
+     "vale_desde": "2026-11-24"
+    },
+    {
+     "tema": "Teto de crescimento real da despesa",
+     "onde": "art. 5º, § 5º, da LC 200/2023",
+     "era": "não havia regra",
+     "ficou": "A partir de 2027, no exercício com as medidas do art. 9º da LRF e do art. 6º-C da LC 200, o crescimento real não passa de 2% ao ano.",
+     "vale_desde": "2027-01-01"
+    },
+    {
+     "tema": "Compensação financeira entre regimes de previdência",
+     "onde": "art. 8º-C da Lei 9.796",
+     "era": "A despesa federal anual ficava limitada à dotação orçamentária existente na publicação de cada lei orçamentária anual.",
+     "ficou": "De 2027 a 2030, há também o limite de R$ 3.000.000.000,00 ao ano, corrigidos pelo crescimento anual do limite de despesa do art. 3º da LC 200/2023.",
+     "vale_desde": "2027-01-01"
+    }
+   ],
+   "noticias": [
+    {
+     "titulo": "Sancionada Lei Complementar nº 239/2026 que traz novas ferramentas para a gestão das contas públicas",
+     "veiculo": "Planalto",
+     "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/11/sancionada-lei-complementar-no-239-2026-que-traz-novas-ferramentas-para-a-gestao-das-contas-publicas",
+     "data": "2026-11-25"
+    },
+    {
+     "titulo": "Lei Complementar Nº 239/2026: novo arcabouço de ajuste fiscal autoriza a limitação das compensações tributárias e institui corte linear de benefícios fiscais",
+     "veiculo": "Cescon Barrieu",
+     "url": "https://cesconbarrieu.com.br/lei-complementar-no-239-2026-novo-arcabouco-de-ajuste-fiscal-autoriza-a-limitacao-das-compensacoes-tributarias-e-institui-corte-linear-de-beneficios-fiscais/",
+     "data": "2026-12-04"
+    }
+   ],
+   "artigos": {
+    "lei_lrf.json": [
+     "17"
+    ],
+    "lei_l9796.json": [
+     "8-C"
+    ]
+   },
+   "escrito_por": "claude-sonnet-5-6",
+   "escrito_em": "2026-12-31T01:11:23+00:00"
+  },
+  {
+   "norma": "Lei Complementar nº 238, de 2026",
+   "promovido_em": "2026-11-12T19:59:45+00:00",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm",
+   "publicada_em": "2026-10-21",
+   "vacatio_legis": "",
+   "titulo": "Teto do MEI vai a R$ 110 mil em 2027; contribuição previdenciária em atraso é perdoada",
+   "resumo": "O MEI ganha teto de faturamento maior e pode ter até dois empregados. Dívidas com a União da contribuição previdenciária mensal do MEI, inscritas ou não em Dívida Ativa até 13 de outubro de 2026, são perdoadas, com contrapartidas. Também mudam as regras de licitação para micro e pequenas empresas e para o MEI.",
+   "vigencia": "Em vigor desde a publicação, em 21 de outubro de 2026. Os efeitos começam em 1º de janeiro de 2027, inclusive o teto de R$ 110 mil, válido para o ano-calendário de 2027. O teto de R$ 140 mil e o novo limite proporcional do art. 18-A, § 2º, valem a partir de 1º de janeiro de 2028.",
+   "atencao": "Para manter o perdão, o MEI deve pagar em dia as contribuições que vencem nos 6 meses após 21/10/2026, e a baixa do crédito depende de requerimento com prova de desistência e renúncia protocoladas nas ações em curso naquela data sobre os créditos perdoados, sem honorários só pela extinção.",
+   "areas": [
+    "Direito Tributário",
+    "Direito Administrativo"
+   ],
+   "comparacao": [
+    {
+     "tema": "Teto anual de receita bruta do MEI",
+     "onde": "art. 18-A, § 1º, da LC 123 e art. 2º da LC 238",
+     "era": "Até R$ 81.000,00.",
+     "ficou": "R$ 110.000,00 no ano-calendário de 2027 e R$ 140.000,00 a partir de 2028. A lei condiciona a ampliação à consideração da renúncia de receita nos orçamentos de 2027 a 2029.",
+     "vale_desde": "2027-01-01"
+    },
+    {
+     "tema": "Perdão de dívidas com a União",
+     "onde": "art. 5º da LC 238",
+     "era": "não havia regra",
+     "ficou": "Remissão da contribuição previdenciária do MEI (art. 18-A, § 3º, V, \"a\"), com juros, multas e encargos, inscrita ou não em Dívida Ativa até 13/10/2026. Não gera devolução do que já foi pago.",
+     "vale_desde": "2027-01-01"
+    },
+    {
+     "tema": "Número de empregados",
+     "onde": "art. 18-C da LC 123",
+     "era": "Um único empregado, com 1 salário mínimo ou o piso da categoria. A regra trata do MEI com atividades no âmbito rural.",
+     "ficou": "Até 2 empregados, com 1 salário mínimo ou o piso da categoria. Em afastamento legal, pode contratar o mesmo número de substitutos até cessar o afastamento.",
+     "vale_desde": "2027-01-01"
+    },
+    {
+     "tema": "Limite no ano de início da atividade",
+     "onde": "art. 18-A, § 2º, da LC 123 e art. 2º, parágrafo único, da LC 238",
+     "era": "R$ 6.750,00 por mês entre o início da atividade e o fim do ano, contada a fração como mês inteiro.",
+     "ficou": "R$ 9.166,67 por mês para inícios em 2027 e R$ 11.666,67 por mês a partir de 2028, contada a fração como mês inteiro.",
+     "vale_desde": "2027-01-01"
+    },
+    {
+     "tema": "Licitação exclusiva para micro e pequenas empresas",
+     "onde": "arts. 48, I, e 49, III, da LC 123",
+     "era": "Obrigatória em itens de até R$ 80.000,00.",
+     "ficou": "Obrigatória em itens até o valor do art. 75, I, da Lei 14.133, atualizado. A exceção por falta de vantagem ou prejuízo ao objeto passa a citar também o microempreendedor.",
+     "vale_desde": "2027-01-01"
+    },
+    {
+     "tema": "Licitação exclusiva para MEI",
+     "onde": "art. 48, IV, da LC 123",
+     "era": "não havia regra",
+     "ficou": "A administração pode fazer licitação só para MEI em itens de valor até metade do previsto no art. 75, II, da Lei 14.133, atualizado.",
+     "vale_desde": "2027-01-01"
+    }
+   ],
+   "noticias": [
+    {
+     "titulo": "Sancionada lei que perdoa dívidas de MEIs",
+     "veiculo": "Agência Senado (Rádio Senado)",
+     "url": "https://www12.senado.leg.br/noticias/audios/2026/10/sancionada-lei-que-perdoa-dividas-de-meis",
+     "data": "2026-10-22"
+    },
+    {
+     "titulo": "Lula sanciona lei que amplia benefícios para MEIs e envia ao Congresso PEC sobre tarifa zero no transporte coletivo",
+     "veiculo": "Planalto",
+     "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/10/lula-sanciona-lei-que-amplia-beneficios-para-meis-e-envia-ao-congresso-pec-sobre-tarifa-zero-no-transporte-coletivo",
+     "data": "2026-10-21"
+    },
+    {
+     "titulo": "Lei Complementar nº 238 é sancionada com previsão de remissão integral de débitos de MEIs",
+     "veiculo": "APET",
+     "url": "https://apet.org.br/?p=143825",
+     "data": "2026-10-23"
+    }
+   ],
+   "artigos": {
+    "lei_lc123.json": [
+     "18-A",
+     "18-C",
+     "48",
+     "49"
+    ]
+   },
+   "escrito_por": "claude-sonnet-5-6",
+   "escrito_em": "2026-12-31T01:13:20+00:00"
+  },
+  {
+   "norma": "Emenda Constitucional nº 141, de 2026",
+   "promovido_em": "2026-12-30T20:09:52+00:00",
+   "url": "https://www.planalto.gov.br/ccivil_03/constituicao/Emendas/Emc/emc141.htm",
+   "publicada_em": "2026-10-16",
+   "vacatio_legis": "2 meses, só para o repouso semanal de 2 dias",
+   "titulo": "Jornada semanal cai para 42 horas em 16/12/2026 e 40 em 16/12/2027, com 2 dias de repouso",
+   "resumo": "A Constituição passa a limitar a jornada normal a 8 horas diárias e 40 semanais, com 2 dias de repouso semanal remunerado, sendo a queda para 40 horas feita em duas etapas. A mudança alcança os contratos de trabalho em vigor, sem redução nominal, proporcional ou de qualquer outra espécie nos salários e pisos. Jornadas já fixadas em 40 horas ou menos não sofrem redução proporcional, mas seguem a regra dos 2 dias de repouso.",
+   "vigencia": "Publicada em 16/10/2026: 2 dias de repouso e limite de 42 horas a partir de 16/12/2026; limite de 40 horas a partir de 16/12/2027. Os demais dispositivos valem desde 16/10/2026, observados os prazos próprios.",
+   "atencao": "Há liminar do STF de 12/11/2026 (ADIs 8.041 e 8.042), pendente de julgamento pelo Plenário, que reduz para 180 dias o prazo de adaptação dos contratos administrativos e, sem norma coletiva até 15/12/2026, admite 42 horas em cinco dias de até 8h24 sem adicional pelos 24 minutos excedentes, por isso confira o andamento antes de aplicar os prazos.",
+   "areas": [
+    "Direito do Trabalho",
+    "Direito Constitucional"
+   ],
+   "comparacao": [
+    {
+     "tema": "Jornada semanal",
+     "onde": "art. 7º, XIII, da Constituição e art. 6º da EC",
+     "era": "Até 8 horas diárias e 44 semanais.",
+     "ficou": "Até 8 horas diárias e 40 semanais, com etapa de 42 horas a partir de 16/12/2026 e de 40 horas a partir de 16/12/2027.",
+     "vale_desde": "2026-12-16"
+    },
+    {
+     "tema": "Repouso semanal",
+     "onde": "art. 7º, XV, da Constituição",
+     "era": "Repouso semanal remunerado, preferencialmente aos domingos.",
+     "ficou": "Repouso semanal remunerado de 2 dias, um deles preferencialmente aos domingos.",
+     "vale_desde": "2026-12-16"
+    },
+    {
+     "tema": "Regime compensatório do repouso",
+     "onde": "art. 7º, § 2º, da Constituição",
+     "era": "não havia regra",
+     "ficou": "Excepcionalmente, norma coletiva pode garantir média de 2 dias de repouso por semana no mês-calendário, com pelo menos 1 dia dentro do período máximo de 1 semana de trabalho.",
+     "vale_desde": "2026-10-16"
+    },
+    {
+     "tema": "Empregado de nível superior e alta renda",
+     "onde": "art. 8º da EC",
+     "era": "não havia regra na Constituição",
+     "ficou": "Com remuneração mensal a partir de 2,5 vezes o teto do RGPS, fica fora das regras de jornada e ponto, salvo exceções. Mantém o repouso. Não vale para empregados públicos.",
+     "vale_desde": "2026-10-16"
+    },
+    {
+     "tema": "Cláusulas coletivas incompatíveis",
+     "onde": "art. 3º da EC",
+     "era": "não havia regra",
+     "ficou": "Cláusulas sobre jornada e repouso incompatíveis com a EC ficam sem efeito após 2 meses da publicação.",
+     "vale_desde": "2026-12-16"
+    },
+    {
+     "tema": "Contratos da administração pública com mão de obra",
+     "onde": "art. 9º da EC",
+     "era": "não havia regra",
+     "ficou": "Nos contratos vigentes em 16/10/2026, a redução da jornada depende de aditamento para reequilíbrio econômico-financeiro, a formalizar em até 1 ano, quando passa a valer mesmo sem aditivo.",
+     "vale_desde": ""
+    }
+   ],
+   "noticias": [
+    {
+     "titulo": "Congresso promulga emenda que acaba com escala 6x1 e estabelece jornada máxima de 40 horas semanais",
+     "veiculo": "Agência Câmara",
+     "url": "https://www.camara.leg.br/noticias/1311797-congresso-promulga-emenda-que-acaba-com-escala-6x1-e-estabelece-jornada-maxima-de-40-horas-semanais",
+     "data": "2026-10-16"
+    },
+    {
+     "titulo": "O fim da escala 6x1: O que a EC 141/26, o decreto, a portaria e o STF já definiram e o que ainda está em aberto",
+     "veiculo": "Migalhas",
+     "url": "https://www.migalhas.com.br/depeso/469573/o-fim-da-escala-6x1-o-que-a-ec-141-26-a-portaria-e-stf-ja-definiram",
+     "data": "2026-12-01"
+    },
+    {
+     "titulo": "2026 foi o ano em que o Congresso redefiniu os limites da jornada",
+     "veiculo": "ConJur",
+     "url": "https://conjur.com.br/2026-dez-13/2026-foi-o-ano-em-que-o-congresso-redefiniu-os-limites-da-jornada/",
+     "data": "2026-12-13"
+    }
+   ],
+   "artigos": {
+    "lei_cf.json": [
+     "7"
+    ]
+   },
+   "escrito_por": "claude-sonnet-5-6",
+   "escrito_em": "2026-12-31T01:11:52+00:00"
+  },
+  {
+   "norma": "Lei Complementar nº 237, de 2026",
+   "promovido_em": "2026-12-30T20:09:52+00:00",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp237.htm",
+   "publicada_em": "2026-09-15",
+   "vacatio_legis": "",
+   "titulo": "Municípios de até 65 mil habitantes não precisam provar quitação para receber repasses",
+   "resumo": "Municípios com até 65.000 habitantes ficam dispensados de comprovar, para receber transferências voluntárias, que estão em dia com tributos, empréstimos, financiamentos e prestações de contas perante o ente que repassa. A lei também inclui datacenters, programas de apoio a pessoas com câncer e com deficiência e resseguradoras locais (IRPJ e CSLL) nas exceções a restrições para benefícios tributários em 2026, desde que compatíveis com a meta de resultado primário e previstos na lei orçamentária anual.",
+   "vigencia": "Dispensa para os municípios: desde 23/12/2026, com a publicação da parte antes vetada. Exceções para benefícios tributários: desde 15/09/2026.",
+   "atencao": "A exceção para benefícios tributários se limita aos concedidos no exercício de 2026, que termina em 31/12/2026.",
+   "areas": [
+    "Direito Financeiro",
+    "Direito Tributário"
+   ],
+   "comparacao": [
+    {
+     "tema": "Adimplência e prestação de contas em transferências voluntárias",
+     "onde": "art. 25, § 4º, da LC 101 (LRF)",
+     "era": "Todo beneficiário precisava comprovar estar em dia com tributos, empréstimos, financiamentos e prestação de contas perante o ente transferidor.",
+     "ficou": "Municípios com até 65.000 habitantes ficam dispensados dessa comprovação. O texto do § 4º alcança só a alínea “a” do inciso IV do § 1º.",
+     "vale_desde": "2026-12-23"
+    }
+   ],
+   "noticias": [
+    {
+     "titulo": "Cidades com até 65 mil habitantes não precisarão comprovar regularidade fiscal",
+     "veiculo": "ConJur",
+     "url": "https://conjur.com.br/2026-dez-18/cidades-com-ate-65-mil-habitantes-nao-precisarao-comprovar-regularidade-fiscal/",
+     "data": "2026-12-18"
+    },
+    {
+     "titulo": "Lei facilita corte de impostos para data centers e programas contra câncer",
+     "veiculo": "Agência Senado",
+     "url": "https://www12.senado.leg.br/noticias/materias/2026/09/16/lei-facilita-corte-de-impostos-para-data-centers-e-programas-contra-cancer",
+     "data": "2026-09-16"
+    }
+   ],
+   "artigos": {
+    "lei_lrf.json": [
+     "25"
+    ]
+   },
+   "escrito_por": "claude-sonnet-5-6",
+   "escrito_em": "2026-12-31T01:10:06+00:00"
+  },
+  {
    "norma": "Lei nº 15.498, de 2026",
    "promovido_em": "2026-11-12T19:59:45+00:00",
    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15498.htm",
+   "publicada_em": "2026-09-04",
+   "vacatio_legis": "até 1º de janeiro do ano seguinte, respeitados 90 dias, só para os arts. 3º e 5º",
    "titulo": "Custa de ação cível federal vai de 2% a 3%, e gratuidade ganha critério de renda",
    "resumo": "A Justiça Federal tem novas tabelas de custas: nas ações cíveis em geral, de 2% a 3% do valor da causa, conforme a faixa, com mínimo de R$ 193,20 e máximo de R$ 107.332,80, além de 1% na apelação e no cumprimento de sentença. No STJ, a Corte Especial fixa os valores, com regra geral de 2% a 4% do valor atualizado da causa. Partes e advogados também passam a ter um critério de renda para a presunção de gratuidade da pessoa natural.",
    "vigencia": "Novas tabelas da Justiça Federal e nova regra de custas do STJ: 1º de janeiro de 2027. O inciso sobre a vigência dos demais pontos, como a gratuidade, foi vetado, e a lei não fixa outra data para eles.",
@@ -1472,37 +1499,43 @@
      "tema": "Presunção de gratuidade",
      "onde": "art. 1º, §§ 6º e 8º, da Lei 9.289",
      "era": "não havia regra",
-     "ficou": "Presume-se sem recursos quem comprova renda tributável na faixa de redução máxima do IR. A parte adversa pode provar o contrário."
+     "ficou": "Presume-se sem recursos quem comprova renda tributável na faixa de redução máxima do IR. A parte adversa pode provar o contrário.",
+     "vale_desde": ""
     },
     {
      "tema": "Gratuidade acima da faixa",
      "onde": "art. 1º, §§ 6º e 7º, da Lei 9.289",
      "era": "não havia regra",
-     "ficou": "A pessoa natural deve demonstrar a falta de recursos para custas, despesas e honorários. O juiz pode conceder o benefício conforme o caso concreto."
+     "ficou": "A pessoa natural deve demonstrar a falta de recursos para custas, despesas e honorários. O juiz pode conceder o benefício conforme o caso concreto.",
+     "vale_desde": ""
     },
     {
      "tema": "Correção das custas",
      "onde": "art. 1º, § 3º, da Lei 9.289",
      "era": "não havia regra",
-     "ficou": "Os valores das tabelas são corrigidos anualmente pelo IPCA ou por índice que o substitua."
+     "ficou": "Os valores das tabelas são corrigidos anualmente pelo IPCA ou por índice que o substitua.",
+     "vale_desde": ""
     },
     {
      "tema": "Fundo da Justiça Federal",
      "onde": "arts. 14-A a 14-C da Lei 9.289",
      "era": "não havia regra",
-     "ficou": "Cria o Fejufe, ligado ao CJF, que recebe as custas de 1º e 2º graus, entre outras receitas. A receita não paga despesa com pessoal, salvo capacitação."
+     "ficou": "Cria o Fejufe, ligado ao CJF, que recebe as custas de 1º e 2º graus, entre outras receitas. A receita não paga despesa com pessoal, salvo capacitação.",
+     "vale_desde": ""
     },
     {
      "tema": "Parte das custas para outros órgãos",
      "onde": "art. 14-C, § 2º, da Lei 9.289",
      "era": "não havia regra",
-     "ficou": "Das custas destinadas ao Fejufe, 9% vão para fundo do MPU, 6% para fundo do CNJ e 5% para fundo da DPU."
+     "ficou": "Das custas destinadas ao Fejufe, 9% vão para fundo do MPU, 6% para fundo do CNJ e 5% para fundo da DPU.",
+     "vale_desde": ""
     },
     {
      "tema": "Transporte de oficial de justiça",
      "onde": "art. 15 da Lei 9.289",
      "era": "O Conselho da Justiça Federal estabelecia os critérios da indenização e fixava o percentual correspondente.",
-     "ficou": "A indenização é paga conforme critérios fixados pelo CJF, sem menção a percentual."
+     "ficou": "A indenização é paga conforme critérios fixados pelo CJF, sem menção a percentual.",
+     "vale_desde": ""
     }
    ],
    "noticias": [
@@ -1538,85 +1571,200 @@
    "escrito_em": "2026-12-31T01:13:37+00:00"
   },
   {
-   "norma": "Lei Complementar nº 238, de 2026",
-   "promovido_em": "2026-11-12T19:59:45+00:00",
-   "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm",
-   "titulo": "Teto do MEI vai a R$ 110 mil em 2027; contribuição previdenciária em atraso é perdoada",
-   "resumo": "O MEI ganha teto de faturamento maior e pode ter até dois empregados. Dívidas com a União da contribuição previdenciária mensal do MEI, inscritas ou não em Dívida Ativa até 13 de outubro de 2026, são perdoadas, com contrapartidas. Também mudam as regras de licitação para micro e pequenas empresas e para o MEI.",
-   "vigencia": "Em vigor desde a publicação, em 21 de outubro de 2026. Os efeitos começam em 1º de janeiro de 2027, inclusive o teto de R$ 110 mil, válido para o ano-calendário de 2027. O teto de R$ 140 mil e o novo limite proporcional do art. 18-A, § 2º, valem a partir de 1º de janeiro de 2028.",
-   "atencao": "Para manter o perdão, o MEI deve pagar em dia as contribuições que vencem nos 6 meses após 21/10/2026, e a baixa do crédito depende de requerimento com prova de desistência e renúncia protocoladas nas ações em curso naquela data sobre os créditos perdoados, sem honorários só pela extinção.",
+   "norma": "Medida Provisória nº 1.382, de 2026",
+   "promovido_em": "2026-12-14T21:18:31+00:00",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1382.htm",
+   "publicada_em": "2026-08-01",
+   "vacatio_legis": "",
+   "titulo": "MP que previa R$ 750 milhões ao FGHab e revia suas garantias perde a validade",
+   "resumo": "A medida autorizava a União a pôr até R$ 2 bilhões a mais no FGI e até R$ 750 milhões no FGO, além de R$ 750 milhões adicionais no FGHab. Também revogava regras de cobertura do FGHab e renovava por 24 meses o prazo do art. 8º-A, § 4º, da Lei 11.977, com efeito sobre bancos, mutuários e agentes do Minha Casa, Minha Vida. Ela perdeu a validade sem votação no Congresso.",
+   "vigencia": "Vigorou desde a publicação, em 1º/8/2026, até perder a validade em 28/11/2026. A dispensa de comissão em certas garantias do Peac-FGI alcançava desembolsos a partir de 3/8/2026.",
+   "atencao": "Se o Congresso não editar decreto legislativo em 60 dias da perda de validade (até 27/1/2027, contados de 28/11/2026), os atos praticados e as relações constituídas na vigência da MP continuam regidos por ela (art. 62, §§ 3º e 11, da Constituição).",
    "areas": [
-    "Direito Tributário",
-    "Direito Administrativo"
+    "Direito Imobiliário",
+    "Direito Bancário"
    ],
    "comparacao": [
     {
-     "tema": "Teto anual de receita bruta do MEI",
-     "onde": "art. 18-A, § 1º, da LC 123 e art. 2º da LC 238",
-     "era": "Até R$ 81.000,00.",
-     "ficou": "R$ 110.000,00 no ano-calendário de 2027 e R$ 140.000,00 a partir de 2028. A lei condiciona a ampliação à consideração da renúncia de receita nos orçamentos de 2027 a 2029."
+     "tema": "Risco de crédito e condições da garantia",
+     "onde": "art. 27 da Lei 11.977",
+     "era": "Cobertura limitada conforme a renda, carência, retorno das prestações honradas e risco dividido em 95% para o FGHab e 5% para os agentes financeiros.",
+     "ficou": "A MP revogava o artigo e remetia condições e limites a ato conjunto da Fazenda e das Cidades. Com a perda de validade, a revogação deixou de valer.",
+     "vale_desde": ""
     },
     {
-     "tema": "Perdão de dívidas com a União",
-     "onde": "art. 5º da LC 238",
-     "era": "não havia regra",
-     "ficou": "Remissão da contribuição previdenciária do MEI (art. 18-A, § 3º, V, \"a\"), com juros, multas e encargos, inscrita ou não em Dívida Ativa até 13/10/2026. Não gera devolução do que já foi pago."
+     "tema": "Operações cobertas pelo FGHab",
+     "onde": "art. 30 da Lei 11.977",
+     "era": "Imóveis urbanos, requalificação em áreas consolidadas e moradia rural, com cobertura de um único imóvel por mutuário no SFH e cláusula expressa no contrato.",
+     "ficou": "A MP revogava o artigo e previa cobertura de crédito habitacional na forma de ato conjunto. Com a perda de validade, a revogação deixou de valer.",
+     "vale_desde": ""
     },
     {
-     "tema": "Número de empregados",
-     "onde": "art. 18-C da LC 123",
-     "era": "Um único empregado, com 1 salário mínimo ou o piso da categoria. A regra trata do MEI com atividades no âmbito rural.",
-     "ficou": "Até 2 empregados, com 1 salário mínimo ou o piso da categoria. Em afastamento legal, pode contratar o mesmo número de substitutos até cessar o afastamento."
-    },
-    {
-     "tema": "Limite no ano de início da atividade",
-     "onde": "art. 18-A, § 2º, da LC 123 e art. 2º, parágrafo único, da LC 238",
-     "era": "R$ 6.750,00 por mês entre o início da atividade e o fim do ano, contada a fração como mês inteiro.",
-     "ficou": "R$ 9.166,67 por mês para inícios em 2027 e R$ 11.666,67 por mês a partir de 2028, contada a fração como mês inteiro."
-    },
-    {
-     "tema": "Licitação exclusiva para micro e pequenas empresas",
-     "onde": "arts. 48, I, e 49, III, da LC 123",
-     "era": "Obrigatória em itens de até R$ 80.000,00.",
-     "ficou": "Obrigatória em itens até o valor do art. 75, I, da Lei 14.133, atualizado. A exceção por falta de vantagem ou prejuízo ao objeto passa a citar também o microempreendedor."
-    },
-    {
-     "tema": "Licitação exclusiva para MEI",
-     "onde": "art. 48, IV, da LC 123",
-     "era": "não havia regra",
-     "ficou": "A administração pode fazer licitação só para MEI em itens de valor até metade do previsto no art. 75, II, da Lei 14.133, atualizado."
+     "tema": "Patrimônio de afetação do FGHab",
+     "onde": "art. 21 da Lei 11.977",
+     "era": "Facultado para a cobertura do art. 20, caput, II, separado do restante do fundo, impenhorável por outras obrigações e registrado em cartório de títulos e documentos.",
+     "ficou": "A MP levava a regra ao art. 20, §§ 7º e 8º, para situações previstas em ato conjunto. Com a perda de validade, a revogação do art. 21 deixou de valer.",
+     "vale_desde": ""
     }
    ],
    "noticias": [
     {
-     "titulo": "Sancionada lei que perdoa dívidas de MEIs",
-     "veiculo": "Agência Senado (Rádio Senado)",
-     "url": "https://www12.senado.leg.br/noticias/audios/2026/10/sancionada-lei-que-perdoa-dividas-de-meis",
-     "data": "2026-10-22"
+     "titulo": "MP que modificava Desenrola e Minha Casa, Minha Vida perde validade",
+     "veiculo": "Congresso em Foco",
+     "url": "https://congressoemfoco.com.br/noticia/132224/mp-que-modificava-desenrola-e-minha-casa-minha-vida-perde-validade",
+     "data": "2026-12-07"
     },
     {
-     "titulo": "Lula sanciona lei que amplia benefícios para MEIs e envia ao Congresso PEC sobre tarifa zero no transporte coletivo",
-     "veiculo": "Planalto",
-     "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/10/lula-sanciona-lei-que-amplia-beneficios-para-meis-e-envia-ao-congresso-pec-sobre-tarifa-zero-no-transporte-coletivo",
-     "data": "2026-10-21"
+     "titulo": "Medida provisória reforça crédito e habitação e altera programas Desenrola e Minha Casa, Minha Vida",
+     "veiculo": "Agência Câmara",
+     "url": "https://www.camara.leg.br/noticias/1294803-medida-provisoria-reforca-credito-e-habitacao-e-altera-programas-desenrola-e-minha-casa-minha-vida",
+     "data": ""
     },
     {
-     "titulo": "Lei Complementar nº 238 é sancionada com previsão de remissão integral de débitos de MEIs",
-     "veiculo": "APET",
-     "url": "https://apet.org.br/?p=143825",
-     "data": "2026-10-23"
+     "titulo": "Governo federal libera R$ 3,5 bilhões para fundos de crédito e habitação",
+     "veiculo": "O Tempo",
+     "url": "https://www.otempo.com.br/politica/2026/8/1/governo-federal-libera-r-35-bilhoes-para-fundos-de-credito-e-habitacao",
+     "data": "2026-08-01"
     }
    ],
    "artigos": {
-    "lei_lc123.json": [
-     "18-A",
-     "18-C",
-     "48",
-     "49"
+    "lei_l11977.json": [
+     "21",
+     "27",
+     "30"
     ]
    },
    "escrito_por": "claude-sonnet-5-6",
-   "escrito_em": "2026-12-31T01:13:20+00:00"
+   "escrito_em": "2026-12-31T01:12:32+00:00"
+  },
+  {
+   "norma": "Lei nº 15.450, de 2026",
+   "promovido_em": "2026-12-30T20:09:52+00:00",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15450.htm",
+   "publicada_em": "2026-07-01",
+   "vacatio_legis": "180 dias",
+   "titulo": "Campanhas de saúde devem tratar do uso excessivo de psicofármacos por crianças",
+   "resumo": "O art. 14 do ECA passa a incluir, nas campanhas de educação sanitária do SUS, a prevenção do uso indiscriminado, desnecessário ou excessivo de psicofármacos em crianças e adolescentes. As campanhas previstas no artigo são voltadas a pais, educadores e alunos.",
+   "vigencia": "Desde 28 de dezembro de 2026, 180 dias após a publicação oficial, feita em 1º de julho de 2026.",
+   "atencao": "",
+   "areas": [
+    "Criança e Adolescente",
+    "Saúde"
+   ],
+   "comparacao": [
+    {
+     "tema": "Psicofármacos nas campanhas de saúde",
+     "onde": "art. 14, § 6º, do ECA",
+     "era": "não havia regra",
+     "ficou": "A prevenção do uso indiscriminado, desnecessário ou excessivo de psicofármacos em crianças e adolescentes é tema das campanhas de educação sanitária do caput do art. 14.",
+     "vale_desde": "2026-12-28"
+    }
+   ],
+   "noticias": [
+    {
+     "titulo": "Lei prevê campanha contra o uso excessivo de psicofármacos por menores",
+     "veiculo": "Agência Senado",
+     "url": "https://www12.senado.leg.br/noticias/materias/2026/07/01/lei-preve-campanha-contra-o-uso-excessivo-de-psicofarmacos-por-menores",
+     "data": "2026-07-01"
+    },
+    {
+     "titulo": "Lei prevê campanha contra o uso excessivo de psicofármacos por crianças e adolescentes",
+     "veiculo": "Agência Câmara",
+     "url": "https://www.camara.leg.br/noticias/1286976-lei-preve-campanha-contra-o-uso-excessivo-de-psicofarmacos-por-criancas-e-adolescentes/",
+     "data": "2026-07-02"
+    }
+   ],
+   "artigos": {
+    "lei_eca.json": [
+     "14"
+    ]
+   },
+   "escrito_por": "claude-sonnet-5-6",
+   "escrito_em": "2026-12-31T01:10:48+00:00"
+  },
+  {
+   "norma": "Lei nº 15.164, de 2025",
+   "promovido_em": "2026-12-30T20:09:52+00:00",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15164.htm",
+   "publicada_em": "2025-07-15",
+   "vacatio_legis": "",
+   "titulo": "Fundo Social do pré-sal passa a financiar habitação social e resposta a calamidades",
+   "resumo": "O Fundo Social ganha novos destinos, pode abastecer linhas de financiamento e passa a ser fonte do Minha Casa, Minha Vida. A União também fica autorizada a leiloar direitos no pré-sal, o que interessa a empresas de petróleo, agentes financeiros, entes em calamidade e famílias atendidas pelo programa.",
+   "vigencia": "Vale desde a publicação, em 15 de julho de 2025. As isenções e alíquotas zero valem de 1º de janeiro de 2026 a 31 de dezembro de 2030. A destinação de 5% depende de lei específica e dura 5 exercícios financeiros.",
+   "atencao": "A MP 1.382, de 2026, que alterou ou revogou regras do FGHab, perdeu a vigência; em operações feitas enquanto ela valeu, confira qual redação se aplica.",
+   "areas": [
+    "Administrativo",
+    "Tributário"
+   ],
+   "comparacao": [
+    {
+     "tema": "Destinos do Fundo Social",
+     "onde": "art. 47 da Lei 12.351",
+     "era": "não havia regra para linhas de financiamento em calamidade pública nem para a gestão do Suas",
+     "ficou": "Inclui habitação social, infraestrutura social e hídrica, segurança alimentar, povos indígenas, calamidades, gestão do Suas e crédito em ente em estado de calamidade.",
+     "vale_desde": "2025-07-15"
+    },
+    {
+     "tema": "Educação pública e saúde",
+     "onde": "art. 6º da Lei 15.164",
+     "era": "não havia regra",
+     "ficou": "O orçamento destinará o equivalente a 5% do montante do exercício, com recursos do Fundo Social, por 5 exercícios, nos termos de lei específica e sem prejuízo da Lei 12.858.",
+     "vale_desde": ""
+    },
+    {
+     "tema": "Leilão de direitos no pré-sal",
+     "onde": "arts. 46-A a 46-C da Lei 12.351",
+     "era": "não havia regra",
+     "ficou": "A União pode leiloar direitos e obrigações de acordos de individualização em áreas não concedidas ou não partilhadas. Vence o maior lance, pago na assinatura ou, conforme o edital, em até 90 dias.",
+     "vale_desde": "2025-07-15"
+    },
+    {
+     "tema": "Linhas de financiamento",
+     "onde": "art. 59-A da Lei 12.351",
+     "era": "não havia regra",
+     "ficou": "Recursos do Fundo Social podem abastecer linhas de fundos ou políticas públicas previstas em lei, sem uso para garantias e sem a União assumir o risco de crédito.",
+     "vale_desde": "2025-07-15"
+    },
+    {
+     "tema": "Benefícios fiscais",
+     "onde": "art. 60-A da Lei 12.351 e art. 5º da Lei 15.164",
+     "era": "não havia regra",
+     "ficou": "Isenção de IRPJ e CSLL e alíquota zero de PIS/Pasep e Cofins para operações reembolsáveis com recursos do Fundo Social e para receitas do Fundo Rio Doce, de 2026 a 2030.",
+     "vale_desde": "2026-01-01"
+    },
+    {
+     "tema": "Garantia para melhorias habitacionais",
+     "onde": "art. 20, IV, da Lei 11.977",
+     "era": "não havia regra",
+     "ficou": "O FGHab pode garantir parte do risco de crédito para melhorias em áreas urbanas, para mutuários nas faixas de renda das alíneas “a” e “b” do art. 5º, I, da Lei 14.620.",
+     "vale_desde": "2025-07-15"
+    }
+   ],
+   "noticias": [
+    {
+     "titulo": "Sancionada com vetos lei que amplia destinação do Fundo Social do Pré-Sal",
+     "veiculo": "Agência Senado",
+     "url": "https://www12.senado.leg.br/noticias/materias/2025/07/15/sancionada-com-vetos-lei-que-amplia-destinacao-do-fundo-social-do-pre-sal",
+     "data": "2025-07-15"
+    },
+    {
+     "titulo": "Sancionada lei que amplia uso do Fundo Social do pré-sal",
+     "veiculo": "Congresso em Foco",
+     "url": "https://www.congressoemfoco.com.br/noticia/110223/sancionada-lei-que-amplia-uso-do-fundo-social-do-pre-sal",
+     "data": ""
+    }
+   ],
+   "artigos": {
+    "lei_l11977.json": [
+     "20",
+     "20",
+     "24",
+     "27-A",
+     "30-A"
+    ]
+   },
+   "escrito_por": "claude-sonnet-5-6",
+   "escrito_em": "2026-12-31T01:10:39+00:00"
   }
  ],
  "sem_mudanca": [

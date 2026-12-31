@@ -6,22 +6,9 @@
     "url_base": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
     "total_artigos": 1040,
     "version": "2.0",
-    "gerado_em": "2026-12-30T21:32:47+00:00",
+    "gerado_em": "2026-12-31T04:49:38+00:00",
     "transformacao": "planalto_html_v1",
     "registros_retidos_sem_correspondencia": [
-      "154",
-      "177",
-      "178",
-      "180",
-      "181",
-      "182",
-      "183",
-      "188",
-      "189",
-      "190",
-      "195",
-      "197",
-      "198",
       "401-A",
       "401-B"
     ]
@@ -4388,7 +4375,7 @@
     },
     "154": {
       "numero": "154",
-      "texto": "A observância, em todos os locais de trabalho, do disposto neste Capítulo, não desobriga as empresas do cumprimento de outras disposições que, com relação à matéria, sejam incluídas em códigos de obras ou regulamentos sanitários dos Estados ou Municípios em que se situem os respectivos estabelecimentos, bem como daquelas oriundas de convenções coletivas de trabalho. (Artigo com redação dada pela Lei nº 6.514, de 22/12/1977)",
+      "texto": "Art. . 154 - A observância, em todos os locais de trabalho, do disposto neste Capitulo, não desobriga as empresas do cumprimento de outras disposições que, com relação à matéria, sejam incluídas em códigos de obras ou regulamentos sanitários dos Estados ou Municípios em que se situem os respectivos estabelecimentos, bem como daquelas oriundas de convenções coletivas de trabalho. (Redação dada pela Lei nº 6.514, de 22.12.1977)",
       "url": "https://www.planalto.gov.br/ccivil_03/Decreto-Lei/Del5452compilado.htm#:~:text=A%20observ%C3%A2ncia%2C%20em%20todos%20os%20locais%20de%20trabalho%2C%20do",
       "keywords": [
         "seguranca trabalho",
@@ -4410,12 +4397,11 @@
         "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DA SEGURANÇA E DA MEDICINA DO TRABALHO",
-        "section": null,
-        "section_name": null
+        "section": "I",
+        "section_name": "DISPOSIÇÕES GERAIS"
       },
       "prev": "153",
-      "next": "155",
-      "revogado": false
+      "next": "155"
     },
     "155": {
       "numero": "155",
@@ -5057,7 +5043,7 @@
     },
     "176": {
       "numero": "176",
-      "texto": "Art. 176 - Os locais de trabalho deverão ter ventilação natural, compatível com o serviço realizado. (Redação dada pela Lei nº 6.514, de 22.12.1977)\n\nParágrafo único - A ventilação artificial será obrigatória sempre que a natural não preencha as condições de conforto térmico. (Incluído pela Lei nº 6.514, de 22.12.1977)\n\nArt. . 177 - Se as condições de ambiente se tornarem desconfortáveis, em virtude de instalações geradoras de frio ou de calor, será obrigatório o uso de vestimenta adequada para o trabalho em tais condições ou de capelas, anteparos, paredes duplas, isolamento térmico e recursos similares, de forma que os empregados fiquem protegidos contra as radiações térmicas. (Redação dada pela Lei nº 6.514, de 22.12.1977)\n\nArt. . 178 - As condições de conforto térmico dos locais de trabalho devem ser mantidas dentro dos limites fixados pelo Ministério do Trabalho. (Redação dada pela Lei nº 6.514, de 22.12.1977)",
+      "texto": "Art. 176 - Os locais de trabalho deverão ter ventilação natural, compatível com o serviço realizado. (Redação dada pela Lei nº 6.514, de 22.12.1977)\n\nParágrafo único - A ventilação artificial será obrigatória sempre que a natural não preencha as condições de conforto térmico. (Incluído pela Lei nº 6.514, de 22.12.1977)",
       "url": "https://www.planalto.gov.br/ccivil_03/Decreto-Lei/Del5452compilado.htm#:~:text=Art.%20176%20%2D%20Os%20locais%20de%20trabalho%20dever%C3%A3o%20ter%20ventila%C3%A7%C3%A3o%20natural%2C%20compat%C3%ADvel%20com%20o%20servi%C3%A7o%20realizado.%20%28Reda%C3%A7%C3%A3o%20dada%20pela%20Lei%20n%C2%BA%206.514%2C",
       "keywords": [
         "ventilacao natural",
@@ -5085,7 +5071,7 @@
     },
     "177": {
       "numero": "177",
-      "texto": "Se as condições de ambiente se tornarem desconfortáveis, em virtude de instalações geradoras de frio ou de calor, será obrigatório o uso de vestimenta adequada para o trabalho em tais condições ou de capelas, anteparos, paredes duplas, isolamento térmico e recursos similares, de forma que os empregados fiquem protegidos contra as radiações térmicas. (Artigo com redação dada pela Lei nº 6.514, de 22/12/1977)",
+      "texto": "Art. . 177 - Se as condições de ambiente se tornarem desconfortáveis, em virtude de instalações geradoras de frio ou de calor, será obrigatório o uso de vestimenta adequada para o trabalho em tais condições ou de capelas, anteparos, paredes duplas, isolamento térmico e recursos similares, de forma que os empregados fiquem protegidos contra as radiações térmicas. (Redação dada pela Lei nº 6.514, de 22.12.1977)",
       "url": "https://www.planalto.gov.br/ccivil_03/Decreto-Lei/Del5452compilado.htm#:~:text=Se%20as%20condi%C3%A7%C3%B5es%20de%20ambiente%20se%20tornarem%20desconfort%C3%A1veis%2C%20em%20virtude%20de%20instala%C3%A7%C3%B5es%20geradoras%20de%20frio%20ou%20de%20calor%2C%20ser%C3%A1%20obrigat%C3%B3rio%20o%20uso",
       "keywords": [
         "condicoes ambiente trabalho",
@@ -5109,16 +5095,15 @@
         "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DA SEGURANÇA E DA MEDICINA DO TRABALHO",
-        "section": null,
-        "section_name": null
+        "section": "VIII",
+        "section_name": "DO CONFORTO TÉRMICO"
       },
       "prev": "176",
-      "next": "178",
-      "revogado": false
+      "next": "178"
     },
     "178": {
       "numero": "178",
-      "texto": "As condições de conforto térmico dos locais de trabalho devem ser mantidas dentro dos limites fixados pelo Ministério do Trabalho. (Artigo com redação dada pela Lei nº 6.514, de 22/12/1977) Seção IX Das Instalações Elétricas (Seção acrescida pelo Decreto-Lei nº 229, de 28/2/1967, com redação da denominação dada pela Lei nº 6.514, de 22/12/1977)",
+      "texto": "Art. . 178 - As condições de conforto térmico dos locais de trabalho devem ser mantidas dentro dos limites fixados pelo Ministério do Trabalho. (Redação dada pela Lei nº 6.514, de 22.12.1977)",
       "url": "https://www.planalto.gov.br/ccivil_03/Decreto-Lei/Del5452compilado.htm#:~:text=As%20condi%C3%A7%C3%B5es%20de%20conforto%20t%C3%A9rmico%20dos%20locais%20de%20trabalho%20devem%20ser%20mantidas%20dentro%20dos",
       "keywords": [
         "conforto termico",
@@ -5138,16 +5123,15 @@
         "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DA SEGURANÇA E DA MEDICINA DO TRABALHO",
-        "section": null,
-        "section_name": null
+        "section": "VIII",
+        "section_name": "DO CONFORTO TÉRMICO"
       },
       "prev": "177",
-      "next": "179",
-      "revogado": false
+      "next": "179"
     },
     "179": {
       "numero": "179",
-      "texto": "Art. 179 - O Ministério do Trabalho disporá sobre as condições de segurança e as medidas especiais a serem observadas relativamente a instalações elétricas, em qualquer das fases de produção, transmissão, distribuição ou consumo de energia. (Redação dada pela Lei nº 6.514, de 22.12.1977)\n\nArt. . 180 - Somente profissional qualificado poderá instalar, operar, inspecionar ou reparar instalações elétricas. (Redação dada pela Lei nº 6.514, de 22.12.1977)\n\nArt. . 181 - Os que trabalharem em serviços de eletricidade ou instalações elétricas devem estar familiarizados com os métodos de socorro a acidentados por choque elétrico. (Redação dada pela Lei nº 6.514, de 22.12.1977)",
+      "texto": "Art. 179 - O Ministério do Trabalho disporá sobre as condições de segurança e as medidas especiais a serem observadas relativamente a instalações elétricas, em qualquer das fases de produção, transmissão, distribuição ou consumo de energia. (Redação dada pela Lei nº 6.514, de 22.12.1977)",
       "url": "https://www.planalto.gov.br/ccivil_03/Decreto-Lei/Del5452compilado.htm#:~:text=Art.%20179%20%2D%20O%20Minist%C3%A9rio%20do%20Trabalho%20dispor%C3%A1%20sobre%20as%20condi%C3%A7%C3%B5es%20de%20seguran%C3%A7a%20e%20as%20medidas%20especiais%20a%20serem%20observadas%20relativamente%20a",
       "keywords": [
         "ministerio trabalho",
@@ -5178,7 +5162,7 @@
     },
     "180": {
       "numero": "180",
-      "texto": "Somente profissional qualificado poderá instalar, operar, inspecionar ou reparar instalações elétricas. (Artigo com redação dada pela Lei nº 6.514, de 22/12/1977)",
+      "texto": "Art. . 180 - Somente profissional qualificado poderá instalar, operar, inspecionar ou reparar instalações elétricas. (Redação dada pela Lei nº 6.514, de 22.12.1977)",
       "url": "https://www.planalto.gov.br/ccivil_03/Decreto-Lei/Del5452compilado.htm#:~:text=Somente%20profissional%20qualificado%20poder%C3%A1%20instalar%2C%20operar%2C%20inspecionar%20ou%20reparar",
       "keywords": [
         "profissional qualificado",
@@ -5200,16 +5184,15 @@
         "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DA SEGURANÇA E DA MEDICINA DO TRABALHO",
-        "section": null,
-        "section_name": null
+        "section": "IX",
+        "section_name": "DAS INSTALAÇÕES ELÉTRICAS"
       },
       "prev": "179",
-      "next": "181",
-      "revogado": false
+      "next": "181"
     },
     "181": {
       "numero": "181",
-      "texto": "Os que trabalharem em serviços de eletricidade ou instalações elétricas devem estar familiarizados com os métodos de socorro a acidentados por choque elétrico. (Artigo com redação dada pela Lei nº 6.514, de 22/12/1977) Seção X Da Movimentação, Armazenagem e Manuseio de Materiais (Seção acrescida pelo Decreto-Lei nº 229, de 28/2/1967, com redação da denominação dada pela Lei nº 6.514, de 22/12/1977)",
+      "texto": "Art. . 181 - Os que trabalharem em serviços de eletricidade ou instalações elétricas devem estar familiarizados com os métodos de socorro a acidentados por choque elétrico. (Redação dada pela Lei nº 6.514, de 22.12.1977)",
       "url": "https://www.planalto.gov.br/ccivil_03/Decreto-Lei/Del5452compilado.htm#:~:text=Os%20que%20trabalharem%20em%20servi%C3%A7os%20de%20eletricidade%20ou%20instala%C3%A7%C3%B5es%20el%C3%A9tricas%20devem%20estar%20familiarizados%20com%20os%20m%C3%A9todos%20de%20socorro%20a%20acidentados%20por%20choque",
       "keywords": [
         "servicos eletricidade",
@@ -5231,16 +5214,15 @@
         "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DA SEGURANÇA E DA MEDICINA DO TRABALHO",
-        "section": null,
-        "section_name": null
+        "section": "IX",
+        "section_name": "DAS INSTALAÇÕES ELÉTRICAS"
       },
       "prev": "180",
-      "next": "182",
-      "revogado": false
+      "next": "182"
     },
     "182": {
       "numero": "182",
-      "texto": "O Ministério do Trabalho estabelecerá normas sobre: (“Caput” do artigo com redação dada pela Lei nº 6.514, de 22/12/1977) I - as precauções de segurança na movimentação de materiais nos locais de trabalho, os equipamentos a serem obrigatoriamente utilizados e as condições especiais a que estão sujeitas a operação e a manutenção desses equipamentos, inclusive exigências de pessoal habilitado; (Inciso acrescido pela Lei nº 6.514, de 22/12/1977) II - as exigências similares relativas ao manuseio e à armazenagem de materiais, inclusive quanto às condições de segurança e higiene relativas aos recipientes e locais de armazenagem e os equipamentos de proteção individual; (Inciso acrescido pela Lei nº 6.514, de 22/12/1977) III - a obrigatoriedade de indicação de carga máxima permitida nos equipamentos de transporte, dos avisos de proibição de fumar e de advertência quanto à natureza perigosa ou nociva à saúde das substâncias em movimentação ou em depósito, bem como das recomendações de primeiros socorros e de atendimento médico e símbolo de perigo, segundo padronização internacional, nos rótulos dos materiais ou substâncias armazenados ou transportados. (Inciso acrescido pela Lei nº 6.514, de 22/12/1977) Parágrafo único. As disposições relativas ao transporte de materiais aplicam-se, também, no que couber, ao transporte de pessoas nos locais de trabalho. (Parágrafo único acrescido pela Lei nº 6.514, de 22/12/1977)",
+      "texto": "Art. . 182 - O Ministério do Trabalho estabelecerá normas sobre: (Redação dada pela Lei nº 6.514, de 22.12.1977)\n\nI - as precauções de segurança na movimentação de materiais nos locais de trabalho, os equipamentos a serem obrigatoriamente utilizados e as condições especiais a que estão sujeitas a operação e a manutenção desses equipamentos, inclusive exigências de pessoal habilitado; (Incluído pela Lei nº 6.514, de 22.12.1977)\n\nII - as exigências similares relativas ao manuseio e à armazenagem de materiais, inclusive quanto às condições de segurança e higiene relativas aos recipientes e locais de armazenagem e os equipamentos de proteção individual; (Incluído pela Lei nº 6.514, de 22.12.1977)\n\nIII - a obrigatoriedade de indicação de carga máxima permitida nos equipamentos de transporte, dos avisos de proibição de fumar e de advertência quanto à natureza perigosa ou nociva à saúde das substâncias em movimentação ou em depósito, bem como das recomendações de primeiros socorros e de atendinento médico e símbolo de perigo, segundo padronização internacional, nos rótulos dos materiais ou substâncias armazenados ou transportados. (Incluído pela Lei nº 6.514, de 22.12.1977)\n\nParágrafo único - As disposições relativas ao transporte de materiais aplicam-se, também, no que couber, ao transporte de pessoas nos locais de trabalho. (Incluído pela Lei nº 6.514, de 22.12.1977)",
       "url": "https://www.planalto.gov.br/ccivil_03/Decreto-Lei/Del5452compilado.htm#art182.",
       "keywords": [
         "seguranca movimentacao materiais",
@@ -5260,16 +5242,15 @@
         "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DA SEGURANÇA E DA MEDICINA DO TRABALHO",
-        "section": null,
-        "section_name": null
+        "section": "X",
+        "section_name": "DA MOVIMENTAÇÃO, ARMAZENAGEM E MANUSEIO DE MATERIAIS"
       },
       "prev": "181",
-      "next": "183",
-      "revogado": false
+      "next": "183"
     },
     "183": {
       "numero": "183",
-      "texto": "As pessoas que trabalharem na movimentação de materiais deverão estar familiarizadas com os métodos racionais de levantamento de cargas. (Artigo com redação dada pela Lei nº 6.514, de 22/12/1977) Seção XI Das Máquinas e Equipamentos (Seção acrescida pelo Decreto-Lei nº 229, de 28/2/1967, com redação da denominação dada pela Lei nº 6.514, de 22/12/1977)",
+      "texto": "Art. . 183 - As pessoas que trabalharem na movimentação de materiais deverão estar familiarizados com os métodos raciocinais de levantamento de cargas. (Redação dada pela Lei nº 6.514, de 22.12.1977)",
       "url": "https://www.planalto.gov.br/ccivil_03/Decreto-Lei/Del5452compilado.htm#:~:text=As%20pessoas%20que%20trabalharem%20na%20movimenta%C3%A7%C3%A3o%20de%20materiais%20dever%C3%A3o",
       "keywords": [
         "movimentacao materiais",
@@ -5289,12 +5270,11 @@
         "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DA SEGURANÇA E DA MEDICINA DO TRABALHO",
-        "section": null,
-        "section_name": null
+        "section": "X",
+        "section_name": "DA MOVIMENTAÇÃO, ARMAZENAGEM E MANUSEIO DE MATERIAIS"
       },
       "prev": "182",
-      "next": "184",
-      "revogado": false
+      "next": "184"
     },
     "184": {
       "numero": "184",
@@ -5392,7 +5372,7 @@
     },
     "187": {
       "numero": "187",
-      "texto": "Art.187 - As caldeiras, equipamentos e recipientes em geral que operam sob pressão deverão dispor de válvula e outros dispositivos de segurança, que evitem seja ultrapassada a pressão interna de trabalho compatível com a sua resistência. (Redação dada pela Lei nº 6.514, de 22.12.1977)\n\nParágrafo único - O Ministério do Trabalho expedirá normas complementares quanto à segurança das caldeiras, fornos e recipientes sob pressão, especialmente quanto ao revestimento interno, à localização, à ventilação dos locais e outros meios de eliminação de gases ou vapores prejudiciais à saúde, e demais instalações ou equipamentos necessários à execução segura das tarefas de cada empregado. (Redação dada pela Lei nº 6.514, de 22.12.1977)\n\nArt. . 188 - As caldeiras serão periodicamente submetidas a inspeções de segurança, por engenheiro ou empresa especializada, inscritos no Ministério do Trabalho, de conformidade com as instruções que, para esse fim, forem expedidas. (Redação dada pela Lei nº 6.514, de 22.12.1977)\n\n§ 1º - Toda caldeira será acompanhada de \"Prontuário\", com documentação original do fabricante, abrangendo, no mínimo: especificação técnica, desenhos, detalhes, provas e testes realizados durante a fabricação e a montagem, características funcionais e a pressão máxima de trabalho permitida (PMTP), esta última indicada, em local visível, na própria caldeira. (Incluído pela Lei nº 6.514, de 22.12.1977)\n\n§ 2º - O proprietário da caldeira deverá organizar, manter atualizado e apresentar, quando exigido pela autoridade competente, o Registro de Segurança, no qual serão anotadas, sistematicamente, as indicações das provas efetuadas, inspeções, reparos e quaisquer outras ocorrências. (Incluído pela Lei nº 6.514, de 22.12.1977)\n\n§ 3º - Os projetos de instalação de caldeiras, fornos e recipientes sob pressão deverão ser submetidos à aprovação prévia do órgão regional competente em matéria de segurança do trabalho. (Incluído pela Lei nº 6.514, de 22.12.1977)",
+      "texto": "Art.187 - As caldeiras, equipamentos e recipientes em geral que operam sob pressão deverão dispor de válvula e outros dispositivos de segurança, que evitem seja ultrapassada a pressão interna de trabalho compatível com a sua resistência. (Redação dada pela Lei nº 6.514, de 22.12.1977)\n\nParágrafo único - O Ministério do Trabalho expedirá normas complementares quanto à segurança das caldeiras, fornos e recipientes sob pressão, especialmente quanto ao revestimento interno, à localização, à ventilação dos locais e outros meios de eliminação de gases ou vapores prejudiciais à saúde, e demais instalações ou equipamentos necessários à execução segura das tarefas de cada empregado. (Redação dada pela Lei nº 6.514, de 22.12.1977)",
       "url": "https://www.planalto.gov.br/ccivil_03/Decreto-Lei/Del5452compilado.htm#:~:text=Art.187%20%2D%20As%20caldeiras%2C%20equipamentos%20e%20recipientes%20em%20geral%20que%20operam%20sob%20press%C3%A3o%20dever%C3%A3o%20dispor%20de%20v%C3%A1lvula%20e%20outros%20dispositivos%20de%20seguran%C3%A7a%2C",
       "keywords": [
         "caldeiras seguranca",
@@ -5424,7 +5404,7 @@
     },
     "188": {
       "numero": "188",
-      "texto": "As caldeiras serão periodicamente submetidas a inspeções de segurança, por engenheiro ou empresa especializada, inscritos no Ministério do Trabalho, de conformidade com as instruções que, para esse fim, forem expedidas. (“Caput” do artigo com redação dada pela Lei nº 6.514, de 22/12/1977) § 1º Toda caldeira será acompanhada de \"Prontuário\", com documentação original do fabricante, abrangendo, no mínimo: especificação técnica, desenhos, detalhes, provas e testes realizados durante a fabricação e a montagem, características funcionais e a pressão máxima de trabalho permitida (PMTP), esta última indicada, em local visível, na própria caldeira. (Parágrafo acrescido pela Lei nº 6.514, de 22/12/1977) § 2º O proprietário da caldeira deverá organizar, manter atualizado e apresentar, quando exigido pela autoridade competente, o Registro de Segurança, no qual serão anotadas, sistematicamente, as indicações das provas efetuadas, inspeções, reparos e quaisquer outras ocorrências. (Parágrafo acrescido pela Lei nº 6.514, de 22/12/1977) § 3º Os projetos de instalação de caldeiras, fornos e recipientes sob pressão deverão ser submetidos à aprovação prévia do órgão regional competente em matéria de segurança do trabalho. (Parágrafo acrescido pela Lei nº 6.514, de 22/12/1977) Seção XIII Das Atividades Insalubres ou Perigosas (Seção acrescida pelo Decreto-Lei nº 229, de 28/2/1967, com redação da denominação dada pela Lei nº 6.514, de 22/12/1977) (Vide art. 7º, XXIII, da Constituição Federal de 1988)",
+      "texto": "Art. . 188 - As caldeiras serão periodicamente submetidas a inspeções de segurança, por engenheiro ou empresa especializada, inscritos no Ministério do Trabalho, de conformidade com as instruções que, para esse fim, forem expedidas. (Redação dada pela Lei nº 6.514, de 22.12.1977)\n\n§ 1º - Toda caldeira será acompanhada de \"Prontuário\", com documentação original do fabricante, abrangendo, no mínimo: especificação técnica, desenhos, detalhes, provas e testes realizados durante a fabricação e a montagem, características funcionais e a pressão máxima de trabalho permitida (PMTP), esta última indicada, em local visível, na própria caldeira. (Incluído pela Lei nº 6.514, de 22.12.1977)\n\n§ 2º - O proprietário da caldeira deverá organizar, manter atualizado e apresentar, quando exigido pela autoridade competente, o Registro de Segurança, no qual serão anotadas, sistematicamente, as indicações das provas efetuadas, inspeções, reparos e quaisquer outras ocorrências. (Incluído pela Lei nº 6.514, de 22.12.1977)\n\n§ 3º - Os projetos de instalação de caldeiras, fornos e recipientes sob pressão deverão ser submetidos à aprovação prévia do órgão regional competente em matéria de segurança do trabalho. (Incluído pela Lei nº 6.514, de 22.12.1977)",
       "url": "https://www.planalto.gov.br/ccivil_03/Decreto-Lei/Del5452compilado.htm#:~:text=As%20caldeiras%20ser%C3%A3o%20periodicamente%20submetidas%20a%20inspe%C3%A7%C3%B5es%20de%20seguran%C3%A7a%2C%20por%20engenheiro%20ou%20empresa%20especializada%2C%20inscritos%20no%20Minist%C3%A9rio%20do%20Trabalho%2C%20de%20conformidade%20com",
       "keywords": [
         "caldeiras inspecao seguranca",
@@ -5445,16 +5425,15 @@
         "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DA SEGURANÇA E DA MEDICINA DO TRABALHO",
-        "section": null,
-        "section_name": null
+        "section": "XII",
+        "section_name": "DAS CALDEIRAS, FORNOS E RECIPIENTES SOB PRESSÃO"
       },
       "prev": "187",
-      "next": "189",
-      "revogado": false
+      "next": "189"
     },
     "189": {
       "numero": "189",
-      "texto": "Serão consideradas atividades ou operações insalubres aquelas que, por sua natureza, condições ou métodos de trabalho, exponham os empregados a agentes nocivos à saúde, acima dos limites de tolerância fixados em razão da natureza e da intensidade do agente e do tempo de exposição aos seus efeitos. (Artigo com redação dada pela Lei nº 6.514, de 22/12/1977)",
+      "texto": "Art. . 189 - Serão consideradas atividades ou operações insalubres aquelas que, por sua natureza, condições ou métodos de trabalho, exponham os empregados a agentes nocivos à saúde, acima dos limites de tolerância fixados em razão da natureza e da intensidade do agente e do tempo de exposição aos seus efeitos. (Redação dada pela Lei nº 6.514, de 22.12.1977)",
       "url": "https://www.planalto.gov.br/ccivil_03/Decreto-Lei/Del5452compilado.htm#:~:text=Ser%C3%A3o%20consideradas%20atividades%20ou%20opera%C3%A7%C3%B5es%20insalubres%20aquelas%20que%2C%20por%20sua%20natureza%2C%20condi%C3%A7%C3%B5es%20ou%20m%C3%A9todos%20de%20trabalho%2C%20exponham%20os%20empregados%20a%20agentes%20nocivos",
       "keywords": [
         "atividades insalubres",
@@ -5474,16 +5453,15 @@
         "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DA SEGURANÇA E DA MEDICINA DO TRABALHO",
-        "section": null,
-        "section_name": null
+        "section": "XIII",
+        "section_name": "DAS ATIVIDADES INSALUBRES OU PERIGOSAS"
       },
       "prev": "188",
-      "next": "190",
-      "revogado": false
+      "next": "190"
     },
     "190": {
       "numero": "190",
-      "texto": "O Ministério do Trabalho aprovará o quadro das atividades e operações insalubres e adotará normas sobre os critérios de caracterização da insalubridade, os limites de tolerância aos agentes agressivos, meios de proteção e o tempo máximo de exposição do empregado a esses agentes. Parágrafo único. As normas referidas neste artigo incluirão medidas de proteção do organismo do trabalhador nas operações que produzem aerodispersóides tóxicos, irritantes, alergênicos ou incômodos. (Artigo com redação dada pela Lei nº 6.514, de 22/12/1977)",
+      "texto": "Art. . 190 - O Ministério do Trabalho aprovará o quadro das atividades e operações insalubres e adotará normas sobre os critérios de caracterização da insalubridade, os limites de tolerância aos agentes agressivos, meios de proteção e o tempo máximo de exposição do empregado a esses agentes. (Redação dada pela Lei nº 6.514, de 22.12.1977)\n\nParágrafo único - As normas referidas neste artigo incluirão medidas de proteção do organismo do trabalhador nas operações que produzem aerodispersóides tóxicos, irritantes, alérgicos ou incômodos. (Redação dada pela Lei nº 6.514, de 22.12.1977)",
       "url": "https://www.planalto.gov.br/ccivil_03/Decreto-Lei/Del5452compilado.htm#:~:text=O%20Minist%C3%A9rio%20do%20Trabalho%20aprovar%C3%A1%20o%20quadro%20das%20atividades%20e%20opera%C3%A7%C3%B5es%20insalubres%20e%20adotar%C3%A1%20normas%20sobre%20os%20crit%C3%A9rios%20de%20caracteriza%C3%A7%C3%A3o%20da%20insalubridade%2C",
       "keywords": [
         "atividades insalubres",
@@ -5506,12 +5484,11 @@
         "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DA SEGURANÇA E DA MEDICINA DO TRABALHO",
-        "section": null,
-        "section_name": null
+        "section": "XIII",
+        "section_name": "DAS ATIVIDADES INSALUBRES OU PERIGOSAS"
       },
       "prev": "189",
-      "next": "191",
-      "revogado": false
+      "next": "191"
     },
     "191": {
       "numero": "191",
@@ -5604,7 +5581,7 @@
     },
     "194": {
       "numero": "194",
-      "texto": "Art.194 - O direito do empregado ao adicional de insalubridade ou de periculosidade cessará com a eliminação do risco à sua saúde ou integridade física, nos termos desta Seção e das normas expedidas pelo Ministério do Trabalho. (Redação dada pela Lei nº 6.514, de 22.12.1977)\n\nArt. . 195 - A caracterização e a classificação da insalubridade e da periculosidade, segundo as normas do Ministério do Trabalho, far-se-ão através de perícia a cargo de Médico do Trabalho ou Engenheiro do Trabalho, registrados no Ministério do Trabalho. (Redação dada pela Lei nº 6.514, de 22.12.1977)\n\n§ 1º - É facultado às empresas e aos sindicatos das categorias profissionais interessadas requererem ao Ministério do Trabalho a realização de perícia em estabelecimento ou setor deste, com o objetivo de caracterizar e classificar ou delimitar as atividades insalubres ou perigosas. (Redação dada pela Lei nº 6.514, de 22.12.1977)\n\n§ 2º - Argüida em juízo insalubridade ou periculosidade, seja por empregado, seja por Sindicato em favor de grupo de associado, o juiz designará perito habilitado na forma deste artigo, e, onde não houver, requisitará perícia ao órgão competente do Ministério do Trabalho. (Redação dada pela Lei nº 6.514, de 22.12.1977)\n\n§ 3º - O disposto nos parágrafos anteriores não prejudica a ação fiscalizadora do Ministério do Trabalho, nem a realização ex officio da perícia. (Redação dada pela Lei nº 6.514, de 22.12.1977)",
+      "texto": "Art.194 - O direito do empregado ao adicional de insalubridade ou de periculosidade cessará com a eliminação do risco à sua saúde ou integridade física, nos termos desta Seção e das normas expedidas pelo Ministério do Trabalho. (Redação dada pela Lei nº 6.514, de 22.12.1977)",
       "url": "https://www.planalto.gov.br/ccivil_03/Decreto-Lei/Del5452compilado.htm#:~:text=Art.194%20%2D%20O%20direito%20do%20empregado%20ao%20adicional%20de%20insalubridade%20ou%20de%20periculosidade%20cessar%C3%A1%20com%20a%20elimina%C3%A7%C3%A3o%20do%20risco%20%C3%A0%20sua%20sa%C3%BAde",
       "keywords": [
         "adicional insalubridade",
@@ -5635,7 +5612,7 @@
     },
     "195": {
       "numero": "195",
-      "texto": "A caracterização e a classificação da insalubridade e da periculosidade, segundo as normas do Ministério do Trabalho, far-se-ão através de perícia a cargo de Médico do Trabalho ou Engenheiro do Trabalho, registrados no Ministério do Trabalho. (“Caput” do artigo com redação dada pela Lei nº 6.514, de 22/12/1977) § 1º É facultado às empresas e aos sindicatos das categorias profissionais interessadas requererem ao Ministério do Trabalho a realização de perícia em estabelecimento ou setor deste, com o objetivo de caracterizar ou delimitar as atividades insalubres ou perigosas. (Parágrafo acrescido pelo Decreto-Lei nº 229, de 28/2/1967, com redação dada pela Lei nº 6.514, de 22/12/1977) § 2º Argüida em juízo insalubridade ou periculosidade, seja por empregado, seja por Sindicato em favor de grupo de associados, o juiz designará perito habilitado na forma deste artigo, e, onde não houver, requisitará perícia ao órgão competente do Ministério do Trabalho. (Parágrafo acrescido pelo Decreto-Lei nº 229, de 28/2/1967, com redação dada pela Lei nº 6.514, de 22/12/1977) § 3º O disposto nos parágrafos anteriores não prejudica a ação fiscalizadora do Ministério do Trabalho, nem a realização ex officio da perícia. (Parágrafo acrescido pelo Decreto-Lei nº 229, de 28/2/1967, com redação dada pela Lei nº 6.514, de 22/12/1977)",
+      "texto": "Art. . 195 - A caracterização e a classificação da insalubridade e da periculosidade, segundo as normas do Ministério do Trabalho, far-se-ão através de perícia a cargo de Médico do Trabalho ou Engenheiro do Trabalho, registrados no Ministério do Trabalho. (Redação dada pela Lei nº 6.514, de 22.12.1977)\n\n§ 1º - É facultado às empresas e aos sindicatos das categorias profissionais interessadas requererem ao Ministério do Trabalho a realização de perícia em estabelecimento ou setor deste, com o objetivo de caracterizar e classificar ou delimitar as atividades insalubres ou perigosas. (Redação dada pela Lei nº 6.514, de 22.12.1977)\n\n§ 2º - Argüida em juízo insalubridade ou periculosidade, seja por empregado, seja por Sindicato em favor de grupo de associado, o juiz designará perito habilitado na forma deste artigo, e, onde não houver, requisitará perícia ao órgão competente do Ministério do Trabalho. (Redação dada pela Lei nº 6.514, de 22.12.1977)\n\n§ 3º - O disposto nos parágrafos anteriores não prejudica a ação fiscalizadora do Ministério do Trabalho, nem a realização ex officio da perícia. (Redação dada pela Lei nº 6.514, de 22.12.1977)",
       "url": "https://www.planalto.gov.br/ccivil_03/Decreto-Lei/Del5452compilado.htm#:~:text=A%20caracteriza%C3%A7%C3%A3o%20e%20a%20classifica%C3%A7%C3%A3o%20da%20insalubridade%20e%20da%20periculosidade%2C%20segundo%20as%20normas%20do%20Minist%C3%A9rio%20do%20Trabalho%2C%20far%2Dse%2D%C3%A3o%20atrav%C3%A9s%20de%20per%C3%ADcia%20a",
       "keywords": [
         "insalubridade periculosidade",
@@ -5663,12 +5640,11 @@
         "section_name": "DAS ATIVIDADES INSALUBRES OU PERIGOSAS"
       },
       "prev": "194",
-      "next": "196",
-      "revogado": false
+      "next": "196"
     },
     "196": {
       "numero": "196",
-      "texto": "Art.196 - Os efeitos pecuniários decorrentes do trabalho em condições de insalubridade ou periculosidade serão devidos a contar da data da inclusão da respectiva atividade nos quadros aprovados pelo Ministro do Trabalho, respeitadas as normas do artigo 11. (Redação dada pela Lei nº 6.514, de 22.12.1977)\n\nArt. . 197 - Os materiais e substâncias empregados, manipulados ou transportados nos locais de trabalho, quando perigosos ou nocivos à saúde, devem conter, no rótulo, sua composição, recomendações de socorro imediato e o símbolo de perigo correspondente, segundo a padronização internacional. (Redação dada pela Lei nº 6.514, de 22.12.1977)\n\nParágrafo único - Os estabelecimentos que mantenham as atividades previstas neste artigo afixarão, nos setores de trabalho atingidas, avisos ou cartazes, com advertência quanto aos materiais e substâncias perigosos ou nocivos à saúde. (Redação dada pela Lei nº 6.514, de 22.12.1977)",
+      "texto": "Art.196 - Os efeitos pecuniários decorrentes do trabalho em condições de insalubridade ou periculosidade serão devidos a contar da data da inclusão da respectiva atividade nos quadros aprovados pelo Ministro do Trabalho, respeitadas as normas do artigo 11. (Redação dada pela Lei nº 6.514, de 22.12.1977)",
       "url": "https://www.planalto.gov.br/ccivil_03/Decreto-Lei/Del5452compilado.htm#:~:text=Art.196%20%2D%20Os%20efeitos%20pecuni%C3%A1rios%20decorrentes%20do%20trabalho%20em%20condi%C3%A7%C3%B5es%20de%20insalubridade%20ou%20periculosidade%20ser%C3%A3o%20devidos%20a%20contar%20da%20data%20da%20inclus%C3%A3o",
       "keywords": [
         "insalubridade",
@@ -5699,7 +5675,7 @@
     },
     "197": {
       "numero": "197",
-      "texto": "Os materiais e substâncias empregados, manipulados ou transportados nos locais de trabalho, quando perigosos ou nocivos à saúde, devem conter, no rótulo, sua composição, recomendações de socorro imediato e o símbolo de perigo correspondente, segundo a padronização internacional. (“Caput” do artigo com redação dada pela Lei nº 6.514, de 22/12/1977) Parágrafo único. Os estabelecimentos que mantenham as atividades previstas neste artigo afixarão, nos setores de trabalho atingidos, avisos ou cartazes, com advertência quanto aos materiais e substâncias perigosos ou nocivos à saúde. (Parágrafo único acrescido pela Lei nº 6.514, de 22/12/1977) Seção XIV Da Prevenção da Fadiga (Seção acrescida pelo Decreto-Lei nº 229, de 28/2/1967, com redação da denominação dada pela Lei nº 6.514, de 22/12/1977)",
+      "texto": "Art. . 197 - Os materiais e substâncias empregados, manipulados ou transportados nos locais de trabalho, quando perigosos ou nocivos à saúde, devem conter, no rótulo, sua composição, recomendações de socorro imediato e o símbolo de perigo correspondente, segundo a padronização internacional. (Redação dada pela Lei nº 6.514, de 22.12.1977)\n\nParágrafo único - Os estabelecimentos que mantenham as atividades previstas neste artigo afixarão, nos setores de trabalho atingidas, avisos ou cartazes, com advertência quanto aos materiais e substâncias perigosos ou nocivos à saúde. (Redação dada pela Lei nº 6.514, de 22.12.1977)",
       "url": "https://www.planalto.gov.br/ccivil_03/Decreto-Lei/Del5452compilado.htm#:~:text=Os%20materiais%20e%20subst%C3%A2ncias%20empregados%2C%20manipulados%20ou%20transportados%20nos%20locais%20de%20trabalho%2C%20quando%20perigosos%20ou%20nocivos%20%C3%A0%20sa%C3%BAde%2C%20devem%20conter%2C%20no%20r%C3%B3tulo%2C",
       "keywords": [
         "materiais perigosos",
@@ -5722,16 +5698,15 @@
         "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DA SEGURANÇA E DA MEDICINA DO TRABALHO",
-        "section": null,
-        "section_name": null
+        "section": "XIII",
+        "section_name": "DAS ATIVIDADES INSALUBRES OU PERIGOSAS"
       },
       "prev": "196",
-      "next": "198",
-      "revogado": false
+      "next": "198"
     },
     "198": {
       "numero": "198",
-      "texto": "É de 60 (sessenta) quilogramas o peso máximo que um empregado pode remover individualmente, ressalvadas as disposições especiais relativas ao trabalho do menor e da mulher. Parágrafo único. Não está compreendida na proibição deste artigo a remoção de material feita por impulsão ou tração de vagonetes sobre trilhos, carros de mão ou quaisquer outros aparelhos mecânicos, podendo o Ministério do Trabalho, em tais casos, fixar limites diversos, que evitem sejam exigidos do empregado serviços superiores às suas forças. (Artigo com redação dada pela Lei nº 6.514, de 22/12/1977)",
+      "texto": "Art. . 198 - É de 60 kg (sessenta quilogramas) o peso máximo que um empregado pode remover individualmente, ressalvadas as disposições especiais relativas ao trabalho do menor e da mulher. (Redação dada pela Lei nº 6.514, de 22.12.1977)\n\nParágrafo único - Não está compreendida na proibição deste artigo a remoção de material feita por impulsão ou tração de vagonetes sobre trilhos, carros de mão ou quaisquer outros aparelhos mecânicos, podendo o Ministério do Trabalho, em tais casos, fixar limites diversos, que evitem sejam exigidos do empregado serviços superiores às suas forças. (Redação dada pela Lei nº 6.514, de 22.12.1977)",
       "url": "https://www.planalto.gov.br/ccivil_03/Decreto-Lei/Del5452compilado.htm#art198.",
       "keywords": [
         "peso maximo empregado",
@@ -5752,12 +5727,11 @@
         "subtitle_name": null,
         "chapter": "V",
         "chapter_name": "DA SEGURANÇA E DA MEDICINA DO TRABALHO",
-        "section": null,
-        "section_name": null
+        "section": "XIV",
+        "section_name": "DA PREVENÇÃO DA FADIGA"
       },
       "prev": "197",
-      "next": "199",
-      "revogado": false
+      "next": "199"
     },
     "199": {
       "numero": "199",

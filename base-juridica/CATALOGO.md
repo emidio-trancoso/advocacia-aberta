@@ -40,7 +40,7 @@ python3 ferramentas/manutencao/auditar_base_juridica.py --json
 | Índices auxiliares | 554 em `indices/` + 2 de súmulas + índices embutidos | derivados | palavras-chave, termos de busca e anotações de vigência |
 | Declarações de método | 2 | 18 limitações + 3 equivalências | `limitacoes.json` e `lexico_juridico.json`, curados |
 | Leis publicadas | 1 | 195 mudanças de artigo | o que já foi publicado e ainda não vale ou não foi consolidado |
-| Total em JSON | 290 | — | 107.717.663 bytes, cerca de 108 MB |
+| Total em JSON | 290 | — | 107.712.255 bytes, cerca de 108 MB |
 <!-- /gerado:visao-geral -->
 
 Os números acima são contados diretamente nos JSONs a cada atualização da base. `gerado_em` e `generatedAt`
@@ -59,7 +59,7 @@ para páginas compiladas do Planalto.
 | `CDC` | Código de Defesa do Consumidor | 2026-12-30 | 131 | derivado (texto integral) |
 | `CE` | Código Eleitoral | 2026-12-30 | 387 | derivado (texto integral) |
 | `CF` | Constituição Federal | 2026-12-30 | 283 | curado preservado + complemento derivado |
-| `CLT` | Consolidação das Leis do Trabalho | 2026-12-30 | 1.040 | curado preservado + complemento derivado |
+| `CLT` | Consolidação das Leis do Trabalho | 2026-12-31 | 1.040 | curado preservado + complemento derivado |
 | `CP` | Código Penal | 2026-12-30 | 432 | curado preservado + complemento derivado |
 | `CPC` | Código de Processo Civil | 2026-12-30 | 1.074 | curado preservado + complemento derivado |
 | `CPP` | Código de Processo Penal | 2026-12-30 | 849 | curado preservado + complemento derivado |

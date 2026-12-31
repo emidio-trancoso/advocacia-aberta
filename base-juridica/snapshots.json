@@ -357,28 +357,28 @@
       }
     },
     "lei_clt.json": {
-      "versao": 14,
-      "sha256": "835fefce446f2b6dbd63eb814b8b068858b8bb771da7895d33ad3fdf97696996",
-      "gerado_em": "2026-12-30T21:32:47+00:00",
+      "versao": 15,
+      "sha256": "332b4b34766753bd0d8f10c6b13e755810d0c7b05e64417c6f1c4b172bd84a71",
+      "gerado_em": "2026-12-31T04:49:38+00:00",
       "registros": 1040,
       "colecao": "artigos",
       "mudancas": {
         "adicionados": 0,
         "removidos": 0,
-        "alterados": 237,
+        "alterados": 18,
         "amostra_adicionados": [],
         "amostra_removidos": [],
         "amostra_alterados": [
-          "11",
-          "120",
-          "14",
-          "144",
-          "15",
-          "153",
           "154",
-          "155",
-          "156",
-          "157"
+          "176",
+          "177",
+          "178",
+          "179",
+          "180",
+          "181",
+          "182",
+          "183",
+          "187"
         ]
       }
     },

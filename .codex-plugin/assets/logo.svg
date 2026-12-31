@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Advocacia Aberta">
+  <rect width="64" height="64" rx="14" fill="#FAFAF8"/>
+  <rect x="10" y="9" width="8" height="46" rx="3" fill="#2563EB"/>
+  <path
+    d="M30 13h25v38H30"
+    fill="none"
+    stroke="#111111"
+    stroke-width="6"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+  />
+</svg>

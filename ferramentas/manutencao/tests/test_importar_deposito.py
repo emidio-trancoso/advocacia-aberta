@@ -158,17 +158,17 @@ class SinalDoDeposito(unittest.TestCase):
             json.dumps({"sumulas": {"1": {"status": "ativa"}, "2": {"status": "cancelada"}}}), encoding="utf-8"
         )
 
-    def depositar(self, conteudo: bytes, horas: float = 2) -> None:
+    def depositar(self, conteudo: bytes, horas: float = 2, nome: str = "catalogo.html") -> None:
         pasta = self.deposito / "sumulas_stf"
         pasta.mkdir(parents=True, exist_ok=True)
-        (pasta / "catalogo.html").write_bytes(conteudo)
+        (pasta / nome).write_bytes(conteudo)
         (pasta / "manifesto.json").write_text(
             json.dumps({
                 "conjunto": "sumulas_stf",
                 "baixado_em": (AGORA - timedelta(hours=horas)).isoformat(),
                 "url_oficial": URL_SUMULAS,
                 "como": "navegador, rotina diária",
-                "arquivos": [{"nome": "catalogo.html", "bytes": len(conteudo), "sha256": hashlib.sha256(conteudo).hexdigest()}],
+                "arquivos": [{"nome": nome, "bytes": len(conteudo), "sha256": hashlib.sha256(conteudo).hexdigest()}],
             }),
             encoding="utf-8",
         )
@@ -191,6 +191,23 @@ class SinalDoDeposito(unittest.TestCase):
         self.depositar(catalogo("Súmula 1 cancelada", "Súmula 2"))
         _, itens = self.sinal()
         self.assertEqual((itens[0]["situacao"], itens[0]["verbetes"]), ("mudou", ["1", "2"]))
+
+    def test_indice_copiado_como_texto_da_o_mesmo_sinal(self) -> None:
+        for texto, esperado in (
+            ("Aplicação das Súmulas no STF\nSúmula 1\tSúmula 2 (cancelada)\n", ("sem_mudanca", [])),
+            ("Súmula 1\nSúmula 2\n(cancelada)\nSúmula 3\nPraça dos Três Poderes", ("mudou", ["3"])),
+            ("Súmula 1 - superada\nSúmula 2 cancelada", ("mudou", ["1"])),
+        ):
+            self.depositar(texto.encode(), nome="catalogo.txt")
+            _, itens = self.sinal()
+            self.assertEqual((itens[0]["situacao"], itens[0]["verbetes"]), esperado)
+        self.depositar(b"Acesso negado", nome="catalogo.txt")
+        with self.assertRaisesRegex(RuntimeError, "não contém súmulas"):
+            self.sinal()
+
+    def test_indice_em_texto_das_vinculantes(self) -> None:
+        itens = base.extrair_catalogo_stf_em_texto("Súmulas Vinculantes\nSúmula Vinculante 1\nSúmula Vinculante 30 (suspensa)", True)
+        self.assertEqual(itens, [{"numero": 1, "status": "aprovada"}, {"numero": 30, "status": "suspensa"}])
 
     def test_catalogo_vencido_nao_da_sinal(self) -> None:
         self.depositar(catalogo("Súmula 1", "Súmula 2 cancelada"), horas=72)

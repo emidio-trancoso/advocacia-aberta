@@ -265,6 +265,39 @@ enquanto não houver canal próprio:
 - disfarçar o coletor de navegador, ou raspar em massa pelo navegador, contorna o
   controle do tribunal e não é opção.
 
+#### Depósito: outra máquina baixa, o pipeline decide
+
+O caminho manual acima tem forma automática. Uma máquina fora da nuvem baixa o
+arquivo da página oficial e o deixa numa pasta, com um `manifesto.json` ao lado:
+
+```json
+{"conjunto": "informativo_stf", "baixado_em": "2026-12-31T09:00:00Z",
+ "url_oficial": "https://www.stf.jus.br/arquivo/cms/informativoSTF/anexo/Informativo_Dados/Dados_InformativosSTF.xlsx",
+ "como": "navegador, rotina diária",
+ "arquivos": [{"nome": "Dados_InformativosSTF.xlsx", "bytes": 9396586, "sha256": "..."}]}
+```
+
+```bash
+python3 ferramentas/manutencao/atualizar_sozinho.py \
+  --conjunto temas_rg_stf,informativo_stf --deposito <pasta> --publicar
+```
+
+Quem deposita não transforma nem promove. Antes de virar bruto, o depósito é
+conferido: conjunto, endereço oficial igual ao do `fontes.json`, nome, tamanho,
+SHA-256, começo do arquivo (página de erro salva como planilha é recusada) e
+idade — com mais de 48 horas ele é recusado e não conta como conferência. A
+rotina só processa o que foi baixado depois da última recoleta registrada, grava
+em `verificacoes.json` e no ramo `estado` a hora do **download**, e não aceita
+remoção por este caminho: um arquivo antigo depositado com data nova apagaria o
+que entrou depois dele.
+
+O SHA-256 prova que o arquivo não mudou no caminho, não que veio do tribunal. Essa
+confiança é de quem baixou e fica declarada no recibo (`deposito.como`).
+
+Só entram por depósito os conjuntos de **arquivo único** (`temas_rg_stf` e
+`informativo_stf`). As regras de quem baixa são as mesmas desta seção: navegador
+comum, sem trocar identificação, sem resolver desafio e sem insistir em recusa.
+
 Por isso a rotina da nuvem **pula** essas famílias. As duas do SCON do STJ são atualizadas
 pelo mesmo script, de uma máquina em rede aceita, também de hora em hora:
 

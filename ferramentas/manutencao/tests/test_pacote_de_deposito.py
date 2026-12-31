@@ -62,6 +62,14 @@ class PacoteTest(unittest.TestCase):
         self.recusa("mais novo", self.pacote(quando="2026-12-29T22:00:00Z"))
         pd.guardar(self.pacote(quando="2026-12-30T23:00:00Z"), "informativo_stf", self.pasta, self.chaves)
 
+    def test_trocar_a_chave_nao_trava_a_caixa(self):
+        (self.pasta / "informativo_stf.tar.gz").write_bytes(self.pacote(chave="outra"))
+        pd.guardar(self.pacote(), "informativo_stf", self.pasta, self.chaves)
+
+    def test_caixa_fora_do_ar_aparece_no_relato(self):
+        trazidos, falhas = pd.buscar("http://127.0.0.1:9/deposito", self.pasta, self.chaves)
+        self.assertEqual((trazidos, len(falhas)), ([], len(pd.CONJUNTOS)))
+
     def test_envia_e_busca(self):
         caixa = self.pasta / "caixa"
         caixa.mkdir()
@@ -77,7 +85,7 @@ class PacoteTest(unittest.TestCase):
             urllib.request.urlopen(f"{raiz}/informativo_stf", data=self.pacote(chave="outra"))
         self.assertEqual(erro.exception.code, 422)
         erro.exception.close()
-        self.assertEqual(pd.buscar(raiz, self.pasta / "destino", self.chaves), ["informativo_stf"])
+        self.assertEqual(pd.buscar(raiz, self.pasta / "destino", self.chaves), (["informativo_stf"], {}))
         self.assertEqual((self.pasta / "destino" / "informativo_stf" / "a.xlsx").read_bytes(), b"planilha")
 
 

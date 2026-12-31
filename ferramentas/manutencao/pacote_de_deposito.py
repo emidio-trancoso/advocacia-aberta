@@ -103,7 +103,11 @@ def guardar(pacote: bytes, conjunto: str, pasta: Path, chaves: Path = CHAVES) ->
     manifesto, _ = conferir(pacote, conjunto, chaves)
     destino = pasta / f"{conjunto}.tar.gz"
     if destino.exists():
-        anterior, _ = conferir(destino.read_bytes(), conjunto, chaves)
+        try:
+            anterior, _ = conferir(destino.read_bytes(), conjunto, chaves)
+        except Recusado:
+            # Assinado por uma chave que já foi trocada: o pacote novo toma o lugar.
+            anterior = {"baixado_em": "1970-01-01T00:00:00+00:00"}
         if datetime.fromisoformat(manifesto["baixado_em"]) <= datetime.fromisoformat(anterior["baixado_em"]):
             raise Recusado("já há um pacote igual ou mais novo")
     parcial = destino.with_suffix(".parcial")
@@ -147,35 +151,38 @@ def atendente(pasta: Path, chaves: Path) -> type[BaseHTTPRequestHandler]:
             tamanho = self.headers.get("Content-Length") or ""
             if not tamanho.isdigit() or not 0 < int(tamanho) <= LIMITE:
                 return self.dizer(413, erro="informe Content-Length de até 20 MB")
-            with vez:
-                try:
-                    manifesto = guardar(self.rfile.read(int(tamanho)), conjunto, pasta, chaves)
-                except Recusado as erro:
-                    return self.dizer(422, erro=str(erro))
+            pacote = self.rfile.read(int(tamanho))
+            try:
+                with vez:
+                    manifesto = guardar(pacote, conjunto, pasta, chaves)
+            except Recusado as erro:
+                return self.dizer(422, erro=str(erro))
             self.dizer(201, recebido=conjunto, baixado_em=manifesto["baixado_em"], arquivos=manifesto["arquivos"])
 
     return Atendente
 
 
-def buscar(de: str, para: Path, chaves: Path = CHAVES) -> list[str]:
-    """Traz para `para/<conjunto>/` o que está depositado e confere cada pacote de novo."""
-    trazidos = []
+def buscar(de: str, para: Path, chaves: Path = CHAVES) -> tuple[list[str], dict[str, str]]:
+    """Traz para `para/<conjunto>/` o que está depositado e diz o que não veio, e por quê."""
+    trazidos: list[str] = []
+    falhas: dict[str, str] = {}
     for conjunto in CONJUNTOS:
         try:
             with urllib.request.urlopen(f"{de}/{conjunto}", timeout=120) as resposta:
                 _, arquivos = conferir(resposta.read(LIMITE + 1), conjunto, chaves)
-        except urllib.error.HTTPError as erro:
-            print(f"{conjunto}: {'nada depositado' if erro.code == 404 else f'HTTP {erro.code}'}")
-            continue
         except (OSError, Recusado) as erro:
-            print(f"{conjunto}: não veio: {erro}", file=sys.stderr)
+            if isinstance(erro, urllib.error.HTTPError) and erro.code == 404:
+                print(f"{conjunto}: nada depositado")
+            else:
+                falhas[f"caixa de entrada, {conjunto}"] = str(erro)
+                print(f"{conjunto}: não veio: {erro}", file=sys.stderr)
             continue
         (para / conjunto).mkdir(parents=True, exist_ok=True)
         for nome, conteudo in arquivos.items():
             (para / conjunto / nome).write_bytes(conteudo)
         trazidos.append(conjunto)
         print(f"{conjunto}: conferido")
-    return trazidos
+    return trazidos, falhas
 
 
 def main() -> int:
@@ -187,9 +194,12 @@ def main() -> int:
     trazer = acoes.add_parser("buscar")
     trazer.add_argument("--de", required=True)
     trazer.add_argument("--para", type=Path, required=True)
+    trazer.add_argument("--relato", type=Path)
     args = parser.parse_args()
     if args.acao == "buscar":
-        buscar(args.de, args.para)
+        _, falhas = buscar(args.de, args.para)
+        if args.relato:
+            args.relato.write_text(json.dumps({"promovidos": [], "falhas": falhas}, ensure_ascii=False), encoding="utf-8")
     else:
         ThreadingHTTPServer(("127.0.0.1", args.porta), atendente(args.pasta, CHAVES)).serve_forever()
     return 0

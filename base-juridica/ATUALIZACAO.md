@@ -309,8 +309,9 @@ curl --data-binary @pacote.tar.gz https://mcp.advocaciaaberta.org/deposito/infor
 ```
 
 O resumo das leis novas chega pelo mesmo caminho, no conjunto `resumos`: um `resumos.json` com
-`{"resumos": [...]}` e os campos de [`resumos.json`](resumos.json) que são texto (`norma`, `titulo`,
-`resumo`, `vigencia`, `atencao`, `areas`, `comparacao`, `noticias`). O resto sai da base.
+`{"resumos": [...]}` e estes campos de [`resumos.json`](resumos.json): `norma`, `promovido_em` (o da lei
+em `novidades.json`, que prova que o resumo é do estado atual), `publicada_em`, `vacatio_legis`,
+`titulo`, `resumo`, `vigencia`, `atencao`, `areas`, `comparacao` (cada linha com `vale_desde`) e `noticias`. O resto sai da base.
 
 Só entram por depósito os conjuntos de **arquivo único** (`temas_rg_stf`,
 `informativo_stf` e `sumulas_stj`). As regras de quem baixa são as mesmas desta seção: navegador

@@ -50,23 +50,43 @@ jobs:
       # planilha do Informativo pelo navegador, escreve o resumo das leis novas e envia tudo
       # assinado para a caixa de entrada; aqui o pacote é conferido de novo e segue pelo mesmo
       # pipeline. Sem depósito novo, o passo não faz nada.
-      - name: Processar o que foi depositado
+      # Cada passo daqui em diante roda mesmo que o anterior falhe: uma parte não segura a outra.
+      - name: Buscar o que foi depositado
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p "$RUNNER_TEMP/deposito"
           python3 ferramentas/manutencao/pacote_de_deposito.py buscar \
-            --de https://mcp.advocaciaaberta.org/deposito --para "$RUNNER_TEMP/deposito"
+            --de https://mcp.advocaciaaberta.org/deposito --para "$RUNNER_TEMP/deposito" \
+            --relato "$RUNNER_TEMP/relato-caixa.json"
+
+      - name: Processar os arquivos depositados
+        if: ${{ !cancelled() }}
+        run: |
           python3 ferramentas/manutencao/atualizar_sozinho.py \
             --conjunto temas_rg_stf,informativo_stf,sumulas_stj --deposito "$RUNNER_TEMP/deposito" \
             --relato "$RUNNER_TEMP/relato-deposito.json" --publicar
-          # Um relato só para os passos seguintes: o que entrou e o que foi recusado.
+
+      - name: Publicar os resumos das leis novas
+        if: ${{ !cancelled() }}
+        run: python3 ferramentas/manutencao/resumir_novidades.py --receber "$RUNNER_TEMP/deposito" --publicar
+
+      # Um relato só para os passos seguintes. Parte que caiu sem deixar relato vira falha.
+      - name: Juntar os relatos
+        if: ${{ !cancelled() }}
+        run: |
+          cd "$RUNNER_TEMP"
+          for parte in relato relato-caixa relato-deposito; do
+            [ -s "$parte.json" ] || jq -n --arg p "$parte" \
+              '{promovidos: [], falhas: {($p): "a etapa parou antes do fim; veja o registro da rodada"}}' > "$parte.json"
+          done
           jq -s '{promovidos: (map(.promovidos) | add), falhas: (map(.falhas) | add)}' \
-            "$RUNNER_TEMP/relato.json" "$RUNNER_TEMP/relato-deposito.json" > "$RUNNER_TEMP/relato-junto.json"
-          mv "$RUNNER_TEMP/relato-junto.json" "$RUNNER_TEMP/relato.json"
-          python3 ferramentas/manutencao/resumir_novidades.py --receber "$RUNNER_TEMP/deposito" --publicar
+            relato.json relato-caixa.json relato-deposito.json > relato-junto.json
+          mv relato-junto.json relato.json
 
       # Push feito com o token do Actions não dispara a validação; ela é chamada aqui e
       # roda depois da gravação, sem segurar a atualização.
       - name: Validar o que entrou
+        if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -76,6 +96,7 @@ jobs:
 
       # Uma issue só, reescrita a cada rodada e fechada quando tudo volta a responder.
       - name: Relatar as fontes que não responderam
+        if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

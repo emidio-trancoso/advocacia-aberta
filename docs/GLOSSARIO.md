@@ -121,7 +121,7 @@ preso exclusivamente a um deles.
 
 ## Conector (MCP)
 
-É a ponte que liga o acervo a um assistente de IA (como Claude ou ChatGPT) por um padrão
+É a ponte que liga o acervo a um assistente de IA (como Claude, ChatGPT ou Gemini) por um padrão
 aberto — o *Model Context Protocol* (MCP). Colando o endereço do conector, o assistente
 passa a consultar o acervo e a citar a fonte oficial, sem instalar nada. O acervo é
 servido em `https://mcp.advocaciaaberta.org/mcp`.

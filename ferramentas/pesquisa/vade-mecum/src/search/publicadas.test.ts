@@ -57,6 +57,23 @@ describe("formatarMudancas", () => {
     );
   });
 
+  test("o número da lei solto no texto não conta como citação dela", () => {
+    const lc = { ...MUDANCA, norma: "Lei Complementar 214/2025" };
+    const aviso = "pode trazer trechos que ainda não valem";
+    for (const texto of ["Na forma do art. 214.", "Multa de R$ 214,00.", "Lei nº 14.214, de 2021.", "Lei Complementar nº 2145"]) {
+      expect(formatarMudancas([lc], texto, "2026-12-31")).not.toContain(aviso);
+    }
+    expect(formatarMudancas([lc], "(Lei Complementar nº 214, de 2025)", "2026-12-31")).toContain(aviso);
+  });
+
+  test("artigo que só é revogado não promete texto novo", () => {
+    const revoga: MudancaPublicada = { ...MUDANCA, tipo: "revogacao", texto: "o art. 913" };
+    const saida = resumirMudancas([revoga], "2026-12-31") + formatarMudancas([revoga], "Texto.", "2026-12-31");
+    expect(saida).toContain("O que a lei revoga está depois do texto atual.");
+    expect(saida).toContain("ficam revogados");
+    expect(saida.toLowerCase()).not.toContain("texto novo");
+  });
+
   test("artigo sem mudança publicada sai sem aviso", () => {
     expect(formatarMudancas([], "Texto.", "2026-12-31")).toBe("");
     expect(resumirMudancas([], "2026-12-31")).toBe("");

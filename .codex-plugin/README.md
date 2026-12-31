@@ -62,8 +62,10 @@ O servidor MCP (Vade Mecum) é um só, consumido pelos dois agentes a partir da 
 
 ## Envio à loja de plugins da OpenAI
 
-O plugin foi enviado para análise em 30/12/2026, em `platform.openai.com/plugins`, na versão
-0.4.0. O pacote enviado sai deste diretório por um script, sem edição à mão:
+A versão em análise é a 0.4.1, enviada em 31/12/2026 em `platform.openai.com/plugins`. Ela
+substitui a 0.4.0, enviada em 30/12 e cancelada antes da análise para trocar as descrições.
+Depois de aprovada, a versão só aparece na loja quando alguém clica em "Publish plugin" no
+painel. O pacote enviado sai deste diretório por um script, sem edição à mão:
 
 ```bash
 ferramentas/manutencao/empacotar-plugin-openai.sh   # gera advocacia-aberta-plugin.zip
@@ -107,18 +109,6 @@ Sobre `.agents/plugins/marketplace.json`: o esquema real usa `source` como objet
 fonte `local` precisa ficar **dentro da raiz do marketplace** — como o plugin mora na raiz
 do repositório, o arquivo aqui é um ponto de partida; **confirme/regenere com o
 `@plugin-creator`** (ou use uma fonte `git-subdir` apontando para o repo).
-
-## Pendências antes da submissão pública (não são código)
-
-O manifesto ainda **não** declara os itens abaixo de propósito — referenciar URL ou asset
-que não abre viola o princípio "a fonte tem que abrir". Preencher e adicionar ao `interface`
-antes de submeter:
-
-- `privacyPolicyURL` e `termsOfServiceURL` — páginas https públicas (ex.: GitHub Pages).
-- `composerIcon`, `logo`, `logoDark`, `screenshots` — assets PNG de marca.
-- Confirmar o valor de `category` contra a lista aceita no portal.
-- Identidade verificada na OpenAI Platform + permissão `Apps Management: Write`.
-- 5 casos de teste positivos + 3 negativos e os países de disponibilidade.
 
 Referências oficiais: [Build plugins](https://learn.chatgpt.com/docs/build-plugins) ·
 [plugin.json spec](https://github.com/openai/codex/blob/main/codex-rs/skills/src/assets/samples/plugin-creator/references/plugin-json-spec.md) ·

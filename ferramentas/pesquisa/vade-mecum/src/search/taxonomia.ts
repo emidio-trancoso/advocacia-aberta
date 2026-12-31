@@ -40,6 +40,7 @@ export function descreverEfeitoSumula(
 export function descreverEfeitoTema(
   situacao: string,
   teseFirmada?: string,
+  relevancia = false,
 ): string {
   const normalizada = normalizarSituacao(situacao);
 
@@ -62,7 +63,9 @@ export function descreverEfeitoTema(
     "revisado",
   ];
   if (situacoesComTesePublicada.includes(normalizada)) {
-    return "OBSERVÂNCIA OBRIGATÓRIA QUANDO APLICÁVEL — tese de recurso repetitivo (art. 927, III, CPC); confira o acórdão e a situação atual";
+    return relevancia
+      ? "OBSERVÂNCIA OBRIGATÓRIA QUANDO APLICÁVEL — tese firmada no regime da relevância da questão federal (art. 927, III-A, CPC); confira o acórdão e a situação atual"
+      : "OBSERVÂNCIA OBRIGATÓRIA QUANDO APLICÁVEL — tese de recurso repetitivo (art. 927, III, CPC); confira o acórdão e a situação atual";
   }
 
   return "SITUAÇÃO EXIGE CONFERÊNCIA — há tese no registro, mas o estado do tema não autoriza presumir estabilidade";

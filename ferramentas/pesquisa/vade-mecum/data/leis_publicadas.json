@@ -1,7 +1,7 @@
 {
  "_meta": {
   "significado": "Leis já publicadas cujo texto novo ainda não vale, ou ainda não está no texto compilado da base. texto e clausula são cópia da lei; vale_desde vazio quer dizer que a lei não permite calcular a data.",
-  "gerado_em": "2026-12-31T03:34:03+00:00",
+  "gerado_em": "2026-12-31T12:51:27+00:00",
   "fonte": "Senado Federal (lista das normas) e Planalto (texto publicado)",
   "lidas": [
    "EMC-136-2025",
@@ -2542,20 +2542,6 @@
   },
   {
    "codigo": "LBPS",
-   "artigo": "73-A",
-   "tipo": "redacao",
-   "norma": "Lei 15.371/2026",
-   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15371.htm",
-   "publicada_em": "2026-04-01",
-   "prazo": "",
-   "vale_desde": "2027-01-01",
-   "limite": "2027-01-01",
-   "ajustada_por": [],
-   "clausula": "Art. 14. Esta Lei entra em vigor no dia 1º de janeiro de 2027 .",
-   "texto": "Art. 73-A. O salário-paternidade é devido ao segurado da Previdência Social, na forma da lei, observadas, quando aplicáveis, as mesmas situações e condições previstas na legislação, no que concerne à proteção à maternidade.\n\n§ 1º O salário-paternidade, no que couber, observará as mesmas regras do salário-maternidade, para fins de reconhecimento de direito e de concessão de benefício.\n\n§ 2º O pagamento do salário-paternidade é condicionado à apresentação da certidão de nascimento do filho, do termo de adoção ou do termo de guarda judicial para fins de adoção, nos termos de regulamento."
-  },
-  {
-   "codigo": "LBPS",
    "artigo": "73-B",
    "tipo": "redacao",
    "norma": "Lei 15.371/2026",
@@ -2566,7 +2552,7 @@
    "limite": "2027-01-01",
    "ajustada_por": [],
    "clausula": "Art. 14. Esta Lei entra em vigor no dia 1º de janeiro de 2027 .",
-   "texto": "Art. 73-B. Ao segurado ou à segurada da Previdência Social que adotar ou obtiver guarda judicial para fins de adoção de criança ou de adolescente é devido salário-paternidade, na forma da lei.\n\n§ 1º O salário-paternidade de que trata este artigo será pago diretamente pela Previdência Social, ressalvado o disposto no art. 73-D desta Lei.\n\n§ 2º Ressalvados o pagamento do salário-paternidade ao pai biológico e o disposto no art. 71-B desta Lei, não poderá ser concedido o benefício a mais de 1 (um) segurado ou segurada, decorrente do mesmo processo de adoção ou de guarda, ainda que os cônjuges ou companheiros estejam submetidos ao regime próprio de previdência social.\n\n§ 3º Na hipótese de ausência materna no registro civil de nascimento da criança ou no caso de adoção ou de obtenção de guarda judicial para fins de adoção apenas pelo pai, o salário-paternidade equivalerá ao salário-maternidade, inclusive no que se refere à sua duração."
+   "texto": "Art. 73-B. O salário-paternidade é devido ao segurado da Previdência Social, na forma da lei, observadas, quando aplicáveis, as mesmas situações e condições previstas na legislação, no que concerne à proteção à maternidade.\n\n§ 1º O salário-paternidade, no que couber, observará as mesmas regras do salário-maternidade, para fins de reconhecimento de direito e de concessão de benefício.\n\n§ 2º O pagamento do salário-paternidade é condicionado à apresentação da certidão de nascimento do filho, do termo de adoção ou do termo de guarda judicial para fins de adoção, nos termos de regulamento."
   },
   {
    "codigo": "LBPS",
@@ -2580,7 +2566,7 @@
    "limite": "2027-01-01",
    "ajustada_por": [],
    "clausula": "Art. 14. Esta Lei entra em vigor no dia 1º de janeiro de 2027 .",
-   "texto": "Art. 73-C. A percepção do salário-paternidade, inclusive o previsto no art. 71-B desta Lei, está condicionada ao afastamento do segurado do trabalho ou da atividade desempenhada, sob pena de suspensão do benefício."
+   "texto": "Art. 73-C. Ao segurado ou à segurada da Previdência Social que adotar ou obtiver guarda judicial para fins de adoção de criança ou de adolescente é devido salário-paternidade, na forma da lei.\n\n§ 1º O salário-paternidade de que trata este artigo será pago diretamente pela Previdência Social, ressalvado o disposto no art. 73-D desta Lei.\n\n§ 2º Ressalvados o pagamento do salário-paternidade ao pai biológico e o disposto no art. 71-B desta Lei, não poderá ser concedido o benefício a mais de 1 (um) segurado ou segurada, decorrente do mesmo processo de adoção ou de guarda, ainda que os cônjuges ou companheiros estejam submetidos ao regime próprio de previdência social.\n\n§ 3º Na hipótese de ausência materna no registro civil de nascimento da criança ou no caso de adoção ou de obtenção de guarda judicial para fins de adoção apenas pelo pai, o salário-paternidade equivalerá ao salário-maternidade, inclusive no que se refere à sua duração."
   },
   {
    "codigo": "LBPS",
@@ -2594,7 +2580,7 @@
    "limite": "2027-01-01",
    "ajustada_por": [],
    "clausula": "Art. 14. Esta Lei entra em vigor no dia 1º de janeiro de 2027 .",
-   "texto": "Art. 73-D. O salário-paternidade para o segurado empregado ou o trabalhador avulso consistirá em renda mensal igual à sua remuneração integral, proporcional à duração do benefício.\n\n§ 1º Cabe à empresa pagar o salário-paternidade devido ao respectivo empregado, efetivando-se o reembolso, em prazo razoável, observado o disposto no art. 248 da Constituição Federal , nos termos de regulamento.\n\n§ 2º As microempresas e as pequenas empresas receberão, em prazo razoável, reembolso do salário-paternidade pago aos empregados que lhes prestem serviço, nos termos de regulamento.\n\n§ 3º O salário-paternidade devido ao trabalhador avulso e ao empregado do microempreendedor individual de que trata o art. 18-A da Lei Complementar nº 123, de 14 de dezembro de 2006 (Lei do Simples Nacional), será pago diretamente pela Previdência Social."
+   "texto": "Art. 73-D. A percepção do salário-paternidade, inclusive o previsto no art. 71-B desta Lei, está condicionada ao afastamento do segurado do trabalho ou da atividade desempenhada, sob pena de suspensão do benefício."
   },
   {
    "codigo": "LBPS",
@@ -2608,7 +2594,7 @@
    "limite": "2027-01-01",
    "ajustada_por": [],
    "clausula": "Art. 14. Esta Lei entra em vigor no dia 1º de janeiro de 2027 .",
-   "texto": "Art. 73-E. O salário-paternidade para os demais segurados, inclusive o empregado doméstico, será pago diretamente pela Previdência Social, em renda mensal proporcional ao tempo de duração do benefício, e consistirá:\n\nI – em valor correspondente ao do seu último salário de contribuição, para o segurado empregado doméstico;\n\nII – o valor do salário-mínimo, para o segurado especial que não contribua facultativamente;\n\nIII – em 1/12 (um doze avos) da soma dos 12 (doze) últimos salários de contribuição, apurados em período não superior a 15 (quinze) meses, para os segurados contribuinte individual e facultativo.\n\n§ 1º Aplica-se ao segurado desempregado, desde que mantida a qualidade de segurado, na forma prevista no art. 15 desta Lei, o disposto no inciso III do caput deste artigo.\n\n§ 2º É assegurado o valor de 1 (um) salário-mínimo proporcional ao tempo de duração do benefício."
+   "texto": "Art. 73-E. O salário-paternidade para o segurado empregado ou o trabalhador avulso consistirá em renda mensal igual à sua remuneração integral, proporcional à duração do benefício.\n\n§ 1º Cabe à empresa pagar o salário-paternidade devido ao respectivo empregado, efetivando-se o reembolso, em prazo razoável, observado o disposto no art. 248 da Constituição Federal , nos termos de regulamento.\n\n§ 2º As microempresas e as pequenas empresas receberão, em prazo razoável, reembolso do salário-paternidade pago aos empregados que lhes prestem serviço, nos termos de regulamento.\n\n§ 3º O salário-paternidade devido ao trabalhador avulso e ao empregado do microempreendedor individual de que trata o art. 18-A da Lei Complementar nº 123, de 14 de dezembro de 2006 (Lei do Simples Nacional), será pago diretamente pela Previdência Social."
   },
   {
    "codigo": "LBPS",
@@ -2622,7 +2608,7 @@
    "limite": "2027-01-01",
    "ajustada_por": [],
    "clausula": "Art. 14. Esta Lei entra em vigor no dia 1º de janeiro de 2027 .",
-   "texto": "Art. 73-F. É permitida a manutenção simultânea de salário-paternidade e de salário-maternidade, em relação a nascimento, a adoção ou a guarda judicial para fins de adoção, de uma mesma criança ou adolescente."
+   "texto": "Art. 73-F. O salário-paternidade para os demais segurados, inclusive o empregado doméstico, será pago diretamente pela Previdência Social, em renda mensal proporcional ao tempo de duração do benefício, e consistirá:\n\nI – em valor correspondente ao do seu último salário de contribuição, para o segurado empregado doméstico;\n\nII – o valor do salário-mínimo, para o segurado especial que não contribua facultativamente;\n\nIII – em 1/12 (um doze avos) da soma dos 12 (doze) últimos salários de contribuição, apurados em período não superior a 15 (quinze) meses, para os segurados contribuinte individual e facultativo.\n\n§ 1º Aplica-se ao segurado desempregado, desde que mantida a qualidade de segurado, na forma prevista no art. 15 desta Lei, o disposto no inciso III do caput deste artigo.\n\n§ 2º É assegurado o valor de 1 (um) salário-mínimo proporcional ao tempo de duração do benefício."
   },
   {
    "codigo": "LBPS",
@@ -2636,7 +2622,7 @@
    "limite": "2027-01-01",
    "ajustada_por": [],
    "clausula": "Art. 14. Esta Lei entra em vigor no dia 1º de janeiro de 2027 .",
-   "texto": "Art. 73-G. Nos casos de internação hospitalar da segurada ou do recém-nascido, em decorrência de complicações médicas relacionadas ao parto, o salário-paternidade será prorrogado pelo período equivalente ao da internação, e voltará a correr o prazo do benefício a partir da alta hospitalar da segurada ou do recém-nascido, o que ocorrer por último."
+   "texto": "Art. 73-G. É permitida a manutenção simultânea de salário-paternidade e de salário-maternidade, em relação a nascimento, a adoção ou a guarda judicial para fins de adoção, de uma mesma criança ou adolescente."
   },
   {
    "codigo": "LBPS",
@@ -2650,7 +2636,21 @@
    "limite": "2027-01-01",
    "ajustada_por": [],
    "clausula": "Art. 14. Esta Lei entra em vigor no dia 1º de janeiro de 2027 .",
-   "texto": "Art. 73-H. Se houver elementos concretos que evidenciem a ocorrência de violência doméstica ou familiar ou de abandono material praticados pelo pai contra criança ou adolescente sob sua responsabilidade, o salário-paternidade será suspenso, cessado ou indeferido por ato administrativo ou judicial, observado o disposto no Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), e nas Leis nºs 8.069, de 13 de julho de 1990 (Estatuto da Criança e do Adolescente), 10.406, de 10 de janeiro de 2002 (Código Civil), e 11.340, de 7 de agosto de 2006 (Lei Maria da Penha), nos termos de ato do Poder Executivo."
+   "texto": "Art. 73-H. Nos casos de internação hospitalar da segurada ou do recém-nascido, em decorrência de complicações médicas relacionadas ao parto, o salário-paternidade será prorrogado pelo período equivalente ao da internação, e voltará a correr o prazo do benefício a partir da alta hospitalar da segurada ou do recém-nascido, o que ocorrer por último."
+  },
+  {
+   "codigo": "LBPS",
+   "artigo": "73-I",
+   "tipo": "redacao",
+   "norma": "Lei 15.371/2026",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15371.htm",
+   "publicada_em": "2026-04-01",
+   "prazo": "",
+   "vale_desde": "2027-01-01",
+   "limite": "2027-01-01",
+   "ajustada_por": [],
+   "clausula": "Art. 14. Esta Lei entra em vigor no dia 1º de janeiro de 2027 .",
+   "texto": "Art. 73-I. Se houver elementos concretos que evidenciem a ocorrência de violência doméstica ou familiar ou de abandono material praticados pelo pai contra criança ou adolescente sob sua responsabilidade, o salário-paternidade será suspenso, cessado ou indeferido por ato administrativo ou judicial, observado o disposto no Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), e nas Leis nºs 8.069, de 13 de julho de 1990 (Estatuto da Criança e do Adolescente), 10.406, de 10 de janeiro de 2002 (Código Civil), e 11.340, de 7 de agosto de 2006 (Lei Maria da Penha), nos termos de ato do Poder Executivo."
   },
   {
    "codigo": "LBPS",

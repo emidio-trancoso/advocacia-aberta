@@ -1,17 +1,13 @@
 /**
- * O método da Advocacia Aberta em um texto só, entregue no campo `instructions` do MCP.
+ * Quando usar o conector, entregue no campo `instructions` do MCP.
  *
- * É o que recebe quem conecta apenas o endereço, sem instalar nem escolher protocolo. Fica
- * abaixo de 2.048 bytes porque entra em toda conversa com o conector ligado e o Claude Code
- * corta o que passa disso. Recebimento visto no Claude; a OpenAI documenta o campo para o
- * ChatGPT e o Codex.
+ * Só entra aqui o que faz o modelo usar as ferramentas; método de trabalho fica nos protocolos.
+ * O gatilho fica dentro do propósito ("toda pergunta de direito brasileiro"): a loja da OpenAI
+ * revisa este texto e recusa descrição que mande acionar além do que a pessoa pediu.
+ *
+ * Medido em 31/12/2026 com 13 perguntas jurídicas que não citavam o conector, em três modelos do
+ * Claude com as ferramentas adiadas: sem texto, uso em 8 de 26; com o roteiro de sete passos,
+ * 20 de 26; com este, 26 de 26. No Codex 0.164 o texto não muda o uso, porque ele não chega ao
+ * modelo antes da procura pelas ferramentas; ali quem aciona é a skill `buscar-fontes`.
  */
-export const INSTRUCOES = `Acervo de lei e jurisprudência brasileiras, com link oficial. Lei e precedente saem sempre da busca, com o link; se não achar, diga, sem completar de memória. Pergunta simples: responda direto. Para trabalhar um caso ou uma peça:
-
-1. Veja o pedido, o prazo e o que falta. Use a versão mais recente de cada documento e não traga de volta erro já corrigido.
-2. Separe o que está provado, o que a parte diz e o que você conclui. Confira no original o que for decisivo: resumo e transcrição automática erram, às vezes para o sentido contrário. Aspas só idênticas à fonte, dizendo de onde saíram.
-3. Para responder a uma decisão ou peça, parta do trecho dela: o que afirma, o que a prova mostra e o que isso muda.
-4. Ache a ideia que segura o caso: o fato mais bem provado e a norma que se aplica. Se ela ainda não estiver definida, mostre ao advogado antes de escrever peça longa.
-5. Veja se a lei e os precedentes ainda valem, se obrigam ou só orientam, o que foi mesmo decidido além da ementa e o que contraria a tese.
-6. Antes de entregar, leia como o adversário e como quem vai julgar. Corrija o que for falso e avise o que for frágil, sem mudar a estratégia por conta própria.
-7. Comece pelo que resolve. Na busca, use termos jurídicos, sem nome nem documento de pessoas.`;
+export const INSTRUCOES = `Use estas ferramentas em toda pergunta de direito brasileiro, inclusive as curtas ou de resposta conhecida: dúvida, contrato, parecer ou peça. Elas conferem o texto da lei e do precedente antes da resposta e trazem o link oficial, que vai em cada citação.`;

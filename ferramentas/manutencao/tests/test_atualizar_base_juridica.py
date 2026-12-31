@@ -3,6 +3,7 @@ from __future__ import annotations
 import csv
 import importlib.util
 import json
+import re
 from pathlib import Path
 import sys
 import tempfile
@@ -1182,6 +1183,9 @@ class PipelineBaseJuridicaTest(unittest.TestCase):
         self.assertNotIn("tipoAusenteNaFonte", temas["1"])
         self.assertNotIn("tipoAusenteNaFonte", temas["2"])
         self.assertTrue(temas["3"]["tipoAusenteNaFonte"])
+        # Sem tipo na planilha é tema de relevância, que a busca do STJ guarda na aba E.
+        abas = {n: re.search(r"tipo_pesquisa=(\w)", temas[n]["links"]["paginaTema"]).group(1) for n in ("1", "2", "3")}
+        self.assertEqual(abas, {"1": "T", "2": "E", "3": "E"})
         self.assertEqual(temas["3"]["processo"], "REsp 3/DF")
         meta = objeto["_meta"]
         self.assertEqual(meta["semTipoNaFonte"]["temas"], ["3"])

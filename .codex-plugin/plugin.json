@@ -1,7 +1,7 @@
 {
   "name": "advocacia-aberta",
-  "version": "0.4.0",
-  "description": "Método jurídico aberto e executável por agentes de IA. No ChatGPT, organiza os documentos de um caso, diagnostica forças e fragilidades, pesquisa fontes jurídicas (legislação, súmulas, temas e teses) com link oficial e apoia a redação e a revisão de peças, a partir de anexos. Direito brasileiro, PT-BR.",
+  "version": "0.4.1",
+  "description": "Pesquisa de lei e jurisprudência brasileiras com link oficial: legislação federal, súmulas do STJ e do STF, temas repetitivos, repercussão geral, teses e acórdãos do STJ e Informativo do STF. Também organiza os documentos de um caso, aponta forças e fragilidades e apoia a redação e a revisão de peças. Em português.",
   "author": {
     "name": "Emidio Trancoso",
     "url": "https://github.com/emidio-trancoso"
@@ -21,7 +21,11 @@
     "legislacao",
     "brazilian-law",
     "agent-skills",
-    "open-source"
+    "open-source",
+    "sumulas",
+    "stj",
+    "stf",
+    "advogado"
   ],
   "skills": "./skills/",
   "mcpServers": {
@@ -32,21 +36,22 @@
   },
   "interface": {
     "displayName": "Advocacia Aberta",
-    "shortDescription": "Peças com fontes verificáveis",
-    "longDescription": "Método jurídico aberto para trabalhar sobre os documentos de um caso: organiza a pilha em um sumário rastreável, diagnostica forças e fragilidades, pesquisa fontes jurídicas (legislação, súmulas, temas e teses) com link oficial, e apoia a redação e a revisão de peças. Anexe os documentos na conversa e receba os resultados como arquivos. As skills orientam o assistente a citar apenas o que está nos documentos e no acervo, sempre com a fonte para conferência. Direito brasileiro, em português.",
+    "shortDescription": "Lei e jurisprudência com link",
+    "longDescription": "Para advogados, estudantes e quem trabalha com direito no Brasil. Faça a pergunta jurídica e o plugin consulta o acervo da Advocacia Aberta: legislação federal, súmulas do STJ e do STF, temas repetitivos, repercussão geral, teses e acórdãos do STJ e Informativo do STF. Os resultados trazem o link da fonte oficial para conferência.\n\nCom os documentos do caso anexados, também ajuda a montar um sumário, apontar forças e fragilidades, redigir e revisar peças.\n\nLimites: o acervo não cobre todos os tribunais nem toda a legislação, e cada coleção tem sua data de coleta. Pergunte o que o acervo cobre para ver a lista. A vigência deve ser conferida no link oficial, e o resultado não substitui a avaliação de um advogado. A consulta é somente leitura e não pede login.",
     "developerName": "Emidio Trancoso",
     "category": "Productivity",
     "capabilities": [
-      "Pesquisa legislação, súmulas, temas e teses com link oficial",
+      "Busca leis, súmulas, temas, teses e acórdãos com link oficial",
+      "Confere as citações de lei e jurisprudência de um texto",
       "Organiza e diagnostica os documentos de um caso",
       "Apoia a redação e a revisão de peças"
     ],
     "websiteURL": "https://advocaciaaberta.org",
     "brandColor": "#2563EB",
     "defaultPrompt": [
-      "Organize os documentos deste caso e gere um sumário rastreável.",
-      "Pesquise fontes jurídicas (lei, súmulas, temas) para esta questão.",
-      "Revise esta peça: confira provas, fontes e fragilidades."
+      "Fiador pode perder a única casa em que mora? Traga a lei e os precedentes.",
+      "Confira se as citações de lei e de súmula deste texto estão corretas.",
+      "Organize os documentos deste caso e aponte o que falta."
     ],
     "supportURL": "https://github.com/emidio-trancoso/advocacia-aberta/issues",
     "privacyPolicyURL": "https://advocaciaaberta.org/privacidade/",
@@ -115,7 +120,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Primeira publicação: cinco skills do método (organizar, diagnosticar, buscar fontes, redigir e revisar) e o acervo jurídico brasileiro por MCP, somente leitura e sem login."
+        "release_notes": "Primeira publicação: cinco skills do método (organizar, diagnosticar, buscar fontes, redigir e revisar) e o acervo jurídico brasileiro por MCP, somente leitura e sem login. Nesta versão, a skill de busca passa a dizer quando deve ser usada."
       }
     }
   }

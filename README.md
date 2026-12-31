@@ -16,7 +16,8 @@ https://mcp.advocaciaaberta.org/mcp
 
 - **Claude:** Configurações → Conectores → *Adicionar conector personalizado* → cole o endereço.
 - **ChatGPT:** barra lateral → *Plugins* → no alto, *Adicionar* → *Adicionar servidor MCP
-  personalizado* → cole o endereço → em Autenticação, *Sem autenticação*.
+  personalizado* → dê um nome, como `Advocacia Aberta` → cole o endereço em *URL do servidor* →
+  em Autenticação, *Sem autenticação* → marque *Entendo e quero continuar* → *Criar como plugin*.
 - **Gemini** (testado no plano Pro): barra lateral → *Personalizar* → *Conectores* →
   *Personalizado* → cole o endereço, marque o aceite do aviso do Google e conecte. Comece a
   conversa com `@Advocacia Aberta`. Sem o `@`, o Gemini responde pela busca do Google.

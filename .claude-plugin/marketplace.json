@@ -11,8 +11,8 @@
     {
       "name": "advocacia-aberta",
       "source": "./",
-      "version": "0.2.0",
-      "description": "Método jurídico aberto e executável por agentes de IA: base curada de STF/STJ, legislação, súmulas, temas e teses; 10 protocolos e motores locais. Fontes verificáveis, casos privados. Direito brasileiro, PT-BR.",
+      "version": "0.2.1",
+      "description": "Pesquisa de lei e jurisprudência brasileiras com link oficial: legislação federal, súmulas do STJ e do STF, temas repetitivos, repercussão geral, teses e acórdãos do STJ e Informativo do STF. Traz também 10 protocolos para organizar o caso, diagnosticar, redigir, revisar, transcrever e diagramar. Em português.",
       "homepage": "https://github.com/emidio-trancoso/advocacia-aberta",
       "license": "MIT",
       "tags": [

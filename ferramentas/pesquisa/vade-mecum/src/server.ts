@@ -163,12 +163,12 @@ export function buildServer(contexto?: ContextoDeUso): Server {
 
   server.setRequestHandler(ListToolsRequestSchema, async () => {
     const legislacoes = listarLegislacaoDisponivel();
-    const descricaoLegislacao = legislacoes
-      .map(
-        ({ codigo, rotulo, registros }) =>
-          `- ${codigo}: ${rotulo} — ${formatarNumero(registros)} registros`,
-      )
-      .join("\n");
+    // Quase todo código é o tipo da norma mais o número (L8245, LC116). Só os que fogem
+    // disso precisam vir por extenso; a lista completa está no enum de "codigo".
+    const siglasProprias = legislacoes
+      .filter(({ codigo }) => !/^(L|LC|D|DL)\d+A?$/.test(codigo))
+      .map(({ codigo, rotulo }) => `${codigo}: ${rotulo}`)
+      .join("; ");
 
     return {
       tools: [
@@ -357,8 +357,9 @@ Use para localizar precedentes recentes do STJ por tema e chegar ao acórdão of
 Aceita busca por número de artigo ("art. 702", "artigo 186") ou por palavras-chave.
 Retorna texto normativo extraído da compilação oficial do Planalto. Confirme vigência, redação e aplicabilidade no link apresentado.
 
-Códigos disponíveis:
-${descricaoLegislacao}
+Em "codigo", use L, LC, D ou DL seguido do número, sem ponto: L8245 é a Lei 8.245, LC116 é a Lei Complementar 116, D70235 é o Decreto 70.235 e DL911 é o Decreto-Lei 911.
+
+Estas têm sigla própria: ${siglasProprias}.
 
 Use para verificar o texto exato de um dispositivo legal antes de citar.`,
           annotations: { ...ANOTACOES_LEITURA, title: "Buscar legislação federal por artigo" },

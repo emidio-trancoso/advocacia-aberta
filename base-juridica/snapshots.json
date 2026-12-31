@@ -30,39 +30,28 @@
       }
     },
     "flash_temas_stj.json": {
-      "versao": 12,
-      "sha256": "4c2dea05a22319e29bd5aaeae87420868ed94ef9455ada956b62f0f581d3a5e2",
+      "versao": 13,
+      "sha256": "5214ca9cf5c5bada95268c99b0a9f31fc5a02bbb838c598742ffc2a1f795baa5",
       "gerado_em": "2026-12-30T23:24:41+00:00",
       "registros": 1513,
       "colecao": "temas",
       "mudancas": {
-        "adicionados": 16,
+        "adicionados": 0,
         "removidos": 0,
-        "alterados": 27,
-        "amostra_adicionados": [
-          "1498",
-          "1499",
-          "1500",
-          "1501",
-          "1502",
-          "1503",
-          "1504",
-          "1505",
-          "1506",
-          "1507"
-        ],
+        "alterados": 43,
+        "amostra_adicionados": [],
         "amostra_removidos": [],
         "amostra_alterados": [
-          "1162",
-          "1163",
-          "1228",
-          "1230",
-          "1301",
-          "1334",
-          "1339",
-          "1361",
-          "1362",
-          "1370"
+          "1270",
+          "1403",
+          "1469",
+          "1471",
+          "1475",
+          "1476",
+          "1477",
+          "1478",
+          "1479",
+          "1480"
         ]
       }
     },

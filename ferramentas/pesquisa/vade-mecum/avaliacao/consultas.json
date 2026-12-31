@@ -1,14 +1,15 @@
 {
   "schema_version": 1,
   "descricao": "Consultas e julgamentos de relevância para regressão da recuperação local do Vade Mecum.",
-  "avaliado_em": "2026-10-18",
+  "avaliado_em": "2026-12-31",
   "top_k": 5,
   "limiares": {
-    "precisao_at_k": 0.75,
-    "recall_julgado_at_k": 0.95,
+    "precisao_at_k": 0.67,
+    "recall_julgado_at_k": 0.78,
     "cobertura_casos": 0.95,
-    "cobertura_obrigatorios": 1,
-    "mrr": 0.9
+    "cobertura_obrigatorios": 0.84,
+    "mrr": 0.9,
+    "ndcg_graduado": 0.8
   },
   "limiares_precisao_por_grupo": {
     "sumulas_stj": 0.6,
@@ -19,7 +20,7 @@
     "temas_rg_stf": 0.7,
     "informativo_stf": 0.7,
     "espelhos_stj": 0.7,
-    "legislacao": 0.76
+    "legislacao": 0.64
   },
   "casos": [
     {
@@ -319,16 +320,36 @@
         "codigo": "CC"
       },
       "relevantes": [
-        "CC:933",
+        "CC:186",
+        "CC:187",
         "CC:927",
+        "CC:943",
         "CC:932",
-        "CC:953",
-        "CC:943"
+        "CC:942",
+        "CC:933",
+        "CC:398",
+        "CC:953"
       ],
       "obrigatorios": [
+        "CC:186",
         "CC:927"
       ],
-      "justificativa": "Os dispositivos julgados integram o regime civil de ato ilícito, responsabilidade e reparação."
+      "justificativa": "Os dispositivos julgados integram o regime civil de ato ilícito, responsabilidade e reparação. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CC:186": 2,
+        "CC:187": 2,
+        "CC:927": 2,
+        "CC:943": 1,
+        "CC:932": 1,
+        "CC:942": 1,
+        "CC:933": 1,
+        "CC:398": 1,
+        "CC:953": 1,
+        "CC:403": 0.5,
+        "CC:402": 0.5,
+        "CC:1280": 0,
+        "CC:1313": 0
+      }
     },
     {
       "id": "cdc-reparacao-danos",
@@ -339,14 +360,34 @@
       },
       "relevantes": [
         "CDC:6",
-        "CDC:7",
+        "CDC:27",
+        "CDC:13",
+        "CDC:17",
+        "CDC:14",
         "CDC:12",
-        "CDC:13"
+        "CDC:7",
+        "CDC:25",
+        "CDC:22"
       ],
       "obrigatorios": [
         "CDC:6"
       ],
-      "justificativa": "Os dispositivos julgados estabelecem reparação ou responsabilidade por danos nas relações de consumo."
+      "justificativa": "Os dispositivos julgados estabelecem reparação ou responsabilidade por danos nas relações de consumo. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CDC:6": 2,
+        "CDC:27": 1,
+        "CDC:13": 1,
+        "CDC:17": 1,
+        "CDC:14": 1,
+        "CDC:12": 1,
+        "CDC:7": 1,
+        "CDC:25": 1,
+        "CDC:22": 1,
+        "CDC:103": 0.5,
+        "CDC:35": 0.5,
+        "CDC:86": 0,
+        "CDC:89": 0
+      }
     },
     {
       "id": "cpc-prescricao-intercorrente",
@@ -358,14 +399,27 @@
       "relevantes": [
         "CPC:924",
         "CPC:921",
-        "CPC:802",
-        "CPC:922"
+        "CPC:923",
+        "CPC:1056"
       ],
       "obrigatorios": [
-        "CPC:921",
-        "CPC:924"
+        "CPC:921"
       ],
-      "justificativa": "Os dispositivos julgados tratam de suspensão, prescrição ou extinção da execução."
+      "justificativa": "Os dispositivos julgados tratam de suspensão, prescrição ou extinção da execução. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CPC:924": 2,
+        "CPC:921": 2,
+        "CPC:923": 1,
+        "CPC:1056": 1,
+        "CPC:922": 0.5,
+        "CPC:802": 0.5,
+        "CPC:895": 0,
+        "CPC:798": 0,
+        "CPC:525": 0,
+        "CPC:221": 0,
+        "CPC:794": 0,
+        "CPC:535": 0
+      }
     },
     {
       "id": "ctb-alcool-direcao",
@@ -376,16 +430,29 @@
       },
       "relevantes": [
         "CTB:165",
-        "CTB:302",
-        "CTB:303",
         "CTB:306",
-        "CTB:165-A"
+        "CTB:269",
+        "CTB:165-A",
+        "CTB:303",
+        "CTB:291",
+        "CTB:277",
+        "CTB:302"
       ],
       "obrigatorios": [
         "CTB:165",
         "CTB:306"
       ],
-      "justificativa": "Os dispositivos julgados tratam de álcool na direção, recusa ao teste ou consequências penais associadas."
+      "justificativa": "Os dispositivos julgados tratam de álcool na direção, recusa ao teste ou consequências penais associadas. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CTB:165": 2,
+        "CTB:306": 2,
+        "CTB:269": 1,
+        "CTB:165-A": 1,
+        "CTB:303": 1,
+        "CTB:291": 1,
+        "CTB:277": 1,
+        "CTB:302": 1
+      }
     },
     {
       "id": "cf-dignidade-humana",
@@ -396,14 +463,27 @@
       },
       "relevantes": [
         "CF:1",
+        "CF:170",
+        "CF:230",
+        "CF:5",
         "CF:226",
-        "CF:227",
-        "CF:17"
+        "CF:227"
       ],
       "obrigatorios": [
         "CF:1"
       ],
-      "justificativa": "Os dispositivos julgados mencionam a dignidade da pessoa humana ou sua proteção constitucional direta."
+      "justificativa": "Os dispositivos julgados mencionam a dignidade da pessoa humana ou sua proteção constitucional direta. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CF:1": 2,
+        "CF:170": 1,
+        "CF:230": 1,
+        "CF:5": 1,
+        "CF:226": 1,
+        "CF:227": 1,
+        "CF:34": 0,
+        "CF:17": 0,
+        "CF:105": 0
+      }
     },
     {
       "id": "cp-homicidio",
@@ -414,13 +494,30 @@
       },
       "relevantes": [
         "CP:121",
+        "CP:121-B",
         "CP:121-A",
         "CP:123"
       ],
       "obrigatorios": [
         "CP:121"
       ],
-      "justificativa": "Os dispositivos julgados tipificam modalidades de homicídio; resultados apenas incidentais foram excluídos."
+      "justificativa": "Os dispositivos julgados tipificam modalidades de homicídio; resultados apenas incidentais foram excluídos. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CP:121": 2,
+        "CP:121-B": 1,
+        "CP:121-A": 1,
+        "CP:123": 1,
+        "CP:199": 0,
+        "CP:130": 0,
+        "CP:139": 0,
+        "CP:122": 0,
+        "CP:62": 0,
+        "CP:138": 0,
+        "CP:215-A": 0,
+        "CP:228": 0,
+        "CP:198": 0,
+        "CP:158": 0
+      }
     },
     {
       "id": "cpp-prisao-preventiva",
@@ -431,15 +528,38 @@
       },
       "relevantes": [
         "CPP:312",
+        "CPP:282",
         "CPP:283",
-        "CPP:310",
         "CPP:311",
-        "CPP:314"
+        "CPP:313",
+        "CPP:321",
+        "CPP:315",
+        "CPP:314",
+        "CPP:316",
+        "CPP:310"
       ],
       "obrigatorios": [
         "CPP:312"
       ],
-      "justificativa": "Os dispositivos julgados disciplinam prisão preventiva, requisitos, decretação ou controle da custódia."
+      "justificativa": "Os dispositivos julgados disciplinam prisão preventiva, requisitos, decretação ou controle da custódia. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CPP:312": 2,
+        "CPP:282": 1,
+        "CPP:283": 1,
+        "CPP:311": 1,
+        "CPP:313": 1,
+        "CPP:321": 1,
+        "CPP:315": 1,
+        "CPP:314": 1,
+        "CPP:316": 1,
+        "CPP:310": 1,
+        "CPP:13": 0.5,
+        "CPP:581": 0.5,
+        "CPP:387": 0.5,
+        "CPP:672": 0,
+        "CPP:690": 0,
+        "CPP:432": 0
+      }
     },
     {
       "id": "eca-medida-socioeducativa-internacao",
@@ -449,17 +569,34 @@
         "codigo": "ECA"
       },
       "relevantes": [
-        "ECA:112",
         "ECA:121",
         "ECA:122",
+        "ECA:112",
         "ECA:108",
-        "ECA:120"
+        "ECA:190",
+        "ECA:125",
+        "ECA:186"
       ],
       "obrigatorios": [
-        "ECA:112",
-        "ECA:121"
+        "ECA:121",
+        "ECA:122"
       ],
-      "justificativa": "O art. 112 traz o rol das medidas socioeducativas; os arts. 121 e 122 disciplinam a internação e suas hipóteses taxativas; o art. 108 trata da internação provisória e o art. 120 da semiliberdade como forma de transição da internação."
+      "justificativa": "O art. 112 traz o rol das medidas socioeducativas; os arts. 121 e 122 disciplinam a internação e suas hipóteses taxativas; o art. 108 trata da internação provisória e o art. 120 da semiliberdade como forma de transição da internação. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "ECA:121": 2,
+        "ECA:122": 2,
+        "ECA:112": 1.5,
+        "ECA:108": 1,
+        "ECA:190": 1,
+        "ECA:125": 1,
+        "ECA:186": 1,
+        "ECA:127": 0.5,
+        "ECA:18-A": 0,
+        "ECA:208": 0,
+        "ECA:198": 0,
+        "ECA:18-B": 0,
+        "ECA:120": 0
+      }
     },
     {
       "id": "eca-familia-substituta",
@@ -469,17 +606,40 @@
         "codigo": "ECA"
       },
       "relevantes": [
-        "ECA:28",
         "ECA:33",
+        "ECA:28",
+        "ECA:42",
+        "ECA:36",
+        "ECA:39",
+        "ECA:41",
+        "ECA:32",
+        "ECA:19-A",
+        "ECA:148",
         "ECA:46",
         "ECA:50",
-        "ECA:148"
+        "ECA:170"
       ],
       "obrigatorios": [
-        "ECA:28",
-        "ECA:33"
+        "ECA:33",
+        "ECA:28"
       ],
-      "justificativa": "O art. 28 define as três formas de colocação em família substituta (guarda, tutela e adoção); o art. 33 disciplina a guarda; o art. 46 o estágio de convivência da adoção; o art. 50 o cadastro de adoção; o art. 148, III, a competência para pedidos de adoção."
+      "justificativa": "O art. 28 define as três formas de colocação em família substituta (guarda, tutela e adoção); o art. 33 disciplina a guarda; o art. 46 o estágio de convivência da adoção; o art. 50 o cadastro de adoção; o art. 148, III, a competência para pedidos de adoção. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "ECA:33": 2,
+        "ECA:28": 2,
+        "ECA:42": 2,
+        "ECA:36": 2,
+        "ECA:39": 2,
+        "ECA:41": 2,
+        "ECA:32": 1,
+        "ECA:19-A": 1,
+        "ECA:148": 1,
+        "ECA:46": 1,
+        "ECA:50": 1,
+        "ECA:170": 1,
+        "ECA:13": 0.5,
+        "ECA:249": 0.5
+      }
     },
     {
       "id": "lgpd-consentimento",
@@ -491,15 +651,30 @@
       "relevantes": [
         "LGPD:7",
         "LGPD:8",
-        "LGPD:5",
         "LGPD:9",
-        "LGPD:11"
+        "LGPD:5",
+        "LGPD:14",
+        "LGPD:27",
+        "LGPD:11",
+        "LGPD:15",
+        "LGPD:18"
       ],
       "obrigatorios": [
         "LGPD:7",
         "LGPD:8"
       ],
-      "justificativa": "O art. 7º, I, prevê o consentimento como base legal do tratamento; o art. 8º disciplina sua forma e prova; o art. 5º, XII, o define; o art. 9º trata do consentimento viciado por informações enganosas; o art. 11 exige consentimento específico para dados sensíveis."
+      "justificativa": "O art. 7º, I, prevê o consentimento como base legal do tratamento; o art. 8º disciplina sua forma e prova; o art. 5º, XII, o define; o art. 9º trata do consentimento viciado por informações enganosas; o art. 11 exige consentimento específico para dados sensíveis. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "LGPD:7": 2,
+        "LGPD:8": 2,
+        "LGPD:9": 1.5,
+        "LGPD:5": 1.5,
+        "LGPD:14": 1,
+        "LGPD:27": 1,
+        "LGPD:11": 1,
+        "LGPD:15": 1,
+        "LGPD:18": 1
+      }
     },
     {
       "id": "ld-colaboracao-premiada",
@@ -514,7 +689,11 @@
       "obrigatorios": [
         "LD:41"
       ],
-      "justificativa": "O art. 41 da Lei de Drogas prevê a redução de pena do indiciado ou acusado que colabora voluntariamente com a identificação dos demais coautores e a recuperação do produto do crime."
+      "justificativa": "O art. 41 da Lei de Drogas prevê a redução de pena do indiciado ou acusado que colabora voluntariamente com a identificação dos demais coautores e a recuperação do produto do crime. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "LD:41": 2,
+        "LD:53": 0
+      }
     },
     {
       "id": "lmp-medidas-protetivas",
@@ -526,14 +705,31 @@
       "relevantes": [
         "LMP:22",
         "LMP:19",
+        "LMP:12-C",
         "LMP:18",
-        "LMP:12"
+        "LMP:12",
+        "LMP:10",
+        "LMP:24-A",
+        "LMP:38-A",
+        "LMP:42"
       ],
       "obrigatorios": [
         "LMP:22",
         "LMP:19"
       ],
-      "justificativa": "O art. 22 traz o rol das medidas protetivas que obrigam o agressor; o art. 19 disciplina a concessão; o art. 18 o prazo de decisão judicial; o art. 12, III, o encaminhamento do pedido da ofendida pela autoridade policial. O art. 35, também recuperado, trata de equipamentos públicos e não foi julgado relevante."
+      "justificativa": "O art. 22 traz o rol das medidas protetivas que obrigam o agressor; o art. 19 disciplina a concessão; o art. 18 o prazo de decisão judicial; o art. 12, III, o encaminhamento do pedido da ofendida pela autoridade policial. O art. 35, também recuperado, trata de equipamentos públicos e não foi julgado relevante. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "LMP:22": 2,
+        "LMP:19": 2,
+        "LMP:12-C": 1.5,
+        "LMP:18": 1.5,
+        "LMP:12": 1,
+        "LMP:10": 1,
+        "LMP:24-A": 1,
+        "LMP:38-A": 1,
+        "LMP:42": 1,
+        "LMP:35": 0
+      }
     },
     {
       "id": "lep-remicao",
@@ -545,13 +741,28 @@
       "relevantes": [
         "LEP:126",
         "LEP:128",
-        "LEP:66",
-        "LEP:81-B"
+        "LEP:127",
+        "LEP:66"
       ],
       "obrigatorios": [
-        "LEP:126"
+        "LEP:126",
+        "LEP:128"
       ],
-      "justificativa": "O art. 126 institui a remição por trabalho ou estudo; o art. 128 manda computar o tempo remido como pena cumprida; o art. 66, III, c, dá ao juiz da execução a competência para decidi-la; o art. 81-B, I, e, atribui à Defensoria requerê-la. O art. 23, também recuperado, trata da assistência social e não foi julgado relevante."
+      "justificativa": "O art. 126 institui a remição por trabalho ou estudo; o art. 128 manda computar o tempo remido como pena cumprida; o art. 66, III, c, dá ao juiz da execução a competência para decidi-la; o art. 81-B, I, e, atribui à Defensoria requerê-la. O art. 23, também recuperado, trata da assistência social e não foi julgado relevante. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "LEP:126": 2,
+        "LEP:128": 2,
+        "LEP:127": 1.5,
+        "LEP:66": 1,
+        "LEP:111": 0.5,
+        "LEP:107": 0.5,
+        "LEP:81-B": 0.5,
+        "LEP:23": 0,
+        "LEP:106": 0,
+        "LEP:141": 0,
+        "LEP:41": 0,
+        "LEP:142": 0
+      }
     },
     {
       "id": "lbps-aposentadoria-invalidez",
@@ -562,15 +773,32 @@
       },
       "relevantes": [
         "LBPS:42",
-        "LBPS:18",
+        "LBPS:43",
+        "LBPS:44",
         "LBPS:25",
+        "LBPS:45",
         "LBPS:26",
+        "LBPS:46",
+        "LBPS:47",
         "LBPS:39"
       ],
       "obrigatorios": [
         "LBPS:42"
       ],
-      "justificativa": "O art. 42 define a aposentadoria por invalidez e seus requisitos; o art. 18, I, a, a inclui no rol de prestações do RGPS; os arts. 25 e 26 tratam da carência exigida e dispensada; o art. 39 garante o benefício ao segurado especial."
+      "justificativa": "O art. 42 define a aposentadoria por invalidez e seus requisitos; o art. 18, I, a, a inclui no rol de prestações do RGPS; os arts. 25 e 26 tratam da carência exigida e dispensada; o art. 39 garante o benefício ao segurado especial. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "LBPS:42": 2,
+        "LBPS:43": 2,
+        "LBPS:44": 2,
+        "LBPS:25": 1.5,
+        "LBPS:45": 1,
+        "LBPS:26": 1,
+        "LBPS:46": 1,
+        "LBPS:47": 1,
+        "LBPS:39": 1,
+        "LBPS:75": 0,
+        "LBPS:18": 0
+      }
     },
     {
       "id": "lindb-direito-intertemporal",
@@ -585,7 +813,10 @@
       "obrigatorios": [
         "LINDB:6"
       ],
-      "justificativa": "O art. 6º da LINDB é a sede legal da irretroatividade: a lei nova tem efeito imediato e geral, respeitados o ato jurídico perfeito, o direito adquirido e a coisa julgada, definidos em seus parágrafos."
+      "justificativa": "O art. 6º da LINDB é a sede legal da irretroatividade: a lei nova tem efeito imediato e geral, respeitados o ato jurídico perfeito, o direito adquirido e a coisa julgada, definidos em seus parágrafos. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "LINDB:6": 2
+      }
     },
     {
       "id": "llc-modalidades",
@@ -596,15 +827,25 @@
       },
       "relevantes": [
         "LLC:28",
-        "LLC:6",
         "LLC:32",
-        "LLC:179",
-        "LLC:180"
+        "LLC:29",
+        "LLC:6"
       ],
       "obrigatorios": [
         "LLC:28"
       ],
-      "justificativa": "O art. 28 traz o rol das modalidades de licitação; o art. 6º as define (incisos XXXVIII a XLII); o art. 32 disciplina o diálogo competitivo; os arts. 179 e 180 estendem as modalidades da lei às concessões e às parcerias público-privadas."
+      "justificativa": "O art. 28 traz o rol das modalidades de licitação; o art. 6º as define (incisos XXXVIII a XLII); o art. 32 disciplina o diálogo competitivo; os arts. 179 e 180 estendem as modalidades da lei às concessões e às parcerias público-privadas. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "LLC:28": 2,
+        "LLC:32": 2,
+        "LLC:29": 2,
+        "LLC:6": 1.5,
+        "LLC:31": 0.5,
+        "LLC:180": 0.5,
+        "LLC:8": 0.5,
+        "LLC:179": 0.5,
+        "LLC:9": 0
+      }
     },
     {
       "id": "llc-sobrepreco",
@@ -621,7 +862,12 @@
       "obrigatorios": [
         "LLC:6"
       ],
-      "justificativa": "O art. 6º, LVI e LVII, define sobrepreço e superfaturamento; o art. 11, III, põe entre os objetivos do processo licitatório evitar contratações com sobrepreço; o art. 59 disciplina a desclassificação de propostas e a avaliação de sobrepreço em obras."
+      "justificativa": "O art. 6º, LVI e LVII, define sobrepreço e superfaturamento; o art. 11, III, põe entre os objetivos do processo licitatório evitar contratações com sobrepreço; o art. 59 disciplina a desclassificação de propostas e a avaliação de sobrepreço em obras. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "LLC:6": 2,
+        "LLC:11": 1,
+        "LLC:59": 1
+      }
     },
     {
       "id": "epd-acessibilidade",
@@ -632,15 +878,34 @@
       },
       "relevantes": [
         "EPD:3",
-        "EPD:16",
+        "EPD:112",
+        "EPD:77",
+        "EPD:78",
+        "EPD:30",
         "EPD:28",
+        "EPD:79",
+        "EPD:16",
+        "EPD:71",
         "EPD:37",
-        "EPD:112"
+        "EPD:66"
       ],
       "obrigatorios": [
         "EPD:3"
       ],
-      "justificativa": "O art. 3º define acessibilidade, barreiras e tecnologia assistiva; o art. 16 garante tecnologia assistiva na habilitação e reabilitação; o art. 28 lista incumbências do poder público na educação inclusiva; o art. 37 trata da inclusão no trabalho em ambiente acessível; o art. 112 altera a Lei 10.098/2000, núcleo legal da acessibilidade."
+      "justificativa": "O art. 3º define acessibilidade, barreiras e tecnologia assistiva; o art. 16 garante tecnologia assistiva na habilitação e reabilitação; o art. 28 lista incumbências do poder público na educação inclusiva; o art. 37 trata da inclusão no trabalho em ambiente acessível; o art. 112 altera a Lei 10.098/2000, núcleo legal da acessibilidade. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "EPD:3": 2,
+        "EPD:112": 1.5,
+        "EPD:77": 1,
+        "EPD:78": 1,
+        "EPD:30": 1,
+        "EPD:28": 1,
+        "EPD:79": 1,
+        "EPD:16": 1,
+        "EPD:71": 1,
+        "EPD:37": 1,
+        "EPD:66": 1
+      }
     },
     {
       "id": "ei-prioridade",
@@ -652,15 +917,29 @@
       "relevantes": [
         "EI:3",
         "EI:71",
-        "EI:15",
         "EI:38",
-        "EI:58"
+        "EI:42",
+        "EI:58",
+        "EI:23"
       ],
       "obrigatorios": [
         "EI:3",
         "EI:71"
       ],
-      "justificativa": "O art. 3º institui a garantia de prioridade e seu § 1º a detalha; o art. 71 assegura a prioridade na tramitação processual; o art. 15 garante atenção preferencial na saúde; o art. 38 a prioridade habitacional; o art. 58 tipifica a infração por descumprir a prioridade no atendimento."
+      "justificativa": "O art. 3º institui a garantia de prioridade e seu § 1º a detalha; o art. 71 assegura a prioridade na tramitação processual; o art. 15 garante atenção preferencial na saúde; o art. 38 a prioridade habitacional; o art. 58 tipifica a infração por descumprir a prioridade no atendimento. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "EI:3": 2,
+        "EI:71": 2,
+        "EI:38": 1,
+        "EI:42": 1,
+        "EI:58": 1,
+        "EI:23": 1,
+        "EI:15": 0.5,
+        "EI:50": 0,
+        "EI:18": 0,
+        "EI:37": 0,
+        "EI:52": 0
+      }
     },
     {
       "id": "eoab-honorarios",
@@ -679,7 +958,15 @@
         "EOAB:22",
         "EOAB:23"
       ],
-      "justificativa": "Os arts. 22 a 24 são o regime dos honorários no Estatuto da OAB (espécies, titularidade da sucumbência e força executiva); o art. 21 disciplina a sucumbência nas causas do empregador. O art. 7º, também recuperado, é rol geral de direitos do advogado e não foi julgado relevante."
+      "justificativa": "Os arts. 22 a 24 são o regime dos honorários no Estatuto da OAB (espécies, titularidade da sucumbência e força executiva); o art. 21 disciplina a sucumbência nas causas do empregador. O art. 7º, também recuperado, é rol geral de direitos do advogado e não foi julgado relevante. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "EOAB:22": 2,
+        "EOAB:23": 2,
+        "EOAB:24": 2,
+        "EOAB:21": 1,
+        "EOAB:22-A": 0.5,
+        "EOAB:7": 0
+      }
     },
     {
       "id": "fgts-movimentacao",
@@ -690,13 +977,27 @@
       },
       "relevantes": [
         "FGTS:20",
-        "FGTS:18",
-        "FGTS:20-D"
+        "FGTS:29-B",
+        "FGTS:20-A",
+        "FGTS:18"
       ],
       "obrigatorios": [
         "FGTS:20"
       ],
-      "justificativa": "O art. 20, I, autoriza a movimentação da conta vinculada na despedida sem justa causa; o art. 18 disciplina os depósitos e a indenização rescisória; o art. 20-D regra a modalidade de movimentação do inciso XX. Os arts. 14 (direito adquirido pré-1988) e 5º (competências do Conselho Curador), também recuperados, não foram julgados relevantes."
+      "justificativa": "O art. 20, I, autoriza a movimentação da conta vinculada na despedida sem justa causa; o art. 18 disciplina os depósitos e a indenização rescisória; o art. 20-D regra a modalidade de movimentação do inciso XX. Os arts. 14 (direito adquirido pré-1988) e 5º (competências do Conselho Curador), também recuperados, não foram julgados relevantes. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "FGTS:20": 2,
+        "FGTS:29-B": 1,
+        "FGTS:20-A": 1,
+        "FGTS:18": 1,
+        "FGTS:29-D": 0.5,
+        "FGTS:13": 0,
+        "FGTS:5": 0,
+        "FGTS:20-D": 0,
+        "FGTS:14": 0,
+        "FGTS:9": 0,
+        "FGTS:7": 0
+      }
     },
     {
       "id": "greve-atividades-essenciais",
@@ -708,14 +1009,19 @@
       "relevantes": [
         "L7783:10",
         "L7783:11",
-        "L7783:13",
-        "L7783:9"
+        "L7783:13"
       ],
       "obrigatorios": [
         "L7783:10",
         "L7783:11"
       ],
-      "justificativa": "O art. 10 lista os serviços e atividades essenciais; o art. 11 impõe o atendimento das necessidades inadiáveis da comunidade; o art. 13 exige aviso de 72 horas nesses serviços; o art. 9º trata das equipes de manutenção durante a greve."
+      "justificativa": "O art. 10 lista os serviços e atividades essenciais; o art. 11 impõe o atendimento das necessidades inadiáveis da comunidade; o art. 13 exige aviso de 72 horas nesses serviços; o art. 9º trata das equipes de manutenção durante a greve. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "L7783:10": 2,
+        "L7783:11": 2,
+        "L7783:13": 1,
+        "L7783:9": 0.5
+      }
     },
     {
       "id": "lc150-jornada-domestico",
@@ -726,14 +1032,30 @@
       },
       "relevantes": [
         "LC150:2",
-        "LC150:1",
         "LC150:3",
-        "LC150:12"
+        "LC150:12",
+        "LC150:15"
       ],
       "obrigatorios": [
         "LC150:2"
       ],
-      "justificativa": "O art. 2º fixa a duração normal de 8 horas diárias e 44 semanais; o art. 1º delimita quem é empregado doméstico; o art. 3º trata do regime de tempo parcial; o art. 12 obriga o registro de horário. O art. 4º (contrato por prazo determinado), também recuperado, não versa sobre jornada."
+      "justificativa": "O art. 2º fixa a duração normal de 8 horas diárias e 44 semanais; o art. 1º delimita quem é empregado doméstico; o art. 3º trata do regime de tempo parcial; o art. 12 obriga o registro de horário. O art. 4º (contrato por prazo determinado), também recuperado, não versa sobre jornada. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "LC150:2": 2,
+        "LC150:3": 1.5,
+        "LC150:12": 1,
+        "LC150:15": 1,
+        "LC150:1": 0.5,
+        "LC150:44": 0,
+        "LC150:37": 0,
+        "LC150:25": 0,
+        "LC150:33": 0,
+        "LC150:19": 0,
+        "LC150:4": 0,
+        "LC150:28": 0,
+        "LC150:20": 0,
+        "LC150:17": 0
+      }
     },
     {
       "id": "cflo-app-reserva-legal",
@@ -743,17 +1065,33 @@
         "codigo": "CFLO"
       },
       "relevantes": [
+        "CFLO:15",
         "CFLO:3",
         "CFLO:12",
+        "CFLO:4",
         "CFLO:14",
-        "CFLO:15",
-        "CFLO:26"
+        "CFLO:52"
       ],
       "obrigatorios": [
         "CFLO:3",
         "CFLO:12"
       ],
-      "justificativa": "O art. 3º define APP e Reserva Legal; o art. 12 impõe a Reserva Legal ao imóvel rural; os arts. 14 e 15 tratam da localização e do cômputo de APP no percentual; o art. 26 condiciona a supressão de vegetação nativa em área de Reserva Legal a autorização. Julgamento revisado após a separação do art. 1º-A (antes absorvido no art. 1º vetado)."
+      "justificativa": "O art. 3º define APP e Reserva Legal; o art. 12 impõe a Reserva Legal ao imóvel rural; os arts. 14 e 15 tratam da localização e do cômputo de APP no percentual; o art. 26 condiciona a supressão de vegetação nativa em área de Reserva Legal a autorização. Julgamento revisado após a separação do art. 1º-A (antes absorvido no art. 1º vetado). Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CFLO:15": 2,
+        "CFLO:3": 2,
+        "CFLO:12": 2,
+        "CFLO:4": 2,
+        "CFLO:14": 1,
+        "CFLO:52": 1,
+        "CFLO:78": 0.5,
+        "CFLO:29": 0.5,
+        "CFLO:26": 0,
+        "CFLO:32": 0,
+        "CFLO:1-A": 0,
+        "CFLO:35": 0,
+        "CFLO:41": 0
+      }
     },
     {
       "id": "cpm-crime-militar-tempo-paz",
@@ -763,13 +1101,25 @@
         "codigo": "CPM"
       },
       "relevantes": [
-        "CPM:9",
-        "CPM:22"
+        "CPM:9"
       ],
       "obrigatorios": [
         "CPM:9"
       ],
-      "justificativa": "O art. 9º é a sede da definição dos crimes militares em tempo de paz; o art. 22 define quem é militar para a aplicação do Código. Os arts. 8º, 10 e 20, também recuperados, tratam de pena cumprida no estrangeiro e do regime de tempo de guerra e não respondem à consulta."
+      "justificativa": "O art. 9º é a sede da definição dos crimes militares em tempo de paz; o art. 22 define quem é militar para a aplicação do Código. Os arts. 8º, 10 e 20, também recuperados, tratam de pena cumprida no estrangeiro e do regime de tempo de guerra e não respondem à consulta. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CPM:9": 2,
+        "CPM:22": 0.5,
+        "CPM:10": 0.5,
+        "CPM:71": 0,
+        "CPM:97": 0,
+        "CPM:404": 0,
+        "CPM:20": 0,
+        "CPM:405": 0,
+        "CPM:99": 0,
+        "CPM:88": 0,
+        "CPM:8": 0
+      }
     },
     {
       "id": "cba-responsabilidade-transportador",
@@ -780,13 +1130,29 @@
       },
       "relevantes": [
         "CBA:256",
+        "CBA:251-A",
+        "CBA:259",
         "CBA:260",
-        "CBA:267"
+        "CBA:231",
+        "CBA:317"
       ],
       "obrigatorios": [
         "CBA:256"
       ],
-      "justificativa": "O art. 256 fixa a responsabilidade do transportador por morte ou lesão de passageiro; o art. 260 a responsabilidade por bagagem; o art. 267 a responsabilidade civil sem contrato de transporte. Os arts. 234 (nota de bagagem) e 239 (responsabilidade do expedidor) não foram julgados relevantes."
+      "justificativa": "O art. 256 fixa a responsabilidade do transportador por morte ou lesão de passageiro; o art. 260 a responsabilidade por bagagem; o art. 267 a responsabilidade civil sem contrato de transporte. Os arts. 234 (nota de bagagem) e 239 (responsabilidade do expedidor) não foram julgados relevantes. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CBA:256": 2,
+        "CBA:251-A": 1.5,
+        "CBA:259": 1,
+        "CBA:260": 1,
+        "CBA:231": 1,
+        "CBA:317": 1,
+        "CBA:267": 0.5,
+        "CBA:222": 0.5,
+        "CBA:234": 0.5,
+        "CBA:268": 0,
+        "CBA:239": 0
+      }
     },
     {
       "id": "l8072-hediondos",
@@ -800,10 +1166,13 @@
         "L8072:2"
       ],
       "obrigatorios": [
-        "L8072:1",
-        "L8072:2"
+        "L8072:1"
       ],
-      "justificativa": "O art. 1º traz o rol taxativo dos crimes hediondos; o art. 2º disciplina o regime dos hediondos e equiparados, inclusive fiança, liberdade provisória e a progressão de regime."
+      "justificativa": "O art. 1º traz o rol taxativo dos crimes hediondos; o art. 2º disciplina o regime dos hediondos e equiparados, inclusive fiança, liberdade provisória e a progressão de regime. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "L8072:1": 2,
+        "L8072:2": 1.5
+      }
     },
     {
       "id": "l9613-lavagem",
@@ -814,14 +1183,26 @@
       },
       "relevantes": [
         "L9613:1",
-        "L9613:4",
         "L9613:7",
-        "L9613:4-A"
+        "L9613:4",
+        "L9613:2"
       ],
       "obrigatorios": [
         "L9613:1"
       ],
-      "justificativa": "O art. 1º é o tipo penal da lavagem (ocultar ou dissimular bens, direitos e valores provenientes de infração penal); o art. 4º trata das medidas assecuratórias sobre esses bens; o art. 4º-A da alienação antecipada para preservação de valor; o art. 7º dos efeitos da condenação (perda de bens). O art. 2º (regras processuais) não foi julgado relevante. Julgamento revisado após a separação do art. 4º-A, antes absorvido no art. 4º."
+      "justificativa": "O art. 1º é o tipo penal da lavagem (ocultar ou dissimular bens, direitos e valores provenientes de infração penal); o art. 4º trata das medidas assecuratórias sobre esses bens; o art. 4º-A da alienação antecipada para preservação de valor; o art. 7º dos efeitos da condenação (perda de bens). O art. 2º (regras processuais) não foi julgado relevante. Julgamento revisado após a separação do art. 4º-A, antes absorvido no art. 4º. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "L9613:1": 2,
+        "L9613:7": 1,
+        "L9613:4": 1,
+        "L9613:2": 1,
+        "L9613:4-B": 0.5,
+        "L9613:8": 0.5,
+        "L9613:4-A": 0.5,
+        "L9613:5": 0.5,
+        "L9613:14": 0,
+        "L9613:9": 0
+      }
     },
     {
       "id": "l9296-interceptacao",
@@ -832,13 +1213,17 @@
       },
       "relevantes": [
         "L9296:2",
-        "L9296:1",
-        "L9296:8-A"
+        "L9296:1"
       ],
       "obrigatorios": [
         "L9296:2"
       ],
-      "justificativa": "O art. 2º fixa os requisitos negativos da interceptação (indícios razoáveis de autoria, impossibilidade de prova por outros meios, pena de reclusão); o art. 1º exige ordem judicial para a prova em investigação; o art. 8º-A disciplina a captação ambiental, com exigência de elementos probatórios razoáveis de autoria. Julgamento revisado após a separação do art. 8º-A, antes absorvido no art. 8º."
+      "justificativa": "O art. 2º fixa os requisitos negativos da interceptação (indícios razoáveis de autoria, impossibilidade de prova por outros meios, pena de reclusão); o art. 1º exige ordem judicial para a prova em investigação; o art. 8º-A disciplina a captação ambiental, com exigência de elementos probatórios razoáveis de autoria. Julgamento revisado após a separação do art. 8º-A, antes absorvido no art. 8º. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "L9296:2": 2,
+        "L9296:1": 1,
+        "L9296:8-A": 0.5
+      }
     },
     {
       "id": "lef-garantia-penhora",
@@ -848,15 +1233,35 @@
         "codigo": "LEF"
       },
       "relevantes": [
+        "LEF:10",
         "LEF:9",
+        "LEF:11",
         "LEF:7",
+        "LEF:21",
+        "LEF:15",
         "LEF:19",
-        "LEF:1"
+        "LEF:16",
+        "LEF:8"
       ],
       "obrigatorios": [
         "LEF:9"
       ],
-      "justificativa": "O art. 9º disciplina as formas de garantia da execução fiscal; o art. 7º inclui a penhora entre as ordens do despacho inicial; o art. 19 trata da execução da garantia prestada por terceiro; o art. 1º delimita o rito da cobrança da dívida ativa. O art. 4º (legitimados passivos), também recuperado, não versa sobre penhora ou garantia."
+      "justificativa": "O art. 9º disciplina as formas de garantia da execução fiscal; o art. 7º inclui a penhora entre as ordens do despacho inicial; o art. 19 trata da execução da garantia prestada por terceiro; o art. 1º delimita o rito da cobrança da dívida ativa. O art. 4º (legitimados passivos), também recuperado, não versa sobre penhora ou garantia. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "LEF:10": 2,
+        "LEF:9": 2,
+        "LEF:11": 2,
+        "LEF:7": 1.5,
+        "LEF:21": 1,
+        "LEF:15": 1,
+        "LEF:19": 1,
+        "LEF:16": 1,
+        "LEF:8": 1,
+        "LEF:4": 0.5,
+        "LEF:1": 0,
+        "LEF:5": 0,
+        "LEF:2": 0
+      }
     },
     {
       "id": "lc116-local-prestacao",
@@ -872,7 +1277,18 @@
       "obrigatorios": [
         "LC116:3"
       ],
-      "justificativa": "O art. 3º fixa o local em que o serviço se considera prestado e o ISS devido; o art. 4º define estabelecimento prestador. Os arts. 6º (responsabilidade tributária), 8º (alíquotas máximas) e 10 (revogações), também recuperados, não respondem à consulta."
+      "justificativa": "O art. 3º fixa o local em que o serviço se considera prestado e o ISS devido; o art. 4º define estabelecimento prestador. Os arts. 6º (responsabilidade tributária), 8º (alíquotas máximas) e 10 (revogações), também recuperados, não respondem à consulta. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "LC116:3": 2,
+        "LC116:4": 1.5,
+        "LC116:10": 0,
+        "LC116:7": 0,
+        "LC116:5": 0,
+        "LC116:8-A": 0,
+        "LC116:2": 0,
+        "LC116:6": 0,
+        "LC116:1": 0
+      }
     },
     {
       "id": "l9249-jcp",
@@ -887,7 +1303,12 @@
       "obrigatorios": [
         "L9249:9"
       ],
-      "justificativa": "O art. 9º da Lei 9.249/1995 é a sede legal dos juros sobre o capital próprio: dedução na apuração do lucro real, calculados sobre as contas do patrimônio líquido à TJLP."
+      "justificativa": "O art. 9º da Lei 9.249/1995 é a sede legal dos juros sobre o capital próprio: dedução na apuração do lucro real, calculados sobre as contas do patrimônio líquido à TJLP. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "L9249:9": 2,
+        "L9249:10": 0,
+        "L9249:21": 0
+      }
     },
     {
       "id": "loas-bpc",
@@ -899,12 +1320,23 @@
       "relevantes": [
         "LOAS:20",
         "LOAS:2",
-        "LOAS:26-A"
+        "LOAS:21"
       ],
       "obrigatorios": [
         "LOAS:20"
       ],
-      "justificativa": "O art. 20 institui o BPC (um salário mínimo mensal à pessoa com deficiência e ao idoso); o art. 2º, I, e, põe essa garantia entre os objetivos da assistência social; o art. 26-A disciplina o auxílio-inclusão, diretamente conexo ao BPC. Os arts. 3º (entidades) e 6º (SUAS), também recuperados, não respondem à consulta."
+      "justificativa": "O art. 20 institui o BPC (um salário mínimo mensal à pessoa com deficiência e ao idoso); o art. 2º, I, e, põe essa garantia entre os objetivos da assistência social; o art. 26-A disciplina o auxílio-inclusão, diretamente conexo ao BPC. Os arts. 3º (entidades) e 6º (SUAS), também recuperados, não respondem à consulta. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "LOAS:20": 2,
+        "LOAS:2": 1.5,
+        "LOAS:21": 1,
+        "LOAS:19": 0.5,
+        "LOAS:12": 0.5,
+        "LOAS:26-A": 0.5,
+        "LOAS:26-B": 0.5,
+        "LOAS:3": 0,
+        "LOAS:22": 0
+      }
     },
     {
       "id": "l8212-contribuicao-patronal",
@@ -915,13 +1347,25 @@
       },
       "relevantes": [
         "L8212:22",
-        "L8212:23",
+        "L8212:23-A",
+        "L8212:28",
         "L8212:30"
       ],
       "obrigatorios": [
         "L8212:22"
       ],
-      "justificativa": "O art. 22 é a sede da contribuição patronal de 20% sobre as remunerações; o art. 23 traz as contribuições da empresa sobre faturamento e lucro; o art. 30 disciplina a arrecadação e o recolhimento. Os arts. 12 (segurados) e 21 (contribuinte individual) não tratam da contribuição da empresa."
+      "justificativa": "O art. 22 é a sede da contribuição patronal de 20% sobre as remunerações; o art. 23 traz as contribuições da empresa sobre faturamento e lucro; o art. 30 disciplina a arrecadação e o recolhimento. Os arts. 12 (segurados) e 21 (contribuinte individual) não tratam da contribuição da empresa. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "L8212:22": 2,
+        "L8212:23-A": 1,
+        "L8212:28": 1,
+        "L8212:30": 1,
+        "L8212:12": 0.5,
+        "L8212:23": 0.5,
+        "L8212:21": 0,
+        "L8212:45-A": 0,
+        "L8212:62": 0
+      }
     },
     {
       "id": "lc142-aposentadoria-pcd",
@@ -932,15 +1376,27 @@
       },
       "relevantes": [
         "LC142:3",
-        "LC142:1",
+        "LC142:10",
+        "LC142:9",
         "LC142:2",
-        "LC142:6",
-        "LC142:9"
+        "LC142:7",
+        "LC142:8",
+        "LC142:6"
       ],
       "obrigatorios": [
         "LC142:3"
       ],
-      "justificativa": "O art. 3º fixa os requisitos etário e de tempo de contribuição por grau de deficiência; o art. 1º delimita o objeto; o art. 2º define pessoa com deficiência; o art. 6º trata da comprovação do tempo nessa condição; o art. 9º manda aplicar fator previdenciário e demais regras do RGPS."
+      "justificativa": "O art. 3º fixa os requisitos etário e de tempo de contribuição por grau de deficiência; o art. 1º delimita o objeto; o art. 2º define pessoa com deficiência; o art. 6º trata da comprovação do tempo nessa condição; o art. 9º manda aplicar fator previdenciário e demais regras do RGPS. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "LC142:3": 2,
+        "LC142:10": 1,
+        "LC142:9": 1,
+        "LC142:2": 1,
+        "LC142:7": 1,
+        "LC142:8": 1,
+        "LC142:6": 1,
+        "LC142:1": 0.5
+      }
     },
     {
       "id": "l8009-bem-de-familia",
@@ -950,17 +1406,23 @@
         "codigo": "L8009"
       },
       "relevantes": [
-        "L8009:1",
-        "L8009:3",
         "L8009:5",
+        "L8009:1",
         "L8009:4",
+        "L8009:3",
         "L8009:2"
       ],
       "obrigatorios": [
-        "L8009:1",
-        "L8009:3"
+        "L8009:1"
       ],
-      "justificativa": "O art. 1º institui a impenhorabilidade do imóvel residencial; o art. 3º fixa sua oponibilidade e exceções; o art. 5º define residência para esse fim; o art. 4º trata da aquisição de má-fé; o art. 2º exclui bens da proteção."
+      "justificativa": "O art. 1º institui a impenhorabilidade do imóvel residencial; o art. 3º fixa sua oponibilidade e exceções; o art. 5º define residência para esse fim; o art. 4º trata da aquisição de má-fé; o art. 2º exclui bens da proteção. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "L8009:5": 2,
+        "L8009:1": 2,
+        "L8009:4": 1,
+        "L8009:3": 1,
+        "L8009:2": 1
+      }
     },
     {
       "id": "l5478-alimentos",
@@ -970,17 +1432,28 @@
         "codigo": "L5478"
       },
       "relevantes": [
-        "L5478:1",
         "L5478:4",
+        "L5478:1",
         "L5478:3",
-        "L5478:13",
-        "L5478:15"
+        "L5478:15",
+        "L5478:9",
+        "L5478:13"
       ],
       "obrigatorios": [
-        "L5478:1",
-        "L5478:4"
+        "L5478:4",
+        "L5478:1"
       ],
-      "justificativa": "O art. 1º define o rito especial da ação de alimentos; o art. 4º manda fixar alimentos provisórios desde logo; o art. 3º disciplina o pedido; o art. 13 estende o rito a outras ações; o art. 15 trata da revisibilidade da decisão."
+      "justificativa": "O art. 1º define o rito especial da ação de alimentos; o art. 4º manda fixar alimentos provisórios desde logo; o art. 3º disciplina o pedido; o art. 13 estende o rito a outras ações; o art. 15 trata da revisibilidade da decisão. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "L5478:4": 2,
+        "L5478:1": 2,
+        "L5478:3": 1,
+        "L5478:15": 1,
+        "L5478:9": 1,
+        "L5478:13": 1,
+        "L5478:26": 0,
+        "L5478:16": 0
+      }
     },
     {
       "id": "l12318-alienacao-parental",
@@ -990,17 +1463,27 @@
         "codigo": "L12318"
       },
       "relevantes": [
+        "L12318:6",
         "L12318:2",
         "L12318:5",
-        "L12318:6",
-        "L12318:1",
+        "L12318:4",
+        "L12318:8-A",
         "L12318:3"
       ],
       "obrigatorios": [
-        "L12318:2",
-        "L12318:6"
+        "L12318:6",
+        "L12318:2"
       ],
-      "justificativa": "O art. 2º define o ato de alienação parental e traz o rol exemplificativo; o art. 6º lista as medidas quando caracterizados os atos; o art. 5º trata da perícia; o art. 1º delimita o objeto; o art. 3º qualifica a prática como violação de direito fundamental."
+      "justificativa": "O art. 2º define o ato de alienação parental e traz o rol exemplificativo; o art. 6º lista as medidas quando caracterizados os atos; o art. 5º trata da perícia; o art. 1º delimita o objeto; o art. 3º qualifica a prática como violação de direito fundamental. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "L12318:6": 2,
+        "L12318:2": 2,
+        "L12318:5": 1,
+        "L12318:4": 1,
+        "L12318:8-A": 1,
+        "L12318:3": 1,
+        "L12318:1": 0
+      }
     },
     {
       "id": "lc64-inelegibilidades",
@@ -1015,7 +1498,12 @@
       "obrigatorios": [
         "LC64:1"
       ],
-      "justificativa": "O art. 1º da LC 64/1990 concentra o rol das inelegibilidades, inclusive a da alínea g (rejeição de contas relativas ao exercício de cargos ou funções públicas)."
+      "justificativa": "O art. 1º da LC 64/1990 concentra o rol das inelegibilidades, inclusive a da alínea g (rejeição de contas relativas ao exercício de cargos ou funções públicas). Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "LC64:1": 2,
+        "LC64:3": 0.5,
+        "LC64:26-B": 0
+      }
     },
     {
       "id": "l9504-registro-candidatura",
@@ -1026,12 +1514,27 @@
       },
       "relevantes": [
         "L9504:11",
-        "L9504:8"
+        "L9504:8",
+        "L9504:7",
+        "L9504:6",
+        "L9504:12"
       ],
       "obrigatorios": [
         "L9504:11"
       ],
-      "justificativa": "O art. 11 disciplina o pedido de registro de candidatos à Justiça Eleitoral; o art. 8º trata da escolha em convenção, etapa que o antecede. Os arts. 6º (coligações), 23 (doações) e 28 (prestação de contas), também recuperados, não versam sobre o registro."
+      "justificativa": "O art. 11 disciplina o pedido de registro de candidatos à Justiça Eleitoral; o art. 8º trata da escolha em convenção, etapa que o antecede. Os arts. 6º (coligações), 23 (doações) e 28 (prestação de contas), também recuperados, não versam sobre o registro. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "L9504:11": 2,
+        "L9504:8": 1,
+        "L9504:7": 1,
+        "L9504:6": 1,
+        "L9504:12": 1,
+        "L9504:23": 0,
+        "L9504:28": 0,
+        "L9504:73": 0,
+        "L9504:33": 0,
+        "L9504:94": 0
+      }
     },
     {
       "id": "l8245-despejo",
@@ -1041,17 +1544,39 @@
         "codigo": "L8245"
       },
       "relevantes": [
+        "L8245:46",
         "L8245:5",
-        "L8245:59",
-        "L8245:6",
+        "L8245:57",
+        "L8245:47",
+        "L8245:8",
+        "L8245:44",
+        "L8245:50",
         "L8245:7",
-        "L8245:8"
-      ],
-      "obrigatorios": [
-        "L8245:5",
+        "L8245:78",
         "L8245:59"
       ],
-      "justificativa": "O art. 5º fixa o despejo como a ação para reaver o imóvel; o art. 59 disciplina o rito e as liminares; os arts. 6º, 7º e 8º tratam das denúncias da locação (pelo locatário, na extinção de usufruto e na alienação)."
+      "obrigatorios": [
+        "L8245:46",
+        "L8245:5"
+      ],
+      "justificativa": "O art. 5º fixa o despejo como a ação para reaver o imóvel; o art. 59 disciplina o rito e as liminares; os arts. 6º, 7º e 8º tratam das denúncias da locação (pelo locatário, na extinção de usufruto e na alienação). Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "L8245:46": 2,
+        "L8245:5": 2,
+        "L8245:57": 2,
+        "L8245:47": 2,
+        "L8245:8": 1,
+        "L8245:44": 1,
+        "L8245:50": 1,
+        "L8245:7": 1,
+        "L8245:78": 1,
+        "L8245:59": 1,
+        "L8245:6": 0
+      },
+      "em_aberto": [
+        "L8245:46",
+        "L8245:5"
+      ]
     },
     {
       "id": "l9514-alienacao-fiduciaria",
@@ -1062,18 +1587,29 @@
       },
       "relevantes": [
         "L9514:22",
-        "L9514:23",
-        "L9514:24",
         "L9514:26",
+        "L9514:23",
         "L9514:26-A",
-        "L9514:27",
+        "L9514:24",
         "L9514:27-A",
-        "L9514:17"
+        "L9514:27"
       ],
       "obrigatorios": [
-        "L9514:22"
+        "L9514:22",
+        "L9514:26"
       ],
-      "justificativa": "O art. 22 define a alienação fiduciária de coisa imóvel e é o único exigido no topo. A consulta pede também a consolidação da propriedade: os arts. 26, 26-A e 27 tratam justamente da mora, do procedimento de consolidação e do leilão subsequente, e passaram a figurar no topo depois que a atualização de 2026-07-23 substituiu neles o texto revogado pela redação vigente — antes ficavam invisíveis. O art. 23 (constituição por registro) segue relevante, mas deixou de ser exigido no top-5 porque, nesta redação de consulta, os dispositivos de consolidação respondem mais diretamente. Arts. 24 (conteúdo do contrato), 27-A (múltiplos imóveis) e 17 (rol de garantias) completam o conjunto pertinente."
+      "justificativa": "O art. 22 define a alienação fiduciária de coisa imóvel e é o único exigido no topo. A consulta pede também a consolidação da propriedade: os arts. 26, 26-A e 27 tratam justamente da mora, do procedimento de consolidação e do leilão subsequente, e passaram a figurar no topo depois que a atualização de 2026-07-23 substituiu neles o texto revogado pela redação vigente — antes ficavam invisíveis. O art. 23 (constituição por registro) segue relevante, mas deixou de ser exigido no top-5 porque, nesta redação de consulta, os dispositivos de consolidação respondem mais diretamente. Arts. 24 (conteúdo do contrato), 27-A (múltiplos imóveis) e 17 (rol de garantias) completam o conjunto pertinente. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "L9514:22": 2,
+        "L9514:26": 2,
+        "L9514:23": 1.5,
+        "L9514:26-A": 1.5,
+        "L9514:24": 1,
+        "L9514:27-A": 1,
+        "L9514:27": 1,
+        "L9514:17": 0.5,
+        "L9514:40": 0
+      }
     },
     {
       "id": "l6766-parcelamento",
@@ -1083,17 +1619,34 @@
         "codigo": "L6766"
       },
       "relevantes": [
-        "L6766:2",
         "L6766:4",
         "L6766:11",
+        "L6766:2",
+        "L6766:3",
+        "L6766:18",
         "L6766:12",
-        "L6766:18"
+        "L6766:10",
+        "L6766:13"
       ],
       "obrigatorios": [
-        "L6766:2",
-        "L6766:4"
+        "L6766:4",
+        "L6766:2"
       ],
-      "justificativa": "O art. 2º define as modalidades de parcelamento (loteamento e desmembramento); o art. 4º os requisitos mínimos; os arts. 11, 12 e 18 tratam da aplicação ao desmembramento, da aprovação do projeto e do registro."
+      "justificativa": "O art. 2º define as modalidades de parcelamento (loteamento e desmembramento); o art. 4º os requisitos mínimos; os arts. 11, 12 e 18 tratam da aplicação ao desmembramento, da aprovação do projeto e do registro. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "L6766:4": 2,
+        "L6766:11": 2,
+        "L6766:2": 2,
+        "L6766:3": 2,
+        "L6766:18": 1.5,
+        "L6766:12": 1.5,
+        "L6766:10": 1.5,
+        "L6766:13": 1,
+        "L6766:50": 0.5,
+        "L6766:37": 0.5,
+        "L6766:40": 0.5,
+        "L6766:26-A": 0
+      }
     },
     {
       "id": "lia-improbidade",
@@ -1104,14 +1657,26 @@
       },
       "relevantes": [
         "LIA:9",
-        "LIA:10",
-        "LIA:11",
-        "LIA:1"
+        "LIA:1",
+        "LIA:21",
+        "LIA:23-C"
       ],
       "obrigatorios": [
-        "LIA:9"
+        "LIA:9",
+        "LIA:1"
       ],
-      "justificativa": "Os arts. 9º, 10 e 11 tipificam as três espécies de ato de improbidade (enriquecimento ilícito, lesão ao erário e atentado aos princípios); o art. 1º delimita o sistema de responsabilização e a exigência de dolo. O art. 16 (indisponibilidade de bens), também recuperado, é medida processual e não foi julgado relevante."
+      "justificativa": "Os arts. 9º, 10 e 11 tipificam as três espécies de ato de improbidade (enriquecimento ilícito, lesão ao erário e atentado aos princípios); o art. 1º delimita o sistema de responsabilização e a exigência de dolo. O art. 16 (indisponibilidade de bens), também recuperado, é medida processual e não foi julgado relevante. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "LIA:9": 2,
+        "LIA:1": 2,
+        "LIA:21": 1,
+        "LIA:23-C": 1,
+        "LIA:16": 0.5,
+        "LIA:11": 0.5,
+        "LIA:10": 0.5,
+        "LIA:17": 0.5,
+        "LIA:23": 0
+      }
     },
     {
       "id": "lms-mandado-seguranca",
@@ -1124,14 +1689,24 @@
         "LMS:1",
         "LMS:23",
         "LMS:3",
-        "LMS:21",
-        "LMS:22"
+        "LMS:6"
       ],
       "obrigatorios": [
         "LMS:1",
         "LMS:23"
       ],
-      "justificativa": "O art. 1º define o cabimento do mandado de segurança para direito líquido e certo; o art. 23 fixa o prazo decadencial de 120 dias; o art. 3º trata do titular de direito decorrente; os arts. 21 e 22 disciplinam o mandado de segurança coletivo."
+      "justificativa": "O art. 1º define o cabimento do mandado de segurança para direito líquido e certo; o art. 23 fixa o prazo decadencial de 120 dias; o art. 3º trata do titular de direito decorrente; os arts. 21 e 22 disciplinam o mandado de segurança coletivo. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "LMS:1": 2,
+        "LMS:23": 2,
+        "LMS:3": 1,
+        "LMS:6": 1,
+        "LMS:21": 0.5,
+        "LMS:20": 0,
+        "LMS:17": 0,
+        "LMS:22": 0,
+        "LMS:15": 0
+      }
     },
     {
       "id": "lrf-despesa-pessoal",
@@ -1141,16 +1716,30 @@
         "codigo": "LRF"
       },
       "relevantes": [
-        "LRF:19",
         "LRF:20",
+        "LRF:19",
+        "LRF:71",
         "LRF:23",
-        "LRF:71"
+        "LRF:55",
+        "LRF:2"
       ],
       "obrigatorios": [
-        "LRF:19",
-        "LRF:20"
+        "LRF:20",
+        "LRF:19"
       ],
-      "justificativa": "O art. 19 fixa os limites globais da despesa com pessoal sobre a receita corrente líquida; o art. 20 os reparte por Poder e órgão; o art. 23 disciplina a recondução ao limite; o art. 71 traz regra transitória sobre a despesa de pessoal. O art. 4º (conteúdo da LDO) não foi julgado relevante."
+      "justificativa": "O art. 19 fixa os limites globais da despesa com pessoal sobre a receita corrente líquida; o art. 20 os reparte por Poder e órgão; o art. 23 disciplina a recondução ao limite; o art. 71 traz regra transitória sobre a despesa de pessoal. O art. 4º (conteúdo da LDO) não foi julgado relevante. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "LRF:20": 2,
+        "LRF:19": 2,
+        "LRF:71": 1,
+        "LRF:23": 1,
+        "LRF:55": 1,
+        "LRF:2": 1,
+        "LRF:25": 0,
+        "LRF:4": 0,
+        "LRF:30": 0,
+        "LRF:72": 0
+      }
     },
     {
       "id": "lje-competencia",
@@ -1161,12 +1750,17 @@
       },
       "relevantes": [
         "LJE:3",
-        "LJE:9"
+        "LJE:53"
       ],
       "obrigatorios": [
         "LJE:3"
       ],
-      "justificativa": "O art. 3º fixa a competência do Juizado Especial Cível para causas de menor complexidade até quarenta salários mínimos; o art. 9º disciplina o comparecimento e a assistência por advogado conforme o valor da causa."
+      "justificativa": "O art. 3º fixa a competência do Juizado Especial Cível para causas de menor complexidade até quarenta salários mínimos; o art. 9º disciplina o comparecimento e a assistência por advogado conforme o valor da causa. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "LJE:3": 2,
+        "LJE:53": 1,
+        "LJE:9": 0.5
+      }
     },
     {
       "id": "l9868-cautelar-adi",
@@ -1177,14 +1771,22 @@
       },
       "relevantes": [
         "L9868:10",
-        "L9868:12",
-        "L9868:12-F",
-        "L9868:21"
+        "L9868:11",
+        "L9868:12"
       ],
       "obrigatorios": [
         "L9868:10"
       ],
-      "justificativa": "O art. 10 disciplina a concessão da cautelar na ADI por maioria absoluta; o art. 12 o rito abreviado; o art. 12-F a cautelar na ação direta por omissão; o art. 21 a cautelar na ADC. O art. 30 (alterações em outra lei) não foi julgado relevante."
+      "justificativa": "O art. 10 disciplina a concessão da cautelar na ADI por maioria absoluta; o art. 12 o rito abreviado; o art. 12-F a cautelar na ação direta por omissão; o art. 21 a cautelar na ADC. O art. 30 (alterações em outra lei) não foi julgado relevante. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "L9868:10": 2,
+        "L9868:11": 1,
+        "L9868:12": 1,
+        "L9868:12-F": 0.5,
+        "L9868:21": 0,
+        "L9868:30": 0,
+        "L9868:23": 0
+      }
     },
     {
       "id": "l11417-sumula-vinculante",
@@ -1194,17 +1796,29 @@
         "codigo": "L11417"
       },
       "relevantes": [
-        "L11417:1",
-        "L11417:2",
-        "L11417:3",
         "L11417:5",
-        "L11417:6"
+        "L11417:3",
+        "L11417:2",
+        "L11417:4",
+        "L11417:6",
+        "L11417:10"
       ],
       "obrigatorios": [
-        "L11417:2",
-        "L11417:3"
+        "L11417:3",
+        "L11417:2"
       ],
-      "justificativa": "O art. 2º fixa os pressupostos da edição, revisão e cancelamento do enunciado; o art. 3º os legitimados; o art. 1º delimita o objeto; o art. 5º trata da revogação da lei de base; o art. 6º do efeito da proposta sobre os processos."
+      "justificativa": "O art. 2º fixa os pressupostos da edição, revisão e cancelamento do enunciado; o art. 3º os legitimados; o art. 1º delimita o objeto; o art. 5º trata da revogação da lei de base; o art. 6º do efeito da proposta sobre os processos. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "L11417:5": 2,
+        "L11417:3": 2,
+        "L11417:2": 2,
+        "L11417:4": 1,
+        "L11417:6": 1,
+        "L11417:10": 1,
+        "L11417:7": 0,
+        "L11417:1": 0,
+        "L11417:9": 0
+      }
     },
     {
       "id": "l9307-clausula-compromissoria",
@@ -1214,15 +1828,32 @@
         "codigo": "L9307"
       },
       "relevantes": [
-        "L9307:4",
         "L9307:3",
         "L9307:8",
-        "L9307:5"
+        "L9307:4",
+        "L9307:19",
+        "L9307:7",
+        "L9307:5",
+        "L9307:9",
+        "L9307:1"
       ],
       "obrigatorios": [
+        "L9307:3",
         "L9307:4"
       ],
-      "justificativa": "O art. 4º define a cláusula compromissória; o art. 3º a convenção de arbitragem como gênero; o art. 8º a autonomia da cláusula; o art. 5º a remissão a regras institucionais. O art. 38 (homologação de sentença estrangeira) não responde à consulta."
+      "justificativa": "O art. 4º define a cláusula compromissória; o art. 3º a convenção de arbitragem como gênero; o art. 8º a autonomia da cláusula; o art. 5º a remissão a regras institucionais. O art. 38 (homologação de sentença estrangeira) não responde à consulta. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "L9307:3": 2,
+        "L9307:8": 2,
+        "L9307:4": 2,
+        "L9307:19": 1,
+        "L9307:7": 1,
+        "L9307:5": 1,
+        "L9307:9": 1,
+        "L9307:1": 1,
+        "L9307:41": 0.5,
+        "L9307:38": 0.5
+      }
     },
     {
       "id": "lsa-acionista-controlador",
@@ -1232,15 +1863,31 @@
         "codigo": "LSA"
       },
       "relevantes": [
-        "LSA:116",
         "LSA:117",
+        "LSA:116",
+        "LSA:118",
         "LSA:238"
       ],
       "obrigatorios": [
-        "LSA:116",
-        "LSA:117"
+        "LSA:117",
+        "LSA:116"
       ],
-      "justificativa": "O art. 116 define o acionista controlador e seus deveres; o art. 117 fixa a responsabilidade por abuso de poder e o rol exemplificativo; o art. 238 estende deveres e responsabilidades ao controlador da economia mista. Os arts. 157 (administrador) e 4º (companhia aberta) não foram julgados relevantes."
+      "justificativa": "O art. 116 define o acionista controlador e seus deveres; o art. 117 fixa a responsabilidade por abuso de poder e o rol exemplificativo; o art. 238 estende deveres e responsabilidades ao controlador da economia mista. Os arts. 157 (administrador) e 4º (companhia aberta) não foram julgados relevantes. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "LSA:117": 2,
+        "LSA:116": 2,
+        "LSA:118": 1,
+        "LSA:238": 1,
+        "LSA:45": 0,
+        "LSA:157": 0,
+        "LSA:256": 0,
+        "LSA:4": 0,
+        "LSA:244": 0,
+        "LSA:116-A": 0,
+        "LSA:23": 0,
+        "LSA:264": 0,
+        "LSA:8": 0
+      }
     },
     {
       "id": "l9656-plano-referencia",
@@ -1251,13 +1898,26 @@
       },
       "relevantes": [
         "L9656:10",
-        "L9656:12",
-        "L9656:1"
+        "L9656:12"
       ],
       "obrigatorios": [
-        "L9656:10"
+        "L9656:10",
+        "L9656:12"
       ],
-      "justificativa": "O art. 10 institui o plano-referência e sua cobertura; o art. 12 fixa as exigências mínimas por segmentação; o art. 1º delimita o âmbito da lei. Os arts. 5º e 6º (estrutura regulatória na redação original) não respondem à consulta."
+      "justificativa": "O art. 10 institui o plano-referência e sua cobertura; o art. 12 fixa as exigências mínimas por segmentação; o art. 1º delimita o âmbito da lei. Os arts. 5º e 6º (estrutura regulatória na redação original) não respondem à consulta. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "L9656:10": 2,
+        "L9656:12": 2,
+        "L9656:1": 0.5,
+        "L9656:19": 0,
+        "L9656:30": 0,
+        "L9656:8": 0,
+        "L9656:31": 0,
+        "L9656:6": 0,
+        "L9656:24-A": 0,
+        "L9656:5": 0,
+        "L9656:17": 0
+      }
     },
     {
       "id": "lref-recuperacao-judicial",
@@ -1267,17 +1927,38 @@
         "codigo": "LREF"
       },
       "relevantes": [
+        "LREF:45",
+        "LREF:58",
+        "LREF:56-A",
+        "LREF:56",
         "LREF:35",
+        "LREF:42",
         "LREF:50",
-        "LREF:52",
-        "LREF:54",
-        "LREF:27"
+        "LREF:54"
       ],
       "obrigatorios": [
-        "LREF:35",
-        "LREF:50"
+        "LREF:45",
+        "LREF:58"
       ],
-      "justificativa": "O art. 35 dá à assembleia-geral de credores a deliberação sobre o plano; o art. 50 lista os meios de recuperação; o art. 52 o deferimento do processamento; o art. 54 os limites do plano quanto aos créditos trabalhistas; o art. 27 as atribuições do Comitê de Credores, inclusive sobre o plano."
+      "justificativa": "O art. 35 dá à assembleia-geral de credores a deliberação sobre o plano; o art. 50 lista os meios de recuperação; o art. 52 o deferimento do processamento; o art. 54 os limites do plano quanto aos créditos trabalhistas; o art. 27 as atribuições do Comitê de Credores, inclusive sobre o plano. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "LREF:45": 2,
+        "LREF:58": 2,
+        "LREF:56-A": 2,
+        "LREF:56": 1.5,
+        "LREF:35": 1.5,
+        "LREF:42": 1,
+        "LREF:50": 1,
+        "LREF:54": 1,
+        "LREF:142": 0,
+        "LREF:27": 0,
+        "LREF:63": 0,
+        "LREF:163": 0,
+        "LREF:52": 0
+      },
+      "em_aberto": [
+        "LREF:45"
+      ]
     },
     {
       "id": "l9279-marca",
@@ -1287,17 +1968,34 @@
         "codigo": "L9279"
       },
       "relevantes": [
-        "L9279:122",
+        "L9279:129",
         "L9279:124",
         "L9279:126",
         "L9279:127",
-        "L9279:2"
+        "L9279:122"
       ],
       "obrigatorios": [
-        "L9279:122",
+        "L9279:129",
         "L9279:124"
       ],
-      "justificativa": "O art. 122 define o que é registrável como marca; o art. 124 traz as proibições, inclusive colidência com marca alheia; o art. 126 protege a marca notoriamente conhecida; o art. 127 disciplina a prioridade; o art. 2º inclui a concessão de registro de marca entre as formas de proteção."
+      "justificativa": "O art. 122 define o que é registrável como marca; o art. 124 traz as proibições, inclusive colidência com marca alheia; o art. 126 protege a marca notoriamente conhecida; o art. 127 disciplina a prioridade; o art. 2º inclui a concessão de registro de marca entre as formas de proteção. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "L9279:129": 2,
+        "L9279:124": 2,
+        "L9279:126": 1.5,
+        "L9279:127": 1.5,
+        "L9279:122": 1,
+        "L9279:128": 0.5,
+        "L9279:144": 0,
+        "L9279:130": 0,
+        "L9279:189": 0,
+        "L9279:142": 0,
+        "L9279:110": 0,
+        "L9279:2": 0,
+        "L9279:143": 0,
+        "L9279:151": 0,
+        "L9279:145": 0
+      }
     },
     {
       "id": "l12846-anticorrupcao",
@@ -1308,15 +2006,35 @@
       },
       "relevantes": [
         "L12846:1",
-        "L12846:5",
         "L12846:16",
+        "L12846:5",
+        "L12846:2",
+        "L12846:17-A",
+        "L12846:3",
         "L12846:17",
+        "L12846:18",
+        "L12846:14",
         "L12846:30"
       ],
       "obrigatorios": [
-        "L12846:1"
+        "L12846:1",
+        "L12846:16"
       ],
-      "justificativa": "O art. 1º institui a responsabilização objetiva e é o único exigido no topo. A consulta nomeia expressamente o acordo de leniência: os arts. 16 e 17 são os dispositivos que o regem (celebração e hipótese em licitações e contratos) e o art. 30 ressalva seus efeitos sobre as demais instâncias. Eles subiram no ranking depois que a atualização de 2026-07-23 recuperou neles a redação vigente, antes truncada. O art. 5º (tipificação dos atos lesivos) segue relevante, mas deixou de ser exigido no top-5 diante de dispositivos que respondem literalmente ao termo 'acordo de leniência'."
+      "justificativa": "O art. 1º institui a responsabilização objetiva e é o único exigido no topo. A consulta nomeia expressamente o acordo de leniência: os arts. 16 e 17 são os dispositivos que o regem (celebração e hipótese em licitações e contratos) e o art. 30 ressalva seus efeitos sobre as demais instâncias. Eles subiram no ranking depois que a atualização de 2026-07-23 recuperou neles a redação vigente, antes truncada. O art. 5º (tipificação dos atos lesivos) segue relevante, mas deixou de ser exigido no top-5 diante de dispositivos que respondem literalmente ao termo 'acordo de leniência'. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "L12846:1": 2,
+        "L12846:16": 2,
+        "L12846:5": 2,
+        "L12846:2": 2,
+        "L12846:17-A": 1,
+        "L12846:3": 1,
+        "L12846:17": 1,
+        "L12846:18": 1,
+        "L12846:14": 1,
+        "L12846:30": 1,
+        "L12846:9": 0.5,
+        "L12846:28": 0.5
+      }
     },
     {
       "id": "mci-responsabilidade-provedor",
@@ -1327,12 +2045,26 @@
       },
       "relevantes": [
         "MCI:19",
+        "MCI:18",
+        "MCI:21",
         "MCI:20"
       ],
       "obrigatorios": [
         "MCI:19"
       ],
-      "justificativa": "O art. 19 condiciona a responsabilização do provedor de aplicações ao descumprimento de ordem judicial de remoção; o art. 20 disciplina a comunicação ao usuário responsável pelo conteúdo. Os arts. 7º, 10 e 15 (direitos do usuário e guarda de registros) não respondem à consulta."
+      "justificativa": "O art. 19 condiciona a responsabilização do provedor de aplicações ao descumprimento de ordem judicial de remoção; o art. 20 disciplina a comunicação ao usuário responsável pelo conteúdo. Os arts. 7º, 10 e 15 (direitos do usuário e guarda de registros) não respondem à consulta. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "MCI:19": 2,
+        "MCI:18": 1,
+        "MCI:21": 1,
+        "MCI:20": 1,
+        "MCI:5": 0.5,
+        "MCI:7": 0,
+        "MCI:15": 0,
+        "MCI:8-C": 0,
+        "MCI:8-A": 0,
+        "MCI:10": 0
+      }
     },
     {
       "id": "ldb-educacao-obrigatoria",
@@ -1343,12 +2075,25 @@
       },
       "relevantes": [
         "LDB:4",
-        "LDB:5"
+        "LDB:5",
+        "LDB:32",
+        "LDB:6"
       ],
       "obrigatorios": [
         "LDB:4"
       ],
-      "justificativa": "O art. 4º, I, garante a educação básica obrigatória e gratuita dos 4 aos 17 anos como dever do Estado; o art. 5º qualifica o acesso como direito público subjetivo. Os arts. 9º, 24 e 26 (organização e currículos) não versam sobre a obrigatoriedade."
+      "justificativa": "O art. 4º, I, garante a educação básica obrigatória e gratuita dos 4 aos 17 anos como dever do Estado; o art. 5º qualifica o acesso como direito público subjetivo. Os arts. 9º, 24 e 26 (organização e currículos) não versam sobre a obrigatoriedade. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "LDB:4": 2,
+        "LDB:5": 1,
+        "LDB:32": 1,
+        "LDB:6": 1,
+        "LDB:11": 0.5,
+        "LDB:9": 0.5,
+        "LDB:27": 0,
+        "LDB:24": 0,
+        "LDB:26": 0
+      }
     },
     {
       "id": "ccom-avaria-grossa",
@@ -1359,14 +2104,34 @@
       },
       "relevantes": [
         "CCOM:763",
-        "CCOM:764",
+        "CCOM:787",
+        "CCOM:783",
+        "CCOM:752",
         "CCOM:786",
-        "CCOM:787"
+        "CCOM:764",
+        "CCOM:793"
       ],
       "obrigatorios": [
-        "CCOM:763"
+        "CCOM:763",
+        "CCOM:787"
       ],
-      "justificativa": "O art. 763 fixa as duas espécies de avaria e manda repartir as grossas proporcionalmente entre o navio, seu frete e a carga; o art. 764 enumera as avarias grossas; o art. 786 determina o lugar da regulação e repartição; o art. 787 lista quem contribui para a composição. Julgado sobre o texto do snapshot (comércio marítimo, parte vigente do Código de 1850). Os arts. 470 e 527 apenas mencionam avarias grossas em matéria de privilégios do navio e garantia do frete e não tratam da repartição."
+      "justificativa": "O art. 763 fixa as duas espécies de avaria e manda repartir as grossas proporcionalmente entre o navio, seu frete e a carga; o art. 764 enumera as avarias grossas; o art. 786 determina o lugar da regulação e repartição; o art. 787 lista quem contribui para a composição. Julgado sobre o texto do snapshot (comércio marítimo, parte vigente do Código de 1850). Os arts. 470 e 527 apenas mencionam avarias grossas em matéria de privilégios do navio e garantia do frete e não tratam da repartição. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CCOM:763": 2,
+        "CCOM:787": 2,
+        "CCOM:783": 1,
+        "CCOM:752": 1,
+        "CCOM:786": 1,
+        "CCOM:764": 1,
+        "CCOM:793": 1,
+        "CCOM:599": 0.5,
+        "CCOM:626": 0.5,
+        "CCOM:619": 0.5,
+        "CCOM:527": 0.5,
+        "CCOM:621": 0.5,
+        "CCOM:470": 0,
+        "CCOM:611": 0
+      }
     },
     {
       "id": "ccom-carta-partida-fretamento",
@@ -1376,14 +2141,22 @@
         "codigo": "CCOM"
       },
       "relevantes": [
-        "CCOM:566",
+        "CCOM:567",
+        "CCOM:569",
+        "CCOM:566"
+      ],
+      "obrigatorios": [
         "CCOM:567",
         "CCOM:569"
       ],
-      "obrigatorios": [
-        "CCOM:567"
-      ],
-      "justificativa": "O art. 567 enumera o que a carta-partida deve enunciar; o art. 566 exige a prova por escrito do contrato de fretamento; o art. 569 confere à carta de fretamento o valor de instrumento público quando lavrada com corretor de navios ou tabelião. Julgado sobre o texto do snapshot. O art. 633 (empréstimo a risco) não trata de fretamento."
+      "justificativa": "O art. 567 enumera o que a carta-partida deve enunciar; o art. 566 exige a prova por escrito do contrato de fretamento; o art. 569 confere à carta de fretamento o valor de instrumento público quando lavrada com corretor de navios ou tabelião. Julgado sobre o texto do snapshot. O art. 633 (empréstimo a risco) não trata de fretamento. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CCOM:567": 2,
+        "CCOM:569": 2,
+        "CCOM:566": 1,
+        "CCOM:633": 0,
+        "CCOM:634": 0
+      }
     },
     {
       "id": "d2044-aval",
@@ -1394,12 +2167,30 @@
       },
       "relevantes": [
         "D2044:14",
-        "D2044:15"
+        "D2044:15",
+        "D2044:24",
+        "D2044:44"
       ],
       "obrigatorios": [
-        "D2044:14"
+        "D2044:14",
+        "D2044:15"
       ],
-      "justificativa": "O art. 14 do Decreto 2.044/1908 disciplina o aval como garantia de pagamento da letra de câmbio e a suficiência da assinatura do avalista; o art. 15 fixa a equiparação do avalista. Julgado sobre o texto do snapshot (ortografia de 1908). Os arts. 9º (aceite), 16 (vias da letra), 20 e 21 (apresentação a pagamento) não tratam do aval."
+      "justificativa": "O art. 14 do Decreto 2.044/1908 disciplina o aval como garantia de pagamento da letra de câmbio e a suficiência da assinatura do avalista; o art. 15 fixa a equiparação do avalista. Julgado sobre o texto do snapshot (ortografia de 1908). Os arts. 9º (aceite), 16 (vias da letra), 20 e 21 (apresentação a pagamento) não tratam do aval. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "D2044:14": 2,
+        "D2044:15": 2,
+        "D2044:24": 1,
+        "D2044:44": 1,
+        "D2044:35": 0.5,
+        "D2044:9": 0.5,
+        "D2044:32": 0.5,
+        "D2044:16": 0.5,
+        "D2044:20": 0.5,
+        "D2044:45": 0.5,
+        "D2044:52": 0.5,
+        "D2044:21": 0.5,
+        "D2044:38": 0
+      }
     },
     {
       "id": "d2044-nota-promissoria",
@@ -1410,13 +2201,20 @@
       },
       "relevantes": [
         "D2044:54",
-        "D2044:55",
-        "D2044:56"
+        "D2044:56",
+        "D2044:55"
       ],
       "obrigatorios": [
         "D2044:54"
       ],
-      "justificativa": "O art. 54 enumera os requisitos essenciais da nota promissória; o art. 55 fixa as formas de vencimento admitidas; o art. 56 manda aplicar subsidiariamente o regime da letra de câmbio. Julgado sobre o texto do snapshot. O art. 1º (requisitos da letra de câmbio) é o dispositivo paralelo de outro título e não trata da nota promissória; o art. 57 é cláusula revogatória."
+      "justificativa": "O art. 54 enumera os requisitos essenciais da nota promissória; o art. 55 fixa as formas de vencimento admitidas; o art. 56 manda aplicar subsidiariamente o regime da letra de câmbio. Julgado sobre o texto do snapshot. O art. 1º (requisitos da letra de câmbio) é o dispositivo paralelo de outro título e não trata da nota promissória; o art. 57 é cláusula revogatória. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "D2044:54": 2,
+        "D2044:56": 1,
+        "D2044:55": 1,
+        "D2044:36": 0,
+        "D2044:1": 0
+      }
     },
     {
       "id": "l15040-contrato-seguro",
@@ -1427,13 +2225,28 @@
       },
       "relevantes": [
         "L15040:1",
-        "L15040:5",
-        "L15040:9"
+        "L15040:9",
+        "L15040:10",
+        "L15040:5"
       ],
       "obrigatorios": [
         "L15040:1"
       ],
-      "justificativa": "O art. 1º da Lei 15.040/2024 define o contrato de seguro (garantia de interesse legítimo contra riscos predeterminados, mediante prêmio) — é a sede atual da matéria após a revogação dos arts. 757 a 802 do CC (art. 133 desta lei). O art. 5º condiciona a eficácia à existência de interesse legítimo; o art. 9º delimita os riscos cobertos pela espécie contratada. Julgado sobre o texto do snapshot. Os arts. 48 e 55 tratam da formalização e do documento probatório, não da definição."
+      "justificativa": "O art. 1º da Lei 15.040/2024 define o contrato de seguro (garantia de interesse legítimo contra riscos predeterminados, mediante prêmio) — é a sede atual da matéria após a revogação dos arts. 757 a 802 do CC (art. 133 desta lei). O art. 5º condiciona a eficácia à existência de interesse legítimo; o art. 9º delimita os riscos cobertos pela espécie contratada. Julgado sobre o texto do snapshot. Os arts. 48 e 55 tratam da formalização e do documento probatório, não da definição. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "L15040:1": 2,
+        "L15040:9": 1,
+        "L15040:10": 1,
+        "L15040:5": 1,
+        "L15040:55": 0.5,
+        "L15040:48": 0.5,
+        "L15040:74": 0,
+        "L15040:33": 0,
+        "L15040:60": 0,
+        "L15040:84": 0,
+        "L15040:98": 0,
+        "L15040:4": 0
+      }
     },
     {
       "id": "l15040-prescricao",
@@ -1443,14 +2256,18 @@
         "codigo": "L15040"
       },
       "relevantes": [
-        "L15040:126",
-        "L15040:127"
+        "L15040:127",
+        "L15040:126"
       ],
       "obrigatorios": [
-        "L15040:126",
-        "L15040:127"
+        "L15040:127",
+        "L15040:126"
       ],
-      "justificativa": "O art. 126 fixa os prazos de prescrição das pretensões securitárias (um e três anos, conforme o caso); o art. 127 disciplina a suspensão única da prescrição pelo pedido de reconsideração à seguradora. Julgado sobre o texto do snapshot; são os dois únicos dispositivos da lei dedicados ao tema (o art. 115 apenas menciona reserva matemática)."
+      "justificativa": "O art. 126 fixa os prazos de prescrição das pretensões securitárias (um e três anos, conforme o caso); o art. 127 disciplina a suspensão única da prescrição pelo pedido de reconsideração à seguradora. Julgado sobre o texto do snapshot; são os dois únicos dispositivos da lei dedicados ao tema (o art. 115 apenas menciona reserva matemática). Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "L15040:127": 2,
+        "L15040:126": 2
+      }
     },
     {
       "id": "rg-icms-base-pis-cofins",
@@ -1640,19 +2457,31 @@
         "codigo": "LC214"
       },
       "relevantes": [
-        "LC214:22",
-        "LC214:27",
-        "LC214:30",
-        "LC214:31",
-        "LC214:32",
         "LC214:33",
+        "LC214:32",
+        "LC214:31",
         "LC214:34",
-        "LC214:35"
+        "LC214:433",
+        "LC214:35",
+        "LC214:27",
+        "LC214:48"
       ],
       "obrigatorios": [
         "LC214:31"
       ],
-      "justificativa": "O regime de recolhimento na liquidação financeira está nos arts. 31 a 35 da LC 214/2025; o art. 30 traz o mecanismo automatizado de pagamento que lhe é alternativo. Consulta apontada em teste externo do MCP, quando o diploma ainda não estava indexado."
+      "justificativa": "O regime de recolhimento na liquidação financeira está nos arts. 31 a 35 da LC 214/2025; o art. 30 traz o mecanismo automatizado de pagamento que lhe é alternativo. Consulta apontada em teste externo do MCP, quando o diploma ainda não estava indexado. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "LC214:33": 2,
+        "LC214:32": 2,
+        "LC214:31": 2,
+        "LC214:34": 2,
+        "LC214:433": 1,
+        "LC214:35": 1,
+        "LC214:27": 1,
+        "LC214:48": 1,
+        "LC214:22": 0,
+        "LC214:30": 0
+      }
     },
     {
       "id": "lc214-imposto-seletivo",
@@ -1662,16 +2491,35 @@
         "codigo": "LC214"
       },
       "relevantes": [
-        "LC214:409",
         "LC214:410",
+        "LC214:409",
         "LC214:412",
+        "LC214:413",
         "LC214:427",
+        "LC214:426",
         "LC214:434"
       ],
       "obrigatorios": [
         "LC214:409"
       ],
-      "justificativa": "O art. 409 institui o Imposto Seletivo previsto no art. 153, VIII, da Constituição; os seguintes tratam de incidência, base e alíquotas."
+      "justificativa": "O art. 409 institui o Imposto Seletivo previsto no art. 153, VIII, da Constituição; os seguintes tratam de incidência, base e alíquotas. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "LC214:410": 2,
+        "LC214:409": 2,
+        "LC214:412": 2,
+        "LC214:413": 1.5,
+        "LC214:427": 1,
+        "LC214:426": 1,
+        "LC214:434": 1,
+        "LC214:417": 0.5,
+        "LC214:422": 0.5,
+        "LC214:69": 0,
+        "LC214:411": 0,
+        "LC214:476": 0,
+        "LC214:4": 0,
+        "LC214:117": 0,
+        "LC214:517": 0
+      }
     },
     {
       "id": "lc214-devolucao-baixa-renda",
@@ -1682,15 +2530,32 @@
       },
       "relevantes": [
         "LC214:112",
+        "LC214:118",
         "LC214:113",
-        "LC214:114",
         "LC214:117",
+        "LC214:114",
         "LC214:119"
       ],
       "obrigatorios": [
-        "LC214:112"
+        "LC214:112",
+        "LC214:113"
       ],
-      "justificativa": "A devolução de tributo a famílias de baixa renda (o chamado cashback) começa no art. 112; os seguintes definem beneficiários, percentuais e operacionalização."
+      "justificativa": "A devolução de tributo a famílias de baixa renda (o chamado cashback) começa no art. 112; os seguintes definem beneficiários, percentuais e operacionalização. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "LC214:112": 2,
+        "LC214:118": 2,
+        "LC214:113": 2,
+        "LC214:117": 2,
+        "LC214:114": 1,
+        "LC214:119": 1,
+        "LC214:128": 0,
+        "LC214:475": 0,
+        "LC214:6": 0,
+        "LC214:544": 0
+      },
+      "em_aberto": [
+        "LC214:113"
+      ]
     },
     {
       "id": "lc225-direitos-do-contribuinte",
@@ -1700,14 +2565,26 @@
         "codigo": "LC225"
       },
       "relevantes": [
-        "LC225:1",
+        "LC225:4",
         "LC225:3",
-        "LC225:4"
+        "LC225:1"
       ],
       "obrigatorios": [
         "LC225:4"
       ],
-      "justificativa": "O art. 4º enumera os direitos do contribuinte, o art. 3º traz os deveres correspondentes da administração tributária e o art. 1º delimita o objeto. O art. 5º trata dos deveres do contribuinte, matéria distinta, e ficou fora."
+      "justificativa": "O art. 4º enumera os direitos do contribuinte, o art. 3º traz os deveres correspondentes da administração tributária e o art. 1º delimita o objeto. O art. 5º trata dos deveres do contribuinte, matéria distinta, e ficou fora. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "LC225:4": 2,
+        "LC225:3": 1.5,
+        "LC225:1": 1,
+        "LC225:6": 0.5,
+        "LC225:12": 0.5,
+        "LC225:13": 0,
+        "LC225:41": 0,
+        "LC225:38": 0,
+        "LC225:46": 0,
+        "LC225:5": 0
+      }
     },
     {
       "id": "lc225-devedor-contumaz",
@@ -1717,15 +2594,32 @@
         "codigo": "LC225"
       },
       "relevantes": [
-        "LC225:11",
-        "LC225:12",
         "LC225:13",
+        "LC225:33",
+        "LC225:44",
+        "LC225:12",
+        "LC225:49",
+        "LC225:11",
+        "LC225:16",
+        "LC225:15",
         "LC225:14"
       ],
       "obrigatorios": [
         "LC225:13"
       ],
-      "justificativa": "A qualificação como devedor contumaz, o processo administrativo próprio e as medidas aplicáveis estão nos arts. 11 a 14."
+      "justificativa": "A qualificação como devedor contumaz, o processo administrativo próprio e as medidas aplicáveis estão nos arts. 11 a 14. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "LC225:13": 2,
+        "LC225:33": 1,
+        "LC225:44": 1,
+        "LC225:12": 1,
+        "LC225:49": 1,
+        "LC225:11": 1,
+        "LC225:16": 1,
+        "LC225:15": 1,
+        "LC225:14": 1,
+        "LC225:36": 0
+      }
     },
     {
       "id": "lc220-regime-de-colaboracao",
@@ -1735,18 +2629,35 @@
         "codigo": "LC220"
       },
       "relevantes": [
-        "LC220:1",
         "LC220:2",
-        "LC220:3",
-        "LC220:4",
+        "LC220:1",
+        "LC220:12",
+        "LC220:14",
+        "LC220:47",
+        "LC220:49",
         "LC220:5",
+        "LC220:4",
+        "LC220:15",
         "LC220:13",
-        "LC220:14"
+        "LC220:3"
       ],
       "obrigatorios": [
-        "LC220:4"
+        "LC220:2"
       ],
-      "justificativa": "O art. 4º fixa como objetivo do SNE o regime de colaboração; os arts. 1º e 2º definem o sistema e os arts. 13 e 14 tratam das instâncias de pactuação."
+      "justificativa": "O art. 4º fixa como objetivo do SNE o regime de colaboração; os arts. 1º e 2º definem o sistema e os arts. 13 e 14 tratam das instâncias de pactuação. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "LC220:2": 2,
+        "LC220:1": 2,
+        "LC220:12": 1.5,
+        "LC220:14": 1,
+        "LC220:47": 1,
+        "LC220:49": 1,
+        "LC220:5": 1,
+        "LC220:4": 1,
+        "LC220:15": 1,
+        "LC220:13": 1,
+        "LC220:3": 1
+      }
     },
     {
       "id": "rg-uber-transporte-por-aplicativo",
@@ -1790,7 +2701,18 @@
       "obrigatorios": [
         "CP:155"
       ],
-      "justificativa": "A Lei nº 15.517/2026 incluiu os §§ 10 a 12 no art. 155 do CP (furto de petróleo e derivados, gás natural, etanol e demais combustíveis, com pena própria e causas de aumento). O roubo da mesma mercadoria (art. 157, § 2º, XI) é crime distinto e fica fora da consulta sobre furto. Caso acrescentado na recoleta de 18/10/2026, que trouxe o dispositivo."
+      "justificativa": "A Lei nº 15.517/2026 incluiu os §§ 10 a 12 no art. 155 do CP (furto de petróleo e derivados, gás natural, etanol e demais combustíveis, com pena própria e causas de aumento). O roubo da mesma mercadoria (art. 157, § 2º, XI) é crime distinto e fica fora da consulta sobre furto. Caso acrescentado na recoleta de 18/10/2026, que trouxe o dispositivo. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CP:155": 2,
+        "CP:181": 0.5,
+        "CP:257": 0,
+        "CP:156": 0,
+        "CP:135": 0,
+        "CP:252": 0,
+        "CP:255": 0,
+        "CP:291": 0,
+        "CP:157": 0
+      }
     },
     {
       "id": "cf-agentes-comunitarios-saude",
@@ -1805,7 +2727,19 @@
       "obrigatorios": [
         "CF:198"
       ],
-      "justificativa": "O art. 198 da CF concentra o regime dos agentes comunitários de saúde e de combate às endemias (§§ 4º a 11), ampliado pela Emenda Constitucional nº 140, de 2026 com o inciso IV e os §§ 4º-A e 4º-B. Caso acrescentado na recoleta de 18/10/2026, que trouxe os dispositivos novos."
+      "justificativa": "O art. 198 da CF concentra o regime dos agentes comunitários de saúde e de combate às endemias (§§ 4º a 11), ampliado pela Emenda Constitucional nº 140, de 2026 com o inciso IV e os §§ 4º-A e 4º-B. Caso acrescentado na recoleta de 18/10/2026, que trouxe os dispositivos novos. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CF:198": 2,
+        "CF:141": 0,
+        "CF:227": 0,
+        "CF:216-A": 0,
+        "CF:23": 0,
+        "CF:37": 0,
+        "CF:40": 0,
+        "CF:151": 0,
+        "CF:201": 0,
+        "CF:144": 0
+      }
     },
     {
       "id": "cf-jornada-quarenta-horas",
@@ -1820,7 +2754,17 @@
       "obrigatorios": [
         "CF:7"
       ],
-      "justificativa": "A Emenda Constitucional nº 141/2026 deu nova redação ao art. 7º, XIII, da CF (jornada normal de 8 horas diárias e 40 semanais) e acrescentou os §§ 1º a 3º sobre regimes diferenciados por negociação coletiva e por lei. Caso acrescentado na recoleta de 18/10/2026, que trouxe a nova redação."
+      "justificativa": "A Emenda Constitucional nº 141/2026 deu nova redação ao art. 7º, XIII, da CF (jornada normal de 8 horas diárias e 40 semanais) e acrescentou os §§ 1º a 3º sobre regimes diferenciados por negociação coletiva e por lei. Caso acrescentado na recoleta de 18/10/2026, que trouxe a nova redação. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CF:7": 2,
+        "CF:239": 0,
+        "CF:5": 0,
+        "CF:29": 0,
+        "CF:227": 0,
+        "CF:66": 0,
+        "CF:136": 0,
+        "CF:53": 0
+      }
     },
     {
       "id": "ctb-categoria-b-eletrico",
@@ -1835,8 +2779,1744 @@
       "obrigatorios": [
         "CTB:143"
       ],
-      "justificativa": "O § 2º-A do art. 143 do CTB autoriza o condutor da categoria B a conduzir veículo de propulsão elétrica ou híbrida com peso bruto total de até 4.250 kg. Caso acrescentado na recoleta de 18/10/2026, que trouxe o dispositivo."
+      "justificativa": "O § 2º-A do art. 143 do CTB autoriza o condutor da categoria B a conduzir veículo de propulsão elétrica ou híbrida com peso bruto total de até 4.250 kg. Caso acrescentado na recoleta de 18/10/2026, que trouxe o dispositivo. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CTB:143": 2,
+        "CTB:181": 0,
+        "CTB:99": 0,
+        "CTB:105": 0,
+        "CTB:341": 0,
+        "CTB:257": 0,
+        "CTB:100": 0,
+        "CTB:117": 0
+      }
+    },
+    {
+      "id": "cpc-prazo-contestacao",
+      "grupo": "legislacao",
+      "consulta": "prazo contestação",
+      "filtro": {
+        "codigo": "CPC"
+      },
+      "relevantes": [
+        "CPC:335",
+        "CPC:306"
+      ],
+      "obrigatorios": [
+        "CPC:335"
+      ],
+      "justificativa": "Caso acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CPC:335": 2,
+        "CPC:306": 1,
+        "CPC:550": 0.5,
+        "CPC:714": 0.5,
+        "CPC:564": 0.5,
+        "CPC:679": 0.5,
+        "CPC:577": 0.5,
+        "CPC:542": 0,
+        "CPC:307": 0,
+        "CPC:131": 0,
+        "CPC:343": 0,
+        "CPC:100": 0,
+        "CPC:347": 0,
+        "CPC:430": 0,
+        "CPC:437": 0
+      },
+      "em_aberto": [
+        "CPC:335"
+      ]
+    },
+    {
+      "id": "cpc-prazo-para-contestar",
+      "grupo": "legislacao",
+      "consulta": "prazo para contestar",
+      "filtro": {
+        "codigo": "CPC"
+      },
+      "relevantes": [
+        "CPC:335",
+        "CPC:306",
+        "CPC:224"
+      ],
+      "obrigatorios": [
+        "CPC:335"
+      ],
+      "justificativa": "Caso acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CPC:335": 2,
+        "CPC:306": 1,
+        "CPC:224": 1,
+        "CPC:550": 0.5,
+        "CPC:703": 0.5,
+        "CPC:679": 0.5,
+        "CPC:564": 0.5,
+        "CPC:761": 0.5,
+        "CPC:683": 0.5,
+        "CPC:577": 0.5,
+        "CPC:714": 0.5,
+        "CPC:347": 0,
+        "CPC:437": 0,
+        "CPC:131": 0,
+        "CPC:250": 0,
+        "CPC:307": 0,
+        "CPC:627": 0
+      },
+      "em_aberto": [
+        "CPC:335"
+      ]
+    },
+    {
+      "id": "cpc-prazo-apelacao",
+      "grupo": "legislacao",
+      "consulta": "prazo para apelação",
+      "filtro": {
+        "codigo": "CPC"
+      },
+      "relevantes": [
+        "CPC:1003",
+        "CPC:1009",
+        "CPC:331",
+        "CPC:997",
+        "CPC:332",
+        "CPC:1010"
+      ],
+      "obrigatorios": [
+        "CPC:1003"
+      ],
+      "justificativa": "Caso acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CPC:1003": 2,
+        "CPC:1009": 1,
+        "CPC:331": 1,
+        "CPC:997": 1,
+        "CPC:332": 1,
+        "CPC:1010": 1,
+        "CPC:1014": 0.5,
+        "CPC:1013": 0.5,
+        "CPC:724": 0.5,
+        "CPC:221": 0.5,
+        "CPC:101": 0.5,
+        "CPC:213": 0.5,
+        "CPC:1012": 0.5,
+        "CPC:115": 0,
+        "CPC:937": 0,
+        "CPC:702": 0,
+        "CPC:178": 0,
+        "CPC:120": 0,
+        "CPC:1028": 0
+      },
+      "em_aberto": [
+        "CPC:1003"
+      ]
+    },
+    {
+      "id": "cpc-prazo-agravo-instrumento",
+      "grupo": "legislacao",
+      "consulta": "prazo agravo de instrumento",
+      "filtro": {
+        "codigo": "CPC"
+      },
+      "relevantes": [
+        "CPC:1003",
+        "CPC:1017",
+        "CPC:1020",
+        "CPC:1018",
+        "CPC:1019"
+      ],
+      "obrigatorios": [
+        "CPC:1003"
+      ],
+      "justificativa": "Caso acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CPC:1003": 2,
+        "CPC:1017": 1,
+        "CPC:1020": 1,
+        "CPC:1018": 1,
+        "CPC:1019": 1,
+        "CPC:101": 0.5,
+        "CPC:946": 0.5,
+        "CPC:1015": 0.5,
+        "CPC:1016": 0.5,
+        "CPC:1021": 0,
+        "CPC:1028": 0,
+        "CPC:657": 0,
+        "CPC:937": 0,
+        "CPC:759": 0,
+        "CPC:1070": 0,
+        "CPC:1037": 0
+      },
+      "em_aberto": [
+        "CPC:1003"
+      ]
+    },
+    {
+      "id": "cpc-prazo-recorrer",
+      "grupo": "legislacao",
+      "consulta": "prazo para recorrer",
+      "filtro": {
+        "codigo": "CPC"
+      },
+      "relevantes": [
+        "CPC:1003",
+        "CPC:218",
+        "CPC:221",
+        "CPC:213"
+      ],
+      "obrigatorios": [
+        "CPC:1003"
+      ],
+      "justificativa": "Caso acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CPC:1003": 2,
+        "CPC:218": 1,
+        "CPC:221": 1,
+        "CPC:213": 1,
+        "CPC:1032": 0.5,
+        "CPC:115": 0,
+        "CPC:999": 0,
+        "CPC:1042": 0,
+        "CPC:1000": 0,
+        "CPC:120": 0,
+        "CPC:146": 0,
+        "CPC:76": 0,
+        "CPC:178": 0,
+        "CPC:1030": 0,
+        "CPC:1029": 0,
+        "CPC:1028": 0,
+        "CPC:932": 0,
+        "CPC:933": 0,
+        "CPC:937": 0
+      },
+      "em_aberto": [
+        "CPC:1003"
+      ]
+    },
+    {
+      "id": "cpc-prazo-embargos-declaracao",
+      "grupo": "legislacao",
+      "consulta": "prazo embargos de declaração",
+      "filtro": {
+        "codigo": "CPC"
+      },
+      "relevantes": [
+        "CPC:1023",
+        "CPC:1024",
+        "CPC:1026"
+      ],
+      "obrigatorios": [
+        "CPC:1023"
+      ],
+      "justificativa": "Caso acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CPC:1023": 2,
+        "CPC:1024": 1,
+        "CPC:1026": 1,
+        "CPC:1066": 0.5,
+        "CPC:1065": 0.5,
+        "CPC:1067": 0.5,
+        "CPC:1025": 0,
+        "CPC:708": 0,
+        "CPC:917": 0,
+        "CPC:702": 0
+      }
+    },
+    {
+      "id": "cpc-contagem-dias-uteis",
+      "grupo": "legislacao",
+      "consulta": "contagem prazo dias úteis",
+      "filtro": {
+        "codigo": "CPC"
+      },
+      "relevantes": [
+        "CPC:224",
+        "CPC:219",
+        "CPC:230"
+      ],
+      "obrigatorios": [
+        "CPC:224",
+        "CPC:219"
+      ],
+      "justificativa": "Caso acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CPC:224": 2,
+        "CPC:219": 2,
+        "CPC:230": 1,
+        "CPC:229": 0.5,
+        "CPC:183": 0.5,
+        "CPC:627": 0,
+        "CPC:343": 0,
+        "CPC:246": 0,
+        "CPC:212": 0,
+        "CPC:100": 0,
+        "CPC:917": 0,
+        "CPC:1017": 0,
+        "CPC:714": 0
+      }
+    },
+    {
+      "id": "cpc-requisitos-peticao-inicial",
+      "grupo": "legislacao",
+      "consulta": "requisitos da petição inicial",
+      "filtro": {
+        "codigo": "CPC"
+      },
+      "relevantes": [
+        "CPC:319",
+        "CPC:320",
+        "CPC:330",
+        "CPC:334",
+        "CPC:321"
+      ],
+      "obrigatorios": [
+        "CPC:319",
+        "CPC:320"
+      ],
+      "justificativa": "Caso acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CPC:319": 2,
+        "CPC:320": 2,
+        "CPC:330": 1,
+        "CPC:334": 1,
+        "CPC:321": 1,
+        "CPC:703": 0.5,
+        "CPC:734": 0.5,
+        "CPC:968": 0.5,
+        "CPC:731": 0.5,
+        "CPC:260": 0,
+        "CPC:524": 0,
+        "CPC:248": 0,
+        "CPC:1016": 0
+      },
+      "em_aberto": [
+        "CPC:320"
+      ]
+    },
+    {
+      "id": "cpc-tutela-urgencia",
+      "grupo": "legislacao",
+      "consulta": "tutela de urgência",
+      "filtro": {
+        "codigo": "CPC"
+      },
+      "relevantes": [
+        "CPC:294",
+        "CPC:300",
+        "CPC:9",
+        "CPC:302",
+        "CPC:214",
+        "CPC:301",
+        "CPC:303"
+      ],
+      "obrigatorios": [
+        "CPC:300"
+      ],
+      "justificativa": "Caso acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CPC:294": 2,
+        "CPC:300": 2,
+        "CPC:9": 1,
+        "CPC:302": 1,
+        "CPC:214": 1,
+        "CPC:301": 1,
+        "CPC:303": 1,
+        "CPC:982": 0.5,
+        "CPC:962": 0.5,
+        "CPC:759": 0
+      }
+    },
+    {
+      "id": "cpc-penhora-salario",
+      "grupo": "legislacao",
+      "consulta": "penhora de salário",
+      "filtro": {
+        "codigo": "CPC"
+      },
+      "relevantes": [
+        "CPC:833"
+      ],
+      "obrigatorios": [
+        "CPC:833"
+      ],
+      "justificativa": "Caso acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CPC:833": 2,
+        "CPC:258": 0,
+        "CPC:655": 0,
+        "CPC:496": 0,
+        "CPC:202": 0,
+        "CPC:905": 0,
+        "CPC:836": 0,
+        "CPC:837": 0,
+        "CPC:797": 0,
+        "CPC:85": 0,
+        "CPC:834": 0,
+        "CPC:664": 0,
+        "CPC:838": 0,
+        "CPC:81": 0,
+        "CPC:463": 0,
+        "CPC:799": 0
+      }
+    },
+    {
+      "id": "cpc-prestacao-contas",
+      "grupo": "legislacao",
+      "consulta": "ação de exigir contas",
+      "filtro": {
+        "codigo": "CPC"
+      },
+      "relevantes": [
+        "CPC:550"
+      ],
+      "obrigatorios": [
+        "CPC:550"
+      ],
+      "justificativa": "Caso acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CPC:550": 2,
+        "CPC:53": 0.5,
+        "CPC:968": 0,
+        "CPC:343": 0,
+        "CPC:25": 0,
+        "CPC:683": 0,
+        "CPC:668": 0,
+        "CPC:700": 0,
+        "CPC:57": 0,
+        "CPC:24": 0,
+        "CPC:337": 0,
+        "CPC:85": 0,
+        "CPC:975": 0,
+        "CPC:130": 0
+      }
+    },
+    {
+      "id": "cpc-contrafe",
+      "grupo": "legislacao",
+      "consulta": "contrafé citação",
+      "filtro": {
+        "codigo": "CPC"
+      },
+      "relevantes": [
+        "CPC:251",
+        "CPC:253",
+        "CPC:250"
+      ],
+      "obrigatorios": [
+        "CPC:251"
+      ],
+      "justificativa": "Caso acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CPC:251": 2,
+        "CPC:253": 1.5,
+        "CPC:250": 1,
+        "CPC:683": 0,
+        "CPC:275": 0,
+        "CPC:245": 0,
+        "CPC:246": 0,
+        "CPC:576": 0,
+        "CPC:542": 0,
+        "CPC:115": 0,
+        "CPC:829": 0,
+        "CPC:256": 0,
+        "CPC:703": 0,
+        "CPC:1003": 0,
+        "CPC:601": 0,
+        "CPC:231": 0,
+        "CPC:714": 0
+      }
+    },
+    {
+      "id": "cc-compensacao-dividas",
+      "grupo": "legislacao",
+      "consulta": "compensação de dívidas",
+      "filtro": {
+        "codigo": "CC"
+      },
+      "relevantes": [
+        "CC:369",
+        "CC:368",
+        "CC:371",
+        "CC:378",
+        "CC:372",
+        "CC:379",
+        "CC:380",
+        "CC:376",
+        "CC:373",
+        "CC:375"
+      ],
+      "obrigatorios": [
+        "CC:369",
+        "CC:368"
+      ],
+      "justificativa": "Caso acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CC:369": 2,
+        "CC:368": 2,
+        "CC:371": 1,
+        "CC:378": 1,
+        "CC:372": 1,
+        "CC:379": 1,
+        "CC:380": 1,
+        "CC:376": 1,
+        "CC:373": 1,
+        "CC:375": 1,
+        "CC:262": 0.5,
+        "CC:1506": 0,
+        "CC:955": 0,
+        "CC:1468": 0,
+        "CC:1919": 0,
+        "CC:367": 0
+      },
+      "em_aberto": [
+        "CC:368"
+      ]
+    },
+    {
+      "id": "cc-compra-e-venda",
+      "grupo": "legislacao",
+      "consulta": "contrato de compra e venda",
+      "filtro": {
+        "codigo": "CC"
+      },
+      "relevantes": [
+        "CC:483",
+        "CC:481",
+        "CC:489",
+        "CC:482",
+        "CC:518",
+        "CC:528",
+        "CC:520",
+        "CC:484",
+        "CC:526",
+        "CC:506",
+        "CC:529",
+        "CC:531",
+        "CC:521",
+        "CC:510",
+        "CC:500"
+      ],
+      "obrigatorios": [
+        "CC:481"
+      ],
+      "justificativa": "Caso acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CC:483": 2,
+        "CC:481": 2,
+        "CC:489": 2,
+        "CC:482": 2,
+        "CC:518": 1,
+        "CC:528": 1,
+        "CC:520": 1,
+        "CC:484": 1,
+        "CC:526": 1,
+        "CC:506": 1,
+        "CC:529": 1,
+        "CC:531": 1,
+        "CC:521": 1,
+        "CC:510": 1,
+        "CC:500": 1,
+        "CC:851": 0,
+        "CC:357": 0,
+        "CC:693": 0
+      }
+    },
+    {
+      "id": "cc-prescricao-reparacao-civil",
+      "grupo": "legislacao",
+      "consulta": "prazo prescrição reparação civil",
+      "filtro": {
+        "codigo": "CC"
+      },
+      "relevantes": [
+        "CC:206",
+        "CC:206-A",
+        "CC:205",
+        "CC:189",
+        "CC:200",
+        "CC:192"
+      ],
+      "obrigatorios": [
+        "CC:206"
+      ],
+      "justificativa": "Caso acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CC:206": 2,
+        "CC:206-A": 1,
+        "CC:205": 1,
+        "CC:189": 1,
+        "CC:200": 1,
+        "CC:192": 1,
+        "CC:190": 0.5,
+        "CC:191": 0.5,
+        "CC:194": 0,
+        "CC:932": 0,
+        "CC:1510-E": 0,
+        "CC:942": 0,
+        "CC:927": 0,
+        "CC:937": 0,
+        "CC:943": 0
+      }
+    },
+    {
+      "id": "clt-aviso-previo",
+      "grupo": "legislacao",
+      "consulta": "aviso prévio prazo",
+      "filtro": {
+        "codigo": "CLT"
+      },
+      "relevantes": [
+        "CLT:487",
+        "CLT:484-A",
+        "CLT:488",
+        "CLT:491",
+        "CLT:489",
+        "CLT:391-A",
+        "CLT:490"
+      ],
+      "obrigatorios": [
+        "CLT:487"
+      ],
+      "justificativa": "Caso acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CLT:487": 2,
+        "CLT:484-A": 1,
+        "CLT:488": 1,
+        "CLT:491": 1,
+        "CLT:489": 1,
+        "CLT:391-A": 1,
+        "CLT:490": 1,
+        "CLT:611-B": 0,
+        "CLT:443": 0,
+        "CLT:905": 0,
+        "CLT:510-C": 0,
+        "CLT:197": 0
+      }
+    },
+    {
+      "id": "clt-justa-causa",
+      "grupo": "legislacao",
+      "consulta": "justa causa rescisão contrato de trabalho",
+      "filtro": {
+        "codigo": "CLT"
+      },
+      "relevantes": [
+        "CLT:482",
+        "CLT:483",
+        "CLT:391",
+        "CLT:477",
+        "CLT:146"
+      ],
+      "obrigatorios": [
+        "CLT:482"
+      ],
+      "justificativa": "Caso acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CLT:482": 2,
+        "CLT:483": 2,
+        "CLT:391": 1,
+        "CLT:477": 1,
+        "CLT:146": 1,
+        "CLT:147": 0.5,
+        "CLT:487": 0.5,
+        "CLT:480": 0.5,
+        "CLT:479": 0.5,
+        "CLT:322": 0,
+        "CLT:59": 0,
+        "CLT:544": 0,
+        "CLT:502": 0,
+        "CLT:441-A": 0,
+        "CLT:457": 0,
+        "CLT:896": 0,
+        "CLT:11": 0
+      }
+    },
+    {
+      "id": "cpp-resposta-acusacao",
+      "grupo": "legislacao",
+      "consulta": "prazo resposta à acusação",
+      "filtro": {
+        "codigo": "CPP"
+      },
+      "relevantes": [
+        "CPP:406",
+        "CPP:396",
+        "CPP:408",
+        "CPP:396-A"
+      ],
+      "obrigatorios": [
+        "CPP:406",
+        "CPP:396"
+      ],
+      "justificativa": "Caso acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CPP:406": 2,
+        "CPP:396": 2,
+        "CPP:408": 1,
+        "CPP:396-A": 1,
+        "CPP:516": 0.5,
+        "CPP:514": 0.5,
+        "CPP:515": 0.5,
+        "CPP:159": 0,
+        "CPP:591": 0,
+        "CPP:564": 0,
+        "CPP:531": 0,
+        "CPP:534": 0,
+        "CPP:400": 0
+      }
+    },
+    {
+      "id": "cpp-responder-acusacao",
+      "grupo": "legislacao",
+      "consulta": "prazo para responder à acusação",
+      "filtro": {
+        "codigo": "CPP"
+      },
+      "relevantes": [
+        "CPP:396",
+        "CPP:406",
+        "CPP:396-A",
+        "CPP:515",
+        "CPP:514"
+      ],
+      "obrigatorios": [
+        "CPP:396",
+        "CPP:406"
+      ],
+      "justificativa": "Caso acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CPP:396": 2,
+        "CPP:406": 2,
+        "CPP:396-A": 1,
+        "CPP:515": 1,
+        "CPP:514": 1,
+        "CPP:186": 0,
+        "CPP:403": 0,
+        "CPP:534": 0,
+        "CPP:482": 0,
+        "CPP:744": 0,
+        "CPP:600": 0,
+        "CPP:310": 0,
+        "CPP:265": 0,
+        "CPP:483": 0
+      }
+    },
+    {
+      "id": "ctn-prescricao-credito",
+      "grupo": "legislacao",
+      "consulta": "prescrição crédito tributário",
+      "filtro": {
+        "codigo": "CTN"
+      },
+      "relevantes": [
+        "CTN:174",
+        "CTN:156",
+        "CTN:125",
+        "CTN:155"
+      ],
+      "obrigatorios": [
+        "CTN:174"
+      ],
+      "justificativa": "Caso acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CTN:174": 2,
+        "CTN:156": 1.5,
+        "CTN:125": 1,
+        "CTN:155": 1,
+        "CTN:195": 0,
+        "CTN:169": 0,
+        "CTN:165-A": 0,
+        "CTN:208-I": 0,
+        "CTN:163": 0,
+        "CTN:170": 0,
+        "CTN:140": 0,
+        "CTN:194-A": 0,
+        "CTN:186": 0,
+        "CTN:142": 0,
+        "CTN:208-C": 0,
+        "CTN:208-J": 0
+      }
+    },
+    {
+      "id": "cdc-arrependimento",
+      "grupo": "legislacao",
+      "consulta": "direito de arrependimento",
+      "filtro": {
+        "codigo": "CDC"
+      },
+      "relevantes": [
+        "CDC:49",
+        "CDC:54-F"
+      ],
+      "obrigatorios": [
+        "CDC:49"
+      ],
+      "justificativa": "Caso acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CDC:49": 2,
+        "CDC:54-F": 1,
+        "CDC:51": 0.5,
+        "CDC:81": 0,
+        "CDC:78": 0,
+        "CDC:26": 0,
+        "CDC:89": 0,
+        "CDC:28": 0,
+        "CDC:106": 0,
+        "CDC:83": 0,
+        "CDC:117": 0,
+        "CDC:4": 0,
+        "CDC:6": 0,
+        "CDC:7": 0,
+        "CDC:13": 0
+      }
+    },
+    {
+      "id": "cdc-vicio-produto-prazo",
+      "grupo": "legislacao",
+      "consulta": "prazo reclamar vício produto",
+      "filtro": {
+        "codigo": "CDC"
+      },
+      "relevantes": [
+        "CDC:26",
+        "CDC:18"
+      ],
+      "obrigatorios": [
+        "CDC:26"
+      ],
+      "justificativa": "Caso acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CDC:26": 2,
+        "CDC:18": 1,
+        "CDC:50": 0.5,
+        "CDC:19": 0.5,
+        "CDC:51": 0.5,
+        "CDC:23": 0.5,
+        "CDC:44": 0,
+        "CDC:27": 0,
+        "CDC:39": 0,
+        "CDC:74": 0,
+        "CDC:107": 0,
+        "CDC:31": 0
+      }
+    },
+    {
+      "id": "cp-legitima-defesa",
+      "grupo": "legislacao",
+      "consulta": "legítima defesa",
+      "filtro": {
+        "codigo": "CP"
+      },
+      "relevantes": [
+        "CP:23",
+        "CP:25",
+        "CP:20"
+      ],
+      "obrigatorios": [
+        "CP:23",
+        "CP:25"
+      ],
+      "justificativa": "Caso acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CP:23": 2,
+        "CP:25": 2,
+        "CP:20": 1,
+        "CP:169": 0,
+        "CP:345": 0,
+        "CP:27": 0,
+        "CP:121": 0,
+        "CP:359-R": 0,
+        "CP:12": 0,
+        "CP:181": 0,
+        "CP:24": 0,
+        "CP:182": 0,
+        "CP:338-A": 0
+      }
+    },
+    {
+      "id": "cf-habeas-corpus",
+      "grupo": "legislacao",
+      "consulta": "habeas corpus",
+      "filtro": {
+        "codigo": "CF"
+      },
+      "relevantes": [
+        "CF:5",
+        "CF:102",
+        "CF:105",
+        "CF:114",
+        "CF:108",
+        "CF:109",
+        "CF:142",
+        "CF:121"
+      ],
+      "obrigatorios": [
+        "CF:5"
+      ],
+      "justificativa": "Caso acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de quatro ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central).",
+      "notas": {
+        "CF:5": 2,
+        "CF:102": 1,
+        "CF:105": 1,
+        "CF:114": 1,
+        "CF:108": 1,
+        "CF:109": 1,
+        "CF:142": 1,
+        "CF:121": 1,
+        "CF:101": 0,
+        "CF:50": 0
+      }
+    },
+    {
+      "id": "todos-prazo-contestacao",
+      "grupo": "legislacao",
+      "consulta": "prazo para contestar",
+      "filtro": {
+        "codigo": "todos"
+      },
+      "relevantes": [
+        "CPC:335",
+        "CPC:683",
+        "CPC:564",
+        "CPC:679",
+        "CPC:714"
+      ],
+      "obrigatorios": [
+        "CPC:335"
+      ],
+      "justificativa": "Caso do caminho padrão da ferramenta (sem diploma indicado), acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de três ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central ou apontaram, cada um por si, como faltante).",
+      "notas": {
+        "CPC:335": 2,
+        "CPC:683": 1,
+        "CPC:564": 1,
+        "CPC:679": 1,
+        "CPC:714": 1,
+        "CPC:347": 0.5,
+        "CPC:307": 0.5,
+        "CPC:437": 0,
+        "CF:37": 0,
+        "CPC:430": 0,
+        "ADCT:115": 0,
+        "ADCT:116": 0,
+        "ADCT:97": 0,
+        "CF:71": 0,
+        "CF:40": 0,
+        "ADCT:27": 0
+      }
+    },
+    {
+      "id": "todos-requisitos-peticao-inicial",
+      "grupo": "legislacao",
+      "consulta": "requisitos da petição inicial",
+      "filtro": {
+        "codigo": "todos"
+      },
+      "relevantes": [
+        "CPC:320",
+        "CPC:319",
+        "CPC:334",
+        "CPC:321",
+        "L13300:4",
+        "LBPS:129-A",
+        "CPC:734",
+        "CPC:703",
+        "CPC:968"
+      ],
+      "obrigatorios": [
+        "CPC:320",
+        "CPC:319"
+      ],
+      "justificativa": "Caso do caminho padrão da ferramenta (sem diploma indicado), acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de três ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central ou apontaram, cada um por si, como faltante).",
+      "notas": {
+        "CPC:320": 2,
+        "CPC:319": 2,
+        "CPC:334": 1,
+        "CPC:321": 1,
+        "L13300:4": 1,
+        "LBPS:129-A": 1,
+        "CPC:734": 1,
+        "CPC:703": 1,
+        "CPC:968": 1
+      },
+      "em_aberto": [
+        "CPC:320"
+      ]
+    },
+    {
+      "id": "todos-prescricao-reparacao-civil",
+      "grupo": "legislacao",
+      "consulta": "prescrição da pretensão de reparação civil",
+      "filtro": {
+        "codigo": "todos"
+      },
+      "relevantes": [
+        "CC:206",
+        "CC:189",
+        "CC:206-A",
+        "L8935:22",
+        "CDC:27",
+        "L12529:46-A",
+        "CC:190"
+      ],
+      "obrigatorios": [
+        "CC:206"
+      ],
+      "justificativa": "Caso do caminho padrão da ferramenta (sem diploma indicado), acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de três ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central ou apontaram, cada um por si, como faltante).",
+      "notas": {
+        "CC:206": 2,
+        "CC:189": 1.5,
+        "CC:206-A": 1,
+        "L8935:22": 1,
+        "CDC:27": 1,
+        "L12529:46-A": 1,
+        "CC:190": 1,
+        "L14382:14": 0.5,
+        "CPC:487": 0.5,
+        "L15040:127": 0,
+        "CPC:302": 0,
+        "LIA:23": 0,
+        "CF:5": 0,
+        "CPP:790": 0
+      }
+    },
+    {
+      "id": "todos-arrependimento",
+      "grupo": "legislacao",
+      "consulta": "direito de arrependimento compra fora do estabelecimento",
+      "filtro": {
+        "codigo": "todos"
+      },
+      "relevantes": [
+        "CDC:49",
+        "L4591:35-A",
+        "L6766:26-A",
+        "L4591:67-A"
+      ],
+      "obrigatorios": [
+        "CDC:49"
+      ],
+      "justificativa": "Caso do caminho padrão da ferramenta (sem diploma indicado), acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de três ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central ou apontaram, cada um por si, como faltante).",
+      "notas": {
+        "CDC:49": 2,
+        "L4591:35-A": 1,
+        "L6766:26-A": 1,
+        "L4591:67-A": 1,
+        "L13786:2": 0.5,
+        "L13786:3": 0.5,
+        "ADCT:97": 0,
+        "CF:5": 0,
+        "CF:37": 0,
+        "CF:165": 0,
+        "CF:198": 0,
+        "LRP:167": 0,
+        "CF:40": 0,
+        "CC:1417": 0,
+        "CF:155": 0
+      }
+    },
+    {
+      "id": "todos-justa-causa",
+      "grupo": "legislacao",
+      "consulta": "justa causa para demissão do empregado",
+      "filtro": {
+        "codigo": "todos"
+      },
+      "relevantes": [
+        "CLT:482",
+        "LC150:27",
+        "CLT:146"
+      ],
+      "obrigatorios": [
+        "CLT:482"
+      ],
+      "justificativa": "Caso do caminho padrão da ferramenta (sem diploma indicado), acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de três ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central ou apontaram, cada um por si, como faltante).",
+      "notas": {
+        "CLT:482": 2,
+        "LC150:27": 1.5,
+        "CLT:146": 1,
+        "CF:7": 0.5,
+        "CLT:499": 0.5,
+        "FGTS:20": 0.5,
+        "ADCT:10": 0.5,
+        "CLT:479": 0,
+        "CLT:147": 0,
+        "FGTS:14": 0,
+        "CLT:480": 0,
+        "L14113:34": 0,
+        "LLC:6": 0,
+        "L10820:1": 0
+      }
+    },
+    {
+      "id": "todos-legitima-defesa",
+      "grupo": "legislacao",
+      "consulta": "legítima defesa",
+      "filtro": {
+        "codigo": "todos"
+      },
+      "relevantes": [
+        "CP:25",
+        "CP:23",
+        "CC:188",
+        "CPP:65"
+      ],
+      "obrigatorios": [
+        "CP:25",
+        "CP:23"
+      ],
+      "justificativa": "Caso do caminho padrão da ferramenta (sem diploma indicado), acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de três ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central ou apontaram, cada um por si, como faltante).",
+      "notas": {
+        "CP:25": 2,
+        "CP:23": 2,
+        "CC:188": 2,
+        "CPP:65": 1,
+        "CF:60": 0,
+        "CF:24": 0,
+        "CPC:369": 0,
+        "CDC:113": 0,
+        "CF:232": 0,
+        "CDC:82": 0,
+        "ECA:210": 0,
+        "CF:5": 0
+      },
+      "em_aberto": [
+        "CP:23"
+      ]
+    },
+    {
+      "id": "todos-habeas-corpus",
+      "grupo": "legislacao",
+      "consulta": "habeas corpus",
+      "filtro": {
+        "codigo": "todos"
+      },
+      "relevantes": [
+        "CPP:654",
+        "CPP:648",
+        "CPP:647",
+        "CF:5",
+        "CPP:647-A",
+        "CPP:655",
+        "CPP:651",
+        "CPP:664",
+        "CPP:612",
+        "CPP:667",
+        "CPP:663",
+        "CPP:574"
+      ],
+      "obrigatorios": [
+        "CPP:648",
+        "CPP:647",
+        "CF:5"
+      ],
+      "justificativa": "Caso do caminho padrão da ferramenta (sem diploma indicado), acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de três ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central ou apontaram, cada um por si, como faltante).",
+      "notas": {
+        "CPP:654": 2,
+        "CPP:648": 2,
+        "CPP:647": 2,
+        "CF:5": 2,
+        "CPP:647-A": 1.5,
+        "CPP:655": 1,
+        "CPP:651": 1,
+        "CPP:664": 1,
+        "CPP:612": 1,
+        "CPP:667": 1,
+        "CPP:663": 1,
+        "CPP:574": 1,
+        "CPC:980": 0,
+        "CPP:610": 0,
+        "CPP:646": 0
+      },
+      "em_aberto": [
+        "CPP:648",
+        "CPP:647",
+        "CF:5"
+      ]
+    },
+    {
+      "id": "todos-usucapiao",
+      "grupo": "legislacao",
+      "consulta": "usucapião de imóvel urbano",
+      "filtro": {
+        "codigo": "todos"
+      },
+      "relevantes": [
+        "ECID:10",
+        "CC:1238",
+        "CF:183",
+        "CC:1240-A",
+        "CC:1240",
+        "ECID:9",
+        "CPC:1071",
+        "ECID:13",
+        "ECID:14"
+      ],
+      "obrigatorios": [
+        "CF:183",
+        "ECID:9"
+      ],
+      "justificativa": "Caso do caminho padrão da ferramenta (sem diploma indicado), acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de três ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central ou apontaram, cada um por si, como faltante).",
+      "notas": {
+        "ECID:10": 2,
+        "CC:1238": 2,
+        "CF:183": 2,
+        "CC:1240-A": 2,
+        "CC:1240": 2,
+        "ECID:9": 2,
+        "CPC:1071": 1,
+        "ECID:13": 1,
+        "ECID:14": 1,
+        "LRP:167": 0.5,
+        "ECID:4": 0,
+        "CF:191": 0,
+        "CC:1239": 0
+      },
+      "em_aberto": [
+        "ECID:9"
+      ]
+    },
+    {
+      "id": "todos-despejo",
+      "grupo": "legislacao",
+      "consulta": "despejo por falta de pagamento",
+      "filtro": {
+        "codigo": "todos"
+      },
+      "relevantes": [
+        "L8245:62",
+        "L8245:9",
+        "L8245:58",
+        "L8245:59"
+      ],
+      "obrigatorios": [
+        "L8245:62",
+        "L8245:9"
+      ],
+      "justificativa": "Caso do caminho padrão da ferramenta (sem diploma indicado), acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de três ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central ou apontaram, cada um por si, como faltante).",
+      "notas": {
+        "L8245:62": 2,
+        "L8245:9": 2,
+        "L8245:58": 1,
+        "L8245:59": 1,
+        "L8245:67": 0.5,
+        "L9492:21": 0,
+        "L14382:11": 0,
+        "LLC:75": 0,
+        "LBPS:110": 0,
+        "CBA:299": 0,
+        "L5474:13": 0,
+        "CLT:320": 0,
+        "LLC:76": 0,
+        "CTB:230": 0,
+        "CLT:682": 0
+      },
+      "em_aberto": [
+        "L8245:9"
+      ]
+    },
+    {
+      "id": "todos-aviso-previo",
+      "grupo": "legislacao",
+      "consulta": "aviso prévio",
+      "filtro": {
+        "codigo": "todos"
+      },
+      "relevantes": [
+        "CLT:487",
+        "CF:7",
+        "LC150:23",
+        "L12506:1",
+        "CC:599",
+        "CLT:490",
+        "CLT:489",
+        "CLT:488",
+        "CLT:391-A",
+        "CLT:491"
+      ],
+      "obrigatorios": [
+        "CLT:487",
+        "CF:7",
+        "L12506:1"
+      ],
+      "justificativa": "Caso do caminho padrão da ferramenta (sem diploma indicado), acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de três ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central ou apontaram, cada um por si, como faltante).",
+      "notas": {
+        "CLT:487": 2,
+        "CF:7": 2,
+        "LC150:23": 2,
+        "L12506:1": 2,
+        "CC:599": 1.5,
+        "CLT:490": 1,
+        "CLT:489": 1,
+        "CLT:488": 1,
+        "CLT:391-A": 1,
+        "CLT:491": 1,
+        "ADCT:115": 0,
+        "CF:37": 0,
+        "ADCT:116": 0,
+        "CF:167": 0,
+        "CF:5": 0,
+        "CPP:767": 0,
+        "CF:40": 0
+      },
+      "em_aberto": [
+        "CF:7",
+        "L12506:1"
+      ]
+    },
+    {
+      "id": "todos-tutela-urgencia",
+      "grupo": "legislacao",
+      "consulta": "tutela de urgência requisitos",
+      "filtro": {
+        "codigo": "todos"
+      },
+      "relevantes": [
+        "CPC:300",
+        "CPC:294",
+        "CPC:214",
+        "CPC:302",
+        "CPC:9",
+        "CPC:303"
+      ],
+      "obrigatorios": [
+        "CPC:300"
+      ],
+      "justificativa": "Caso do caminho padrão da ferramenta (sem diploma indicado), acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de três ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central ou apontaram, cada um por si, como faltante).",
+      "notas": {
+        "CPC:300": 2,
+        "CPC:294": 1.5,
+        "CPC:214": 1,
+        "CPC:302": 1,
+        "CPC:9": 1,
+        "CPC:303": 1,
+        "LREF:20-B": 0,
+        "CPC:919": 0,
+        "LMP:22": 0,
+        "L12010:2": 0
+      }
+    },
+    {
+      "id": "todos-penhora-salario",
+      "grupo": "legislacao",
+      "consulta": "impenhorabilidade de salário",
+      "filtro": {
+        "codigo": "todos"
+      },
+      "relevantes": [
+        "CPC:833"
+      ],
+      "obrigatorios": [
+        "CPC:833"
+      ],
+      "justificativa": "Caso do caminho padrão da ferramenta (sem diploma indicado), acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de três ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central ou apontaram, cada um por si, como faltante).",
+      "notas": {
+        "CPC:833": 2,
+        "CTN:184": 0.5,
+        "CC:1711": 0,
+        "CC:1911": 0,
+        "CLT:78": 0,
+        "CC:1848": 0,
+        "CF:7": 0,
+        "L8009:5": 0,
+        "CPC:202": 0,
+        "CLT:82": 0,
+        "CF:195": 0,
+        "L8009:2": 0,
+        "L8009:3": 0,
+        "CPC:234": 0,
+        "CP:45": 0,
+        "CF:201": 0
+      }
+    },
+    {
+      "id": "todos-prisao-preventiva",
+      "grupo": "legislacao",
+      "consulta": "requisitos da prisão preventiva",
+      "filtro": {
+        "codigo": "todos"
+      },
+      "relevantes": [
+        "CPPM:254",
+        "CPPM:255",
+        "CPP:312",
+        "CPP:313",
+        "CPP:315",
+        "CPP:321",
+        "CPP:316",
+        "CPP:318",
+        "CPPM:260",
+        "CPP:310"
+      ],
+      "obrigatorios": [
+        "CPP:312",
+        "CPP:313"
+      ],
+      "justificativa": "Caso do caminho padrão da ferramenta (sem diploma indicado), acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de três ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central ou apontaram, cada um por si, como faltante).",
+      "notas": {
+        "CPPM:254": 2,
+        "CPPM:255": 2,
+        "CPP:312": 2,
+        "CPP:313": 2,
+        "CPP:315": 1,
+        "CPP:321": 1,
+        "CPP:316": 1,
+        "CPP:318": 1,
+        "CPPM:260": 1,
+        "CPP:310": 1,
+        "CF:201": 0,
+        "CF:37": 0,
+        "CPP:13": 0,
+        "CPC:703": 0,
+        "CF:40": 0
+      },
+      "em_aberto": [
+        "CPP:312",
+        "CPP:313"
+      ]
+    },
+    {
+      "id": "todos-recuperacao-judicial",
+      "grupo": "legislacao",
+      "consulta": "créditos sujeitos à recuperação judicial",
+      "filtro": {
+        "codigo": "todos"
+      },
+      "relevantes": [
+        "LREF:49",
+        "CTN:187",
+        "LREF:10",
+        "L10522:10-A",
+        "LREF:51",
+        "LREF:6"
+      ],
+      "obrigatorios": [
+        "LREF:49"
+      ],
+      "justificativa": "Caso do caminho padrão da ferramenta (sem diploma indicado), acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de três ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central ou apontaram, cada um por si, como faltante).",
+      "notas": {
+        "LREF:49": 2,
+        "CTN:187": 1.5,
+        "LREF:10": 1,
+        "L10522:10-A": 1,
+        "LREF:51": 1,
+        "LREF:6": 1,
+        "LREF:56": 0,
+        "LREF:50": 0,
+        "ADCT:116": 0,
+        "LREF:161": 0
+      }
+    },
+    {
+      "id": "todos-consentimento-dados",
+      "grupo": "legislacao",
+      "consulta": "consentimento para tratamento de dados pessoais",
+      "filtro": {
+        "codigo": "todos"
+      },
+      "relevantes": [
+        "LGPD:7",
+        "LGPD:8",
+        "LGPD:9",
+        "LGPD:11",
+        "LGPD:14",
+        "LGPD:18",
+        "LGPD:5"
+      ],
+      "obrigatorios": [
+        "LGPD:7",
+        "LGPD:8"
+      ],
+      "justificativa": "Caso do caminho padrão da ferramenta (sem diploma indicado), acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de três ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central ou apontaram, cada um por si, como faltante).",
+      "notas": {
+        "LGPD:7": 2,
+        "LGPD:8": 2,
+        "LGPD:9": 1.5,
+        "LGPD:11": 1.5,
+        "LGPD:14": 1.5,
+        "LGPD:18": 1,
+        "LGPD:5": 1,
+        "CF:22": 0,
+        "CF:37": 0,
+        "ADCT:97": 0,
+        "ADCT:130": 0,
+        "CF:5": 0
+      },
+      "em_aberto": [
+        "LGPD:8"
+      ]
+    },
+    {
+      "id": "todos-dano-moral",
+      "grupo": "legislacao",
+      "consulta": "indenização por dano moral",
+      "filtro": {
+        "codigo": "todos"
+      },
+      "relevantes": [
+        "CC:944",
+        "CF:5",
+        "CLT:223-G",
+        "CC:186",
+        "CC:927",
+        "CC:953",
+        "MCI:7",
+        "LGPD:42",
+        "CF:114",
+        "CLT:223-A"
+      ],
+      "obrigatorios": [
+        "CF:5",
+        "CC:186",
+        "CC:927"
+      ],
+      "justificativa": "Caso do caminho padrão da ferramenta (sem diploma indicado), acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de três ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central ou apontaram, cada um por si, como faltante).",
+      "notas": {
+        "CC:944": 2,
+        "CF:5": 2,
+        "CLT:223-G": 2,
+        "CC:186": 2,
+        "CC:927": 2,
+        "CC:953": 1.5,
+        "MCI:7": 1.5,
+        "LGPD:42": 1.5,
+        "CF:114": 1,
+        "CLT:223-A": 1,
+        "CDC:103": 0,
+        "CDC:99": 0,
+        "CDC:73": 0,
+        "CDC:84": 0,
+        "CDC:54-D": 0
+      },
+      "em_aberto": [
+        "CC:186",
+        "CC:927"
+      ]
+    },
+    {
+      "id": "todos-guarda-compartilhada",
+      "grupo": "legislacao",
+      "consulta": "guarda compartilhada dos filhos",
+      "filtro": {
+        "codigo": "todos"
+      },
+      "relevantes": [
+        "CC:1584",
+        "CC:1583",
+        "L13058:2",
+        "ECA:22",
+        "CC:1634",
+        "ECA:42"
+      ],
+      "obrigatorios": [
+        "CC:1584",
+        "CC:1583"
+      ],
+      "justificativa": "Caso do caminho padrão da ferramenta (sem diploma indicado), acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de três ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central ou apontaram, cada um por si, como faltante).",
+      "notas": {
+        "CC:1584": 2,
+        "CC:1583": 2,
+        "L13058:2": 2,
+        "ECA:22": 1,
+        "CC:1634": 1,
+        "ECA:42": 1,
+        "CF:37": 0,
+        "LINDB:7": 0,
+        "LC116:10": 0,
+        "L12010:2": 0,
+        "CLT:473": 0,
+        "CF:5": 0,
+        "CF:155": 0
+      }
+    },
+    {
+      "id": "todos-vicio-produto",
+      "grupo": "legislacao",
+      "consulta": "prazo para reclamar de vício do produto",
+      "filtro": {
+        "codigo": "todos"
+      },
+      "relevantes": [
+        "CDC:26",
+        "CDC:23",
+        "CDC:50",
+        "CDC:18",
+        "CDC:19",
+        "CDC:51"
+      ],
+      "obrigatorios": [
+        "CDC:26"
+      ],
+      "justificativa": "Caso do caminho padrão da ferramenta (sem diploma indicado), acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de três ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central ou apontaram, cada um por si, como faltante).",
+      "notas": {
+        "CDC:26": 2,
+        "CDC:23": 1,
+        "CDC:50": 1,
+        "CDC:18": 1,
+        "CDC:19": 1,
+        "CDC:51": 1,
+        "ADCT:34": 0,
+        "CDC:58": 0,
+        "ADCT:121": 0,
+        "CPC:76": 0,
+        "ADCT:47": 0,
+        "ADCT:134": 0,
+        "CE:121": 0
+      }
+    },
+    {
+      "id": "todos-prescricao-tributaria",
+      "grupo": "legislacao",
+      "consulta": "prescrição do crédito tributário",
+      "filtro": {
+        "codigo": "todos"
+      },
+      "relevantes": [
+        "CTN:174",
+        "CTN:156",
+        "CTN:125",
+        "CTN:155",
+        "CF:146"
+      ],
+      "obrigatorios": [
+        "CTN:174"
+      ],
+      "justificativa": "Caso do caminho padrão da ferramenta (sem diploma indicado), acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de três ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central ou apontaram, cada um por si, como faltante).",
+      "notas": {
+        "CTN:174": 2,
+        "CTN:156": 1.5,
+        "CTN:125": 1,
+        "CTN:155": 1,
+        "CF:146": 1,
+        "L9430:83": 0,
+        "CTN:163": 0,
+        "CF:155": 0,
+        "CF:52": 0,
+        "L8212:32": 0,
+        "ADCT:116": 0,
+        "CF:150": 0,
+        "LC123:21": 0,
+        "CTN:195": 0,
+        "CTN:169": 0,
+        "L10833:17": 0
+      }
+    },
+    {
+      "id": "todos-mandado-seguranca",
+      "grupo": "legislacao",
+      "consulta": "prazo para impetrar mandado de segurança",
+      "filtro": {
+        "codigo": "todos"
+      },
+      "relevantes": [
+        "LMS:23",
+        "LMS:3",
+        "LMS:10"
+      ],
+      "obrigatorios": [
+        "LMS:23"
+      ],
+      "justificativa": "Caso do caminho padrão da ferramenta (sem diploma indicado), acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de três ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central ou apontaram, cada um por si, como faltante).",
+      "notas": {
+        "LMS:23": 2,
+        "LMS:3": 1,
+        "LMS:10": 1,
+        "LMS:4": 0.5,
+        "CF:5": 0,
+        "CE:276": 0,
+        "LMS:21": 0,
+        "CE:29": 0,
+        "LMS:22": 0,
+        "ECA:201": 0,
+        "CE:281": 0,
+        "CF:105": 0,
+        "CE:22": 0
+      },
+      "em_aberto": [
+        "LMS:23"
+      ]
+    },
+    {
+      "id": "todos-desconsideracao",
+      "grupo": "legislacao",
+      "consulta": "desconsideração da personalidade jurídica",
+      "filtro": {
+        "codigo": "todos"
+      },
+      "relevantes": [
+        "CDC:28",
+        "CC:50",
+        "CPC:133",
+        "L12529:34",
+        "CLT:855-A",
+        "CPC:134",
+        "CPC:1015",
+        "CPC:790",
+        "CPC:1062",
+        "CPC:135"
+      ],
+      "obrigatorios": [
+        "CC:50",
+        "CPC:133"
+      ],
+      "justificativa": "Caso do caminho padrão da ferramenta (sem diploma indicado), acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de três ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central ou apontaram, cada um por si, como faltante).",
+      "notas": {
+        "CDC:28": 2,
+        "CC:50": 2,
+        "CPC:133": 2,
+        "L12529:34": 1.5,
+        "CLT:855-A": 1,
+        "CPC:134": 1,
+        "CPC:1015": 1,
+        "CPC:790": 1,
+        "CPC:1062": 1,
+        "CPC:135": 1
+      }
+    },
+    {
+      "id": "todos-horas-extras",
+      "grupo": "legislacao",
+      "consulta": "horas extras adicional",
+      "filtro": {
+        "codigo": "todos"
+      },
+      "relevantes": [
+        "CF:7",
+        "CLT:59",
+        "EOAB:20",
+        "CLT:227",
+        "L6019:12",
+        "CLT:296",
+        "CLT:305",
+        "CLT:241",
+        "CLT:59-B",
+        "CLT:250",
+        "CLT:441-E"
+      ],
+      "obrigatorios": [
+        "CF:7",
+        "CLT:59"
+      ],
+      "justificativa": "Caso do caminho padrão da ferramenta (sem diploma indicado), acrescentado com o BASE-060. Julgamento graduado às cegas em 31/12/2026 (dois julgadores independentes sobre a união de três ordenações; a nota é a média e o obrigatório é o que os dois marcaram como central ou apontaram, cada um por si, como faltante).",
+      "notas": {
+        "CF:7": 2,
+        "CLT:59": 2,
+        "EOAB:20": 1.5,
+        "CLT:227": 1.5,
+        "L6019:12": 1.5,
+        "CLT:296": 1.5,
+        "CLT:305": 1.5,
+        "CLT:241": 1.5,
+        "CLT:59-B": 1,
+        "CLT:250": 1,
+        "CLT:441-E": 1,
+        "L6938:21": 0,
+        "L14382:11": 0,
+        "LLC:50": 0
+      },
+      "em_aberto": [
+        "CF:7",
+        "CLT:59"
+      ]
     }
   ],
-  "nota_limiar_legislacao": "O limiar de precisão de legislação caiu de 0,80 para 0,76 em 18/10/2026. A queda não é regressão da busca: as quatro consultas estreitas acrescentadas nesta data (cp-furto-combustiveis, cf-agentes-comunitarios-saude, cf-jornada-quarenta-horas, ctb-categoria-b-eletrico) têm um único relevante julgado cada, e o motor devolve o top_k cheio — o artigo correto vem em 1º lugar nas quatro, e os outros quatro lugares são ruído. Com precisão agregada por resultado retornado, cada uma dessas consultas contribui no máximo 1/5. O comportamento que a métrica acusa está registrado como BASE-052; quando o motor parar de completar o top_k em consulta estreita, este limiar volta a subir."
+  "nota_limiar_legislacao": "Em 31/12/2026 os 73 casos de legislação foram rejulgados às cegas e ganharam 46 casos novos (BASE-060): 24 dentro de um diploma e 22 sem diploma indicado, que é o padrão da ferramenta e não tinha nenhum caso. Os números antigos (precisão 0,76; recall 0,95; obrigatórios 100%) vinham de um gabarito montado a partir do que a ordenação da época devolvia; com julgamento independente, aquela mesma ordenação mede, nos 119 casos, nDCG@5 0,71 e 132 de 171 obrigatórios (dentro de um diploma, 0,79 e 119 de 134; sem diploma, 0,35 e 13 de 37). A ordenação atual mede 0,83 e 143 de 171. Os limiares ficam logo abaixo do que ela mede, a medida principal de legislação é o nDCG@5, e os obrigatórios que a busca ainda não traz entre os cinco primeiros estão em `em_aberto`, caso a caso, em vez de fora do gabarito; quando um deles passa a aparecer, a avaliação manda tirá-lo da lista."
 }

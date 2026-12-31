@@ -182,7 +182,12 @@ def validar_corpus(
         rotulo = f"consultas.json:{caso.get('id')}"
         grupo = caso.get("grupo")
         codigo_filtro = caso.get("filtro", {}).get("codigo")
-        if grupo == "legislacao" and codigo_filtro not in artigos_por_codigo:
+        # "todos" é a busca sem diploma indicado, o padrão da ferramenta.
+        if (
+            grupo == "legislacao"
+            and codigo_filtro != "todos"
+            and codigo_filtro not in artigos_por_codigo
+        ):
             problemas.append(f"{rotulo}: filtro aponta diploma inexistente: {codigo_filtro}")
         for referencia in list(caso.get("relevantes", [])) + list(caso.get("obrigatorios", [])):
             if grupo == "legislacao":

@@ -1,6 +1,6 @@
 ---
 name: buscar-fontes
-description: Use sempre que a resposta depender de lei ou jurisprudência brasileira, mesmo que a pessoa não peça busca e mesmo que você ache que já sabe. Busca legislação, súmulas, temas, teses e acórdãos no acervo da Advocacia Aberta e traz o link oficial.
+description: "Use em toda pergunta de direito brasileiro, inclusive as curtas ou de resposta conhecida: dúvida, contrato, parecer ou peça. Confere, antes da resposta, o texto de leis, súmulas, temas, teses e acórdãos no acervo da Advocacia Aberta e traz o link oficial."
 ---
 
 # Busca de fontes jurídicas

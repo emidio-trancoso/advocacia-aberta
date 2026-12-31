@@ -294,6 +294,11 @@ que entrou depois dele.
 O SHA-256 prova que o arquivo não mudou no caminho, não que veio do tribunal. Essa
 confiança é de quem baixou e fica declarada no recibo (`deposito.como`).
 
+Na nuvem, a rotina `atualizar-base.yml` lê o depósito do ramo `deposito` deste
+repositório, uma pasta por conjunto na raiz (`informativo_stf/`, `temas_rg_stf/`).
+Quem deposita grava só nesse ramo, nunca na `main`. Sem o ramo, ou sem depósito
+novo, o passo não faz nada.
+
 Só entram por depósito os conjuntos de **arquivo único** (`temas_rg_stf` e
 `informativo_stf`). As regras de quem baixa são as mesmas desta seção: navegador
 comum, sem trocar identificação, sem resolver desafio e sem insistir em recusa.

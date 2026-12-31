@@ -46,6 +46,25 @@ jobs:
           python3 ferramentas/manutencao/atualizar_sozinho.py \
             --excluir "$EXCLUIR" $RECOLETAR --relato "$RUNNER_TEMP/relato.json" --publicar
 
+      # O STF recusa o coletor (BASE-057). Outra máquina baixa a exportação de repercussão
+      # geral e a planilha do Informativo pelo navegador e deixa no ramo `deposito`, com
+      # manifesto; aqui o arquivo é conferido e segue pelo mesmo pipeline. Sem o ramo, ou
+      # sem depósito novo, o passo não faz nada.
+      - name: Processar o que foi depositado
+        run: |
+          if ! git fetch --depth 1 origin deposito 2>/dev/null; then
+            echo "não há ramo deposito"; exit 0
+          fi
+          mkdir -p "$RUNNER_TEMP/deposito"
+          git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/deposito"
+          python3 ferramentas/manutencao/atualizar_sozinho.py \
+            --conjunto temas_rg_stf,informativo_stf --deposito "$RUNNER_TEMP/deposito" \
+            --relato "$RUNNER_TEMP/relato-deposito.json" --publicar
+          # Um relato só para os passos seguintes: o que entrou e o que foi recusado.
+          jq -s '{promovidos: (map(.promovidos) | add), falhas: (map(.falhas) | add)}' \
+            "$RUNNER_TEMP/relato.json" "$RUNNER_TEMP/relato-deposito.json" > "$RUNNER_TEMP/relato-junto.json"
+          mv "$RUNNER_TEMP/relato-junto.json" "$RUNNER_TEMP/relato.json"
+
       # Push feito com o token do Actions não dispara a validação; ela é chamada aqui e
       # roda depois da gravação, sem segurar a atualização.
       - name: Validar o que entrou

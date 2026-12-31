@@ -151,6 +151,12 @@ else
 fi
 "$PASTA/conferir.sh" http://127.0.0.1:8080 180
 
+# A caixa de entrada relê o código a cada montagem: reiniciar custa menos de um segundo.
+install -m 644 "$PASTA/caixa-de-entrada.service" /etc/systemd/system/caixa-de-entrada.service
+systemctl daemon-reload
+systemctl enable --quiet caixa-de-entrada
+systemctl restart caixa-de-entrada
+
 passo "8/11 Caddy"
 if ! command -v caddy >/dev/null 2>&1; then
   curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | gpg --batch --yes --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg

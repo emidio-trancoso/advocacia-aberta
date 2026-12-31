@@ -22,7 +22,7 @@ import subprocess
 import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -56,8 +56,11 @@ Se a mudança dos artigos veio de outra lei, e a {norma} só é citada neles, re
 {{"titulo": "a regra nova mais importante, em até 90 caracteres, sem o número da lei",
  "resumo": "duas ou três frases curtas: o que mudou e quem sente isso na prática",
  "areas": ["uma ou duas áreas do Direito"],
+ "publicada_em": "AAAA-MM-DD, a data da publicação da lei no Diário Oficial; vazio se o texto não disser",
+ "vacatio_legis": "o prazo entre a publicação e a entrada em vigor, como a lei o escreve (ex.: 2 meses); vazio se ela vale na publicação",
  "vigencia": "desde quando vale, com a data quando a lei permite calcular; se há datas diferentes, as principais",
- "comparacao": [{{"tema": "o assunto, em poucas palavras", "onde": "art. 30 da Lei 9.605", "era": "como era", "ficou": "como ficou"}}],
+ "comparacao": [{{"tema": "o assunto, em poucas palavras", "onde": "art. 30 da Lei 9.605", "era": "como era", "ficou": "como ficou",
+   "vale_desde": "AAAA-MM-DD em que esta linha passou ou passa a valer; vazio se não der para calcular"}}],
  "atencao": "uma frase, só quando há consequência para caso em andamento ou prazo; senão, vazio",
  "noticias": [{{"titulo": "", "veiculo": "", "url": "", "data": "AAAA-MM-DD ou vazio"}}]}}
 
@@ -198,6 +201,11 @@ def resumir(norma: str, grupo: dict[str, Any]) -> dict[str, Any]:
     if saida.returncode:
         raise RuntimeError((saida.stderr or saida.stdout)[-300:])
     dados = ler_json(json.loads(saida.stdout)["result"])
+    return montar(norma, grupo, dados, MODELO, endereco_da_lei(norma) if lei else "")
+
+
+def montar(norma: str, grupo: dict[str, Any], dados: dict[str, Any], autor: str, url: str) -> dict[str, Any]:
+    """O registro publicado: o texto é de quem escreveu, o resto sai da base."""
     if dados.get("sem_mudanca"):
         return {"norma": norma, "promovido_em": grupo["promovido_em"], "sem_mudanca": True}
     onde: dict[str, list[str]] = {}
@@ -206,20 +214,66 @@ def resumir(norma: str, grupo: dict[str, Any]) -> dict[str, Any]:
     return {
         "norma": norma,
         "promovido_em": grupo["promovido_em"],
-        "url": endereco_da_lei(norma) if lei else "",
-        **{c: dados.get(c) or "" for c in ("titulo", "resumo", "vigencia", "atencao")},
+        "url": url,
+        "publicada_em": data_iso(dados.get("publicada_em")),
+        **{c: dados.get(c) or "" for c in ("vacatio_legis", "titulo", "resumo", "vigencia", "atencao")},
         "areas": dados.get("areas") or [],
-        "comparacao": dados["comparacao"],
-        "noticias": [n for n in dados.get("noticias") or [] if responde(str(n.get("url", "")))],
+        "comparacao": [
+            {**{c: x[c] for c in ("tema", "onde", "era", "ficou")}, "vale_desde": data_iso(x.get("vale_desde"))}
+            for x in dados["comparacao"]
+        ],
+        "noticias": [
+            {c: str(n.get(c) or "") for c in ("titulo", "veiculo", "url", "data")}
+            for n in dados.get("noticias") or [] if responde(str(n.get("url", "")))
+        ],
         "artigos": onde,
-        "escrito_por": MODELO,
+        "escrito_por": autor,
         "escrito_em": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
+
+
+def data_iso(valor: Any) -> str:
+    try:
+        return date.fromisoformat(str(valor)).isoformat()
+    except ValueError:
+        return ""
+
+
+def no_formato(r: Any) -> bool:
+    if not isinstance(r, dict) or not all(isinstance(r.get(c), str) and r[c] for c in ("norma", "promovido_em")):
+        return False
+    if r.get("sem_mudanca") is True:
+        return True
+    linhas, areas, noticias = r.get("comparacao"), r.get("areas", []), r.get("noticias", [])
+    return (
+        all(isinstance(r.get(c), str) and r[c].strip() for c in ("titulo", "resumo", "vigencia"))
+        and all(isinstance(r.get(c, ""), str) for c in ("atencao", "vacatio_legis"))
+        and isinstance(areas, list) and all(isinstance(a, str) for a in areas)
+        and isinstance(noticias, list) and all(isinstance(n, dict) for n in noticias)
+        and isinstance(linhas, list) and bool(linhas)
+        and all(isinstance(x, dict) and all(isinstance(x.get(c), str) for c in ("tema", "onde", "era", "ficou"))
+                for x in linhas)
+    )
+
+
+def recebidos(pasta: Path) -> dict[str, dict[str, Any]]:
+    """Os resumos que o Muse depositou, por lei; registro fora do formato fica de fora."""
+    caminho = pasta / "resumos" / "resumos.json"
+    if not caminho.exists():
+        return {}
+    bons = {}
+    for r in json.loads(caminho.read_text(encoding="utf-8"))["resumos"]:
+        if no_formato(r):
+            bons[r["norma"]] = r
+        else:
+            print(f"resumo recebido fora do formato: {str(r)[:120]}", file=sys.stderr)
+    return bons
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refazer", action="append", default=[], help="nome da norma, como em resumos.json")
+    parser.add_argument("--receber", type=Path, help="usa os resumos desta pasta de depósito, sem chamar a IA daqui")
     parser.add_argument("--publicar", action="store_true")
     args = parser.parse_args()
 
@@ -234,9 +288,21 @@ def main() -> int:
     ]
     print(f"a resumir: {', '.join(faltam) or 'nada'}", flush=True)
 
+    prontos = recebidos(args.receber) if args.receber else {}
+    if args.receber:
+        print(f"esperando resumo: {', '.join(n for n in faltam if n not in prontos) or 'nada'}", flush=True)
+        faltam = [n for n in faltam if n in prontos]
+        # Resumo escrito antes de a lei ganhar artigo novo não vale pelo estado de agora.
+        velhos = [n for n in faltam if prontos[n]["promovido_em"] != grupos[n]["promovido_em"]]
+        for n in velhos:
+            print(f"{n}: o resumo recebido é de {prontos[n]['promovido_em']}; a lei mudou depois", file=sys.stderr)
+        faltam = [n for n in faltam if n not in velhos]
+
     def tentar(norma: str) -> tuple[str, dict[str, Any] | None, str]:
         for _ in range(2):
             try:
+                if norma in prontos:
+                    return norma, montar(norma, grupos[norma], prontos[norma], "Muse (Meta)", endereco_da_lei(norma)), ""
                 return norma, resumir(norma, grupos[norma]), ""
             except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError) as erro:
                 falha = str(erro)

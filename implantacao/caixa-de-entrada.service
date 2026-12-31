@@ -1,0 +1,26 @@
+# Caixa de entrada: recebe os pacotes assinados que o Muse envia. Instalada pelo montar.sh.
+# Quem confere e processa é a rotina atualizar-base.yml, que busca os pacotes aqui.
+
+[Unit]
+Description=Caixa de entrada dos depósitos da Advocacia Aberta
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 /srv/advocacia/advocacia-aberta/ferramentas/manutencao/pacote_de_deposito.py servir --pasta /var/lib/caixa-de-entrada --porta 8090
+Restart=on-failure
+RestartSec=3
+
+# Usuário próprio, que só escreve na pasta dos pacotes e só fala com o Caddy.
+DynamicUser=yes
+StateDirectory=caixa-de-entrada
+Environment=PYTHONDONTWRITEBYTECODE=1
+IPAddressDeny=any
+IPAddressAllow=localhost
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+MemoryMax=300M
+
+[Install]
+WantedBy=multi-user.target

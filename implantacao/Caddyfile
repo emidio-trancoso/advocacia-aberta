@@ -57,6 +57,14 @@
 		file_server
 	}
 
+	# Caixa de entrada dos depósitos (caixa-de-entrada.service). Só fica o que vem assinado.
+	handle /deposito/* {
+		request_body {
+			max_size 20MB
+		}
+		reverse_proxy 127.0.0.1:8090
+	}
+
 	# /mcp e /health vão para o servidor Bun, que só atende a própria máquina.
 	handle {
 		reverse_proxy 127.0.0.1:8080

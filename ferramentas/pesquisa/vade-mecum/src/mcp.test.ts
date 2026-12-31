@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
 
+import { INSTRUCOES } from "./instrucoes.js";
 import { CODIGOS_DISPONIVEIS } from "./search/legislacao.js";
 import { normalizarTribunal } from "./search/sumulas.js";
 import { FERRAMENTAS_MEDIDAS, FORA_DO_CATALOGO, categoriasDeUso } from "./server.js";
@@ -20,6 +21,7 @@ interface RespostaMCP {
   id?: number;
   result?: {
     tools?: ToolMCP[];
+    instructions?: string;
     serverInfo?: { name?: string; version?: string };
     content?: Array<{ type: string; text?: string }>;
     isError?: boolean;
@@ -82,6 +84,11 @@ test("MCP anuncia cobertura e contagens derivadas dos dados", async () => {
 
   const servidor = respostas.find((resposta) => resposta.id === 1)?.result?.serverInfo;
   expect(servidor?.name).toBe("vade-mecum");
+
+  // O método vai junto da conexão, e o texto cabe inteiro no limite de tamanho (ver instrucoes.ts).
+  const instrucoes = respostas.find((resposta) => resposta.id === 1)?.result?.instructions;
+  expect(instrucoes).toBe(INSTRUCOES);
+  expect(Buffer.byteLength(INSTRUCOES)).toBeLessThan(2048);
 
   const legislacao = tools!.find((tool) => tool.name === "buscar_legislacao");
   expect(legislacao?.inputSchema.properties?.codigo?.enum).toEqual([

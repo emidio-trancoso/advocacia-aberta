@@ -36,8 +36,9 @@ organiza o conhecimento jurídico — e mostra ao advogado o que, de fato, é tr
 ## A prova é pública
 
 Isto não fica na palavra. Toda mudança no acervo passa por uma régua fixa: **103 consultas reais**,
-julgadas uma a uma à mão, medem se a busca ainda devolve o que deveria — e uma mudança que piora
-esse resultado é barrada antes de entrar (ver a
+julgadas uma a uma à mão, medem se a busca ainda devolve o que deveria — e uma mudança no
+motor de busca que piora esse resultado é barrada antes de entrar; a atualização automática da base é
+medida logo depois de gravada (ver a
 [avaliação de recuperação](base-juridica/AVALIACAO-RECUPERACAO.md)). Cada correção fica
 [registrada em público](base-juridica/verificacoes/), com a fonte oficial que a motivou. De hora em
 hora, uma [rotina automática](.github/workflows/atualizar-base.yml) relê o Planalto e o STJ, grava

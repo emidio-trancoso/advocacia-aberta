@@ -20,6 +20,9 @@ https://mcp.advocaciaaberta.org/mcp
 - **Gemini** (testado no plano Pro): barra lateral → *Personalizar* → *Conectores* →
   *Personalizado* → cole o endereço, marque o aceite do aviso do Google e conecte. Comece a
   conversa com `@Advocacia Aberta`. Sem o `@`, o Gemini responde pela busca do Google.
+  Funcionou em 31/12/2026 numa conta Pro no Brasil, em português. A
+  [ajuda do Google](https://support.google.com/gemini/answer/17209137) diz que, por enquanto, o
+  recurso é para conta pessoal nos EUA, em inglês. Se a opção não aparecer para você, é por isso.
 
 Depois pergunte em português, por exemplo: "O que diz a Súmula 7 do STJ?" ou "Existe tema
 repetitivo sobre comissão de corretagem?". A resposta vem com o link do tribunal ou do Planalto

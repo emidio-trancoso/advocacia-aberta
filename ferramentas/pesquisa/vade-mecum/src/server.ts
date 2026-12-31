@@ -62,7 +62,8 @@ import {
 } from "./search/legislacao.js";
 import { INSTRUCOES } from "./instrucoes.js";
 import { consultarLegislacao } from "./search/pergunta.js";
-import { lerData, lerRegistro, LIMITE_PADRAO, responderLeisNovas } from "./search/novas_leis.js";
+import { lerData, lerRegistro } from "./search/novas_leis.js";
+import { AREAS, FONTES, lerArea, lerAreas, LIMITE_PADRAO, responderNovidades, type Fonte } from "./search/novidades.js";
 import {
   formatCobertura,
   rodapeSnapshot,
@@ -121,7 +122,7 @@ export const FERRAMENTAS_MEDIDAS: ReadonlySet<string> = new Set([
   "buscar_informativo",
   "buscar_espelho",
   "buscar_legislacao",
-  "buscar_leis_novas",
+  "buscar_novidades",
   "cobertura_da_base",
 ]);
 
@@ -386,22 +387,24 @@ Use para verificar o texto exato de um dispositivo legal antes de citar.`,
           },
         },
         {
-          name: "buscar_leis_novas",
-          title: "Ver as leis novas, por data",
-          description: `Lista as leis federais novas que mudaram este acervo, da mais nova para a mais antiga: norma, data de publicação, resumo, como era e como ficou, desde quando vale (com a vacatio legis) e o link oficial. O registro é atualizado de hora em hora e começa em janeiro de 2026.
+          name: "buscar_novidades",
+          title: "Ver o que mudou, por área e por data",
+          description: `Lista o que mudou no Direito desde janeiro de 2026, da mais nova para a mais antiga: leis federais (resumo, como era, como ficou, desde quando vale), temas do STJ e decisões do STF, com data, situação e link oficial. Filtra por área, período e fonte.
 
-Use quando a pessoa perguntar o que mudou na lei: "o que mudou esta semana?", "que lei saiu em 30 de julho?", "o que mudou no CPC em dezembro?", "quais são as últimas leis?". Sem datas, traz as mais recentes. Para um dia só, repita a mesma data em \`de\` e \`ate\`.
+Use quando a pessoa perguntar por novidade: "o que mudou em Direito do Trabalho este mês?", "que lei saiu em 30 de julho?", "o que o STJ decidiu em tributário em dezembro?", "o que mudou no CPC?". Sem datas, traz as mais recentes. Para um dia só, repita a mesma data em \`de\` e \`ate\`.
 
-Diga à pessoa quando a lei ainda não vale e que o resumo foi escrito por IA, com o link do texto oficial. Para o texto de um artigo, use buscar_legislacao.`,
-          annotations: { ...ANOTACOES_LEITURA, title: "Ver as leis novas, por data" },
+Diga à pessoa quando a lei ainda não vale, quando o tema ainda não tem tese e que o resumo da lei foi escrito por IA. Para o texto de um artigo, use buscar_legislacao.`,
+          annotations: { ...ANOTACOES_LEITURA, title: "Ver o que mudou, por área e por data" },
           inputSchema: {
             type: "object",
             properties: {
-              de: { type: "string", description: "Publicadas a partir deste dia (AAAA-MM-DD). Só o mês (AAAA-MM) também serve." },
-              ate: { type: "string", description: "Publicadas até este dia, inclusive (AAAA-MM-DD ou AAAA-MM)." },
+              area: { type: "string", enum: [...AREAS], description: "Só esta área do Direito. Sem ela, traz todas." },
+              de: { type: "string", description: "A partir deste dia (AAAA-MM-DD). Só o mês (AAAA-MM) também serve." },
+              ate: { type: "string", description: "Até este dia, inclusive (AAAA-MM-DD ou AAAA-MM)." },
+              fonte: { type: "string", enum: [...FONTES, "todas"], description: "Só lei, só STJ ou só STF. Default: 'todas'.", default: "todas" },
               query: {
                 type: "string",
-                description: "Opcional: assunto ('pensão alimentícia'), lei que mudou ('CPC') ou número da lei nova ('Lei 15.479').",
+                description: "Opcional: assunto ('pensão alimentícia'), lei que mudou ('CPC') ou número da lei nova ('Lei 15.479'). Para a área, use `area`.",
               },
               codigo: {
                 type: "string",
@@ -411,7 +414,7 @@ Diga à pessoa quando a lei ainda não vale e que o resumo foi escrito por IA, c
               },
               limit: {
                 type: "number",
-                description: `Máximo de leis. Até 5, cada uma vem com o antes e o depois. Default: ${LIMITE_PADRAO}.`,
+                description: `Máximo de novidades. Com até 5 leis, cada uma vem com o antes e o depois. Default: ${LIMITE_PADRAO}.`,
                 default: LIMITE_PADRAO,
               },
             },
@@ -613,10 +616,11 @@ Use antes de concluir que algo "não existe": resultado vazio pode ser lacuna de
       return { content: [{ type: "text", text }] };
     }
 
-    if (name === "buscar_leis_novas") {
+    if (name === "buscar_novidades") {
       const erro = (text: string): CallToolResult => ({ content: [{ type: "text", text }], isError: true });
       const registro = lerRegistro();
-      if (!registro) return erro("O registro de leis novas não está nesta instalação. Consulte em https://mcp.advocaciaaberta.org/mcp.");
+      const areas = lerAreas();
+      if (!registro || !areas) return erro("O registro de novidades não está nesta instalação. Consulte em https://mcp.advocaciaaberta.org/mcp.");
       const datas: { de?: string; ate?: string } = {};
       for (const campo of ["de", "ate"] as const) {
         const valor = String(args?.[campo] ?? "").trim();
@@ -628,9 +632,15 @@ Use antes de concluir que algo "não existe": resultado vazio pode ser lacuna de
       const codigoInformado = String(args?.codigo ?? "todos");
       const codigo = normalizarCodigo(codigoInformado);
       if (!codigo) return erro(`Código de legislação indisponível: "${codigoInformado}". Use: ${[...CODIGOS_DISPONIVEIS, "todos"].join(", ")}.`);
-      const pedido = { ...datas, codigo, query: String(args?.query ?? "").trim() };
+      const areaInformada = String(args?.area ?? "").trim();
+      const area = areaInformada ? lerArea(areaInformada) : undefined;
+      if (area === null) return erro(`Área fora da lista: "${areaInformada}". Use: ${AREAS.join(", ")}.`);
+      const fonteInformada = String(args?.fonte ?? "todas").trim().toLowerCase();
+      const fonte = FONTES.find((f) => f === fonteInformada) as Fonte | undefined;
+      if (!fonte && fonteInformada !== "todas") return erro(`Fonte indisponível: "${fonteInformada}". Use: ${FONTES.join(", ")} ou todas.`);
+      const pedido = { ...datas, area, fonte, codigo, query: String(args?.query ?? "").trim() };
       const limite = Math.max(1, Math.trunc(Number(args?.limit ?? LIMITE_PADRAO)) || LIMITE_PADRAO);
-      return { content: [{ type: "text", text: responderLeisNovas(registro, pedido, limite) }] };
+      return { content: [{ type: "text", text: responderNovidades(registro, areas, pedido, limite) }] };
     }
 
     if (name === "cobertura_da_base") {

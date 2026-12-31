@@ -105,7 +105,7 @@ propor um protocolo, veja [CONTRIBUTING.md](CONTRIBUTING.md). O
 ## Para quem programa
 
 O conector é um servidor MCP em TypeScript e Bun, sem autenticação, com 9 ferramentas só de
-leitura (`buscar_legislacao`, `buscar_leis_novas`, `buscar_sumula`, `buscar_tese`, `buscar_tema`, `buscar_tema_rg`,
+leitura (`buscar_legislacao`, `buscar_novidades`, `buscar_sumula`, `buscar_tese`, `buscar_tema`, `buscar_tema_rg`,
 `buscar_informativo`, `buscar_espelho` e `cobertura_da_base`), em [ferramentas/pesquisa/vade-mecum/](ferramentas/pesquisa/vade-mecum/). A ficha no
 registro oficial de MCP é [`server.json`](server.json), com o nome `org.advocaciaaberta/acervo`.
 A busca tem uma [suíte de avaliação](base-juridica/AVALIACAO-RECUPERACAO.md) com consultas julgadas

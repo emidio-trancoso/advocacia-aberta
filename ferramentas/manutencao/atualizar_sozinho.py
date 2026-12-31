@@ -118,6 +118,14 @@ def publicar(mensagem: str) -> None:
     raise RuntimeError("não consegui gravar na main depois de quatro tentativas")
 
 
+def classificar_areas() -> None:
+    """Dá área às novidades. Se falhar, a base segue atualizada e a validação acusa o arquivo atrasado."""
+    try:
+        rodar(str(MANUTENCAO / "classificar_areas.py"), "--escrever")
+    except subprocess.CalledProcessError as erro:
+        print(f"as áreas das novidades ficaram como estavam: {erro}", file=sys.stderr)
+
+
 def depois_de_promover(antes: Path, publicados: Path, agora: datetime) -> list[dict[str, Any]]:
     """Registra o antes e o depois e regrava tudo o que deriva dos arquivos publicados."""
     def ler(pasta: Path):
@@ -129,6 +137,7 @@ def depois_de_promover(antes: Path, publicados: Path, agora: datetime) -> list[d
     rodar(str(MANUTENCAO / "gerar_indice_vigencia.py"), "--escrever")
     rodar(str(MANUTENCAO / "gerar_snapshots.py"), "--escrever")
     rodar(str(MANUTENCAO / "gerar_catalogo.py"), "--escrever")
+    classificar_areas()
     return lotes
 
 

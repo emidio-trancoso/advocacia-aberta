@@ -396,6 +396,7 @@ def main() -> int:
         }, ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8",
     )
+    auto.classificar_areas()
     if args.publicar:
         auto.publicar("resumos: " + (", ".join(novos[:3]) or "a lista do que falta escrever") + (f" e mais {len(novos) - 3}" if len(novos) > 3 else "")
                       + "\n\nEscrito por IA a partir do antes e do depois de novidades.json.")

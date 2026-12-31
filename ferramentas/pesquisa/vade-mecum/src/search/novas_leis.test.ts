@@ -1,11 +1,13 @@
 import { describe, expect, test } from "bun:test";
 
-import { aindaNaoVale, leisNovas, lerData, lerRegistro, periodoNaPergunta, responderLeisNovas, type PedidoDeLeis } from "./novas_leis.js";
+import { aindaNaoVale, leisNovas, lerData, lerRegistro, periodoNaPergunta, type PedidoDeLeis } from "./novas_leis.js";
+import { lerAreas, responderNovidades } from "./novidades.js";
 
 const registro = lerRegistro()!;
+const areas = lerAreas()!;
 const HOJE = "2026-12-31";
 const normas = (pedido: PedidoDeLeis) => leisNovas(registro, pedido).map((l) => l.norma);
-const responder = (pedido: PedidoDeLeis, limite?: number, hoje = HOJE) => responderLeisNovas(registro, pedido, limite, hoje);
+const responder = (pedido: PedidoDeLeis, limite?: number, hoje = HOJE) => responderNovidades(registro, areas, { ...pedido, fonte: "lei" }, limite, hoje);
 const JULHO_30 = { de: "2026-07-30", ate: "2026-07-30" };
 
 describe("leis novas por data", () => {
@@ -42,14 +44,14 @@ describe("leis novas por data", () => {
 
   test("data sem lei diz isso, desde quando há registro e qual foi a anterior", () => {
     const saida = responder({ de: "2026-08-02", ate: "2026-08-02" });
-    expect(saida).toMatch(/^Nenhuma lei nova registrada em 02\/08\/2026/);
+    expect(saida).toMatch(/^Nenhuma novidade registrada na lei federal, em 02\/08\/2026/);
     expect(saida).toContain("O registro começa em 01/01/2026");
     expect(saida).toContain("A mais recente antes disso: [");
   });
 
   test("lista longa vem resumida, com o total e o caminho para o resto", () => {
     const saida = responder({}, 20);
-    expect(saida).toContain(`${registro.resumos.length} leis publicadas`);
+    expect(saida).toContain(`${registro.resumos.length} novidades na lei federal`);
     expect(saida.match(/^### /gm)).toHaveLength(20);
     expect(saida).toContain("Aqui estão 20");
     expect(saida).not.toContain("Como era e como ficou");
@@ -57,7 +59,7 @@ describe("leis novas por data", () => {
 
   test("lei que espera resumo aparece pelo nome", () => {
     const falta = { norma: "Lei nº 99.999, de 2026", promovido_em: "2026-12-31T05:00:00+00:00", url: "https://www.planalto.gov.br/x" };
-    expect(responderLeisNovas({ ...registro, faltam: [falta] }, { de: "2026-12-31" }, 5, HOJE)).toContain("ainda sem resumo:** [Lei nº 99.999");
+    expect(responderNovidades({ ...registro, faltam: [falta] }, areas, { de: "2026-12-31" }, 5, HOJE)).toContain("ainda sem resumo:** [Lei nº 99.999");
   });
 
   test("lei com parte já valendo não sai como se nada valesse", () => {

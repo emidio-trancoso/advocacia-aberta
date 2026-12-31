@@ -1,8 +1,13 @@
 import { expect, test } from "bun:test";
 
+import { INSTRUCOES } from "./instrucoes.js";
 import { CODIGOS_DISPONIVEIS } from "./search/legislacao.js";
 import { normalizarTribunal } from "./search/sumulas.js";
 import { FERRAMENTAS_MEDIDAS, FORA_DO_CATALOGO, categoriasDeUso } from "./server.js";
+
+// Estes testes sobem o servidor de verdade, que carrega o acervo inteiro ao iniciar. Em máquina
+// lenta isso passa do limite padrão de 5 s sem que haja defeito.
+const TEMPO_PARA_SUBIR = 60_000;
 
 interface ToolMCP {
   name: string;
@@ -20,6 +25,7 @@ interface RespostaMCP {
   id?: number;
   result?: {
     tools?: ToolMCP[];
+    instructions?: string;
     serverInfo?: { name?: string; version?: string };
     content?: Array<{ type: string; text?: string }>;
     isError?: boolean;
@@ -83,6 +89,11 @@ test("MCP anuncia cobertura e contagens derivadas dos dados", async () => {
   const servidor = respostas.find((resposta) => resposta.id === 1)?.result?.serverInfo;
   expect(servidor?.name).toBe("vade-mecum");
 
+  // O método vai junto da conexão, e o texto cabe inteiro no limite de tamanho (ver instrucoes.ts).
+  const instrucoes = respostas.find((resposta) => resposta.id === 1)?.result?.instructions;
+  expect(instrucoes).toBe(INSTRUCOES);
+  expect(Buffer.byteLength(INSTRUCOES)).toBeLessThan(2048);
+
   const legislacao = tools!.find((tool) => tool.name === "buscar_legislacao");
   expect(legislacao?.inputSchema.properties?.codigo?.enum).toEqual([
     ...CODIGOS_DISPONIVEIS,
@@ -123,7 +134,7 @@ test("MCP anuncia cobertura e contagens derivadas dos dados", async () => {
   expect(descricoes).not.toContain("fontes primárias");
   expect(descricoes).not.toContain("Força: ORIENTATIVA");
   expect(descricoes).not.toContain("força persuasiva");
-});
+}, TEMPO_PARA_SUBIR);
 
 test("filtro de tribunal aceita qualquer caixa e recusa valor desconhecido", () => {
   expect(normalizarTribunal("stj")).toBe("STJ");
@@ -202,7 +213,7 @@ test("buscar_sumula com tribunal em minúsculas devolve o mesmo que em maiúscul
   expect(somas.length).toBeGreaterThan(0);
   expect(somas.every((s) => !("ts" in s) && /^\d{4}-\d{2}-\d{2}$/.test(s.dia))).toBe(true);
   expect(somas.reduce((n, s) => n + s.chamadas, 0)).toBe(3);
-});
+}, TEMPO_PARA_SUBIR);
 
 test("a soma diária só guarda ferramenta e filtros que o catálogo reconhece", () => {
   expect(categoriasDeUso("buscar_sumula", { query: "depositário infiel", tribunal: " stj " })).toEqual({

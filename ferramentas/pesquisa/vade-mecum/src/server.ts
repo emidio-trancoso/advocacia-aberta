@@ -60,6 +60,7 @@ import {
   listarLegislacaoDisponivel,
   normalizarCodigo,
 } from "./search/legislacao.js";
+import { INSTRUCOES } from "./instrucoes.js";
 import { consultarLegislacao } from "./search/pergunta.js";
 import { lerData, lerRegistro, LIMITE_PADRAO, responderLeisNovas } from "./search/novas_leis.js";
 import {
@@ -157,7 +158,7 @@ export function buildServer(contexto?: ContextoDeUso): Server {
       websiteUrl: "https://advocaciaaberta.org",
       icons: ICONES_DA_MARCA,
     },
-    { capabilities: { tools: {} } }
+    { capabilities: { tools: {} }, instructions: INSTRUCOES }
   );
 
   server.setRequestHandler(ListToolsRequestSchema, async () => {

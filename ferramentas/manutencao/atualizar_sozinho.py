@@ -5,7 +5,7 @@ Confere as fontes; recoleta os conjuntos em que há sinal novo; promove o que mu
 inclusive remoção e mudança em massa; regenera índices, manifesto e novidades; e,
 com --publicar, grava na main. Um conjunto que falha não segura os outros.
 
-Decisão do mantenedor em 30/12/2026: a cada 2 horas, sem aprovação por mudança. Para
+Decisão do mantenedor em 30/12/2026: de hora em hora, sem aprovação por mudança. Para
 desfazer uma promoção: `git revert <commit>`.
 
     python3 ferramentas/manutencao/atualizar_sozinho.py                   # tudo
@@ -49,7 +49,7 @@ def data_do_sinal(item: dict[str, Any]) -> datetime | None:
 
 
 def precisa_recoletar(itens: list[dict[str, Any]], recoletado_em: str | None) -> bool:
-    """Sinal já coberto por recoleta posterior não baixa tudo de novo a cada 2 horas."""
+    """Sinal já coberto por recoleta posterior não baixa tudo de novo a cada rodada."""
     visto = base.instante_utc(recoletado_em or "")
     for item in itens:
         if item["situacao"] != "mudou":
@@ -72,7 +72,7 @@ def conferir(dados: dict[str, Any], ids: list[str], publicados: Path) -> dict[st
 
 
 def vale_gravar(alvos: list[str], conferido_antes: str | None, agora: datetime) -> bool:
-    """Conferência sem novidade entra no histórico uma vez por dia, não doze."""
+    """Conferência sem novidade entra no histórico uma vez por dia; a hora de cada rodada fica no ramo `estado`."""
     antes = base.instante_utc(conferido_antes or "")
     return bool(alvos) or antes is None or antes.date() != agora.date()
 
@@ -116,6 +116,37 @@ def publicar(mensagem: str) -> None:
         # Outra máquina gravou no meio: a nossa conferência é a mais nova.
         git("pull", "--rebase", "-X", "theirs", "origin", "main")
     raise RuntimeError("não consegui gravar na main depois de quatro tentativas")
+
+
+def marcar(anterior: dict[str, Any], ids: list[str], falhas: dict[str, str], quando: str) -> dict[str, Any]:
+    """A hora da última conferência de cada conjunto; quem não respondeu mantém a que tinha."""
+    conjuntos = dict(anterior.get("conjuntos") or {})
+    conjuntos.update({c: quando for c in ids if c not in falhas})
+    return {
+        "significado": "Quando a rotina conferiu cada conjunto na fonte oficial pela última vez, com ou sem mudança.",
+        "conferido_em": max(conjuntos.values(), default=None),
+        "conjuntos": dict(sorted(conjuntos.items())),
+        "sem_resposta": sorted((set(anterior.get("sem_resposta") or []) - set(ids)) | set(falhas)),
+    }
+
+
+def publicar_hora(ids: list[str], falhas: dict[str, str], quando: str) -> None:
+    """Grava `conferencia.json` no ramo `estado`, de um commit só, para não encher a main."""
+    def git(*args: str, **kw: Any) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(["git", *args], cwd=ROOT, text=True, capture_output=True, **kw)
+
+    for _ in range(4):
+        existe = git("fetch", "--depth", "1", "origin", "+estado:refs/remotes/origin/estado").returncode == 0
+        ponta = git("rev-parse", "origin/estado").stdout.strip() if existe else ""
+        anterior = json.loads(git("show", "origin/estado:conferencia.json").stdout) if existe else {}
+        texto = json.dumps(marcar(anterior, ids, falhas, quando), ensure_ascii=False, indent=2) + "\n"
+        blob = git("hash-object", "-w", "--stdin", input=texto, check=True).stdout.strip()
+        arvore = git("mktree", input=f"100644 blob {blob}\tconferencia.json\n", check=True).stdout.strip()
+        commit = git("commit-tree", arvore, "-m", f"conferência de {quando}", check=True).stdout.strip()
+        envio = git("push", f"--force-with-lease=estado:{ponta}", "origin", f"{commit}:refs/heads/estado")
+        if envio.returncode == 0:
+            return
+    print(f"não gravei a hora da conferência: {envio.stderr.strip()}", file=sys.stderr)
 
 
 def mensagem_do_commit(lotes: list[dict[str, Any]], promovidos: list[str], falhas: dict[str, str]) -> str:
@@ -212,6 +243,8 @@ def main() -> int:
         )
     if args.publicar and vale_gravar(alvos, conferido_antes, agora):
         publicar(mensagem_do_commit(lotes, promovidos, falhas))
+    if args.publicar:
+        publicar_hora(ids, falhas, agora.isoformat(timespec="seconds"))
     return 0
 
 

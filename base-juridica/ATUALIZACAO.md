@@ -1,6 +1,6 @@
 # Protocolo de atualização da base jurídica
 
-A base se atualiza sozinha: a cada 2 horas uma rotina confere as fontes oficiais, recoleta o
+A base se atualiza sozinha: de hora em hora uma rotina confere as fontes oficiais, recoleta o
 que mudou e grava na `main`, sem aprovação por mudança. Este documento explica a rotina e as
 etapas que ela executa, que também rodam à mão.
 
@@ -16,8 +16,11 @@ não segura os outros e volta na rodada seguinte.
 
 | Onde roda | O quê | Quando |
 |---|---|---|
-| [`atualizar-base.yml`](../.github/workflows/atualizar-base.yml) | legislação, temas repetitivos e espelhos de acórdãos | a cada 2 horas; domingo, recoleta completa |
-| máquina em rede aceita | súmulas e Jurisprudência em Teses do STJ | a cada 2 horas |
+| [`atualizar-base.yml`](../.github/workflows/atualizar-base.yml) | legislação, temas repetitivos e espelhos de acórdãos | de hora em hora; domingo, recoleta completa |
+| máquina em rede aceita | súmulas e Jurisprudência em Teses do STJ | de hora em hora |
+
+O agendador do GitHub atrasa horas neste repositório. Quem marca o passo de uma hora é a máquina em rede
+aceita, que também dispara a rotina da nuvem; o agendamento do GitHub fica de reserva.
 
 ```bash
 python3 ferramentas/manutencao/atualizar_sozinho.py                        # tudo, sem gravar na main
@@ -29,6 +32,13 @@ A validação completa (auditoria, integridade, testes e avaliação da busca) r
 cada gravação e abre uma issue se algo quebrar. Fonte que não responde aparece numa issue única,
 fechada quando ela volta. **Para desfazer uma atualização:** `git revert <commit>`.
 
+### A hora da última conferência (`conferencia.json`)
+
+Cada rodada grava a hora em que conferiu cada conjunto, com ou sem mudança, no ramo `estado`, que
+tem um commit só e não entra no histórico da `main`:
+<https://raw.githubusercontent.com/emidio-trancoso/advocacia-aberta/estado/conferencia.json>.
+Conjunto que não respondeu mantém a hora anterior e aparece em `sem_resposta`.
+
 ### O que mudou (`novidades.json`)
 
 [`novidades.json`](novidades.json) guarda, por atualização, o antes e o depois de cada artigo,
@@ -36,6 +46,14 @@ súmula ou tema, comparados sem IA. O campo `natureza` diz de onde veio a mudan�
 a página passou a citar uma lei nova; `tribunal`, quando é ato do STJ ou do STF; `pagina`, quando
 o texto mudou sem que a página cite lei nova (correção da fonte ou da nossa leitura).
 `promovido_em` é a data em que a mudança entrou nesta base, não a data da lei.
+
+### O resumo de cada lei (`resumos.json`)
+
+[`resumos.json`](resumos.json) traz, por lei nova, um título, um resumo curto, a comparação de como
+era e como ficou, e o endereço de notícias sobre ela. **É escrito por IA** a partir do antes e do
+depois; cada registro diz o modelo e a data. O texto da lei continua vindo da fonte oficial, sem IA.
+Quem escreve é [`resumir_novidades.py`](../ferramentas/manutencao/resumir_novidades.py), numa máquina
+com o Claude Code conectado. Para reescrever um: `--refazer "Lei nº 15.587, de 2026"`.
 
 ## As etapas, uma a uma
 
@@ -185,7 +203,7 @@ está certo, a leitura engana. O registro versionado
 [`verificacoes.json`](verificacoes.json) responde isso, por conjunto:
 
 ```bash
-# sinal barato (o que a rotina faz a cada 2 horas)
+# sinal barato (o que a rotina faz de hora em hora)
 python3 ferramentas/manutencao/atualizar_base_juridica.py monitorar --registrar
 
 # conferência forte, a partir do relatório de diferenças de uma recoleta
@@ -248,7 +266,7 @@ enquanto não houver canal próprio:
   controle do tribunal e não é opção.
 
 Por isso a rotina da nuvem **pula** essas famílias. As duas do SCON do STJ são atualizadas
-pelo mesmo script, de uma máquina em rede aceita, também a cada 2 horas:
+pelo mesmo script, de uma máquina em rede aceita, também de hora em hora:
 
 ```bash
 python3 ferramentas/manutencao/atualizar_sozinho.py \
@@ -296,7 +314,7 @@ os identificadores aceitos.
 
 ## Conferência completa: "está atualizado de fato?"
 
-O sinal de cada 2 horas responde "alguma fonte mudou?". Ele **não**
+O sinal de cada hora responde "alguma fonte mudou?". Ele **não**
 responde "o que está publicado confere com a fonte oficial hoje?" — e as duas
 perguntas não têm a mesma resposta. Em 29/07/2026 o sinal deu "sem mudança" nas
 288 fontes e a recoleta encontrou duas teses com o enunciado substituído, uma
@@ -360,7 +378,7 @@ Nada mais precisa ser feito à mão:
 | Quando | O quê |
 |---|---|
 | até 10 min | a VM puxa a `main` e reinicia o MCP com os dados novos |
-| a cada 2 horas | o site reextrai o acervo e republica (só se os dados mudaram) |
+| de hora em hora | o site reextrai o acervo e republica (só se os dados mudaram) |
 | até 15 min depois | a VM serve o site novo |
 
 ### Como ler o que aparece no site

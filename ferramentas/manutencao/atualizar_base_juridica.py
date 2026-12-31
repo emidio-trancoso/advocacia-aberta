@@ -500,27 +500,36 @@ def extrair_catalogo_stf(conteudo: str, vinculante: bool) -> list[dict[str, Any]
         numero_match = re.search(r"(\d+)", rotulo)
         if not numero_match:
             continue
-        status = "aprovada" if vinculante else "ativa"
-        rotulo_status = rotulo.lower()
-        for marcador, estado in (
-            ("cancelada", "cancelada"),
-            ("revogada", "cancelada"),
-            ("superada", "superada"),
-            ("alterada", "alterada"),
-            ("suspensa", "suspensa"),
-        ):
-            if marcador in rotulo_status:
-                status = estado
-                break
         itens.append(
             {
                 "numero": int(numero_match.group(1)),
                 "identificador": identificador,
                 "href": unescape(href),
-                "status": status,
+                "status": status_do_rotulo_stf(rotulo, vinculante),
             }
         )
     return sorted(itens, key=lambda item: item["numero"])
+
+
+def status_do_rotulo_stf(rotulo: str, vinculante: bool) -> str:
+    for marcador, estado in (
+        ("cancelada", "cancelada"),
+        ("revogada", "cancelada"),
+        ("superada", "superada"),
+        ("alterada", "alterada"),
+        ("suspensa", "suspensa"),
+    ):
+        if marcador in rotulo.lower():
+            return estado
+    return "aprovada" if vinculante else "ativa"
+
+
+def extrair_catalogo_stf_em_texto(conteudo: str, vinculante: bool) -> list[dict[str, Any]]:
+    """O mesmo índice, copiado como texto da página aberta: "Súmula 2 (cancelada)", uma ou várias por linha."""
+    tipo = r"Súmula\s+Vinculante" if vinculante else r"Súmula"
+    achados = re.findall(rf"{tipo}\s+(\d+)\b((?:(?!Súmula)[\s\S]){{0,40}})", conteudo, re.IGNORECASE)
+    por_numero = {int(n): {"numero": int(n), "status": status_do_rotulo_stf(resto, vinculante)} for n, resto in achados}
+    return [por_numero[n] for n in sorted(por_numero)]
 
 
 def coletar_conjunto(
@@ -672,6 +681,9 @@ def conferir_deposito(
     declarados = {str(item.get("nome")): item for item in arquivos}
     if config.get("adaptador") == "jt_stj_html_v1":
         fontes = [*fontes, *paginas_de_edicao(conjunto_id, origem / fontes[0]["arquivo_bruto"])]
+    if config.get("adaptador") == "sumulas_stf_html_v1" and set(declarados) == {"catalogo.txt"}:
+        # O navegador de quem deposita pode não salvar a página: o texto dela basta para o sinal.
+        fontes = [{**fontes[0], "arquivo_bruto": "catalogo.txt"}]
     esperados = {fonte["arquivo_bruto"] for fonte in fontes}
     if set(declarados) != esperados:
         raise RuntimeError(
@@ -3067,9 +3079,11 @@ def sinal_do_catalogo_stf(
     config: dict[str, Any], publicados: Path, catalogo: Path
 ) -> list[dict[str, Any]]:
     """Compara o catálogo de súmulas do STF com a base, venha ele de onde vier."""
-    itens_catalogo = extrair_catalogo_stf(
-        decodificar_html(catalogo), bool(config.get("vinculante"))
-    )
+    vinculante = bool(config.get("vinculante"))
+    if catalogo.suffix == ".txt":
+        itens_catalogo = extrair_catalogo_stf_em_texto(catalogo.read_text(encoding="utf-8"), vinculante)
+    else:
+        itens_catalogo = extrair_catalogo_stf(decodificar_html(catalogo), vinculante)
     if not itens_catalogo:
         raise RuntimeError("catálogo do STF não contém súmulas reconhecíveis")
     contagem_fonte = Counter(item["status"] for item in itens_catalogo)

@@ -338,7 +338,8 @@ Entram por depósito, como conteúdo, `temas_rg_stf`, `informativo_stf` e `sumul
 comum, sem trocar identificação, sem resolver desafio e sem insistir em recusa.
 
 As súmulas do STF (`sumulas_stf` e `sumulas_vinculantes`) aceitam depósito de uma
-página só, o `catalogo.html` de cada uma, e ele vale como **sinal**, não como
+página só, o `catalogo.html` de cada uma (ou `catalogo.txt`, com o texto do índice copiado da página
+aberta, quando o navegador não a salva), e ele vale como **sinal**, não como
 recoleta. A rotina compara o catálogo com a base verbete a verbete — quem entrou,
 quem saiu e quem trocou de estado —, registra `metodo: sinal` com a hora do
 download e devolve no relato os números a conferir. Não promove nada e não mexe em

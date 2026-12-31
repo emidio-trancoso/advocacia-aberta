@@ -33,7 +33,10 @@ from typing import Any
 
 CHAVES = Path(__file__).resolve().parents[2] / "implantacao" / "chaves-de-deposito"
 ASSUNTO = "deposito-advocacia-aberta"
-CONJUNTOS = ("informativo_stf", "temas_rg_stf", "sumulas_stj", "sumulas_stf", "sumulas_vinculantes", "resumos")
+CONJUNTOS = (
+    "informativo_stf", "temas_rg_stf", "sumulas_stj", "jurisprudencia_teses_stj",
+    "sumulas_stf", "sumulas_vinculantes", "resumos",
+)
 LIMITE = 20 * 1024 * 1024
 LIMITE_ABERTO = 48 * 1024 * 1024
 NOME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,99}")

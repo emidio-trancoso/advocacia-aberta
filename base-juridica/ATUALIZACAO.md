@@ -313,8 +313,9 @@ O resumo das leis novas chega pelo mesmo caminho, no conjunto `resumos`: um `res
 em `novidades.json`, que prova que o resumo é do estado atual), `publicada_em`, `vacatio_legis`,
 `titulo`, `resumo`, `vigencia`, `atencao`, `areas`, `comparacao` (cada linha com `vale_desde`) e `noticias`. O resto sai da base.
 
-Só entram por depósito, como conteúdo, os conjuntos de **arquivo único** (`temas_rg_stf`,
-`informativo_stf` e `sumulas_stj`). As regras de quem baixa são as mesmas desta seção: navegador
+Entram por depósito, como conteúdo, `temas_rg_stf`, `informativo_stf` e `sumulas_stj`, de arquivo
+único, e `jurisprudencia_teses_stj`, com `indice.html` e uma página por edição que ele anuncia
+(`edicao-1.html`, `edicao-2.html` e assim até a última); faltou uma edição, o pacote é recusado. As regras de quem baixa são as mesmas desta seção: navegador
 comum, sem trocar identificação, sem resolver desafio e sem insistir em recusa.
 
 As súmulas do STF (`sumulas_stf` e `sumulas_vinculantes`) aceitam depósito de uma

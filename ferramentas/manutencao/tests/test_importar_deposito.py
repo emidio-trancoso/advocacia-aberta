@@ -222,5 +222,51 @@ class SinalDoDeposito(unittest.TestCase):
             base.importar_deposito("sumulas_stf", CONFIG_SUMULAS, self.deposito, self.deposito, {"conjuntos": {}}, AGORA)
 
 
+class DepositoDasTeses(unittest.TestCase):
+    """As teses do STJ chegam com o índice e uma página por edição que ele anuncia."""
+
+    INDICE = "https://processo.stj.jus.br/SCON/jt/jt.jsp"
+    CONFIG = {
+        "adaptador": "jt_stj_html_v1",
+        "fontes": [{"id": "indice", "url": INDICE, "arquivo_bruto": "indice.html"}],
+    }
+
+    def importar(self, edicoes: list[int]) -> tuple[Path, dict]:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        raiz = Path(tmp.name)
+        pasta = raiz / "deposito" / "jurisprudencia_teses_stj"
+        pasta.mkdir(parents=True)
+        conteudos = {"indice.html": b'<div class="numeroSumula">2</div><div class="numeroSumula">1</div>'}
+        conteudos |= {f"edicao-{n}.html": f"<p>{n}</p>".encode() for n in edicoes}
+        for nome, conteudo in conteudos.items():
+            (pasta / nome).write_bytes(conteudo)
+        (pasta / "manifesto.json").write_text(json.dumps({
+            "conjunto": "jurisprudencia_teses_stj",
+            "baixado_em": "2026-12-31T10:00:00Z",
+            "url_oficial": self.INDICE,
+            "como": "coletor do projeto, rotina do Muse",
+            "arquivos": [
+                {"nome": n, "bytes": len(c), "sha256": hashlib.sha256(c).hexdigest()} for n, c in conteudos.items()
+            ],
+        }), encoding="utf-8")
+        recibo = {"conjuntos": {}}
+        (raiz / "execucao").mkdir()
+        base.importar_deposito(
+            "jurisprudencia_teses_stj", self.CONFIG, raiz / "deposito", raiz / "execucao", recibo, AGORA
+        )
+        return raiz / "execucao" / "bruto" / "jurisprudencia_teses_stj", recibo
+
+    def test_as_edicoes_vao_para_onde_a_coleta_as_poria(self) -> None:
+        bruto, recibo = self.importar([1, 2])
+        self.assertEqual((bruto / "edicoes" / "2.html").read_bytes(), b"<p>2</p>")
+        urls = [d["url"] for d in recibo["conjuntos"]["jurisprudencia_teses_stj"]["downloads"]]
+        self.assertEqual(urls, [self.INDICE, base.url_da_edicao(1), base.url_da_edicao(2)])
+
+    def test_edicao_faltando_recusa_o_deposito(self) -> None:
+        with self.assertRaisesRegex(RuntimeError, "a fonte pede"):
+            self.importar([1])
+
+
 if __name__ == "__main__":
     unittest.main()

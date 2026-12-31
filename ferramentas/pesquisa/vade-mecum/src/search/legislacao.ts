@@ -1,5 +1,12 @@
 import { createRequire } from "module";
 import { FONTE_OFICIAL, NATUREZAS_DOCUMENTAIS } from "./taxonomia.js";
+import {
+  artigosSoPublicados,
+  formatarMudancas,
+  hojeEmBrasilia,
+  mudancasPublicadas,
+  resumirMudancas,
+} from "./publicadas.js";
 import { dataDoSnapshot, normalizeText } from "./utils.js";
 import { formatarVigencia, vigenciaDoArtigo } from "./vigencia.js";
 
@@ -1253,6 +1260,14 @@ export function buscarArtigo(
   return data.artigos[String(artigo)] ?? null;
 }
 
+// Artigo que a lei já publicou e o texto compilado ainda não tem: sai sem texto atual, e
+// `formatArtigo` diz que ele ainda não vale. Na busca por palavras, vem depois dos que já valem.
+
+function artigoSoPublicado(codigo: CodigoCodigo, numero: string): Artigo | null {
+  const mudanca = mudancasPublicadas(codigo, numero).find((m) => m.tipo === "redacao");
+  return mudanca ? { numero, texto: "", url: mudanca.url } : null;
+}
+
 export function buscarLegislacao(
   query: string,
   codigo: CodigoCodigo | "todos",
@@ -1268,14 +1283,14 @@ export function buscarLegislacao(
   // capturava qualquer número em qualquer posição da consulta: "aviso prévio
   // de 30 dias" na CLT devolvia o art. 30 — revogado — como resultado único,
   // sem alternativa na tela. Número dentro de frase volta a ser texto.
-  const rotulado = query.match(/\bart(?:igo)?\.?\s*(\d+(?:-[A-Za-z])?)/i);
-  const puro = query.trim().match(/^(\d+(?:-[A-Za-z])?)[º°]?$/);
-  const numero = rotulado?.[1] ?? puro?.[1];
+  const rotulado = query.match(/\bart(?:igo)?\.?\s*(\d+(?:-[A-Za-z]{1,2})?)\b/i);
+  const puro = query.trim().match(/^(\d+(?:-[A-Za-z]{1,2})?)[º°]?$/);
+  const numero = (rotulado?.[1] ?? puro?.[1])?.toUpperCase();
 
   if (numero !== undefined && codigos.length === 1) {
     // Consulta por número nunca cai no índice textual: devolve o dispositivo
     // pedido ou vazio, jamais outro artigo.
-    const art = buscarArtigo(codigos[0], numero);
+    const art = buscarArtigo(codigos[0], numero) ?? artigoSoPublicado(codigos[0], numero);
     return art ? [{ codigo: codigos[0], artigo: art }] : [];
   }
 
@@ -1374,16 +1389,39 @@ export function buscarLegislacao(
     }
   }
 
-  return results
-    .sort((a, b) => b.score - a.score)
-    .slice(0, limit)
-    .map(({ codigo: cod, artigo }) => ({ codigo: cod, artigo }));
+  const publicados = artigosSoPublicados(
+    query,
+    codigos,
+    (cod, numero) => buscarArtigo(cod as CodigoCodigo, numero) !== null,
+  ).slice(0, limit);
+
+  return [
+    ...results
+      .sort((a, b) => b.score - a.score)
+      .slice(0, limit)
+      .map(({ codigo: cod, artigo }) => ({ codigo: cod, artigo })),
+    ...publicados.map(({ codigo: cod, artigo: numero }) => ({
+      codigo: cod as CodigoCodigo,
+      artigo: artigoSoPublicado(cod as CodigoCodigo, numero)!,
+    })),
+  ];
 }
 
 export function formatArtigo(
   codigo: CodigoCodigo,
   artigo: Artigo,
+  hoje: string = hojeEmBrasilia(),
 ): string {
+  const mudancas = mudancasPublicadas(codigo, artigo.numero);
+  if (!artigo.texto && mudancas.length > 0) {
+    return `## 📋 ${NATUREZAS_DOCUMENTAIS.textoNormativo} | LEGISLAÇÃO | ${codigo}
+
+**${REGISTRO_CODIGOS[codigo].rotulo}**
+**Art. ${artigo.numero}** (artigo novo, ainda fora do texto compilado do Planalto)
+**Proveniência:** ${FONTE_OFICIAL} — lei publicada, no Planalto
+
+${formatarMudancas(mudancas, "", hoje)}`;
+  }
   const proveniencia = artigo.url
     ? `\n**Proveniência:** ${FONTE_OFICIAL} — texto compilado no Planalto\n**Consulta oficial:** ${artigo.url}\n`
     : `\n**Proveniência:** link oficial indisponível no acervo\n`;
@@ -1398,8 +1436,8 @@ export function formatArtigo(
 
 **${REGISTRO_CODIGOS[codigo].rotulo}**
 **Art. ${artigo.numero}**
-${temporal}**Efeito jurídico:** A CONFIRMAR — verifique vigência, redação e aplicabilidade ao caso
+${resumirMudancas(mudancas, hoje)}${temporal}**Efeito jurídico:** A CONFIRMAR — verifique vigência, redação e aplicabilidade ao caso
 ${proveniencia}
 ${artigo.texto}
-`;
+${mudancas.length > 0 ? `\n${formatarMudancas(mudancas, artigo.texto, hoje)}` : ""}`;
 }

@@ -33,7 +33,9 @@ import atualizar_sozinho as auto  # noqa: E402
 
 RESUMOS = auto.ROOT / "base-juridica" / "resumos.json"
 NOVIDADES = auto.ROOT / "base-juridica" / "novidades.json"
+PRIMEIRA_LEI = "2026-01-01"  # o registro de resumos começa em 2026
 DADOS = auto.ROOT / "ferramentas" / "pesquisa" / "vade-mecum" / "data"
+LEIS = DADOS / "leis_publicadas.json"
 MODELO = "claude-sonnet-5-6"
 SIGNIFICADO = (
     "Resumos escritos por IA, um por lei nova que mudou a base. O texto da lei está em "
@@ -70,7 +72,7 @@ que regras mudaram. O título também precisa resistir a um advogado desconfiado
 que a prática já admitia, o verbo é "assegura" ou "prevê", e não "passa a ter"; mudança em etapas traz
 a etapa que vale agora e a data da próxima; perdão, isenção ou multa diz de quê; número de anos não
 pode ser lido como idade. A comparação tem até seis linhas, da mais importante para a menos, cada lado em
-até 200 caracteres. Quando não havia regra antes, "era" diz "não havia regra"; linha cujo texto
+até 200 caracteres. Quando não havia regra antes, "era" diz "não havia regra"; data que ainda não chegou é "passa a valer em", e nunca "vale desde"; linha cujo texto
 anterior você não tem fica de fora. Português simples, frases afirmativas, sem adjetivo de efeito.
 
 """
@@ -85,6 +87,55 @@ def mudancas_por_norma(lotes: list[dict[str, Any]]) -> dict[str, dict[str, Any]]
                 grupo = normas.setdefault(norma, {"promovido_em": lote["promovido_em"], "itens": []})
                 grupo["itens"].append({"diploma": lote["nome"], "arquivo": lote["arquivo"], **item})
     return normas
+
+
+def leis_por_valer() -> dict[str, dict[str, Any]]:
+    """As leis já publicadas que ainda vão mudar a base: o resumo sai no dia da publicação, e não no da vigência."""
+    if not LEIS.exists():
+        return {}
+    diplomas = {}
+    for caminho in DADOS.glob("lei_*.json"):
+        meta = json.loads(caminho.read_text(encoding="utf-8"))["_meta"]
+        diplomas[meta["codigo"]] = (caminho.name, meta["nome"])
+    normas: dict[str, dict[str, Any]] = {}
+    for m in json.loads(LEIS.read_text(encoding="utf-8"))["alteracoes"]:
+        if m["publicada_em"] < PRIMEIRA_LEI or m["codigo"] not in diplomas:
+            continue
+        arquivo, diploma = diplomas[m["codigo"]]
+        grupo = normas.setdefault(nome_da_norma(m["norma"]), {
+            "promovido_em": m["publicada_em"], "publicada_em": m["publicada_em"], "datas": [], "itens": [],
+            "clausula": m["clausula"],
+        })
+        grupo["datas"].append(m["vale_desde"])
+        grupo["itens"].append({
+            "diploma": diploma, "arquivo": arquivo, "id": m["artigo"], "rotulo": f"Art. {m['artigo']}",
+            "tipo": m["tipo"], "antes": {"texto": texto_atual(arquivo, m["artigo"])}, "depois": {"texto": m["texto"]},
+        })
+    return normas
+
+
+def nome_da_norma(curto: str) -> str:
+    """ "Lei 15.582/2026" vira "Lei nº 15.582, de 2026", como em novidades.json."""
+    nome, ano = curto.split("/")
+    especie, numero = nome.rsplit(" ", 1)
+    return f"{especie} nº {numero}, de {ano}"
+
+
+def grupos_a_resumir() -> dict[str, dict[str, Any]]:
+    """O que mudou na base manda; a lei que ainda não vale entra pelo que foi publicado, com as datas dela."""
+    grupos = leis_por_valer()
+    for norma, grupo in mudancas_por_norma(json.loads(NOVIDADES.read_text(encoding="utf-8"))["lotes"]).items():
+        datas = {c: grupos[norma][c] for c in ("publicada_em", "datas", "clausula")} if norma in grupos else {}
+        grupos[norma] = {**grupo, **datas}
+    return grupos
+
+
+def data_unica(grupo: dict[str, Any]) -> str:
+    """A data em que a lei passa a valer, quando a cláusula dá uma só para a lei inteira."""
+    if re.search(r"\b[IVX]+\s*[-–]", grupo.get("clausula") or ""):
+        return ""
+    datas = set(grupo.get("datas") or [])
+    return datas.pop() if len(datas) == 1 else ""
 
 
 def texto_atual(arquivo: str, artigo: str) -> str:
@@ -187,8 +238,12 @@ def resumir(norma: str, grupo: dict[str, Any]) -> dict[str, Any]:
         for i in grupo["itens"]
     ]
     lei = texto_da_lei(norma)
+    datas = ""
+    if grupo.get("publicada_em"):
+        datas = f"Data de publicação: {grupo['publicada_em']}. "
+        datas += f"Conta já conferida: vale desde {data_unica(grupo)}; use esta data.\n\n" if data_unica(grupo) else "\n\n"
     pedido = (
-        PEDIDO.format(norma=norma)
+        PEDIDO.format(norma=norma) + datas
         + f"## A lei nova\n\n{lei or 'O Planalto não respondeu. Deixe a vigencia vazia.'}\n\n"
         + "## Os artigos que ela mudou\n\n" + json.dumps(itens, ensure_ascii=False, indent=1)
     )
@@ -215,11 +270,12 @@ def montar(norma: str, grupo: dict[str, Any], dados: dict[str, Any], autor: str,
         "norma": norma,
         "promovido_em": grupo["promovido_em"],
         "url": url,
-        "publicada_em": data_iso(dados.get("publicada_em")),
+        "publicada_em": grupo.get("publicada_em") or data_iso(dados.get("publicada_em")),
         **{c: dados.get(c) or "" for c in ("vacatio_legis", "titulo", "resumo", "vigencia", "atencao")},
         "areas": dados.get("areas") or [],
         "comparacao": [
-            {**{c: x[c] for c in ("tema", "onde", "era", "ficou")}, "vale_desde": data_iso(x.get("vale_desde"))}
+            {**{c: x[c] for c in ("tema", "onde", "era", "ficou")},
+             "vale_desde": data_unica(grupo) or data_iso(x.get("vale_desde"))}
             for x in dados["comparacao"]
         ],
         "noticias": [
@@ -280,7 +336,7 @@ def main() -> int:
     gravado = json.loads(RESUMOS.read_text(encoding="utf-8")) if RESUMOS.exists() else {}
     feitos = [*gravado.get("resumos", []), *gravado.get("sem_mudanca", [])]
     por_norma = {r["norma"]: r for r in feitos if r["norma"] not in args.refazer}
-    grupos = mudancas_por_norma(json.loads(NOVIDADES.read_text(encoding="utf-8"))["lotes"])
+    grupos = grupos_a_resumir()
     faltam = [
         n for n, g in grupos.items()
         # A mesma lei pode chegar em duas levas: artigo novo refaz o resumo.
@@ -317,7 +373,12 @@ def main() -> int:
                 print(f"{norma}: {resumo.get('titulo') or 'só anotação, sem mudança de regra'}", flush=True)
             else:
                 print(f"{norma}: fica para a próxima rodada: {falha}", file=sys.stderr)
-    if not novos:
+    # A lista que o Muse lê para saber o que escrever.
+    pendentes = [
+        {"norma": n, "promovido_em": g["promovido_em"], "url": endereco_da_lei(n)} for n, g in sorted(grupos.items())
+        if n not in por_norma or por_norma[n]["promovido_em"] < g["promovido_em"]
+    ]
+    if not novos and pendentes == gravado.get("faltam"):
         return 0
     # Pela data da lei; sem ela, pela data em que a base mudou.
     ordenados = sorted(
@@ -327,6 +388,7 @@ def main() -> int:
     RESUMOS.write_text(
         json.dumps({
             "significado": SIGNIFICADO,
+            "faltam": pendentes,
             "resumos": [r for r in ordenados if not r.get("sem_mudanca")],
             # Leis que só deixaram anotação na página: ficam aqui para não serem lidas de novo.
             "sem_mudanca": [r for r in ordenados if r.get("sem_mudanca")],
@@ -334,7 +396,7 @@ def main() -> int:
         encoding="utf-8",
     )
     if args.publicar:
-        auto.publicar("resumos: " + ", ".join(novos[:3]) + (f" e mais {len(novos) - 3}" if len(novos) > 3 else "")
+        auto.publicar("resumos: " + (", ".join(novos[:3]) or "a lista do que falta escrever") + (f" e mais {len(novos) - 3}" if len(novos) > 3 else "")
                       + "\n\nEscrito por IA a partir do antes e do depois de novidades.json.")
     return 0
 

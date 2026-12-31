@@ -19,6 +19,23 @@ não segura os outros e volta na rodada seguinte.
 | [`atualizar-base.yml`](../.github/workflows/atualizar-base.yml) | legislação, temas repetitivos e espelhos de acórdãos | de hora em hora; domingo, recoleta completa |
 | máquina em rede aceita | súmulas e Jurisprudência em Teses do STJ | de hora em hora |
 
+### Leis publicadas que ainda não valem
+
+O texto compilado do Planalto só mostra a mudança depois de consolidada. Entre a publicação e a
+entrada em vigor, quem responde é [`leis_publicadas.json`](../ferramentas/pesquisa/vade-mecum/data/leis_publicadas.json),
+escrito a cada rodada por [`leis_publicadas.py`](../ferramentas/manutencao/leis_publicadas.py): a lista
+de normas vem do Senado, o texto vem do Planalto, sem IA. Cada linha é um artigo da base atingido por
+uma lei, com o texto novo e a cláusula de vigência ao pé da letra. A consulta compara a data com o
+dia em que foi feita e diz até quando o artigo vale como está e o que entra depois.
+
+A data sai da contagem do art. 8º, § 1º, da LC 95/1998. Em mês e ano, a lei vale no dia seguinte ao
+de mesmo número, como o STJ fixou para o CPC (publicado em 17/03/2015, em vigor em 18/03/2016). Lei
+sem cláusula de vigência segue o art. 1º da LINDB, 45 dias. Quando a cláusula dá mais de uma data para o
+mesmo artigo, `vale_desde` fica vazio e a resposta mostra a cláusula. A linha sai do arquivo quando a
+lei já vale e o texto compilado a traz, ou 60 dias depois de ela começar a valer.
+
+### Quem marca o passo
+
 O agendador do GitHub atrasa horas neste repositório. Quem marca o passo é o
 [`relogio.yml`](../.github/workflows/relogio.yml): cada rodada chama a atualização e deixa marcada a
 próxima, 59 minutos depois. Para parar a rotina, desative esse workflow; para religar, ative e rode uma vez.
@@ -312,6 +329,8 @@ O resumo das leis novas chega pelo mesmo caminho, no conjunto `resumos`: um `res
 `{"resumos": [...]}` e estes campos de [`resumos.json`](resumos.json): `norma`, `promovido_em` (o da lei
 em `novidades.json`, que prova que o resumo é do estado atual), `publicada_em`, `vacatio_legis`,
 `titulo`, `resumo`, `vigencia`, `atencao`, `areas`, `comparacao` (cada linha com `vale_desde`) e `noticias`. O resto sai da base.
+O que falta escrever está em `faltam`, no próprio `resumos.json`, com `norma`, `promovido_em` e `url`. A lei que ainda não
+vale entra nessa lista no dia em que é publicada, com a data da publicação em `promovido_em`.
 
 Entram por depósito, como conteúdo, `temas_rg_stf`, `informativo_stf` e `sumulas_stj`, de arquivo
 único, e `jurisprudencia_teses_stj`, com `indice.html` e uma página por edição que ele anuncia

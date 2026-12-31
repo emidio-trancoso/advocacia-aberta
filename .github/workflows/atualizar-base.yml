@@ -46,6 +46,14 @@ jobs:
           python3 ferramentas/manutencao/atualizar_sozinho.py \
             --excluir "$EXCLUIR" $RECOLETAR --relato "$RUNNER_TEMP/relato.json" --publicar
 
+      # A lei no dia em que sai: lista do Senado, texto do Planalto. É o que deixa a consulta dizer
+      # até quando um artigo vale e o que entra depois. A lei que ainda vai valer é relida a cada rodada.
+      - name: Ler as leis publicadas
+        if: ${{ !cancelled() }}
+        env:
+          TUDO: ${{ (inputs.recoletar || github.event.schedule == '47 6 * * 0') && '--tudo' || '' }}
+        run: python3 ferramentas/manutencao/leis_publicadas.py $TUDO --publicar
+
       # O STF recusa o coletor (BASE-057). O Muse baixa a exportação de repercussão geral e a
       # planilha do Informativo pelo navegador, escreve o resumo das leis novas e envia tudo
       # assinado para a caixa de entrada; aqui o pacote é conferido de novo e segue pelo mesmo

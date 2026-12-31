@@ -85,6 +85,8 @@ def blocos() -> dict[str, str]:
     lexico = json.loads((DATA / "lexico_juridico.json").read_text(encoding="utf-8"))
     equivalencias = next(valor for chave, valor in lexico.items() if chave != "_meta")
 
+    publicadas = json.loads((DATA / "leis_publicadas.json").read_text(encoding="utf-8"))["alteracoes"]
+
     saida: dict[str, str] = {}
     saida["cabecalho"] = tabela(
         ["Campo", "Valor"],
@@ -109,6 +111,7 @@ def blocos() -> dict[str, str]:
             ["Espelhos de acórdãos", "1", f"{milhar(espelhos['espelhos'])} acórdãos", f"{espelhos['orgaos']} órgãos uniformizadores do STJ"],
             ["Índices auxiliares", f"{inv['indices_legislacao']['arquivos']} em `indices/` + 2 de súmulas + índices embutidos", "derivados", "palavras-chave, termos de busca e anotações de vigência"],
             ["Declarações de método", "2", f"{len(limitacoes)} limitações + {len(equivalencias)} equivalências", "`limitacoes.json` e `lexico_juridico.json`, curados"],
+            ["Leis publicadas", "1", f"{milhar(len(publicadas))} mudanças de artigo", "o que já foi publicado e ainda não vale ou não foi consolidado"],
             ["Total em JSON", str(inv["arquivos_json"]), "—", f"{milhar(inv['tamanho_bytes'])} bytes, cerca de {megabytes} MB"],
         ],
         direita={1, 2},

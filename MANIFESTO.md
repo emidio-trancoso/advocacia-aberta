@@ -35,13 +35,14 @@ organiza o conhecimento jurídico — e mostra ao advogado o que, de fato, é tr
 
 ## A prova é pública
 
-Isto não fica na palavra. Toda mudança no acervo passa por uma régua fixa: **89 consultas reais**,
-julgadas uma a uma à mão, medem se a busca ainda devolve o que deveria — e uma mudança que piora
-esse resultado é barrada antes de entrar (ver a
+Isto não fica na palavra. Toda mudança no acervo passa por uma régua fixa: **103 consultas reais**,
+julgadas uma a uma à mão, medem se a busca ainda devolve o que deveria — e uma mudança no
+motor de busca que piora esse resultado é barrada antes de entrar; a atualização automática da base é
+medida logo depois de gravada (ver a
 [avaliação de recuperação](base-juridica/AVALIACAO-RECUPERACAO.md)). Cada correção fica
-[registrada em público](base-juridica/verificacoes/), com a fonte oficial que a motivou. A cada
-2 horas, uma [rotina automática](.github/workflows/atualizar-base.yml) relê o Planalto e o STJ, grava
-o que mudou e [mostra o antes e o depois](base-juridica/novidades.json). São **~52.795 registros**, cada um com link para a fonte oficial. E o método inteiro pode ser
+[registrada em público](base-juridica/verificacoes/), com a fonte oficial que a motivou. De hora em
+hora, uma [rotina automática](.github/workflows/atualizar-base.yml) relê o Planalto e o STJ, grava
+o que mudou e [mostra o antes e o depois](base-juridica/novidades.json). São **mais de 58 mil registros**, cada um com link para a fonte oficial. E o método inteiro pode ser
 visto rodando num [caso completo](casos/exemplo-trafico-sintetico/) — do primeiro documento à peça
 pronta.
 
@@ -85,7 +86,7 @@ Um trabalho jurídico assistido por IA que se sustenta em compromissos verificá
 - **O caso é do cliente.** Abre-se o método; processo, estratégia e dado sigiloso ficam privados.
 - **Quem assina responde.** A decisão é de quem tem OAB.
 
-Esses compromissos, em detalhe operacional, estão em [PRINCIPIOS.md](PRINCIPIOS.md).
+Esses compromissos, em detalhe operacional, estão nos [princípios operacionais](#princípios-operacionais), no fim desta página.
 
 Método aberto se constrói junto. Quem se reconhece nisto pode adotar, criticar, melhorar — e assinar.
 
@@ -107,3 +108,38 @@ signatários.
 > **Quer assinar?** Abra um *pull request* acrescentando seu nome a esta lista, no formato
 > `Nome — Cidade/UF · uma linha opcional`. Assinar significa concordar com os princípios acima —
 > não é oferta de serviço, publicidade nem captação de clientela.
+
+## Princípios operacionais
+
+A regra de execução de cada compromisso acima. Este trecho era o arquivo `PRINCIPIOS.md` e veio
+para cá em 31/12/2026, sem mudança de conteúdo.
+
+1. **O método é legível.** Entradas, etapas, critérios, saídas e limitações escritos para que o
+   profissional compreenda, critique e adapte — nunca uma caixa-preta.
+2. **A fonte vem antes da afirmação.** Fatos dependem dos documentos do caso; leis, súmulas e
+   precedentes, de fontes identificáveis. Cada item do acervo aponta para o original oficial.
+3. **A incerteza é declarada.** Sem fonte confirmada, o resultado registra a dúvida — nunca completa
+   a lacuna com o provável. O acervo publica cobertura, data e limites, e o protocolo proíbe inventar
+   fato ou citação.
+4. **O conhecimento é rastreável, e a prova se refaz.** A base declara origem, cobertura, data e
+   limitações; o procedimento registra o que foi lido, quais fontes usou e onde ficaram dúvidas. O
+   erro deve ser visível e localizável — e o sistema é público e reproduzível: quem quiser clona,
+   roda e confere.
+5. **O que é público não se cerca.** Legislação, súmulas e jurisprudência são de todos; organizá-las
+   para que uma IA as leia não as torna propriedade de quem organizou, nem justifica transformar o
+   acesso a um bem comum em barreira paga.
+6. **Abrimos o método, não os dados.** Protocolos, ferramentas e critérios de qualidade podem ser
+   compartilhados; autos, dados pessoais, credenciais, estratégias e comunicações de clientes
+   permanecem privados, sob controle do responsável pelo caso.
+7. **A tecnologia é substituível.** Os protocolos não pertencem a Claude, GPT ou qualquer
+   plataforma; agentes e modelos são executores intercambiáveis de um método que continua legível
+   por pessoas.
+8. **A execução local é preferível.** Sempre que razoável, dados sensíveis e processamento
+   permanecem no ambiente do profissional; enviar material a serviço externo exige decisão
+   consciente sobre necessidade, autorização, sigilo e risco.
+9. **A responsabilidade continua humana.** A Advocacia Aberta auxilia organização, pesquisa,
+   análise, redação e revisão. Não substitui julgamento profissional, validação da fonte,
+   responsabilidade ética nem a decisão de quem assina e utiliza o trabalho.
+10. **O conhecimento melhora pela revisão.** Protocolos, ferramentas e bases devem poder ser
+    criticados, testados e corrigidos, com curadoria, histórico de mudanças e critérios públicos de
+    qualidade — o que se aprimora, volta.

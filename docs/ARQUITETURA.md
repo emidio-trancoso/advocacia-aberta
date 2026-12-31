@@ -1,15 +1,13 @@
 # Arquitetura da Advocacia Aberta
 
-Este documento explica quais ativos o repositório possui, como eles se relacionam e
-qual estrutura o projeto pretende adotar. Ele separa deliberadamente o **estado
-atual** da **arquitetura-alvo**: a remodelagem conceitual vem antes da movimentação de
-pastas e da atualização das bases.
+Este documento explica quais ativos o repositório possui e como eles se relacionam.
+Descreve só o que existe hoje.
 
 ## A unidade do projeto
 
 A Advocacia Aberta existe para que o trabalho jurídico com IA seja **eficaz e confiável** —
 e sustenta que isso se resolve nos dados e no método, não no discurso (ver o
-[Manifesto](MANIFESTO.md)). Para entregar isso, combina três ativos principais:
+[Manifesto](../MANIFESTO.md)). Para entregar isso, combina três ativos principais:
 
 1. **conhecimento jurídico estruturado** — legislação, súmulas, temas e teses;
 2. **método jurídico explícito** — protocolos de contexto e de execução do trabalho;
@@ -70,9 +68,8 @@ Descrevem tarefas jurídicas com entrada, saída, passos, critérios de qualidad
 condições de parada. O acervo atual inclui organização, transcrição, diagnóstico,
 pesquisa, redação, revisão e diagramação.
 
-No estado atual, esses protocolos são materializados como Agent Skills. Na arquitetura
-alvo, o **protocolo** será a fonte conceitual; a skill será uma forma de distribuição e
-execução.
+Esses protocolos são distribuídos como Agent Skills: o **protocolo** é a fonte conceitual e a
+skill é a forma de distribuição e execução.
 
 ### 4. Motores e ferramentas
 
@@ -129,55 +126,6 @@ pelo Git por padrão, exceto pelo modelo vazio e sua documentação.
 | Gestão de contexto | `GERENCIAR-CONTEXTO.md` | Protocolo fundamental |
 | Casos | `casos/` | Espaço privado de trabalho |
 
-## Arquitetura-alvo
-
-```text
-advocacia-aberta/
-├── MANIFESTO.md
-├── README.md
-├── ARQUITETURA.md
-├── SIGILO-E-DADOS.md
-│
-├── protocolos/
-│   ├── fundamentais/
-│   │   ├── gerenciar-contexto/
-│   │   ├── verificar-fontes/
-│   │   ├── proteger-sigilo/
-│   │   └── registrar-incerteza/
-│   └── operacionais/
-│       ├── organizar-caso/
-│       ├── transcrever/
-│       ├── diagnosticar/
-│       ├── pesquisar-fontes/
-│       ├── redigir-peca/
-│       └── revisar-peca/
-│
-├── base-juridica/
-│   ├── CATALOGO.md
-│   ├── legislacao/
-│   ├── sumulas/
-│   ├── temas-repetitivos/
-│   └── jurisprudencia-em-teses/
-│
-├── motores/
-│   ├── vade-mecum/
-│   ├── pesquisa-tjpr/
-│   ├── transcricao/
-│   └── diagramacao/
-│
-├── adaptadores/
-│   ├── agent-skills/
-│   ├── claude/
-│   └── codex/
-│
-├── casos/
-└── testes/
-```
-
-Essa árvore é um destino, não uma descrição falsa do repositório atual. Migrações
-devem preservar histórico e interfaces funcionais; mudanças incompatíveis de caminho
-precisam ser explícitas e verificadas.
-
 ## Regras de dependência
 
 Para evitar novo acoplamento:
@@ -189,41 +137,6 @@ Para evitar novo acoplamento:
 5. casos privados nunca alimentam automaticamente a base pública;
 6. resultados derivados devem apontar documento ou fonte de origem;
 7. ausência de fonte é um estado válido e deve ser registrada.
-
-## Sequência de evolução
-
-### Fase 1 — Identidade e documentação
-
-Manifesto, proposta, arquitetura, vocabulário e fronteira de sigilo.
-
-### Fase 2 — Catálogo do que já existe
-
-Inventariar bases, motores e protocolos sem alterar seu conteúdo. Documentar cobertura,
-datas, fontes e lacunas conhecidas.
-
-**Estado:** catálogo estrutural inicial concluído em `base-juridica/CATALOGO.md`; a
-validação externa do conteúdo e da vigência permanece pendente.
-
-### Fase 3 — Migração estrutural
-
-Promover protocolos e base jurídica a componentes de primeira classe, mantendo
-adaptadores gerados para Claude e Codex.
-
-### Fase 4 — Confiabilidade dos dados
-
-Construir atualização reproduzível, validação, versionamento e testes das bases.
-
-**Estado:** coleta, transformação, validação, comparação e promoção controlada foram
-entregues no `BASE-004`. Correções materiais, snapshots publicados e testes de
-qualidade continuam no backlog da base.
-
-### Fase 5 — Governança e distribuição
-
-Definir contribuição, revisão, estados de maturidade, casos sintéticos e formas de
-instalação.
-
-**Estado:** licença de distribuição definida como `MIT`; os demais
-itens de governança e distribuição permanecem em construção.
 
 ## Critério de sucesso
 

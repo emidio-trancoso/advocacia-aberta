@@ -5,8 +5,7 @@ escritos em português, base jurídica estruturada, motores locais e uma conven�
 organizar casos. O público é advogado, não programador: use linguagem direta e
 mantenha o foco no trabalho jurídico.
 
-O projeto segue o [Manifesto da Advocacia Aberta](MANIFESTO.md): a alucinação não é a
-doença — é o sintoma; a doença é o dado ilegível. Por isso o método é explícito e a fonte
+O projeto segue o [Manifesto da Advocacia Aberta](MANIFESTO.md): o método é explícito e a fonte
 vem antes da afirmação. O método pode ser compartilhado, mas dados de clientes permanecem privados.
 Antes de trabalhar com material real, observe [SIGILO-E-DADOS.md](SIGILO-E-DADOS.md).
 
@@ -96,7 +95,7 @@ nunca tudo de uma vez sem necessidade.
   `python3 ferramentas/manutencao/auditar_base_juridica.py`.
 - Não corrija divergência de conteúdo jurídico apenas para fazer a contagem fechar.
   Confirme a fonte oficial e registre data, mudança e validação.
-- Quando a pergunta for **"está atualizado de fato?"**, o sinal de cada 2 horas
+- Quando a pergunta for **"está atualizado de fato?"**, o sinal de hora em hora
   não responde: ele vê sinal de mudança, não conteúdo. A resposta vem da conferência
   completa (recoleta e comparação de tudo), com roteiro em
   `base-juridica/ATUALIZACAO.md`. Em 29/07/2026 o sinal deu "sem mudança" nas 288
@@ -142,4 +141,4 @@ quem optou por não se identificar não é do mantenedor.
 
 `GERENCIAR-CONTEXTO.md` é um protocolo fundamental, aplicável a todos os protocolos. Ele
 define delimitação, legibilidade, seleção, memória externa, condições de parada e
-registro de cobertura. Os termos estão em `GLOSSARIO.md`.
+registro de cobertura. Os termos estão em `docs/GLOSSARIO.md`.

@@ -152,4 +152,4 @@ o que falta.
 > **Regra de bolso:** contexto confiável é legível, suficiente, rastreável e mínimo.
 
 Consulte também a [Política de sigilo e dados](SIGILO-E-DADOS.md) e o
-[Glossário](GLOSSARIO.md).
+[Glossário](docs/GLOSSARIO.md).

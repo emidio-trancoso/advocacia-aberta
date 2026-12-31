@@ -135,3 +135,8 @@ class DepositosNovos(unittest.TestCase):
     def test_manifesto_sem_data_legivel_fica_de_fora(self) -> None:
         (self.pasta / "informativo_stf" / "manifesto.json").write_text('{"baixado_em": "ontem"}', encoding="utf-8")
         self.assertEqual(auto.depositos_novos(self.pasta, ["informativo_stf"], {}), {})
+
+    def test_catalogo_compara_com_a_ultima_conferencia_e_nao_com_a_recoleta(self) -> None:
+        registro = {"informativo_stf": {"recoletado_em": "2026-11-23T00:00:00+00:00", "conferido_em": "2026-12-31T09:00:00+00:00"}}
+        self.assertEqual(auto.depositos_novos(self.pasta, ["informativo_stf"], registro, campo="conferido_em"), {})
+        self.assertIn("informativo_stf", auto.depositos_novos(self.pasta, ["informativo_stf"], registro))

@@ -127,5 +127,100 @@ class ImportarDeposito(unittest.TestCase):
             self.assertEqual(len(conjuntos[conjunto]["fontes"]), 1)
 
 
+URL_SUMULAS = "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=30"
+CONFIG_SUMULAS = {
+    "adaptador": "sumulas_stf_html_v1",
+    "chave_colecao": "sumulas",
+    "destino": "sumulas_stf.json",
+    "fontes": [{"id": "catalogo", "url": URL_SUMULAS, "arquivo_bruto": "catalogo.html"}],
+}
+
+
+def catalogo(*rotulos: str) -> bytes:
+    itens = "".join(
+        f'<div class="sumula-item"><a href="sumariosumulas.asp?base=30&sumula={100 + i}">{r}</a></div>'
+        for i, r in enumerate(rotulos)
+    )
+    return f"<!DOCTYPE html><html><body>{itens}</body></html>".encode()
+
+
+class SinalDoDeposito(unittest.TestCase):
+    """O catálogo depositado das súmulas do STF dá sinal; nunca vira bruto."""
+
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        raiz = Path(self.tmp.name)
+        self.deposito = raiz / "deposito"
+        self.publicados = raiz / "publicados"
+        self.publicados.mkdir()
+        (self.publicados / "sumulas_stf.json").write_text(
+            json.dumps({"sumulas": {"1": {"status": "ativa"}, "2": {"status": "cancelada"}}}), encoding="utf-8"
+        )
+
+    def depositar(self, conteudo: bytes, horas: float = 2) -> None:
+        pasta = self.deposito / "sumulas_stf"
+        pasta.mkdir(parents=True, exist_ok=True)
+        (pasta / "catalogo.html").write_bytes(conteudo)
+        (pasta / "manifesto.json").write_text(
+            json.dumps({
+                "conjunto": "sumulas_stf",
+                "baixado_em": (AGORA - timedelta(hours=horas)).isoformat(),
+                "url_oficial": URL_SUMULAS,
+                "como": "navegador, rotina diária",
+                "arquivos": [{"nome": "catalogo.html", "bytes": len(conteudo), "sha256": hashlib.sha256(conteudo).hexdigest()}],
+            }),
+            encoding="utf-8",
+        )
+
+    def sinal(self, config: dict = CONFIG_SUMULAS):
+        return base.sinal_do_deposito("sumulas_stf", config, self.deposito, self.publicados, AGORA)
+
+    def test_catalogo_igual_a_base_e_sem_mudanca_na_hora_do_download(self) -> None:
+        self.depositar(catalogo("Súmula 1", "Súmula 2 cancelada"))
+        quando, itens = self.sinal()
+        self.assertEqual(quando, "2026-12-31T10:00:00+00:00")
+        self.assertEqual((itens[0]["situacao"], itens[0]["verbetes"]), ("sem_mudanca", []))
+
+    def test_verbete_novo_e_apontado_pelo_numero(self) -> None:
+        self.depositar(catalogo("Súmula 1", "Súmula 2 cancelada", "Súmula 3"))
+        _, itens = self.sinal()
+        self.assertEqual((itens[0]["situacao"], itens[0]["verbetes"]), ("mudou", ["3"]))
+
+    def test_troca_de_estado_com_contagens_iguais_e_vista(self) -> None:
+        self.depositar(catalogo("Súmula 1 cancelada", "Súmula 2"))
+        _, itens = self.sinal()
+        self.assertEqual((itens[0]["situacao"], itens[0]["verbetes"]), ("mudou", ["1", "2"]))
+
+    def test_catalogo_vencido_nao_da_sinal(self) -> None:
+        self.depositar(catalogo("Súmula 1", "Súmula 2 cancelada"), horas=72)
+        with self.assertRaisesRegex(RuntimeError, "vencido"):
+            self.sinal()
+
+    def test_pagina_sem_sumula_e_recusada(self) -> None:
+        self.depositar(b"<html><body>Acesso negado</body></html>")
+        with self.assertRaisesRegex(RuntimeError, "não contém súmulas"):
+            self.sinal()
+
+    def test_manifesto_sem_lista_de_arquivos_e_recusado_sem_derrubar(self) -> None:
+        self.depositar(catalogo("Súmula 1"))
+        caminho = self.deposito / "sumulas_stf" / "manifesto.json"
+        manifesto = json.loads(caminho.read_text(encoding="utf-8"))
+        for ruim in (None, "catalogo.html", ["catalogo.html"]):
+            manifesto["arquivos"] = ruim
+            caminho.write_text(json.dumps(manifesto), encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, "lista de arquivos"):
+                self.sinal()
+
+    def test_conjunto_de_arquivo_unico_nao_tem_sinal_por_deposito(self) -> None:
+        with self.assertRaisesRegex(RuntimeError, "não há sinal"):
+            self.sinal(CONFIG)
+
+    def test_catalogo_nao_entra_como_bruto(self) -> None:
+        self.depositar(catalogo("Súmula 1"))
+        with self.assertRaisesRegex(RuntimeError, "não entra por depósito"):
+            base.importar_deposito("sumulas_stf", CONFIG_SUMULAS, self.deposito, self.deposito, {"conjuntos": {}}, AGORA)
+
+
 if __name__ == "__main__":
     unittest.main()

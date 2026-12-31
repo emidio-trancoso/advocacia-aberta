@@ -55,12 +55,12 @@ import {
   TOTAL_ORGAOS_ESPELHOS,
 } from "./search/espelhos_stj.js";
 import {
-  buscarLegislacao,
   CODIGOS_DISPONIVEIS,
   formatArtigo,
   listarLegislacaoDisponivel,
   normalizarCodigo,
 } from "./search/legislacao.js";
+import { consultarLegislacao } from "./search/pergunta.js";
 import {
   formatCobertura,
   rodapeSnapshot,
@@ -558,9 +558,9 @@ Use antes de concluir que algo "não existe": resultado vazio pode ser lacuna de
         };
       }
 
-      const results = buscarLegislacao(query, codigo, limit);
+      const { codigo: alvo, resultados: results } = consultarLegislacao(query, codigo, limit);
       if (results.length === 0) {
-        const alcance = codigo === "todos" ? [] : [codigo];
+        const alcance = alvo === "todos" ? [] : [alvo];
         return {
           content: [
             {

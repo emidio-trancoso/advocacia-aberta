@@ -4,7 +4,7 @@
 | Campo | Valor |
 |---|---|
 | Contagens | geradas dos arquivos publicados por `gerar_catalogo.py`; não são escritas à mão |
-| Arquivo mais recente da base | 2026-12-30 |
+| Arquivo mais recente da base | 2026-12-31 |
 | Local atual dos dados | `ferramentas/pesquisa/vade-mecum/data/` |
 | Escopo | inventário, metadados, cobertura do motor e rastreabilidade interna |
 <!-- /gerado:cabecalho -->
@@ -35,11 +35,11 @@ python3 ferramentas/manutencao/auditar_base_juridica.py --json
 | Jurisprudência em Teses | 1 | 3.526 teses | 284 edições do STJ |
 | Temas repetitivos | 1 | 1.513 temas | STJ |
 | Temas de repercussão geral | 1 | 1.507 temas | STF |
-| Informativo STF | 1 | 11.669 julgados | 1.229 edições do STF |
+| Informativo STF | 1 | 11.674 julgados | 1.230 edições do STF |
 | Espelhos de acórdãos | 1 | 15.797 acórdãos | 4 órgãos uniformizadores do STJ |
 | Índices auxiliares | 554 em `indices/` + 2 de súmulas + índices embutidos | derivados | palavras-chave, termos de busca e anotações de vigência |
 | Declarações de método | 2 | 17 limitações + 3 equivalências | `limitacoes.json` e `lexico_juridico.json`, curados |
-| Total em JSON | 289 | — | 107.341.233 bytes, cerca de 107 MB |
+| Total em JSON | 289 | — | 107.349.450 bytes, cerca de 107 MB |
 <!-- /gerado:visao-geral -->
 
 Os números acima são contados diretamente nos JSONs a cada atualização da base. `gerado_em` e `generatedAt`
@@ -392,10 +392,10 @@ na base Qlik, e está registrado como limitação no [BACKLOG.md](BACKLOG.md).
 | Campo | Valor observado |
 |---|---:|
 | Arquivo | `informativo_stf.json` |
-| Gerado em | 2026-12-14 |
-| Julgados | 11.669 |
-| Edições distintas | 1.229 (numeradas de 1 a 1.240) |
-| Julgados com tese registrada | 869 |
+| Gerado em | 2026-12-31 |
+| Julgados | 11.674 |
+| Edições distintas | 1.230 (numeradas de 1 a 1.241) |
+| Julgados com tese registrada | 870 |
 <!-- /gerado:informativo -->
 
 O `BASE-025` incorporou o Informativo STF — uma **compilação institucional**, como a

@@ -2,6 +2,74 @@
  "significado": "O que mudou na base a cada atualização, comparando o texto publicado antes com o que a fonte oficial traz agora. promovido_em é quando a mudança entrou na base, e não a data de publicação da norma ou da decisão. natureza: norma = a página oficial passou a citar a norma que alterou o dispositivo (em normas); pagina = o texto da página ou a leitura dela mudou sem norma nova citada; tribunal = súmula, tema, tese, informativo ou acórdão.",
  "lotes": [
   {
+   "promovido_em": "2026-12-31T02:26:57+00:00",
+   "conjunto": "informativo_stf",
+   "arquivo": "informativo_stf.json",
+   "nome": "Informativo do STF",
+   "incluidos": 5,
+   "alterados": 0,
+   "retirados": 0,
+   "so_registro": 0,
+   "itens": [
+    {
+     "id": "INF_1241_001",
+     "tipo": "incluido",
+     "rotulo": "Informativo 1241: ADI 2945",
+     "natureza": "tribunal",
+     "depois": {
+      "titulo": "Emendas parlamentares em matéria de iniciativa reservada, provimento derivado e modulação de efeitos para preservar atos singulares de enquadramento",
+      "resumo": "São inconstitucionais – por violarem a iniciativa privativa do Chefe do Poder Executivo, a vedação ao aumento de despesa, a exigência de concurso público e a reserva de lei complementar – dispositivos de lei estadual oriundos de emendas parlamentares que concedem vantagens remuneratórias, criam cargos em comissão, fixam data-base para revisão geral anual, instituem aposentadoria especial e permitem provimento derivado, admitida, por razões de segurança jurídica e proteção da confiança legítima, a modulação dos efeitos da decisão para preservar atos singulares de enquadramento, promoções e benefícios consolidados ao longo de mais de duas décadas.",
+      "situacao": "Concluído"
+     }
+    },
+    {
+     "id": "INF_1241_002",
+     "tipo": "incluido",
+     "rotulo": "Informativo 1241: ADI 5905",
+     "natureza": "tribunal",
+     "depois": {
+      "titulo": "Convenção nº 169 da OIT: direito à consulta prévia e territorialidade dos povos indígenas e comunidades tradicionais",
+      "teseJulgado": "São compatíveis com a Constituição as disposições da Convenção 169 da OIT que asseguram aos povos indígenas e comunidades tradicionais o direito à consulta livre, prévia e informada e o direito à territorialidade.",
+      "resumo": "São compatíveis com a Constituição Federal – por concretizarem direitos fundamentais de participação e proteção territorial sem conferir poder de veto às comunidades nem alterar a titularidade da União sobre as terras indígenas – as disposições da Convenção nº 169 da Organização Internacional do Trabalho (OIT) que asseguram aos povos indígenas e às comunidades tradicionais o direito à consulta livre, prévia e informada e o direito à territorialidade.",
+      "situacao": "Concluído"
+     }
+    },
+    {
+     "id": "INF_1241_003",
+     "tipo": "incluido",
+     "rotulo": "Informativo 1241: ADI 6528",
+     "natureza": "tribunal",
+     "depois": {
+      "titulo": "Liberação de atividades econômicas e aprovação tácita de atos públicos",
+      "resumo": "São constitucionais — por conciliarem a livre iniciativa com a proteção ao meio ambiente e aos direitos dos povos indígenas, quilombolas e demais comunidades tradicionais — as normas da Lei da Liberdade Econômica que dispensam autorização prévia para atividades de baixo risco, admitem a aprovação tácita de solicitações de liberação e vedam exigências compensatórias abusivas no direito urbanístico, as quais não alcançam o licenciamento ambiental nem os atos de proteção desses povos e comunidades.",
+      "situacao": "Concluído"
+     }
+    },
+    {
+     "id": "INF_1241_004",
+     "tipo": "incluido",
+     "rotulo": "Informativo 1241: ADI 7945",
+     "natureza": "tribunal",
+     "depois": {
+      "titulo": "ICMS: benefício fiscal relativo a operações com produtos da cesta básica condicionado à produção local, à localização do estabelecimento e à etapa industrial",
+      "resumo": "É inconstitucional – por violar a proibição da discriminação tributária entre bens e serviços em razão de sua procedência ou destino (CF/1988, art. 152) – norma estadual que condiciona benefícios fiscais do Imposto sobre Circulação de Mercadorias e Serviços (ICMS) relativos a operações com produtos da cesta básica à produção local, à localização do estabelecimento no território estadual ou à realização das operações internas exclusivamente por estabelecimento industrial.",
+      "situacao": "Concluído"
+     }
+    },
+    {
+     "id": "INF_1241_005",
+     "tipo": "incluido",
+     "rotulo": "Informativo 1241: ADPF 881",
+     "natureza": "tribunal",
+     "depois": {
+      "titulo": "Incidência do crime de prevaricação no caso de atividade de livre convencimento motivado dos membros do Ministério Público e do Poder Judiciário",
+      "resumo": "O art. 319 do Código Penal, que tipifica o delito de prevaricação, foi recepcionado pela Constituição de 1988 e aplica-se aos membros da magistratura e do Ministério Público, uma vez que a independência funcional e as prerrogativas institucionais não afastam a possibilidade de responsabilização penal quando presentes os elementos constitutivos do delito.",
+      "situacao": "Concluído"
+     }
+    }
+   ]
+  },
+  {
    "promovido_em": "2026-12-30T23:24:39+00:00",
    "conjunto": "temas_repetitivos_stj",
    "arquivo": "flash_temas_stj.json",

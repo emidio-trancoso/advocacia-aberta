@@ -29,11 +29,12 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from socketserver import TCPServer
 from typing import Any
 
 CHAVES = Path(__file__).resolve().parents[2] / "implantacao" / "chaves-de-deposito"
 ASSUNTO = "deposito-advocacia-aberta"
-CONJUNTOS = ("informativo_stf", "temas_rg_stf", "sumulas_stj", "resumos")
+CONJUNTOS = ("informativo_stf", "temas_rg_stf", "sumulas_stj", "sumulas_stf", "sumulas_vinculantes", "resumos")
 LIMITE = 20 * 1024 * 1024
 LIMITE_ABERTO = 48 * 1024 * 1024
 NOME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,99}")
@@ -114,6 +115,13 @@ def guardar(pacote: bytes, conjunto: str, pasta: Path, chaves: Path = CHAVES) ->
     parcial.write_bytes(pacote)
     os.replace(parcial, destino)
     return manifesto
+
+
+class Servidor(ThreadingHTTPServer):
+    def server_bind(self) -> None:
+        # O servidor padrão consulta o DNS para saber o próprio nome, e aqui a rede é bloqueada: eram 30 s parado.
+        TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
 
 
 def atendente(pasta: Path, chaves: Path) -> type[BaseHTTPRequestHandler]:
@@ -201,7 +209,7 @@ def main() -> int:
         if args.relato:
             args.relato.write_text(json.dumps({"promovidos": [], "falhas": falhas}, ensure_ascii=False), encoding="utf-8")
     else:
-        ThreadingHTTPServer(("127.0.0.1", args.porta), atendente(args.pasta, CHAVES)).serve_forever()
+        Servidor(("127.0.0.1", args.porta), atendente(args.pasta, CHAVES)).serve_forever()
     return 0
 
 

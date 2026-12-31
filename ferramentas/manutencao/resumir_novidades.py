@@ -319,7 +319,11 @@ def main() -> int:
                 print(f"{norma}: fica para a próxima rodada: {falha}", file=sys.stderr)
     if not novos:
         return 0
-    ordenados = sorted(por_norma.values(), key=lambda r: (r["promovido_em"], r["norma"]), reverse=True)
+    # Pela data da lei; sem ela, pela data em que a base mudou.
+    ordenados = sorted(
+        por_norma.values(),
+        key=lambda r: (r.get("publicada_em") or r["promovido_em"][:10], r["promovido_em"], r["norma"]), reverse=True,
+    )
     RESUMOS.write_text(
         json.dumps({
             "significado": SIGNIFICADO,

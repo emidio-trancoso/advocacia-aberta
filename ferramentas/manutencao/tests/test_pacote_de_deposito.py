@@ -72,7 +72,7 @@ class PacoteTest(unittest.TestCase):
     def test_envia_e_busca(self):
         caixa = self.pasta / "caixa"
         caixa.mkdir()
-        servidor = pd.Servidor(("127.0.0.1", 0), pd.atendente(caixa, self.chaves))
+        servidor = pd.ThreadingHTTPServer(("127.0.0.1", 0), pd.atendente(caixa, self.chaves))
         servidor.RequestHandlerClass.log_message = lambda *a: None
         threading.Thread(target=servidor.serve_forever, daemon=True).start()
         self.addCleanup(servidor.server_close)

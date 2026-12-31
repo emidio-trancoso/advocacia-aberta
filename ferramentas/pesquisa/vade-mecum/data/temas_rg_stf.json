@@ -3,47 +3,19 @@
     "version": "1.0",
     "tipo": "temas_repercussao_geral",
     "tribunal": "STF",
-    "totalTemas": 1507,
-    "totalTemasNaFonte": 1510,
-    "excluidosPorLacunaDaFonte": [
-      {
-        "numero": 1508,
-        "leadingCase": "ARE 1628795",
-        "relator": "MINISTRO PRESIDENTE",
-        "situacao": "Em julgamento",
-        "repercussao": "Não há (questão infraconstitucional)",
-        "motivo": "titulo vazio na exportacao oficial",
-        "paginaTema": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=1508"
-      },
-      {
-        "numero": 1509,
-        "leadingCase": "ARE 1595837",
-        "relator": "MINISTRO PRESIDENTE",
-        "situacao": "Em julgamento",
-        "repercussao": "Não há (questão infraconstitucional)",
-        "motivo": "titulo vazio na exportacao oficial",
-        "paginaTema": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=1509"
-      },
-      {
-        "numero": 1510,
-        "leadingCase": "ARE 1610544",
-        "relator": "MINISTRO PRESIDENTE",
-        "situacao": "Em julgamento",
-        "repercussao": "Não há (questão infraconstitucional)",
-        "motivo": "titulo vazio na exportacao oficial",
-        "paginaTema": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=1510"
-      }
-    ],
+    "totalTemas": 1511,
+    "totalTemasNaFonte": 1511,
+    "excluidosPorLacunaDaFonte": [],
     "temasComTese": 1319,
-    "generatedAt": "2026-12-14T21:06:26+00:00",
+    "generatedAt": "2026-12-31T02:47:48+00:00",
     "situacoes": {
-      "Acórdão de Repercussão Geral publicado": 140,
+      "Acórdão de Repercussão Geral publicado": 143,
       "Acórdão de mérito publicado": 35,
       "Analisada Preliminar de Repercussão Geral": 6,
       "Cancelado": 22,
-      "Em julgamento": 4,
-      "Mérito julgado": 11,
-      "Trânsito em Julgado": 1289
+      "Em julgamento": 2,
+      "Mérito julgado": 12,
+      "Trânsito em Julgado": 1291
     },
     "descricao": "Temas de Repercussão Geral do STF extraídos da exportação oficial",
     "source": {
@@ -54,7 +26,7 @@
         "temaUrlTemplate": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema={numero}"
       },
       "method": "Tabela HTML (application/vnd.ms-excel) do exportarDados.asp parseada com a biblioteca padrão; mojibake corrigido por célula (cp1252→utf-8).",
-      "collectedAt": "2026-12-14T21:06:26+00:00",
+      "collectedAt": "2026-12-31T02:47:48+00:00",
       "limitacoes": "A coluna 'Assuntos' do export duplica 'Descrição', então a taxonomia de assuntos não é fornecida por esta rota. O flag de suspensão nacional (art. 1.035, §5º, CPC) não existe nas rotas estáticas — só na base Qlik do STF. Tema que a exportação traz sem título fica fora da coleção e é listado em excluidosPorLacunaDaFonte (BASE-048)."
     },
     "transformacao": "temas_rg_stf_html_v1"
@@ -20630,7 +20602,7 @@
       "titulo": "Constitucionalidade do compartilhamento com o Ministério Público Eleitoral, para fins de apuração de irregularidades em doações eleitorais, dos dados fiscais de pessoas físicas e jurídicas obtidos com base em convênio firmado entre a Receita Federal e o Tribunal Superior Eleitoral, sem autorização prévia do Poder Judiciário.",
       "descricao": "Recurso extraordinário em que se discute à luz do artigo 5º, X, da Constituição Federal a constitucionalidade do compartilhamento com o Ministério Público Eleitoral, para fins de apuração de irregularidades em doações eleitorais, dos dados fiscais de pessoas físicas e jurídicas obtidos com base em convênio firmado pela Portaria Conjunta SRF-TSE 74/2006, entre a Receita Federal e o Tribunal Superior Eleitoral, sem autorização prévia do Poder Judiciário.",
       "repercussao": "Há",
-      "situacao": "Acórdão de Repercussão Geral publicado",
+      "situacao": "Mérito julgado",
       "dataJulgamento": "18/12/2020",
       "tese": "",
       "dataTese": "",
@@ -25053,7 +25025,7 @@
       "titulo": "Cobrança de honorários advocatícios contratados com a entidade sindical em execuções individuais de sentença.",
       "descricao": "Recurso extraordinário em que se discute à luz do artigo 8º; I; e III, da Constituição Federal, se o contrato de prestação de serviços advocatícios celebrado com sindicato, para a defesa de interesses em ação coletiva, autoriza a retenção de honorários contratuais em execuções individuais de sentença coletiva.",
       "repercussao": "Não há (questão infraconstitucional)",
-      "situacao": "Acórdão de Repercussão Geral publicado",
+      "situacao": "Trânsito em Julgado",
       "dataJulgamento": "14/12/2024",
       "tese": "É infraconstitucional e pressupõe o exame de matéria fática e contratual a controvérsia sobre a possibilidade de o contrato celebrado com sindicato, para a defesa de interesses em ação coletiva, permitir a retenção de honorários advocatícios contratuais em execuções individuais.",
       "dataTese": "14/12/2024",
@@ -26064,7 +26036,7 @@
       "titulo": "Controle pelo Poder Judiciário do ato administrativo de heteroidentificação de candidatos que concorrem às vagas reservadas a pessoas pretas e pardas em concurso público.",
       "descricao": "Recurso extraordinário em que se discute, à luz do artigo 2º, da Constituição Federal, a possibilidade de o Poder Judiciário controlar o ato administrativo de heteroidentificação de candidatos que concorrem às vagas reservadas a pessoas pretas e pardas em concurso público, para garantia de contraditório e ampla defesa, bem como a análise de cláusulas do edital do concurso a controvérsia sobre a adequação de critérios e de fundamentos do ato de exclusão de candidato por comissão de heteroidentificação.",
       "repercussao": "Há (com reafirmação de jurisprudência)",
-      "situacao": "Acórdão de mérito publicado",
+      "situacao": "Trânsito em Julgado",
       "dataJulgamento": "06/09/2025",
       "tese": "1. O Poder Judiciário pode controlar o ato administrativo de heteroidentificação de candidatos que concorrem às vagas reservadas a pessoas pretas e pardas em concurso público, para garantia de contraditório e ampla defesa; 2. É fática e pressupõe a análise de cláusulas do edital do concurso a controvérsia sobre a adequação de critérios e de fundamentos do ato de exclusão de candidato por comissão de heteroidentificação.",
       "dataTese": "06/09/2025",
@@ -27541,7 +27513,7 @@
       "titulo": "Direito ao salário-maternidade da segurada contribuinte individual, especial ou facultativa que verteu uma única contribuição, sem cumprimento de período de carência.",
       "descricao": "Recurso extraordinário em que se discute, à luz do decidido pelo Supremo Tribunal Federal nas Ações Diretas de Inconstitucionalidade 2.110 e 2.111, o direito ao salário-maternidade da gestante que verteu uma única contribuição à previdência, de modo a garantir a qualidade de segurada (contribuinte individual, segurada especial ou segurada facultativa), sem o cumprimento do período de carência de 10 meses, cuja exigência foi declarada inconstitucional.",
       "repercussao": "Há",
-      "situacao": "Analisada Preliminar de Repercussão Geral",
+      "situacao": "Acórdão de Repercussão Geral publicado",
       "dataJulgamento": "",
       "tese": "",
       "dataTese": "",
@@ -27559,7 +27531,7 @@
       "titulo": "Manutenção na folha de antecedentes criminais de registros de investigações e de ações penais encerradas por absolvição ou extinção da punibilidade.",
       "descricao": "Recurso extraordinário em que se discute, à luz do art. 5º, incisos X, XXXIII, LX e LXXIX; do art. 37, caput; do art. 93, inciso IX; e do art. 144 da Constituição Federal, (i) se é compatível com a Constituição a manutenção, na folha de antecedentes criminais, de registros de investigações e de ações penais encerradas por absolvição ou extinção da punibilidade; e (ii) se, nessas hipóteses, os autos e os registros do distribuidor devem permanecer acessíveis ao público após o trânsito em julgado, ou se é admissível alguma forma de restrição à sua publicidade.",
       "repercussao": "Há",
-      "situacao": "Analisada Preliminar de Repercussão Geral",
+      "situacao": "Acórdão de Repercussão Geral publicado",
       "dataJulgamento": "",
       "tese": "",
       "dataTese": "",
@@ -27577,7 +27549,7 @@
       "titulo": "Natureza jurídica da participação nos lucros e resultados (PLR) e sua identidade com a gratificação semestral instituída por regulamento do empregador, bem como extensão da parcela aos aposentados, em face do alcance das normas coletivas de trabalho.",
       "descricao": "Descrição: Recurso extraordinário em que se discute, à luz dos artigos 7º; XI; XXVI; 8º; III e VII, da Constituição Federal, se a participação nos lucros e resultados (PLR), prevista em norma coletiva de trabalho, possui a mesma natureza jurídica da gratificação semestral instituída por norma regulamentar do empregador, bem como se as normas coletivas supervenientes alcançam os aposentados que incorporaram ao seu patrimônio jurídico o direito ao recebimento da gratificação.",
       "repercussao": "Não há (questão infraconstitucional)",
-      "situacao": "Analisada Preliminar de Repercussão Geral",
+      "situacao": "Acórdão de Repercussão Geral publicado",
       "dataJulgamento": "",
       "tese": "",
       "dataTese": "",
@@ -27595,7 +27567,7 @@
       "titulo": "Reconhecimento da continuidade delitiva entre apropriação indébita previdenciária (art. 168-A do Código Penal) e sonegação de contribuição previdenciária (art. 337-A do Código Penal) e da desnecessidade de dolo específico.",
       "descricao": "Recurso extraordinário em que se discute, à luz dos artigos 1º; III; 5º; XXXIX; XL; XLV; XLVI; LIV; LV; LVII; e 93; IX, da Constituição Federal, (i) se é possível o reconhecimento da continuidade delitiva entre apropriação indébita previdenciária (art. 168-A do Código Penal) e sonegação de contribuição previdenciária (art. 337-A do Código Penal); e (ii) se a comprovação desses crimes exige dolo específico ou se basta o dolo genérico.",
       "repercussao": "Não há (questão infraconstitucional)",
-      "situacao": "Em julgamento",
+      "situacao": "Acórdão de Repercussão Geral publicado",
       "dataJulgamento": "",
       "tese": "",
       "dataTese": "",
@@ -27612,8 +27584,8 @@
       "relator": "MINISTRO PRESIDENTE",
       "titulo": "Efeito da declaração de prescrição intercorrente do auto de infração ambiental no termo de embargo.",
       "descricao": "Recursos extraordinários em que se discute, à luz dos artigos 5°; LV; 93; IX; e 225, da Constituição Federal, se a declaração de prescrição intercorrente do auto de infração atinge também o termo de embargo, ou se tal medida estaria protegida pela imprescritibilidade da pretensão de reparação do dano ambiental.",
-      "repercussao": "Não há (questão infraconstitucional)",
-      "situacao": "Em julgamento",
+      "repercussao": "Há",
+      "situacao": "Acórdão de Repercussão Geral publicado",
       "dataJulgamento": "",
       "tese": "",
       "dataTese": "",
@@ -27630,8 +27602,8 @@
       "relator": "MINISTRO PRESIDENTE",
       "titulo": "Constitucionalidade dos mecanismos de transparência salarial e de mitigação das desigualdades remuneratórias entre mulheres e homens, instituídos pela Lei nº 14.611/2023 e regulamentados pelo Decreto nº 11.795/2023 e pela Portaria MTE nº 3.714/2023.",
       "descricao": ": Recursos extraordinários em que se discute, à luz dos artigos 5º; I; 7º; XX; XXX; 84; IV; 87; parágrafo único; II, da Constituição Federal, a constitucionalidade dos mecanismos de transparência, de fiscalização, de correção de distorções remuneratórias e de promoção da política pública dirigida à concretização da igualdade entre mulheres e homens no âmbito das relações de trabalho, instituídos pela Lei nº 14.611/2023 e regulamentados pelo Decreto nº 11.795/2023 e pela Portaria MTE nº 3.714/2023.",
-      "repercussao": "Não há (questão infraconstitucional)",
-      "situacao": "Em julgamento",
+      "repercussao": "Há (com reafirmação de jurisprudência)",
+      "situacao": "Acórdão de mérito publicado",
       "dataJulgamento": "",
       "tese": "",
       "dataTese": "",
@@ -27640,6 +27612,78 @@
         "paginaTema": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=1507",
         "manifestacao": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verPronunciamento.asp?pronunciamento=12775922",
         "detalhamento": "https://portal.stf.jus.br/jurisprudenciaRepercussao/detalharProcesso.asp?numeroTema=1507"
+      }
+    },
+    "1508": {
+      "numero": 1508,
+      "leadingCase": "ARE 1628795",
+      "relator": "MINISTRO PRESIDENTE",
+      "titulo": "Limites da atuação do Poder Judiciário nos processos administrativos de autorização para criação de vagas em cursos de graduação em Medicina, assentada a constitucionalidade do chamamento público na ADC 81.",
+      "descricao": "Recurso extraordinário em que se discute, à luz dos artigos 2º; 5º; II; LXXVIII; e 37; caput, da Constituição Federal, e assentada a constitucionalidade do prévio chamamento público (ADC 81 e ADI 7.187), os limites da atuação do Poder Judiciário nas controvérsias relativas aos processos administrativos de autorização para criação de vagas em cursos de Medicina, especialmente quanto: (i) à possibilidade de fixação judicial de prazo para que o Ministério da Educação conclua a análise dos processos administrativos; (ii) ao controle judicial da validade e da aplicação temporal da Portaria SERES nº 531/2023 e congêneres; e (iii) à possibilidade de determinação judicial de criação de vagas ou de realização de processos seletivos, independentemente de autorização administrativa ou mesmo diante de decisão de indeferimento do Ministério da Educação.",
+      "repercussao": "Há",
+      "situacao": "Analisada Preliminar de Repercussão Geral",
+      "dataJulgamento": "",
+      "tese": "",
+      "dataTese": "",
+      "observacao": "",
+      "links": {
+        "paginaTema": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=1508",
+        "manifestacao": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verPronunciamento.asp?pronunciamento=12798385",
+        "detalhamento": "https://portal.stf.jus.br/jurisprudenciaRepercussao/detalharProcesso.asp?numeroTema=1508"
+      }
+    },
+    "1509": {
+      "numero": 1509,
+      "leadingCase": "ARE 1595837",
+      "relator": "MINISTRO PRESIDENTE",
+      "titulo": "Acesso à justiça diante da violação de direitos fundamentais decorrente do domínio territorial exercido por organizações criminosas.",
+      "descricao": "Recurso extraordinário em que se discute, à luz dos artigos 1º; III; 5º; I; XXXV; LIV; LXXVII; e 93; IX, da Constituição Federal, (i) o alcance da garantia constitucional de acesso à justiça diante da violação de direitos fundamentais decorrente do domínio territorial exercido por organizações criminosas; e (ii) a definição de parâmetros constitucionais que permitam compatibilizar o dever estatal de assegurar a efetividade da tutela jurisdicional com o dever de resguardar direitos igualmente fundamentais de pessoas alheias à lide.",
+      "repercussao": "Há",
+      "situacao": "Analisada Preliminar de Repercussão Geral",
+      "dataJulgamento": "",
+      "tese": "",
+      "dataTese": "",
+      "observacao": "",
+      "links": {
+        "paginaTema": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=1509",
+        "manifestacao": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verPronunciamento.asp?pronunciamento=12797917",
+        "detalhamento": "https://portal.stf.jus.br/jurisprudenciaRepercussao/detalharProcesso.asp?numeroTema=1509"
+      }
+    },
+    "1510": {
+      "numero": 1510,
+      "leadingCase": "ARE 1610544",
+      "relator": "MINISTRO PRESIDENTE",
+      "titulo": "Restrição de pensão especial às pessoas com Transtorno do Espectro Autista de nível 3, com base exclusivamente em critério clínico, sem avaliação biopsicossocial.",
+      "descricao": "Recurso extraordinário em que se discute, à luz dos artigos 1º; III; 5º; § 3º, da Constituição Federal e do artigo 1º da Convenção sobre os Direitos das Pessoas com Deficiência (Decreto 6.949/2009), se é constitucional lei estadual que restringe pensão especial às pessoas com Transtorno do Espectro Autista de nível 3, com base exclusivamente em critério clínico, sem avaliação biopsicossocial, à luz do conceito de deficiência.",
+      "repercussao": "Há",
+      "situacao": "Analisada Preliminar de Repercussão Geral",
+      "dataJulgamento": "",
+      "tese": "",
+      "dataTese": "",
+      "observacao": "",
+      "links": {
+        "paginaTema": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=1510",
+        "manifestacao": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verPronunciamento.asp?pronunciamento=12789099",
+        "detalhamento": "https://portal.stf.jus.br/jurisprudenciaRepercussao/detalharProcesso.asp?numeroTema=1510"
+      }
+    },
+    "1511": {
+      "numero": 1511,
+      "leadingCase": "ARE 1636795",
+      "relator": "MINISTRO PRESIDENTE",
+      "titulo": "Adequação do valor único de R$ 600,00, fixado pelo Decreto nº 11.150/2022, como mínimo existencial para fins de repactuação de dívidas do consumidor superendividado.",
+      "descricao": "Recurso extraordinário com agravo em que se discute, à luz dos artigos 1º; III; 2º; 3º; III; 5º; II; XXXII; 6º; 23; X; 37; 59; 84; IV; e 170, V, da Constituição Federal, se o Decreto nº 11.150/2022, ao fixar o mínimo existencial em valor único de R$ 600,00, concretizou de forma adequada o mínimo existencial a que se refere o art. 54-A, § 1º, do Código de Defesa do Consumidor, considerado o decidido pelo Supremo Tribunal Federal nas ADPFs nº 1.005, 1.006 e 1.097, para fins de ajuizamento de ação de repactuação de dívidas por superendividamento.",
+      "repercussao": "Não há (questão infraconstitucional)",
+      "situacao": "Em julgamento",
+      "dataJulgamento": "",
+      "tese": "",
+      "dataTese": "",
+      "observacao": "",
+      "links": {
+        "paginaTema": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verTeseTema.asp?numTema=1511",
+        "manifestacao": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verPronunciamento.asp?pronunciamento=12804939",
+        "detalhamento": "https://portal.stf.jus.br/jurisprudenciaRepercussao/detalharProcesso.asp?numeroTema=1511"
       }
     }
   }

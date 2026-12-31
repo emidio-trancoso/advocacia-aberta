@@ -2,6 +2,166 @@
  "significado": "O que mudou na base a cada atualização, comparando o texto publicado antes com o que a fonte oficial traz agora. promovido_em é quando a mudança entrou na base, e não a data de publicação da norma ou da decisão. natureza: norma = a página oficial passou a citar a norma que alterou o dispositivo (em normas); pagina = o texto da página ou a leitura dela mudou sem norma nova citada; tribunal = súmula, tema, tese, informativo ou acórdão.",
  "lotes": [
   {
+   "promovido_em": "2026-12-31T02:47:47+00:00",
+   "conjunto": "temas_rg_stf",
+   "arquivo": "temas_rg_stf.json",
+   "nome": "Temas de repercussão geral do STF",
+   "incluidos": 4,
+   "alterados": 9,
+   "retirados": 0,
+   "so_registro": 0,
+   "itens": [
+    {
+     "id": "1121",
+     "tipo": "alterado",
+     "rotulo": "Tema 1121",
+     "natureza": "tribunal",
+     "antes": {
+      "situacao": "Acórdão de Repercussão Geral publicado"
+     },
+     "depois": {
+      "situacao": "Mérito julgado"
+     }
+    },
+    {
+     "id": "1364",
+     "tipo": "alterado",
+     "rotulo": "Tema 1364",
+     "natureza": "tribunal",
+     "antes": {
+      "situacao": "Acórdão de Repercussão Geral publicado"
+     },
+     "depois": {
+      "situacao": "Trânsito em Julgado"
+     }
+    },
+    {
+     "id": "1420",
+     "tipo": "alterado",
+     "rotulo": "Tema 1420",
+     "natureza": "tribunal",
+     "antes": {
+      "situacao": "Acórdão de mérito publicado"
+     },
+     "depois": {
+      "situacao": "Trânsito em Julgado"
+     }
+    },
+    {
+     "id": "1502",
+     "tipo": "alterado",
+     "rotulo": "Tema 1502",
+     "natureza": "tribunal",
+     "antes": {
+      "situacao": "Analisada Preliminar de Repercussão Geral"
+     },
+     "depois": {
+      "situacao": "Acórdão de Repercussão Geral publicado"
+     }
+    },
+    {
+     "id": "1503",
+     "tipo": "alterado",
+     "rotulo": "Tema 1503",
+     "natureza": "tribunal",
+     "antes": {
+      "situacao": "Analisada Preliminar de Repercussão Geral"
+     },
+     "depois": {
+      "situacao": "Acórdão de Repercussão Geral publicado"
+     }
+    },
+    {
+     "id": "1504",
+     "tipo": "alterado",
+     "rotulo": "Tema 1504",
+     "natureza": "tribunal",
+     "antes": {
+      "situacao": "Analisada Preliminar de Repercussão Geral"
+     },
+     "depois": {
+      "situacao": "Acórdão de Repercussão Geral publicado"
+     }
+    },
+    {
+     "id": "1505",
+     "tipo": "alterado",
+     "rotulo": "Tema 1505",
+     "natureza": "tribunal",
+     "antes": {
+      "situacao": "Em julgamento"
+     },
+     "depois": {
+      "situacao": "Acórdão de Repercussão Geral publicado"
+     }
+    },
+    {
+     "id": "1506",
+     "tipo": "alterado",
+     "rotulo": "Tema 1506",
+     "natureza": "tribunal",
+     "antes": {
+      "situacao": "Em julgamento"
+     },
+     "depois": {
+      "situacao": "Acórdão de Repercussão Geral publicado"
+     }
+    },
+    {
+     "id": "1507",
+     "tipo": "alterado",
+     "rotulo": "Tema 1507",
+     "natureza": "tribunal",
+     "antes": {
+      "situacao": "Em julgamento"
+     },
+     "depois": {
+      "situacao": "Acórdão de mérito publicado"
+     }
+    },
+    {
+     "id": "1508",
+     "tipo": "incluido",
+     "rotulo": "Tema 1508",
+     "natureza": "tribunal",
+     "depois": {
+      "situacao": "Analisada Preliminar de Repercussão Geral",
+      "titulo": "Limites da atuação do Poder Judiciário nos processos administrativos de autorização para criação de vagas em cursos de graduação em Medicina, assentada a constitucionalidade do chamamento público na ADC 81."
+     }
+    },
+    {
+     "id": "1509",
+     "tipo": "incluido",
+     "rotulo": "Tema 1509",
+     "natureza": "tribunal",
+     "depois": {
+      "situacao": "Analisada Preliminar de Repercussão Geral",
+      "titulo": "Acesso à justiça diante da violação de direitos fundamentais decorrente do domínio territorial exercido por organizações criminosas."
+     }
+    },
+    {
+     "id": "1510",
+     "tipo": "incluido",
+     "rotulo": "Tema 1510",
+     "natureza": "tribunal",
+     "depois": {
+      "situacao": "Analisada Preliminar de Repercussão Geral",
+      "titulo": "Restrição de pensão especial às pessoas com Transtorno do Espectro Autista de nível 3, com base exclusivamente em critério clínico, sem avaliação biopsicossocial."
+     }
+    },
+    {
+     "id": "1511",
+     "tipo": "incluido",
+     "rotulo": "Tema 1511",
+     "natureza": "tribunal",
+     "depois": {
+      "situacao": "Em julgamento",
+      "titulo": "Adequação do valor único de R$ 600,00, fixado pelo Decreto nº 11.150/2022, como mínimo existencial para fins de repactuação de dívidas do consumidor superendividado."
+     }
+    }
+   ]
+  },
+  {
    "promovido_em": "2026-12-31T02:26:57+00:00",
    "conjunto": "informativo_stf",
    "arquivo": "informativo_stf.json",

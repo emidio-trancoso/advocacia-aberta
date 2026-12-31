@@ -34,12 +34,12 @@ python3 ferramentas/manutencao/auditar_base_juridica.py --json
 | Súmulas | 3 | 1.475 registros | STJ, STF e vinculantes do STF |
 | Jurisprudência em Teses | 1 | 3.526 teses | 284 edições do STJ |
 | Temas repetitivos | 1 | 1.513 temas | STJ |
-| Temas de repercussão geral | 1 | 1.507 temas | STF |
+| Temas de repercussão geral | 1 | 1.511 temas | STF |
 | Informativo STF | 1 | 11.674 julgados | 1.230 edições do STF |
 | Espelhos de acórdãos | 1 | 15.797 acórdãos | 4 órgãos uniformizadores do STJ |
 | Índices auxiliares | 554 em `indices/` + 2 de súmulas + índices embutidos | derivados | palavras-chave, termos de busca e anotações de vigência |
 | Declarações de método | 2 | 17 limitações + 3 equivalências | `limitacoes.json` e `lexico_juridico.json`, curados |
-| Total em JSON | 289 | — | 107.349.450 bytes, cerca de 107 MB |
+| Total em JSON | 289 | — | 107.354.312 bytes, cerca de 107 MB |
 <!-- /gerado:visao-geral -->
 
 Os números acima são contados diretamente nos JSONs a cada atualização da base. `gerado_em` e `generatedAt`
@@ -363,11 +363,11 @@ para a legislação.
 | Campo | Valor observado |
 |---|---:|
 | Arquivo | `temas_rg_stf.json` |
-| Gerado em | 2026-12-14 |
-| Temas | 1.507 |
+| Gerado em | 2026-12-31 |
+| Temas | 1.511 |
 | Temas com tese firmada | 1.319 |
 
-Situações observadas: Trânsito em Julgado (1.289), Acórdão de Repercussão Geral publicado (140), Acórdão de mérito publicado (35), Cancelado (22), Mérito julgado (11), Analisada Preliminar de Repercussão Geral (6), Em julgamento (4).
+Situações observadas: Trânsito em Julgado (1.291), Acórdão de Repercussão Geral publicado (143), Acórdão de mérito publicado (35), Cancelado (22), Mérito julgado (12), Analisada Preliminar de Repercussão Geral (6), Em julgamento (2).
 <!-- /gerado:temas-rg -->
 
 O `BASE-021` incorporou os temas de repercussão geral do STF — o par vinculante

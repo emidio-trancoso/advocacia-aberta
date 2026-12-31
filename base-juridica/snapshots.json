@@ -6656,35 +6656,32 @@
       }
     },
     "temas_rg_stf.json": {
-      "versao": 9,
-      "sha256": "8e1e70df8664838e6b91a5778e570bf63948d7b0978c0fcaea2706388efcc287",
-      "gerado_em": "2026-12-14T21:06:26+00:00",
-      "registros": 1507,
+      "versao": 10,
+      "sha256": "f507f89f0478be6cf0d1dceaf38c3169fdb0bea501c70bb73ee19363a9bee966",
+      "gerado_em": "2026-12-31T02:47:48+00:00",
+      "registros": 1511,
       "colecao": "temas",
       "mudancas": {
-        "adicionados": 6,
+        "adicionados": 4,
         "removidos": 0,
-        "alterados": 17,
+        "alterados": 9,
         "amostra_adicionados": [
+          "1508",
+          "1509",
+          "1510",
+          "1511"
+        ],
+        "amostra_removidos": [],
+        "amostra_alterados": [
+          "1121",
+          "1364",
+          "1420",
           "1502",
           "1503",
           "1504",
           "1505",
           "1506",
           "1507"
-        ],
-        "amostra_removidos": [],
-        "amostra_alterados": [
-          "1218",
-          "1310",
-          "1324",
-          "1354",
-          "1472",
-          "1489",
-          "1492",
-          "1493",
-          "1494",
-          "1495"
         ]
       }
     }

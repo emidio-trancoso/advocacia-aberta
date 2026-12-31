@@ -41,6 +41,9 @@ jobs:
       - name: Verificar o manifesto de versões dos snapshots
         run: python3 ferramentas/manutencao/gerar_snapshots.py --verificar
 
+      - name: Verificar que o catálogo descreve a base publicada
+        run: python3 ferramentas/manutencao/gerar_catalogo.py --verificar
+
       - name: Testar pipeline de atualização da base jurídica
         run: python3 -m unittest discover -s ferramentas/manutencao/tests -p 'test_*.py'
 

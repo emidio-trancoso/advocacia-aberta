@@ -235,6 +235,7 @@ def main() -> int:
             rodar(str(MANUTENCAO / "gerar_indices_derivados.py"), "--escrever")
             rodar(str(MANUTENCAO / "gerar_indice_vigencia.py"), "--escrever")
             rodar(str(MANUTENCAO / "gerar_snapshots.py"), "--escrever")
+            rodar(str(MANUTENCAO / "gerar_catalogo.py"), "--escrever")
 
     print(f"promovidos: {', '.join(promovidos) or 'nenhum'}; falhas: {json.dumps(falhas, ensure_ascii=False)}")
     if args.relato:

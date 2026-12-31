@@ -1,10 +1,13 @@
 # Catálogo da base jurídica
 
+<!-- gerado:cabecalho -->
 | Campo | Valor |
 |---|---|
-| Auditoria estrutural | 23 de julho de 2026 (UTC) |
+| Contagens | geradas dos arquivos publicados por `gerar_catalogo.py`; não são escritas à mão |
+| Arquivo mais recente da base | 2026-12-30 |
 | Local atual dos dados | `ferramentas/pesquisa/vade-mecum/data/` |
 | Escopo | inventário, metadados, cobertura do motor e rastreabilidade interna |
+<!-- /gerado:cabecalho -->
 
 Este catálogo descreve o que o repositório contém. Ele **não confirma externamente**
 a vigência, a completude ou a correspondência de cada registro com a fonte oficial na
@@ -24,48 +27,52 @@ python3 ferramentas/manutencao/auditar_base_juridica.py --json
 
 ## Visão geral
 
+<!-- gerado:visao-geral -->
 | Acervo | Arquivos principais | Quantidade observada | Tamanho ou cobertura |
 |---|---:|---:|---|
-| Legislação | 277 | 23.092 registros | 277 diplomas |
+| Legislação | 277 | 23.123 registros | 277 diplomas |
 | Súmulas | 3 | 1.475 registros | STJ, STF e vinculantes do STF |
-| Jurisprudência em Teses | 1 | 3.508 teses | 283 edições do STJ |
-| Temas repetitivos | 1 | 1.462 temas | STJ |
-| Temas de repercussão geral | 1 | 1.470 temas | STF |
-| Informativo STF | 1 | 11.567 julgados | 1.211 edições do STF |
-| Espelhos de acórdãos | 1 | 11.133 acórdãos | Corte Especial e 3 Seções do STJ |
-| Índices auxiliares | 279 exclusivos (2 de súmulas, 277 de legislação em `indices/`) + índices embutidos | derivados | palavras-chave e termos de busca |
-| Declarações de método | 2 | 11 limitações + 3 equivalências | `limitacoes.json` e `lexico_juridico.json`, curados |
-| Total em JSON | 566 | — | 98.330.672 bytes, cerca de 98 MB |
+| Jurisprudência em Teses | 1 | 3.526 teses | 284 edições do STJ |
+| Temas repetitivos | 1 | 1.513 temas | STJ |
+| Temas de repercussão geral | 1 | 1.507 temas | STF |
+| Informativo STF | 1 | 11.669 julgados | 1.229 edições do STF |
+| Espelhos de acórdãos | 1 | 15.797 acórdãos | 4 órgãos uniformizadores do STJ |
+| Índices auxiliares | 554 em `indices/` + 2 de súmulas + índices embutidos | derivados | palavras-chave, termos de busca e anotações de vigência |
+| Declarações de método | 2 | 17 limitações + 3 equivalências | `limitacoes.json` e `lexico_juridico.json`, curados |
+| Total em JSON | 289 | — | 107.341.233 bytes, cerca de 107 MB |
+<!-- /gerado:visao-geral -->
 
-Os números acima foram contados diretamente nos JSONs. `gerado_em` e `generatedAt`
+Os números acima são contados diretamente nos JSONs a cada atualização da base. `gerado_em` e `generatedAt`
 indicam geração do arquivo, não garantem a data de vigência do conteúdo.
 
 ## Legislação
 
-Todos os 23.092 registros legislativos possuem URL individual. Os metadados apontam
+<!-- gerado:legislacao-nucleo -->
+Todos os 23.123 registros legislativos possuem URL individual. Os metadados apontam
 para páginas compiladas do Planalto.
 
-| Código | Diploma | Gerado em | Registros | Índice | Situação estrutural |
-|---|---|---:|---:|---|---|
-| `ADCT` | Ato das Disposições Constitucionais Transitórias | 2026-07-19 | 148 | curado preservado + complemento derivado | coerente |
-| `CC` | Código Civil — Lei 10.406/2002 | 2026-07-19 | 2.084 | curado preservado + complemento derivado | coerente |
-| `CDC` | Código de Defesa do Consumidor — Lei 8.078/1990 | 2026-07-19 | 131 | derivado (texto integral) | coerente |
-| `CE` | Código Eleitoral — Lei 4.737/1965 | 2026-07-19 | 387 | derivado (texto integral) | coerente |
-| `CF` | Constituição Federal de 1988 | 2026-07-19 | 276 | curado preservado + complemento derivado | coerente |
-| `CLT` | Consolidação das Leis do Trabalho | 2026-07-19 | 1.027 | curado preservado + complemento derivado | coerente |
-| `CP` | Código Penal — Decreto-Lei 2.848/1940 | 2026-07-19 | 432 | curado preservado + complemento derivado | coerente |
-| `CPC` | Código de Processo Civil — Lei 13.105/2015 | 2026-07-19 | 1.073 | curado preservado + complemento derivado | coerente |
-| `CPP` | Código de Processo Penal — Decreto-Lei 3.689/1941 | 2026-07-19 | 849 | curado preservado + complemento derivado | coerente |
-| `CTB` | Código de Trânsito Brasileiro — Lei 9.503/1997 | 2026-07-19 | 391 | derivado (texto integral) | coerente |
-| `CTN` | Código Tributário Nacional — Lei 5.172/1966 | 2026-07-19 | 209 | curado preservado + complemento derivado | coerente |
-| `ECA` | Estatuto da Criança e do Adolescente — Lei 8.069/1990 | 2026-07-19 | 325 | derivado (texto integral) | coerente |
-| `LBPS` | Lei de Benefícios da Previdência Social — Lei 8.213/1991 | 2026-07-19 | 177 | derivado (texto integral) | coerente |
-| `LD` | Lei de Drogas — Lei 11.343/2006 | 2026-07-19 | 99 | derivado (texto integral) | coerente |
-| `LEP` | Lei de Execução Penal — Lei 7.210/1984 | 2026-07-19 | 219 | derivado (texto integral) | coerente |
-| `LGPD` | Lei Geral de Proteção de Dados Pessoais — Lei 13.709/2018 | 2026-07-19 | 79 | derivado (texto integral) | coerente |
-| `LINDB` | Lei de Introdução às Normas do Direito Brasileiro — Decreto-Lei 4.657/1942 | 2026-07-19 | 30 | derivado (texto integral) | coerente |
-| `LLC` | Lei de Licitações e Contratos Administrativos — Lei 14.133/2021 | 2026-07-19 | 196 | derivado (texto integral) | coerente |
-| `LMP` | Lei Maria da Penha — Lei 11.340/2006 | 2026-07-19 | 57 | derivado (texto integral) | coerente |
+| Código | Diploma | Gerado em | Registros | Índice |
+|---|---|---:|---:|---|
+| `ADCT` | Ato das Disposições Constitucionais Transitórias | 2026-12-30 | 151 | curado preservado + complemento derivado |
+| `CC` | Código Civil | 2026-12-30 | 2.084 | curado preservado + complemento derivado |
+| `CDC` | Código de Defesa do Consumidor | 2026-12-30 | 131 | derivado (texto integral) |
+| `CE` | Código Eleitoral | 2026-12-30 | 387 | derivado (texto integral) |
+| `CF` | Constituição Federal | 2026-12-30 | 283 | curado preservado + complemento derivado |
+| `CLT` | Consolidação das Leis do Trabalho | 2026-12-30 | 1.040 | curado preservado + complemento derivado |
+| `CP` | Código Penal | 2026-12-30 | 432 | curado preservado + complemento derivado |
+| `CPC` | Código de Processo Civil | 2026-12-30 | 1.074 | curado preservado + complemento derivado |
+| `CPP` | Código de Processo Penal | 2026-12-30 | 849 | curado preservado + complemento derivado |
+| `CTB` | Código de Trânsito Brasileiro | 2026-12-30 | 392 | derivado (texto integral) |
+| `CTN` | Código Tributário Nacional | 2026-12-30 | 229 | curado preservado + complemento derivado |
+| `ECA` | Estatuto da Criança e do Adolescente | 2026-12-30 | 329 | derivado (texto integral) |
+| `LBPS` | Lei de Benefícios da Previdência Social | 2026-12-30 | 177 | derivado (texto integral) |
+| `LD` | Lei de Drogas | 2026-12-30 | 99 | derivado (texto integral) |
+| `LEP` | Lei de Execução Penal | 2026-12-30 | 219 | derivado (texto integral) |
+| `LGPD` | Lei Geral de Proteção de Dados Pessoais | 2026-12-30 | 79 | derivado (texto integral) |
+| `LINDB` | Lei de Introdução às Normas do Direito Brasileiro | 2026-12-30 | 30 | derivado (texto integral) |
+| `LLC` | Lei de Licitações e Contratos Administrativos | 2026-12-30 | 196 | derivado (texto integral) |
+| `LMP` | Lei Maria da Penha | 2026-12-30 | 57 | derivado (texto integral) |
+<!-- /gerado:legislacao-nucleo -->
 
 Na coluna "Índice", **curado preservado** é o índice invertido legado
 `indexes.keywords`, estrutural para o ranking do núcleo e mantido como artefato
@@ -134,31 +141,33 @@ motor), `revisar_expansao.py` apoia a revisão da captura e a promoção segue o
 protocolo comum. O inventário por diploma sai de
 `auditar_base_juridica.py --json`.
 
-| Grupo | Diplomas | Registros | Promovido em |
-|---|---:|---:|---|
-| `estatutos` | 17 | 1.391 | 2026-07-19 |
-| `esparsas_trabalhista` | 27 | 540 | 2026-07-19 |
-| `codificadas` | 7 | 1.953 | 2026-07-19 |
-| `esparsas_penal` | 17 | 508 | 2026-07-19 |
-| `esparsas_tributario` | 16 | 803 | 2026-07-19 |
-| `esparsas_previdenciario` | 12 | 421 | 2026-07-19 |
-| `esparsas_civel_familia` | 18 | 640 | 2026-07-19 |
-| `esparsas_eleitoral` | 13 | 379 | 2026-07-19 |
-| `esparsas_imobiliario_agrario` | 10 | 614 | 2026-07-19 |
-| `esparsas_administrativo` | 23 | 1.295 | 2026-07-19 |
-| `esparsas_processual_constitucional` | 19 | 501 | 2026-07-19 |
-| `esparsas_consumidor_bancario` | 24 | 1.296 | 2026-07-19 |
-| `esparsas_empresarial` | 28 | 1.649 | 2026-07-19 |
-| `esparsas_regulatorio_outros` | 19 | 1.261 | 2026-07-19 |
-| `decretos` | 1 | 23 | 2026-07-19 |
-| `reforma_tributaria` | 2 | 762 | 2026-07-23 |
-| `tributario_lc225` | 1 | 58 | 2026-07-23 |
-| `educacao_lc220` | 1 | 64 | 2026-07-23 |
-| `codificadas_ccom` | 1 | 448 | 2026-07-19 |
-| `empresarial_d2044` | 1 | 57 | 2026-07-19 |
-| `consumidor_bancario_l15040` | 1 | 134 | 2026-07-19 |
+<!-- gerado:legislacao-grupos -->
+| Grupo | Diplomas | Registros | Sem arquivo publicado |
+|---|---:|---:|---:|
+| `codificadas` | 7 | 1.956 | 0 |
+| `codificadas_ccom` | 1 | 448 | 0 |
+| `estatutos` | 17 | 1.404 | 0 |
+| `esparsas_penal` | 17 | 516 | 0 |
+| `esparsas_processual_constitucional` | 19 | 504 | 0 |
+| `esparsas_civel_familia` | 18 | 637 | 0 |
+| `esparsas_imobiliario_agrario` | 10 | 614 | 0 |
+| `esparsas_consumidor_bancario` | 24 | 1.296 | 0 |
+| `esparsas_regulatorio_outros` | 19 | 1.262 | 0 |
+| `esparsas_trabalhista` | 27 | 574 | 0 |
+| `esparsas_previdenciario` | 12 | 441 | 0 |
+| `esparsas_tributario` | 16 | 812 | 0 |
+| `esparsas_administrativo` | 23 | 1.295 | 0 |
+| `esparsas_empresarial` | 28 | 1.649 | 0 |
+| `empresarial_d2044` | 1 | 57 | 0 |
+| `esparsas_eleitoral` | 13 | 379 | 0 |
+| `decretos` | 1 | 23 | 0 |
+| `consumidor_bancario_l15040` | 1 | 134 | 0 |
+| `reforma_tributaria` | 2 | 762 | 0 |
+| `tributario_lc225` | 1 | 58 | 0 |
+| `educacao_lc220` | 1 | 64 | 0 |
+<!-- /gerado:legislacao-grupos -->
 
-Todas as 254 normas do manifesto estão materializadas e promovidas; o grupo
+Todas as normas do manifesto estão materializadas e promovidas (a coluna "Sem arquivo publicado" acima fica em zero); o grupo
 `pendentes_especiais` foi esvaziado em 2026-07-19. O Código Comercial de 1850
 (`CCOM`), antes retido
 porque a página compilada mistura duas numerações (o corpo do Código, arts. 1º
@@ -213,13 +222,14 @@ texto integral.
 
 ### Cobertura real do motor legislativo
 
+<!-- gerado:legislacao-cobertura -->
 | Superfície | Cobertura observada |
 |---|---|
-| Arquivos disponíveis | 277 diplomas: núcleo (11), piloto (8), estatutos (17), trabalhista (27), codificadas (7), codificadas_ccom (1), penal (17), tributário (16), previdenciário (12), cível/família (18), eleitoral (13), imobiliário/agrário (10), administrativo (23), processual/constitucional (19), consumidor/bancário (24), consumidor_bancario_l15040 (1), empresarial (28), empresarial_d2044 (1), regulatório/outros (19), decretos (1), reforma_tributaria (2), tributario_lc225 (1) e educacao_lc220 (1); a lista completa está no registro do motor e no manifesto da expansão |
-| Códigos declarados no TypeScript | exatamente os 273 arquivos disponíveis (expansão gerada entre marcadores) |
-| Busca com código específico | aceita os 273 códigos; valor desconhecido produz erro legível |
-| Busca `todos` | os 273 códigos do registro central |
+| Arquivos disponíveis | 277 diplomas; a lista completa está no registro do motor e no manifesto da expansão |
+| Códigos declarados no TypeScript | 277; sem arquivo: 0 |
+| Busca `todos` | 277 códigos; fora dela: 0 |
 | Esquema MCP e sua documentação | gerados a partir do mesmo registro central |
+<!-- /gerado:legislacao-cobertura -->
 
 Desde a conclusão de `BASE-002` e `BASE-003`:
 
@@ -229,11 +239,13 @@ Desde a conclusão de `BASE-002` e `BASE-003`:
 
 ## Súmulas
 
+<!-- gerado:sumulas -->
 | Conjunto | Gerado em | Registros | Estado dos registros | URLs oficiais |
 |---|---:|---:|---|---:|
-| STJ | 2026-07-19 | 676 | 647 ativas; 29 canceladas | 676 |
-| STF não vinculantes | 2026-07-19 | 736 | 724 ativas; 10 canceladas; 1 alterada; 1 superada | 736 |
-| STF vinculantes | 2026-07-19 | 63 | 62 aprovadas; 1 cancelada | 63 |
+| STJ | 2026-07-19 | 676 | 647 ativa; 29 cancelada | 676 |
+| STF não vinculantes | 2026-07-30 | 736 | 724 ativa; 10 cancelada; 1 alterada; 1 superada | 736 |
+| STF vinculantes | 2026-07-23 | 63 | 62 aprovada; 1 cancelada | 63 |
+<!-- /gerado:sumulas -->
 
 As contagens, os estados e a presença de URLs são coerentes com os metadados. A
 auditoria não comparou os enunciados nem os estados atuais com os portais dos
@@ -245,8 +257,8 @@ tribunais.
 |---|---:|---:|---|
 | `sumulas_keywords.json` | 676 súmulas STJ | 2026-07-19 | `tokens-significativos-v1` local, regenerado após a atualização das súmulas |
 | `sumulas_stf_keywords.json` | 736 súmulas STF | 2026-07-19 | `tokens-significativos-v1` local, regenerado após a atualização das súmulas |
-| `indices/lei_*_keywords.json` (277 arquivos) | 17.306 dispositivos fora dos índices curados; a união cobre os 23.090 em relação 1:1 | 2026-09-14 | `tokens-texto-integral-v1` local, regenerado após cada promoção de legislação |
-| `indices/lei_*_vigencia.json` (277 arquivos) | 31.824 anotações de alteração em 7.381 dispositivos: 872 artigos revogados, 392 vetados, 31 com vigência encerrada | 2026-10-18 | `anotacoes-planalto-v1` local, regenerado após cada promoção de legislação |
+| `indices/lei_*_keywords.json` (um por diploma) | os dispositivos fora dos índices curados; a união cobre todos os dispositivos em relação 1:1, conferida por teste | a cada promoção | `tokens-texto-integral-v1` local, regenerado após cada promoção de legislação |
+| `indices/lei_*_vigencia.json` (um por diploma) | anotações de alteração, revogação, veto e vigência encerrada por dispositivo; as contagens ficam em `test_gerar_indice_vigencia.py` | a cada promoção | `anotacoes-planalto-v1` local, regenerado após cada promoção de legislação |
 
 São dados derivados para recuperação, não fontes jurídicas. Desde o `BASE-010`
 (súmulas) e o `BASE-019` (legislação), o repositório contém gerador, manifesto,
@@ -296,13 +308,16 @@ levou o léxico de oito entradas a três.
 
 ## Jurisprudência em Teses do STJ
 
+<!-- gerado:jt -->
 | Campo | Valor observado |
 |---|---:|
 | Arquivo | `jt_stj.json` |
-| Gerado em | 2026-07-19 |
-| Edições distintas | 283 |
-| Teses | 3.508 |
-| Edições retidas sem correspondência na coleta | 147, 153 e 165 |
+| Gerado em | 2026-08-21 |
+| Edições distintas | 284 |
+| Teses | 3.526 |
+<!-- /gerado:jt -->
+
+Edições retidas sem correspondência na coleta de 2026-07-19: 147, 153 e 165.
 
 Os totais por ramo do Direito conferem com os metadados. O `BASE-006` removeu
 `JT_179_T19`: a edição oficial possui apenas as teses 1 a 10, e o registro vazio era
@@ -312,16 +327,20 @@ retenção está registrada em `edicoes_retidas_sem_correspondencia`. `JT_020_T1
 removida porque a edição 20 oficial passou a listar 12 teses, e enunciados foram
 atualizados conforme as revisões do STJ (ex.: a tese 4 da edição 45 substituiu a
 referência à Súmula 512, cancelada, pelo Tema 600). Desde `BASE-008`, a descrição do
-servidor MCP deriva automaticamente dos dados carregados: 3.508 teses em 283
-edições.
+servidor MCP deriva automaticamente dos dados carregados.
 
 ## Temas repetitivos do STJ
 
+<!-- gerado:temas-stj -->
 | Campo | Valor observado |
 |---|---:|
 | Arquivo | `flash_temas_stj.json` |
-| Gerado em | 2026-07-19 |
-| Temas | 1.462 |
+| Gerado em | 2026-12-30 |
+| Temas | 1.513 |
+| Temas com tese firmada | 1.180 |
+
+Situações observadas: Trânsito em Julgado (1.035), Cancelado (201), Afetado (75), Acórdão Publicado (56), Acórdão Publicado - RE Pendente (45), Relevância reconhecida (30), Em Julgamento (26), Revisado (15), Sobrestado (12), Relevância reconhecida com reafirmação de jurisprudência (8), Mérito Julgado (6), Sem Processo Vinculado (3), Não cabimento do recurso especial, com fixação de tese negativa (1).
+<!-- /gerado:temas-stj -->
 
 A ausência de tese firmada em parte dos registros aparece associada principalmente a
 temas afetados, cancelados ou ainda em julgamento; ela não foi classificada
@@ -334,18 +353,22 @@ oficiais do Portal de Dados Abertos do STJ e a chave de relacionamento. O snapsh
 snapshot legado de janeiro, cujos brutos não haviam sido versionados. Os índices
 `keywords` e `terms` consumidos pelo motor são enriquecimentos legados preservados
 na transformação, e a busca de temas não tem fallback textual: os temas acrescentados
-depois dos índices — 1406 a 1497 em 14/12/2026, 92 temas — só são encontrados pela
+depois dos índices — do 1406 em diante — só são encontrados pela
 busca por número. O `BASE-020` rastreia a correção, no padrão que o `BASE-019` estabeleceu
 para a legislação.
 
 ## Temas de repercussão geral do STF
 
+<!-- gerado:temas-rg -->
 | Campo | Valor observado |
 |---|---:|
 | Arquivo | `temas_rg_stf.json` |
-| Gerado em | 2026-07-19 |
-| Temas | 1.470 |
-| Temas com tese firmada | 1.300 |
+| Gerado em | 2026-12-14 |
+| Temas | 1.507 |
+| Temas com tese firmada | 1.319 |
+
+Situações observadas: Trânsito em Julgado (1.289), Acórdão de Repercussão Geral publicado (140), Acórdão de mérito publicado (35), Cancelado (22), Mérito julgado (11), Analisada Preliminar de Repercussão Geral (6), Em julgamento (4).
+<!-- /gerado:temas-rg -->
 
 O `BASE-021` incorporou os temas de repercussão geral do STF — o par vinculante
 dos temas repetitivos do STJ que a base já tinha. O snapshot vem do pipeline
@@ -355,11 +378,9 @@ tabela HTML com o rótulo `application/vnd.ms-excel`; o adaptador corrige, por
 célula, o mojibake UTF-8 da fonte ("NÃ£o hÃ¡" → "Não há") sem tocar no texto já
 correto. Cada tema guarda a página oficial (`verTeseTema.asp?numTema=N`) e, quando
 a fonte oferece, os links de detalhamento do processo, manifestação e acórdão. As
-situações observadas foram: Trânsito em Julgado (1.263), Acórdão de Repercussão
-Geral publicado (136), Acórdão de mérito publicado (36), Cancelado (21), Mérito
-julgado (7), Analisada Preliminar de Repercussão Geral (4) e Em julgamento (3). Ao
+situações observadas estão na tabela acima. Ao
 contrário da busca de temas do STJ (lacuna `BASE-020`), a busca de RG usa um índice
-textual construído em memória a partir do texto publicado, cobrindo todos os 1.470
+textual construído em memória a partir do texto publicado, cobrindo todos os
 temas — nenhum tema fica invisível à busca por palavra-chave. A coluna "Assuntos"
 da exportação duplica "Descrição" e não traz taxonomia de assuntos; o flag de
 suspensão nacional (art. 1.035, §5º, CPC) não existe nas rotas estáticas do STF, só
@@ -367,13 +388,15 @@ na base Qlik, e está registrado como limitação no [BACKLOG.md](BACKLOG.md).
 
 ## Informativo STF
 
+<!-- gerado:informativo -->
 | Campo | Valor observado |
 |---|---:|
 | Arquivo | `informativo_stf.json` |
-| Gerado em | 2026-07-19 |
-| Julgados | 11.567 |
-| Edições distintas | 1.211 (numeradas de 1 a 1.222) |
-| Julgados com tese registrada | 850 |
+| Gerado em | 2026-12-14 |
+| Julgados | 11.669 |
+| Edições distintas | 1.229 (numeradas de 1 a 1.240) |
+| Julgados com tese registrada | 869 |
+<!-- /gerado:informativo -->
 
 O `BASE-025` incorporou o Informativo STF — uma **compilação institucional**, como a
 Jurisprudência em Teses, sem vinculação própria. O snapshot vem do pipeline
@@ -383,7 +406,7 @@ strings inline, sem tabela de strings compartilhadas); as datas de julgamento s�
 convertidas do serial do Excel. Cada julgado guarda o link oficial da edição
 (`informativo{N}.htm`, verificado para edições antigas e recentes). A busca usa um
 índice textual em memória sobre título, tese, resumo, matéria, ramo e legislação,
-cobrindo os 11.567 julgados; a coluna "Matéria" (100% preenchida) sustenta a
+cobrindo todos os julgados; a coluna "Matéria" (100% preenchida) sustenta a
 recuperação mesmo nos julgados sem resumo ou tese.
 
 **Escopo curado:** foram mantidos os campos curados por julgado (processo, data,
@@ -396,13 +419,18 @@ que citada a fonte.") está registrada na proveniência do snapshot.
 
 ## Espelhos de acórdãos do STJ
 
+<!-- gerado:espelhos -->
 | Campo | Valor observado |
 |---|---:|
 | Arquivo | `espelhos_stj.json` |
-| Gerado em | 2026-07-19 |
-| Acórdãos | 11.133 |
-| Órgãos | Corte Especial e 1ª, 2ª e 3ª Seções |
-| Acórdãos com tese registrada | 588 |
+| Gerado em | 2026-12-14 |
+| Acórdãos | 15.797 |
+| Acórdãos com tese registrada | 715 |
+
+Por órgão: CORTE ESPECIAL (5.298), PRIMEIRA SEÇÃO (4.830), SEGUNDA SEÇÃO (3.348), TERCEIRA SEÇÃO (2.321).
+<!-- /gerado:espelhos -->
+
+Órgãos cobertos: Corte Especial e 1ª, 2ª e 3ª Seções.
 
 O `BASE-026` incorporou os espelhos de acórdãos do STJ — fichas de acórdãos
 selecionados pela Secretaria de Jurisprudência por trazerem "novidades quanto a
@@ -414,13 +442,13 @@ de cada órgão, por `id` do documento. A detecção de mudança usa o
 **Escopo — órgãos uniformizadores.** Foram capturados apenas os órgãos que
 uniformizam a jurisprudência do STJ (Corte Especial e as três Seções); as seis
 Turmas ficaram de fora por volume (os dez órgãos somam ~132 mil acórdãos e ~120
-MB sem ementa, contra ~11 mil e ~33 MB dos uniformizadores). Cada acórdão guarda
+MB sem ementa, contra ~11 mil e ~33 MB dos uniformizadores, medidos na incorporação). Cada acórdão guarda
 a **ementa** (o conteúdo que sustenta a busca — 100% preenchida), a tese e o tema
 quando existirem, as referências legislativas e a jurisprudência citada, além de
 classe, relator, órgão, data e os links oficiais de consulta processual e de
 jurisprudência. O inteiro teor e o histórico pré-2022 (recursos ZIP) ficam no
 link oficial. A busca usa um índice textual em memória sobre esses campos,
-cobrindo os 11.133 acórdãos. Um mês sem lançamentos que a fonte publicou como
+cobrindo todos os acórdãos. Um mês sem lançamentos que a fonte publicou como
 JSON malformado (`segunda-secao/20240229.json`) foi ignorado e registrado na
 proveniência, sem truncar cobertura em silêncio.
 

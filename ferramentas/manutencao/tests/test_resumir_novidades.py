@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -50,6 +52,30 @@ class ResumirTest(unittest.TestCase):
         for errada in ("não achei nada", '{"titulo": "t"}'):
             with self.assertRaises(ValueError):
                 resumir.ler_json(errada)
+
+
+class RecebidosTest(unittest.TestCase):
+    def test_so_entra_resumo_no_formato(self):
+        bom = {"norma": "Lei A", "promovido_em": "x", "titulo": "t", "resumo": "r", "vigencia": "v",
+               "comparacao": [{"tema": "t", "onde": "o", "era": "e", "ficou": "f"}]}
+        lista = [bom, {**bom, "norma": "Lei B", "comparacao": []}, {**bom, "norma": "Lei C", "titulo": ""},
+                 {"norma": "Lei D", "promovido_em": "x", "sem_mudanca": True},
+                 {**bom, "norma": "Lei E", "noticias": ["https://x"]}, {"sem_mudanca": True}, "texto"]
+        with tempfile.TemporaryDirectory() as temp:
+            pasta = Path(temp)
+            self.assertEqual(resumir.recebidos(pasta), {})
+            (pasta / "resumos").mkdir()
+            (pasta / "resumos" / "resumos.json").write_text(json.dumps({"resumos": lista}), encoding="utf-8")
+            self.assertEqual(set(resumir.recebidos(pasta)), {"Lei A", "Lei D"})
+
+    def test_registro_recebido_guarda_quem_escreveu(self):
+        grupo = {"promovido_em": "2026-12-31", "itens": [{"arquivo": "lei_x.json", "id": "1"}]}
+        dados = {"titulo": "t", "resumo": "r", "vigencia": "v", "publicada_em": "2026-12-29", "vacatio_legis": "2 meses", "noticias": [],
+                 "comparacao": [{"tema": "t", "onde": "o", "era": "e", "ficou": "f", "vale_desde": "em breve"}]}
+        registro = resumir.montar("Lei A", grupo, dados, "Muse (Meta)", "https://www.planalto.gov.br/x")
+        self.assertEqual((registro["escrito_por"], registro["artigos"]), ("Muse (Meta)", {"lei_x.json": ["1"]}))
+        self.assertEqual(registro["vacatio_legis"], "2 meses")
+        self.assertEqual((registro["publicada_em"], registro["comparacao"][0]["vale_desde"]), ("2026-12-29", ""))
 
 
 if __name__ == "__main__":

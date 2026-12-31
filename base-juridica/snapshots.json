@@ -67,26 +67,21 @@
       }
     },
     "informativo_stf.json": {
-      "versao": 7,
-      "sha256": "4efa837f6a7885262e70fcad17932990c6cf2db436529428d5f1fde7d92cee9f",
-      "gerado_em": "2026-12-14T21:06:05+00:00",
-      "registros": 11669,
+      "versao": 8,
+      "sha256": "d58df09dfa47e1f1997082d4a2b067ef9c02893d83c225b20bb4639298a6cbd8",
+      "gerado_em": "2026-12-31T02:26:59+00:00",
+      "registros": 11674,
       "colecao": "informativos",
       "mudancas": {
-        "adicionados": 17,
+        "adicionados": 5,
         "removidos": 0,
         "alterados": 0,
         "amostra_adicionados": [
-          "INF_1238_001",
-          "INF_1238_002",
-          "INF_1238_003",
-          "INF_1238_004",
-          "INF_1238_005",
-          "INF_1238_006",
-          "INF_1239_001",
-          "INF_1239_002",
-          "INF_1239_003",
-          "INF_1239_004"
+          "INF_1241_001",
+          "INF_1241_002",
+          "INF_1241_003",
+          "INF_1241_004",
+          "INF_1241_005"
         ],
         "amostra_removidos": [],
         "amostra_alterados": []

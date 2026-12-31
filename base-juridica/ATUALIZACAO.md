@@ -295,15 +295,27 @@ que entrou depois dele.
 O SHA-256 prova que o arquivo não mudou no caminho, não que veio do tribunal. Essa
 confiança é de quem baixou e fica declarada no recibo (`deposito.como`).
 
-Na nuvem, a rotina `atualizar-base.yml` lê o depósito do ramo `deposito` deste
-repositório, uma pasta por conjunto na raiz (`informativo_stf/`, `temas_rg_stf/`).
-Quem deposita grava só nesse ramo, nunca na `main`. Sem o ramo, ou sem depósito
-novo, o passo não faz nada.
+Quem deposita é o Muse, o agente do mantenedor. Ele não grava neste repositório: envia um `.tar.gz`
+com o `manifesto.json`, a assinatura dele (`manifesto.json.sig`) e os arquivos para a caixa de
+entrada, `https://mcp.advocaciaaberta.org/deposito/<conjunto>`. A caixa e a rotina
+`atualizar-base.yml`, que busca os pacotes ali, fazem a mesma conferência com a chave pública de
+[`chaves-de-deposito`](../implantacao/chaves-de-deposito). Sem depósito novo, o passo não faz nada.
+O formato está em [`pacote_de_deposito.py`](../ferramentas/manutencao/pacote_de_deposito.py).
 
-Só entram por depósito, como conteúdo, os conjuntos de **arquivo único**
-(`temas_rg_stf` e `informativo_stf`). As regras de quem baixa são as mesmas desta
-seção: navegador comum, sem trocar identificação, sem resolver desafio e sem
-insistir em recusa.
+```bash
+ssh-keygen -Y sign -f <chave> -n deposito-advocacia-aberta manifesto.json
+tar -czf pacote.tar.gz manifesto.json manifesto.json.sig Dados_InformativosSTF.xlsx
+curl --data-binary @pacote.tar.gz https://mcp.advocaciaaberta.org/deposito/informativo_stf
+```
+
+O resumo das leis novas chega pelo mesmo caminho, no conjunto `resumos`: um `resumos.json` com
+`{"resumos": [...]}` e estes campos de [`resumos.json`](resumos.json): `norma`, `promovido_em` (o da lei
+em `novidades.json`, que prova que o resumo é do estado atual), `publicada_em`, `vacatio_legis`,
+`titulo`, `resumo`, `vigencia`, `atencao`, `areas`, `comparacao` (cada linha com `vale_desde`) e `noticias`. O resto sai da base.
+
+Só entram por depósito, como conteúdo, os conjuntos de **arquivo único** (`temas_rg_stf`,
+`informativo_stf` e `sumulas_stj`). As regras de quem baixa são as mesmas desta seção: navegador
+comum, sem trocar identificação, sem resolver desafio e sem insistir em recusa.
 
 As súmulas do STF (`sumulas_stf` e `sumulas_vinculantes`) aceitam depósito de uma
 página só, o `catalogo.html` de cada uma, e ele vale como **sinal**, não como

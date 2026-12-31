@@ -1,22 +1,22 @@
 ---
 name: buscar-fontes
-description: Busca legislação, súmulas, temas repetitivos e Jurisprudência em Teses no Vade Mecum local, preservando fonte, natureza documental, situação e efeito jurídico.
+description: Use sempre que a resposta depender de lei ou jurisprudência brasileira, mesmo que a pessoa não peça busca e mesmo que você ache que já sabe. Busca legislação, súmulas, temas, teses e acórdãos no acervo da Advocacia Aberta e traz o link oficial.
 ---
 
-# Busca de fontes jurídicas — base local
+# Busca de fontes jurídicas
 
-Busca súmulas, jurisprudência em teses e temas repetitivos na base jurídica local e
-filtra os resultados relevantes para o caso em discussão.
+Busca legislação, súmulas, temas, teses e acórdãos e filtra os resultados relevantes para
+o caso em discussão.
 
 ## Instrução
 
 Considere `<consulta>` o tema ou os termos de pesquisa informados pelo usuário. Se não
 houver consulta, peça-a antes de continuar.
 
-Esta skill busca no mesmo acervo (Vade Mecum) por dois caminhos, conforme o que estiver
+Esta skill busca no acervo da Advocacia Aberta por dois caminhos, conforme o que estiver
 disponível. Use o primeiro que existir:
 
-- **Modo ferramentas** — quando as ferramentas de busca do Vade Mecum estiverem
+- **Modo ferramentas** — quando as ferramentas de busca da Advocacia Aberta estiverem
   disponíveis na conversa (servidor MCP conectado): use-as diretamente, sem terminal.
 - **Modo terminal** — quando você trabalha sobre o repositório, com Bun disponível: use o
   CLI abaixo, substituindo o marcador pelo texto real.
@@ -47,7 +47,7 @@ bun run "${PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-.}}/ferramentas/pesquisa/vade-mecu
 
 Com base no contexto do caso discutido na conversa, leia cada resultado e selecione apenas os que sustentam alguma das teses relevantes. Descarte os que são de matéria alheia ou não agregam à argumentação.
 
-Classifique cada resultado conforme a taxonomia exibida pelo próprio Vade Mecum:
+Classifique cada resultado conforme a taxonomia exibida no próprio resultado:
 
 1. **Súmula vinculante aprovada e vigente** — efeito vinculante nos termos do art.
    103-A da Constituição;
@@ -66,7 +66,7 @@ Para cada resultado selecionado:
 ```text
 📋 [Identificação: Súmula X STJ / JT Edição Y Tese Z / Tema N]
 NATUREZA: [enunciado sumular / compilação institucional / registro de precedente qualificado]
-EFEITO: [rótulo apresentado pelo Vade Mecum]
+EFEITO: [rótulo apresentado no resultado]
 SITUAÇÃO: [estado informado no registro]
 TESE APOIADA: [qual argumento do caso este resultado sustenta]
 ENUNCIADO: "[citação direta mais útil]"

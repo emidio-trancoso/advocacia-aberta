@@ -12,16 +12,16 @@
     "informativo_stf": {
       "situacao": "sem_mudanca",
       "fontes": 1,
-      "conferido_em": "2027-01-01T02:24:11+00:00",
+      "conferido_em": "2027-01-01T03:23:59+00:00",
       "metodo": "recoleta",
-      "recoletado_em": "2027-01-01T02:24:11+00:00"
+      "recoletado_em": "2027-01-01T03:23:59+00:00"
     },
     "jurisprudencia_teses_stj": {
       "situacao": "sem_mudanca",
       "fontes": 1,
-      "conferido_em": "2027-01-01T02:23:07+00:00",
+      "conferido_em": "2027-01-01T03:23:03+00:00",
       "metodo": "recoleta",
-      "recoletado_em": "2027-01-01T02:23:07+00:00"
+      "recoletado_em": "2027-01-01T03:23:03+00:00"
     },
     "legislacao": {
       "situacao": "sem_mudanca",
@@ -178,23 +178,23 @@
       "recoletado_em": "2026-12-30T23:43:06+00:00"
     },
     "sumulas_stf": {
-      "situacao": "sem_mudanca",
+      "situacao": "mudou",
       "fontes": 1,
-      "conferido_em": "2027-01-01T02:25:00+00:00",
+      "conferido_em": "2027-01-01T03:24:00+00:00",
       "metodo": "sinal",
       "recoletado_em": "2026-11-23T21:56:33+00:00"
     },
     "sumulas_stj": {
       "situacao": "sem_mudanca",
       "fontes": 1,
-      "conferido_em": "2027-01-01T02:23:08+00:00",
+      "conferido_em": "2027-01-01T03:23:09+00:00",
       "metodo": "recoleta",
-      "recoletado_em": "2027-01-01T02:23:08+00:00"
+      "recoletado_em": "2027-01-01T03:23:09+00:00"
     },
     "sumulas_vinculantes": {
-      "situacao": "sem_mudanca",
+      "situacao": "mudou",
       "fontes": 1,
-      "conferido_em": "2027-01-01T02:25:00+00:00",
+      "conferido_em": "2027-01-01T03:24:00+00:00",
       "metodo": "sinal",
       "recoletado_em": "2026-11-23T21:56:33+00:00"
     },
@@ -208,9 +208,9 @@
     "temas_rg_stf": {
       "situacao": "sem_mudanca",
       "fontes": 1,
-      "conferido_em": "2027-01-01T02:24:50+00:00",
+      "conferido_em": "2027-01-01T03:24:38+00:00",
       "metodo": "recoleta",
-      "recoletado_em": "2027-01-01T02:24:50+00:00"
+      "recoletado_em": "2027-01-01T03:24:38+00:00"
     }
   }
 }

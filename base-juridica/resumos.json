@@ -2,9 +2,9 @@
  "significado": "Resumos escritos por IA, um por lei nova que mudou a base. O texto da lei está em novidades.json e na fonte oficial, sem IA. noticias traz só endereço que respondeu.",
  "faltam": [
   {
-   "norma": "Lei Complementar nº 242, de 2026",
-   "promovido_em": "2027-01-01T20:22:23+00:00",
-   "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp242.htm"
+   "norma": "Lei nº 15.498, de 2026",
+   "promovido_em": "2027-01-01T21:28:29+00:00",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15498.htm"
   }
  ],
  "resumos": [
@@ -451,72 +451,78 @@
   },
   {
    "norma": "Lei Complementar nº 242, de 2026",
-   "promovido_em": "2026-12-18",
+   "promovido_em": "2027-01-01T20:22:23+00:00",
    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp242.htm",
    "publicada_em": "2026-12-18",
-   "vacatio_legis": "a partir de 1º de janeiro de 2027",
-   "titulo": "Fomento cultural fica fora de IRPJ, CSLL, IRPF e da receita bruta do Simples",
-   "resumo": "Recursos de fomento cultural saem dessas bases, menos a parcela que remunera o próprio agente ou proponente, e investimentos privados em Parcerias para o Desenvolvimento Produtivo (PDP) do SUS podem ser deduzidos do IRPJ e da CSLL. No transporte aéreo e na reciclagem, mudam regras de IBS e CBS. Incentivos da Lei Rouanet, do audiovisual e da LC 222/2025 ficam fora da redução do art. 4º da LC 224/2025.",
-   "vigencia": "A maior parte passa a valer em 1º de janeiro de 2027. A antecipação de até R$ 3 bilhões (art. 4º) e as regras de compensação fiscal (art. 6º) valem desde 18 de dezembro de 2026.",
-   "atencao": "A partir de 1º de janeiro de 2027, o adquirente de passagem com a alíquota reduzida da aviação regional não poderá apropriar créditos de IBS e CBS, o que pede revisão de contratos e do custo de viagens corporativas.",
+   "vacatio_legis": "a partir de 1º de janeiro de 2027, exceto os arts. 4º e 6º, na publicação",
+   "titulo": "Recursos de fomento cultural saem da base do IR, da CSLL e do Simples",
+   "resumo": "A lei exclui recursos de fomento cultural e audiovisual da receita bruta do Simples e das bases do IRPF, do IRPJ e da CSLL, e permite deduzir receitas de Parcerias para o Desenvolvimento Produtivo do SUS. No IBS e na CBS, fixa a alíquota do transporte aéreo na emissão do bilhete, amplia o crédito presumido de resíduos sólidos e difere os tributos dos coletores incentivados. Também trata da CBS das entidades da Copa do Mundo Feminina FIFA 2027 e mantém incentivos à cultura e ao esporte fora da redução da Lei Complementar nº 224, de 2025.",
+   "vigencia": "Vale desde 1º de janeiro de 2027; os arts. 4º e 6º valem desde a publicação, em 18 de dezembro de 2026.",
+   "atencao": "Na cultura, a remuneração própria do agente ou proponente continua tributada; no transporte aéreo, mudança posterior de alíquota não gera complementação nem restituição.",
    "areas": [
     "Tributário"
    ],
    "comparacao": [
     {
-     "tema": "Quem é transporte aéreo regional",
-     "onde": "arts. 284, § 1º, VIII, e § 3º, da LC 214/2025",
-     "era": "Aviação doméstica com voos de ou para a Amazônia Legal ou capitais e centros regionais definidos pelo IBGE; rotas fixadas em ato conjunto.",
-     "ficou": "Empresa aérea com parcela predominante da oferta doméstica de ou para Amazônia Legal, Nordeste ou capitais e centros regionais; ato do CGIBS e da RFB define as empresas.",
+     "tema": "Fomento cultural fora das bases",
+     "onde": "art. 2º da Lei Complementar nº 242",
+     "era": "não havia regra",
+     "ficou": "Recursos de fomento cultural, do Pronac e do audiovisual não integram a receita bruta do Simples nem as bases do IRPF, do IRPJ e da CSLL.",
      "vale_desde": "2027-01-01"
     },
     {
-     "tema": "Redução de 40% e créditos na aviação regional",
-     "onde": "art. 287, §§ 1º e 2º, da LC 214/2025",
-     "era": "Redução de 40% no transporte aéreo regional de passageiros ou carga, com crédito permitido ao adquirente.",
-     "ficou": "A redução alcança toda a malha doméstica da empresa regional. O adquirente de transporte de passageiros com alíquota reduzida não pode apropriar créditos de IBS e CBS.",
+     "tema": "Alíquota na emissão do bilhete aéreo",
+     "onde": "art. 10-A da Lei Complementar nº 214",
+     "era": "não havia regra",
+     "ficou": "IBS e CBS do transporte aéreo regular usam a alíquota da confirmação da emissão do bilhete, sem complementação ou restituição por mudança posterior.",
      "vale_desde": "2027-01-01"
     },
     {
-     "tema": "Alíquota da passagem aérea",
-     "onde": "art. 10-A da LC 214/2025",
-     "era": "não havia regra específica para o transporte aéreo",
-     "ficou": "No transporte regular de passageiros, vale a alíquota da data de emissão do documento fiscal do pagamento, sem complemento ou restituição só por mudança posterior de alíquota.",
-     "vale_desde": "2027-01-01"
-    },
-    {
-     "tema": "Voos internacionais de passageiros",
-     "onde": "arts. 12, § 8º, e 80, § 1º, III, da LC 214/2025",
-     "era": "Na venda conjunta de ida e volta, a base de cálculo era a metade do valor cobrado, sem ressalva de reciprocidade.",
-     "ficou": "O transporte internacional é exportação, em sua totalidade, se houver reciprocidade do país de destino final. Sem essa hipótese, ida e volta seguem com base pela metade.",
-     "vale_desde": "2027-01-01"
-    },
-    {
-     "tema": "Crédito presumido sobre resíduos sólidos",
-     "onde": "art. 170, § 2º, da LC 214/2025",
-     "era": "IBS: 1,3% (2029), 2,6% (2030), 3,9% (2031), 5,2% (2032) e 13% (a partir de 2033). CBS: 7%.",
-     "ficou": "IBS: 1,7% (2029), 3,4% (2030), 5,1% (2031), 6,8% (2032) e 17% (a partir de 2033). CBS: 9,5% a partir de 2027.",
+     "tema": "Crédito presumido de resíduos sólidos",
+     "onde": "art. 170, § 2º, da Lei Complementar nº 214",
+     "era": "IBS de 1,3% em 2029 a 13% a partir de 2033; CBS de 7%.",
+     "ficou": "IBS de 1,7% em 2029, 3,4% em 2030, 5,1% em 2031, 6,8% em 2032 e 17% a partir de 2033; CBS de 9,5% a partir de 2027.",
      "vale_desde": "2027-01-01"
     },
     {
      "tema": "Diferimento para coletores incentivados",
-     "onde": "art. 170-A da LC 214/2025",
+     "onde": "art. 170-A da Lei Complementar nº 214",
      "era": "não havia regra",
-     "ficou": "IBS e CBS são diferidos no fornecimento de resíduos sólidos e de coleta, triagem, transporte e logística reversa por coletores incentivados a contribuinte do regime regular, com exceções.",
+     "ficou": "Fica diferido o IBS e a CBS no fornecimento de resíduos sólidos e de coleta, triagem, transporte e logística reversa por coletores incentivados.",
+     "vale_desde": "2027-01-01"
+    },
+    {
+     "tema": "Transporte aéreo regional",
+     "onde": "arts. 284 e 287 da Lei Complementar nº 214",
+     "era": "Regional era a aviação com voos de origem ou destino na Amazônia Legal ou em capitais regionais e centros definidos pelo IBGE.",
+     "ficou": "Vale para empresa com oferta predominante na Amazônia Legal, no Nordeste ou nessas localidades; a redução de 40% alcança toda a malha doméstica.",
+     "vale_desde": "2027-01-01"
+    },
+    {
+     "tema": "PDP no SUS e incentivos preservados",
+     "onde": "arts. 1º e 7º da Lei Complementar nº 242",
+     "era": "não havia regra",
+     "ficou": "Receitas não operacionais de PDP do SUS podem ser deduzidas do IRPJ e da CSLL; incentivos à cultura e ao esporte ficam fora da redução da LC nº 224.",
      "vale_desde": "2027-01-01"
     }
    ],
    "noticias": [
     {
-     "titulo": "Sancionada lei que altera tributação de passagens aéreas e projetos culturais",
-     "veiculo": "Agência Senado",
-     "url": "https://www12.senado.leg.br/noticias/materias/2026/12/21/sancionada-lei-que-altera-tributacao-de-passagens-aereas-e-projetos-culturais",
+     "titulo": "Lula sanciona lei que mantém incentivo fiscal à cultura fora de corte tributário",
+     "veiculo": "TV7",
+     "url": "https://tv7.com.br/economia/lula-sanciona-lei-que-mantem-incentivo-fiscal-a-cultura-fora-de-corte-tributario/",
      "data": "2026-12-21"
     },
     {
-     "titulo": "LC 242/2026 preserva incentivos à cultura e ao esporte e altera regras de IBS e CBS",
-     "veiculo": "Mattos Filho",
-     "url": "https://www.mattosfilho.com.br/unico/lc242-incentivos-cultura-esporte/",
+     "titulo": "Regras tributárias para transporte aéreo, reciclagem e incentivos culturais",
+     "veiculo": "TOTVS",
+     "url": "https://www.totvs.com/blog/fiscal-clientes/lei-complementar-altera-regras-tributarias-para-transporte-aereo-reciclagem-e-incentivos-culturais/",
+     "data": ""
+    },
+    {
+     "titulo": "Reforma tributária: LC 242/2026 altera tributação do transporte aéreo e amplia créditos de IBS e CBS para reciclagem",
+     "veiculo": "APET",
+     "url": "https://apet.org.br/noticia/reforma-tributaria-lc-242-2026-altera-tributacao-do-transporte-aereo-e-amplia-creditos-de-ibs-e-cbs-para-reciclagem/",
      "data": ""
     }
    ],
@@ -532,8 +538,8 @@
      "287"
     ]
    },
-   "escrito_por": "claude-sonnet-5-6",
-   "escrito_em": "2026-12-31T03:51:50+00:00"
+   "escrito_por": "Muse (Meta)",
+   "escrito_em": "2027-01-01T21:29:34+00:00"
   },
   {
    "norma": "Lei nº 15.588, de 2026",

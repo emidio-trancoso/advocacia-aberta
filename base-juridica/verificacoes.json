@@ -12,16 +12,16 @@
     "informativo_stf": {
       "situacao": "sem_mudanca",
       "fontes": 1,
-      "conferido_em": "2027-01-01T20:24:13+00:00",
+      "conferido_em": "2027-01-01T21:24:12+00:00",
       "metodo": "recoleta",
-      "recoletado_em": "2027-01-01T20:24:13+00:00"
+      "recoletado_em": "2027-01-01T21:24:12+00:00"
     },
     "jurisprudencia_teses_stj": {
       "situacao": "sem_mudanca",
       "fontes": 1,
-      "conferido_em": "2027-01-01T19:23:02+00:00",
+      "conferido_em": "2027-01-01T21:23:10+00:00",
       "metodo": "recoleta",
-      "recoletado_em": "2027-01-01T19:23:02+00:00"
+      "recoletado_em": "2027-01-01T21:23:10+00:00"
     },
     "legislacao": {
       "situacao": "sem_mudanca",
@@ -180,21 +180,21 @@
     "sumulas_stf": {
       "situacao": "sem_mudanca",
       "fontes": 1,
-      "conferido_em": "2027-01-01T20:25:00+00:00",
+      "conferido_em": "2027-01-01T21:25:00+00:00",
       "metodo": "sinal",
       "recoletado_em": "2026-11-23T21:56:33+00:00"
     },
     "sumulas_stj": {
       "situacao": "sem_mudanca",
       "fontes": 1,
-      "conferido_em": "2027-01-01T20:23:18+00:00",
+      "conferido_em": "2027-01-01T21:23:11+00:00",
       "metodo": "recoleta",
-      "recoletado_em": "2027-01-01T20:23:18+00:00"
+      "recoletado_em": "2027-01-01T21:23:11+00:00"
     },
     "sumulas_vinculantes": {
       "situacao": "sem_mudanca",
       "fontes": 1,
-      "conferido_em": "2027-01-01T20:25:00+00:00",
+      "conferido_em": "2027-01-01T21:25:00+00:00",
       "metodo": "sinal",
       "recoletado_em": "2026-11-23T21:56:33+00:00"
     },
@@ -208,9 +208,9 @@
     "temas_rg_stf": {
       "situacao": "sem_mudanca",
       "fontes": 1,
-      "conferido_em": "2027-01-01T20:24:51+00:00",
+      "conferido_em": "2027-01-01T21:24:58+00:00",
       "metodo": "recoleta",
-      "recoletado_em": "2027-01-01T20:24:51+00:00"
+      "recoletado_em": "2027-01-01T21:24:58+00:00"
     }
   }
 }

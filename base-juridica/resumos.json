@@ -1,12 +1,6 @@
 {
  "significado": "Resumos escritos por IA, um por lei nova que mudou a base. O texto da lei está em novidades.json e na fonte oficial, sem IA. noticias traz só endereço que respondeu.",
- "faltam": [
-  {
-   "norma": "Lei nº 15.498, de 2026",
-   "promovido_em": "2027-01-01T21:28:29+00:00",
-   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15498.htm"
-  }
- ],
+ "faltam": [],
  "resumos": [
   {
    "norma": "Lei nº 15.619, de 2026",
@@ -2677,84 +2671,79 @@
   },
   {
    "norma": "Lei nº 15.498, de 2026",
-   "promovido_em": "2026-11-12T19:59:45+00:00",
+   "promovido_em": "2027-01-01T21:28:29+00:00",
    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15498.htm",
    "publicada_em": "2026-09-04",
-   "vacatio_legis": "até 1º de janeiro do ano seguinte, respeitados 90 dias, só para os arts. 3º e 5º",
-   "titulo": "Custa de ação cível federal vai de 2% a 3%, e gratuidade ganha critério de renda",
-   "resumo": "A Justiça Federal tem novas tabelas de custas: nas ações cíveis em geral, de 2% a 3% do valor da causa, conforme a faixa, com mínimo de R$ 193,20 e máximo de R$ 107.332,80, além de 1% na apelação e no cumprimento de sentença. No STJ, a Corte Especial fixa os valores, com regra geral de 2% a 4% do valor atualizado da causa. Partes e advogados também passam a ter um critério de renda para a presunção de gratuidade da pessoa natural.",
-   "vigencia": "Novas tabelas da Justiça Federal e nova regra de custas do STJ: 1º de janeiro de 2027. O inciso sobre a vigência dos demais pontos, como a gratuidade, foi vetado, e a lei não fixa outra data para eles.",
-   "atencao": "As novas tabelas valem a partir de 1º de janeiro de 2027 e a lei não traz regra de transição para processos em curso, por isso confira a tabela aplicável antes de recolher custas.",
+   "vacatio_legis": "arts. 3º e 5º a partir de 1º de janeiro do ano seguinte ao da publicação, respeitado o período mínimo de 90 dias",
+   "titulo": "Custas federais sobem para 2% a 3% da causa, com teto de R$ 107.332,80",
+   "resumo": "As ações cíveis na Justiça Federal deixam a alíquota única de 1% e passam a pagar de 2% a 3% do valor da causa, conforme a faixa, com mínimo de R$ 193,20 e máximo de R$ 107.332,80. No STJ, as custas passam a ser fixadas pela Corte Especial, como regra geral entre 2% e 4% do valor atualizado da causa. A lei também presume a insuficiência de recursos de quem está na faixa de redução máxima do imposto de renda e cria os fundos Fejufe e FESTJ.",
+   "vigencia": "As novas tabelas da Justiça Federal e a regra de custas do STJ valem desde 1º de janeiro de 2027. As demais regras, como a presunção de gratuidade e a criação dos fundos, valem desde 19 de outubro de 2026, 45 dias após a publicação, porque o inciso que previa vigência imediata foi vetado.",
+   "atencao": "Quem ajuíza, recorre ou cumpre sentença na Justiça Federal a partir de 1º de janeiro de 2027 já paga pela tabela nova; confira o preparo antes de protocolar.",
    "areas": [
     "Processo Civil",
     "Tributário"
    ],
    "comparacao": [
     {
-     "tema": "Presunção de gratuidade",
-     "onde": "art. 1º, §§ 6º e 8º, da Lei 9.289",
+     "tema": "Custas das ações cíveis",
+     "onde": "Tabela I da Lei 9.289",
+     "era": "1% sobre o valor da causa, com mínimo de 10 UFIR e máximo de 1.800 UFIR.",
+     "ficou": "2% até R$ 5.000,00; 2,25% até R$ 25.000,00; 2,5% até R$ 50.000,00; 2,75% até R$ 100.000,00; 3% acima disso, mínimo de R$ 193,20 e máximo de R$ 107.332,80.",
+     "vale_desde": "2027-01-01"
+    },
+    {
+     "tema": "Outros atos na Justiça Federal",
+     "onde": "Tabela I da Lei 9.289",
+     "era": "Jurisdição voluntária e cautelar pagavam 50% das ações cíveis; causas de valor inestimável, 10 UFIR.",
+     "ficou": "Voluntária e Juizados Especiais Federais: 1%, mínimo de R$ 75,00. Apelação, cumprimento e embargos: 1%. Execução extrajudicial: 2%. Agravo de instrumento: R$ 225,00.",
+     "vale_desde": "2027-01-01"
+    },
+    {
+     "tema": "Custas no STJ",
+     "onde": "art. 2º da Lei 11.636",
+     "era": "Valores fixos por tipo de ação ou recurso, sem percentual sobre o valor da causa.",
+     "ficou": "A Corte Especial fixa valores, hipóteses, mínimos e máximos, observado, como regra geral, 2% a 4% sobre o valor atualizado da causa.",
+     "vale_desde": "2027-01-01"
+    },
+    {
+     "tema": "Gratuidade de justiça",
+     "onde": "art. 1º, §§ 6º a 8º, da Lei 9.289",
      "era": "não havia regra",
-     "ficou": "Presume-se sem recursos quem comprova renda tributável na faixa de redução máxima do IR. A parte adversa pode provar o contrário.",
+     "ficou": "Presume-se a insuficiência de quem comprova rendimentos tributáveis na faixa de redução máxima do imposto de renda; a presunção é relativa e, acima da faixa, é preciso demonstrar a insuficiência.",
+     "vale_desde": "2026-10-19"
+    },
+    {
+     "tema": "Correção e destino das custas",
+     "onde": "art. 1º, §§ 3º a 5º, da Lei 9.289",
+     "era": "não havia regra",
+     "ficou": "Tabelas corrigidas todo ano pelo IPCA; vedado usar os recursos com pessoal, com destino vinculado à modernização do Judiciário; o CJF regulamenta as custas federais.",
      "vale_desde": ""
     },
     {
-     "tema": "Gratuidade acima da faixa",
-     "onde": "art. 1º, §§ 6º e 7º, da Lei 9.289",
+     "tema": "Fundos e repartição",
+     "onde": "arts. 14-A a 14-C da Lei 9.289 e art. 4º da Lei 15.498",
      "era": "não havia regra",
-     "ficou": "A pessoa natural deve demonstrar a falta de recursos para custas, despesas e honorários. O juiz pode conceder o benefício conforme o caso concreto.",
-     "vale_desde": ""
-    },
-    {
-     "tema": "Correção das custas",
-     "onde": "art. 1º, § 3º, da Lei 9.289",
-     "era": "não havia regra",
-     "ficou": "Os valores das tabelas são corrigidos anualmente pelo IPCA ou por índice que o substitua.",
-     "vale_desde": ""
-    },
-    {
-     "tema": "Fundo da Justiça Federal",
-     "onde": "arts. 14-A a 14-C da Lei 9.289",
-     "era": "não havia regra",
-     "ficou": "Cria o Fejufe, ligado ao CJF, que recebe as custas de 1º e 2º graus, entre outras receitas. A receita não paga despesa com pessoal, salvo capacitação.",
-     "vale_desde": ""
-    },
-    {
-     "tema": "Parte das custas para outros órgãos",
-     "onde": "art. 14-C, § 2º, da Lei 9.289",
-     "era": "não havia regra",
-     "ficou": "Das custas destinadas ao Fejufe, 9% vão para fundo do MPU, 6% para fundo do CNJ e 5% para fundo da DPU.",
-     "vale_desde": ""
-    },
-    {
-     "tema": "Transporte de oficial de justiça",
-     "onde": "art. 15 da Lei 9.289",
-     "era": "O Conselho da Justiça Federal estabelecia os critérios da indenização e fixava o percentual correspondente.",
-     "ficou": "A indenização é paga conforme critérios fixados pelo CJF, sem menção a percentual.",
-     "vale_desde": ""
+     "ficou": "Cria o Fejufe e o FESTJ para modernização; das custas da Justiça Federal, 9% vão ao fundo do Ministério Público da União, 6% ao do CNJ e 5% ao da Defensoria Pública da União.",
+     "vale_desde": "2026-10-19"
     }
    ],
    "noticias": [
     {
-     "titulo": "Presidente Lula sanciona nova lei de custas da Justiça Federal e do STJ",
-     "veiculo": "STJ",
-     "url": "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2026/04092026-Presidente-Lula-sanciona-nova-lei-de-custas-da-Justica-Federal-e-do-STJ.aspx",
-     "data": "2026-09-04"
+     "titulo": "OAB contesta no STF alta de custas na Justiça Federal e no STJ",
+     "veiculo": "ConJur",
+     "url": "https://conjur.com.br/2026-dez-11/oab-questiona-no-stf-nova-lei-que-eleva-custas-na-justica-federal-e-no-stj/",
+     "data": "2026-12-11"
     },
     {
-     "titulo": "Lula sanciona nova lei de custas da Justiça Federal e do STJ",
-     "veiculo": "Migalhas",
-     "url": "https://www.migalhas.com.br/quentes/463949/lula-sanciona-nova-lei-de-custas-da-justica-federal-e-do-stj",
-     "data": "2026-09-04"
-    },
-    {
-     "titulo": "Nova lei de custas da Justiça Federal é sancionada por Lula em solenidade com a participação do TRF6",
-     "veiculo": "TRF6",
-     "url": "https://portal.trf6.jus.br/nova-lei-de-custas-da-justica-federal-e-sancionada-por-lula-em-solenidade-com-a-participacao-do-trf6/",
-     "data": ""
+     "titulo": "Novas custas no STJ começam a valer em 2027; entenda as novas regras",
+     "veiculo": "Superior Tribunal de Justiça",
+     "url": "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2026/25112026-Novas-custas-no-STJ-comecam-a-valer-em-2027--entenda-as-novas-regras.aspx",
+     "data": "2026-11-25"
     }
    ],
    "artigos": {
     "lei_l9289.json": [
+     "18",
      "1",
      "14-A",
      "14-B",
@@ -2762,8 +2751,8 @@
      "15"
     ]
    },
-   "escrito_por": "claude-sonnet-5-6",
-   "escrito_em": "2026-12-31T01:13:37+00:00"
+   "escrito_por": "Muse (Meta)",
+   "escrito_em": "2027-01-01T22:28:50+00:00"
   },
   {
    "norma": "Lei Complementar nº 236, de 2026",

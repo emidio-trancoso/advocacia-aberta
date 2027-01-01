@@ -23,15 +23,15 @@
     "fonte": {
       "arquivo": "lei_lc214.json",
       "colecao": "artigos",
-      "sha256": "4657f5443ae5e87f82f10ec822f5c16a50bda5ab010e5fa4fd7027197a59bc85",
-      "total_registros": 580,
-      "gerado_em": "2026-12-30T20:48:15+00:00"
+      "sha256": "d4c145d3e37a1c7e9bc81a889d6a22f7b2e38e7e73c2c8b27a4664120794bfed",
+      "total_registros": 582,
+      "gerado_em": "2027-01-01T20:23:05+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
-      "artigos_com_anotacao": 142,
-      "anotacoes": 778,
+      "artigos_com_anotacao": 148,
+      "anotacoes": 818,
       "anotacoes_sem_diploma_nomeado": 53
     }
   },
@@ -440,6 +440,110 @@
         }
       ]
     },
+    "10-A": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "inclusao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "… vedada a exigência de complementação ou restituição exclusivamente em razão de alterações supervenientes das alíquotas.",
+          "literal": "(Incluído pela Lei Complementar nº 242, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 1º",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "§ 1º Para fins do disposto no caput:",
+          "literal": "(Incluído pela Lei Complementar nº 242, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "…data da confirmação da emissão do bilhete a data da emissão do documento fiscal eletrônico que corresponda ao pagamento;",
+          "literal": "(Incluído pela Lei Complementar nº 242, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "…quotas previstas nesta Lei Complementar, cuja alteração superveniente também não enseja complementação ou restituição; e",
+          "literal": "(Incluído pela Lei Complementar nº 242, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "III – não se aplica o disposto no item 2 da alínea ‘a’ do inciso II do § 4º do art. 10 desta Lei Complementar.",
+          "literal": "(Incluído pela Lei Complementar nº 242, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 2º",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "…issão, substituição ou reacomodação, permanece aplicável ao valor originalmente cobrado a alíquota de que trata o caput.",
+          "literal": "(Incluído pela Lei Complementar nº 242, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 3º",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "… tributáveis, à alíquota vigente na data da respectiva cobrança, observado o disposto no inciso II do § 1º deste artigo.",
+          "literal": "(Incluído pela Lei Complementar nº 242, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 4º",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "…no § 5º do art. 10, no § 7º do art. 12 e no art. 17 desta Lei Complementar, considerada a alíquota de que trata o caput.",
+          "literal": "(Incluído pela Lei Complementar nº 242, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 5º",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "…ata o caput e, quanto aos valores adicionais de que trata o § 3º deste artigo, pela taxa da data da respectiva cobrança.",
+          "literal": "(Incluído pela Lei Complementar nº 242, de 2026)"
+        }
+      ]
+    },
     "11": {
       "situacao": null,
       "eventos": [
@@ -554,6 +658,17 @@
     "12": {
       "situacao": null,
       "eventos": [
+        {
+          "tipo": "redacao",
+          "unidade": "§ 8º",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "…ulo será a metade do valor cobrado, ressalvada a hipótese de reciprocidade de que trata o inciso III do § 1º do art. 80.",
+          "literal": "(Redação dada pela Lei Complementar nº 242, de 2026)"
+        },
         {
           "tipo": "inclusao",
           "unidade": "§ 9º",
@@ -2019,6 +2134,17 @@
         },
         {
           "tipo": "inclusao",
+          "unidade": "inciso III",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "…nsporte internacional de passageiros, em sua totalidade, desde que observada a reciprocidade pelo país de destino final.",
+          "literal": "(Incluído pela Lei Complementar nº 242, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
           "unidade": "§ 1º",
           "diploma": {
             "especie": "Lei Complementar",
@@ -2574,6 +2700,258 @@
           },
           "trecho": "…necido pelo produtor rural ou pelo produtor rural integrado, do nível de receita anual e da tipologia de produtor rural.",
           "literal": "(Redação dada pela Lei Complementar nº 227, de 2026)"
+        }
+      ]
+    },
+    "170": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "redacao",
+          "unidade": "§ 2º",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "… documento admitido pela administração tributária na forma do regulamento, mediante aplicação dos seguintes percentuais:",
+          "literal": "(Redação dada pela Lei Complementar nº 242, de 2026)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "I – para o crédito presumido de IBS:",
+          "literal": "(Redação dada pela Lei Complementar nº 242, de 2026)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "alínea a",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "a) em 2029, 1,7% (um inteiro e sete décimos por cento);",
+          "literal": "(Redação dada pela Lei Complementar nº 242, de 2026)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "alínea b",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "b) em 2030, 3,4% (três inteiros e quatro décimos por cento);",
+          "literal": "(Redação dada pela Lei Complementar nº 242, de 2026)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "alínea c",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "c) em 2031, 5,1% (cinco inteiros e um décimo por cento);",
+          "literal": "(Redação dada pela Lei Complementar nº 242, de 2026)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "alínea d",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "d) em 2032, 6,8% (seis inteiros e oito décimos por cento);",
+          "literal": "(Redação dada pela Lei Complementar nº 242, de 2026)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "alínea e",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "e) a partir de 2033, 17% (dezessete por cento); e",
+          "literal": "(Redação dada pela Lei Complementar nº 242, de 2026)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "II – para o crédito presumido de CBS, 9,5% (nove inteiros e cinco décimos por cento) a partir de 2027.",
+          "literal": "(Redação dada pela Lei Complementar nº 242, de 2026)"
+        }
+      ]
+    },
+    "170-A": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "inclusao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "…íduos, quando fornecidos por coletores incentivados de que trata o inciso II do § 1º do art. 170 desta Lei Complementar.",
+          "literal": "(Incluído pela Lei Complementar nº 242, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 1º",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "…do mesmo resíduo sólido ou dos serviços mencionados no caput, as quais se sujeitam à tributação regular do IBS e da CBS.",
+          "literal": "(Incluído pela Lei Complementar nº 242, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 2º",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "… deste artigo deverão ser registrados pelo contribuinte em campos próprios do documento fiscal que acobertar a operação.",
+          "literal": "(Incluído pela Lei Complementar nº 242, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 3º",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "§ 3º O diferimento nas operações referidas no caput deste artigo encerra-se quando:",
+          "literal": "(Incluído pela Lei Complementar nº 242, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "I – a operação subsequente:",
+          "literal": "(Incluído pela Lei Complementar nº 242, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "alínea a",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "…e fornecimento realizado por coletor incentivado, nos termos do inciso II do § 1º do art. 170 desta Lei Complementar; ou",
+          "literal": "(Incluído pela Lei Complementar nº 242, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "alínea b",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "b) seja isenta ou não tributada, inclusive em razão de suspensão do pagamento, ou sujeita à alíquota zero; ou",
+          "literal": "(Incluído pela Lei Complementar nº 242, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "II – a operação seja realizada sem emissão do documento fiscal.",
+          "literal": "(Incluído pela Lei Complementar nº 242, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 4º",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "§ 4º Nas hipóteses do inciso I do § 3º:",
+          "literal": "(Incluído pela Lei Complementar nº 242, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "I – o fornecedor do resíduo sólido ou dos serviços mencionados no caput fica dispensado do recolhimento de IBS e CBS; e",
+          "literal": "(Incluído pela Lei Complementar nº 242, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "…da CBS diferidos, calculados com base nas alíquotas vigentes na data da ocorrência do fato gerador da operação diferida.",
+          "literal": "(Incluído pela Lei Complementar nº 242, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 5º",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "…créditos pelo adquirente do resíduo sólido ou do serviço, nos termos previstos nos arts. 47 a 56 desta Lei Complementar.",
+          "literal": "(Incluído pela Lei Complementar nº 242, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 6º",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "…duos referidos no § 3º do art. 170 desta Lei Complementar, ressalvada a hipótese de que trata o § 4º do referido artigo.",
+          "literal": "(Incluído pela Lei Complementar nº 242, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 7º",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "…do § 1º do art. 170, inclusive as optantes pelo regime específico de que trata o art. 271, ambos desta Lei Complementar.",
+          "literal": "(Incluído pela Lei Complementar nº 242, de 2026)"
         }
       ]
     },
@@ -3727,6 +4105,98 @@
           },
           "trecho": "…prestam os serviços de que trata esta Seção observarão as regras relativas ao regime específico de bares e restaurantes.",
           "literal": "(Incluído pela Lei Complementar nº 227, de 2026)"
+        }
+      ]
+    },
+    "283": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "inclusao",
+          "unidade": "parágrafo único",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "…a de transporte aéreo para a acomodação de tripulantes e de passageiros a que esteja obrigada por legislação específica.",
+          "literal": "(Incluído pela Lei Complementar nº 242, de 2026)"
+        }
+      ]
+    },
+    "284": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "redacao",
+          "unidade": "inciso VIII",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "…e da capacidade doméstica ofertada, conforme critérios de aferição estabelecidos pelo Ministério de Portos e Aeroportos.",
+          "literal": "(Redação dada pela Lei Complementar nº 242, de 2026)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "§ 2º",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "…o regional de passageiros de que trata o inciso VIII do § 1º deste artigo, que observará o disposto no § 2º do art. 287.",
+          "literal": "(Redação dada pela Lei Complementar nº 242, de 2026)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "§ 3º",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "…vada a regulamentação prevista no inciso VIII do § 1º deste artigo, vedada a exclusão em prazo inferior a 2 (dois) anos.",
+          "literal": "(Redação dada pela Lei Complementar nº 242, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 5º",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "… após a data de publicação da referida regulamentação, pelo prazo de até 5 (cinco) anos, contado do início da prestação.",
+          "literal": "(Incluído pela Lei Complementar nº 242, de 2026)"
+        }
+      ]
+    },
+    "287": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 1º",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "…malha aérea doméstica da empresa aérea que atenda ao disposto no inciso VIII do § 1º do art. 284 desta Lei Complementar.",
+          "literal": "(Incluído pela Lei Complementar nº 242, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 2º",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "242",
+            "ano": 2026
+          },
+          "trecho": "…elo adquirente dos serviços de transporte aéreo de passageiros sujeitos à redução de alíquotas de que trata este artigo.",
+          "literal": "(Incluído pela Lei Complementar nº 242, de 2026)"
         }
       ]
     },

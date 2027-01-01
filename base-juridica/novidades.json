@@ -2,6 +2,245 @@
  "significado": "O que mudou na base a cada atualização, comparando o texto publicado antes com o que a fonte oficial traz agora. promovido_em é quando a mudança entrou na base, e não a data de publicação da norma ou da decisão. natureza: norma = a página oficial passou a citar a norma que alterou o dispositivo (em normas); pagina = o texto da página ou a leitura dela mudou sem norma nova citada; tribunal = súmula, tema, tese, informativo ou acórdão.",
  "lotes": [
   {
+   "promovido_em": "2027-01-01T20:22:23+00:00",
+   "conjunto": "legislacao_reforma_tributaria",
+   "arquivo": "lei_lc214.json",
+   "nome": "Reforma Tributária — IBS, CBS e Imposto Seletivo",
+   "incluidos": 2,
+   "alterados": 6,
+   "retirados": 0,
+   "so_registro": 3,
+   "itens": [
+    {
+     "id": "10-A",
+     "tipo": "incluido",
+     "rotulo": "art. 10-A",
+     "natureza": "norma",
+     "normas": [
+      "Lei Complementar nº 242, de 2026"
+     ],
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm#:~:text=Art.%2010%2DA.%20Nas%20opera%C3%A7%C3%B5es%20de%20transporte%20a%C3%A9reo%20regular%20de%20passageiros%2C%20a%20al%C3%ADquota%20aplic%C3%A1vel%20ao%20IBS%20e%20%C3%A0%20CBS%20ser%C3%A1%20aquela%20vigente%20na",
+     "depois": {
+      "texto": "Art. 10-A. Nas operações de transporte aéreo regular de passageiros, a alíquota aplicável ao IBS e à CBS será aquela vigente na data da confirmação da emissão do bilhete de passagem aérea, ainda que haja pagamento antecipado, integral ou parcial, e independentemente da data do início do transporte, vedada a exigência de complementação ou restituição exclusivamente em razão de alterações supervenientes das alíquotas. (Incluído pela Lei Complementar nº 242, de 2026) Vigência § 1º Para fins do disposto no caput: (Incluído pela Lei Complementar nº 242, de 2026) Vigência I – considera-se data da confirmação da emissão do bilhete a data da emissão do documento fiscal eletrônico que corresponda ao pagamento; (Incluído pela Lei Complementar nº 242, de 2026) Vigência II – a alíquota vigente é aquela aplicável à operação na data de que trata o inciso I, consideradas as reduções de alíquotas previstas nesta Lei Complementar, cuja alteração superveniente também não enseja complementação ou restituição; e (Incluído pela Lei Complementar nº 242, de 2026) Vigência III – não se aplica o disposto no item 2 da alínea ‘a’ do inciso II do § 4º do art. 10 desta Lei Complementar. (Incluído pela Lei Complementar nº 242, de 2026) Vigência § 2º Na remarcação, reemissão, substituição ou reacomodação, permanece aplicável ao valor originalmente cobrado a alíquota de que trata o caput. (Incluído pela Lei Complementar nº 242, de 2026) Vigência § 3º Os valores adicionais cobrados após a data de que trata …"
+     }
+    },
+    {
+     "id": "12",
+     "tipo": "alterado",
+     "rotulo": "art. 12",
+     "natureza": "norma",
+     "normas": [
+      "Lei Complementar nº 242, de 2026"
+     ],
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm#:~:text=Art.%2012.%20A%20base%20de%20c%C3%A1lculo%20do%20IBS%20e%20da%20CBS%20%C3%A9%20o%20valor%20da%20opera%C3%A7%C3%A3o%2C%20salvo%20disposi%C3%A7%C3%A3o%20em%20contr%C3%A1rio%20prevista%20nesta",
+     "antes": {
+      "texto": "…a mesma utilizada na operação original. § 8º No transporte internacional de passageiros, caso os trechos de ida e volta sejam vendidos em conjunto, a base de cálculo será a metade do valor cobrado. § 9º Nas aquisições de energia elétrica realizadas de forma multilateral, a base de cálculo é o valor da liquidação financeira apurada pela Câmara de Comercialização de Energia Elétrica, observada a participação proporcional dos estabelecimentos do agente ou de seus representados. (Incluído pela Lei Complementar nº 227, de 2026)"
+     },
+     "depois": {
+      "texto": "…a mesma utilizada na operação original. § 8º No transporte internacional de passageiros, caso os trechos de ida e volta sejam vendidos em conjunto, a base de cálculo será a metade do valor cobrado, ressalvada a hipótese de reciprocidade de que trata o inciso III do § 1º do art. 80. (Redação dada pela Lei Complementar nº 242, de 2026) Vigência § 9º Nas aquisições de energia elétrica realizadas de forma multilateral, a base de cálculo é o valor da liquidação financeira apurada pela Câmara de Comercialização de Energia Elétrica, observada a participação proporcional dos estabelecimentos do agente ou de seus representados. (Incluído pela Lei Complementar nº 227, de 2026)"
+     }
+    },
+    {
+     "id": "80",
+     "tipo": "alterado",
+     "rotulo": "art. 80",
+     "natureza": "norma",
+     "normas": [
+      "Lei Complementar nº 242, de 2026"
+     ],
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm#:~:text=Art.%2080.%20Para%20fins%20do%20disposto%20no%20art.%2079%20desta%20Lei%20Complementar%2C%20considera%2Dse%20exporta%C3%A7%C3%A3o%20de%20servi%C3%A7o%20ou%20de%20bem%20imaterial%2C%20inclusive%20direitos%2C",
+     "antes": {
+      "texto": "…m) refrigeração de cargas; n) arrendamento mercantil operacional ou locação de contêineres; o) instalação e montagem de mercadorias exportadas; e p) treinamento para uso de mercadorias exportadas. § 1º-A. Considera-se consumo no exterior de serviço ou de bem imaterial, inclusive direitos, o fornecimento: (Incluído pela Lei Complementar nº 227, de 2026) I - cujo local da operação não seja no País, nos termos dos incisos II a IX do caput do art. 11 desta Lei Complementar; ou (Incluído pela Lei Complementar nº 227, de 2026) II - em que o adquirente e o destinatário sejam residentes ou domiciliados no exterior, nos demais casos. (Incluído pela Lei Complementar nº 227, de 2026) § 2º (Revogado). (Redação dada pela Lei Complementar nº 227, de 2026) § 3º (Revogado). (Redação dada pela Lei Complementar nº 227, de 2026) § 4º A pessoa que não promover a exportação dos bens materiais de que trata o inciso II do § 1º fica obrigada a recolher o IBS e a CBS, acrescidos de juros e multa de mora, na forma do § 2º do art. 29 desta Lei Complementar, contados a partir da data da ocorrência da operação, na condição de responsável. § 5º Na hipótese de haver fornecimento de serviços ou de bens imateriais, inclusive direitos, concomitantemente no território nacional e no exterior, apenas a parcela cuja execução ou consumo ocorrer no exterior será considerada exportação. § 6º (Revogado). (Redação dada pela Lei Complementar nº 227, de 2026) § 7º Aplicam-se também as regras específicas previstas no Tí…"
+     },
+     "depois": {
+      "texto": "…m) refrigeração de cargas; n) arrendamento mercantil operacional ou locação de contêineres; o) instalação e montagem de mercadorias exportadas; e p) treinamento para uso de mercadorias exportadas. III – o transporte internacional de passageiros, em sua totalidade, desde que observada a reciprocidade pelo país de destino final. (Incluído pela Lei Complementar nº 242, de 2026) Vigência § 1º-A. Considera-se consumo no exterior de serviço ou de bem imaterial, inclusive direitos, o fornecimento: (Incluído pela Lei Complementar nº 227, de 2026) I - cujo local da operação não seja no País, nos termos dos incisos II a IX do caput do art. 11 desta Lei Complementar; ou (Incluído pela Lei Complementar nº 227, de 2026) II - em que o adquirente e o destinatário sejam residentes ou domiciliados no exterior, nos demais casos. (Incluído pela Lei Complementar nº 227, de 2026) § 2º (Revogado). (Redação dada pela Lei Complementar nº 227, de 2026) § 3º (Revogado). (Redação dada pela Lei Complementar nº 227, de 2026) § 4º A pessoa que não promover a exportação dos bens materiais de que trata o inciso II do § 1º fica obrigada a recolher o IBS e a CBS, acrescidos de juros e multa de mora, na forma do § 2º do art. 29 desta Lei Complementar, contados a partir da data da ocorrência da operação, na condição de responsável. § 5º Na hipótese de haver fornecimento de serviços ou de bens imateriais, inclusive direitos, concomitantemente no território nacional e no exterior, apenas a parcela cuja execução …"
+     }
+    },
+    {
+     "id": "170",
+     "tipo": "alterado",
+     "rotulo": "art. 170",
+     "natureza": "norma",
+     "normas": [
+      "Lei Complementar nº 242, de 2026"
+     ],
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm#:~:text=Art.%20170.%20O%20contribuinte%20de%20IBS%20e%20de%20CBS%20sujeito%20ao%20regime%20regular%20poder%C3%A1%20apropriar%20cr%C3%A9ditos%20presumidos%20dos%20referidos%20tributos%20relativos%20%C3%A0s",
+     "antes": {
+      "texto": "…elas a disposição final. § 2º Os créditos presumidos de que trata o caput deste artigo somente poderão ser utilizados para dedução, respectivamente, do valor do IBS e da CBS devidos pelo contribuinte e serão calculados mediante aplicação dos seguintes percentuais sobre o valor da aquisição registrado em documento admitido pela administração tributária na forma do regulamento: I - para o crédito presumido de IBS: a) em 2029, 1,3% (um inteiro e três décimos por cento); b) em 2030, 2,6% (dois inteiros e seis décimos por cento); c) em 2031, 3,9% (três inteiros e nove décimos por cento); d) em 2032, 5,2% (cinco inteiros e dois décimos por cento); e) a partir de 2033, 13% (treze por cento); e II - para o crédito presumido de CBS, 7% (sete por cento). § 3º Os créditos presumidos de IBS e de CBS de que trata o caput deste artigo não serão concedidos às aquisições de: I - agrotóxicos, seus resíduos e embalagens; II - medicamentos domiciliares, de uso humano, industrializados e manipulados e, observados critérios estabelecidos no regulamento, de suas embalagens; III - pilhas e baterias; IV - pneus; V - produtos eletroeletrônicos e seus componentes de uso doméstico; VI - óleos lubrificantes, seus resíduos e embalagens; VII - lâmpadas fluorescentes, de vapor de sódio e mercúrio e de luz mista; e VIII - sucata de cobre. § 4º Não se aplica o disposto no inciso VI do § 3º deste artigo às aquisições de óleo lubrificante usado ou contaminado por rerrefinador ou coletor autorizado pela Agênci…"
+     },
+     "depois": {
+      "texto": "…elas a disposição final. § 2º Os créditos presumidos de que trata o caput deste artigo somente poderão ser utilizados para dedução, respectivamente, do valor do IBS e da CBS devidos pelo contribuinte, e serão calculados sobre o valor da aquisição registrado em documento admitido pela administração tributária na forma do regulamento, mediante aplicação dos seguintes percentuais: (Redação dada pela Lei Complementar nº 242, de 2026) Vigência I – para o crédito presumido de IBS: (Redação dada pela Lei Complementar nº 242, de 2026) Vigência a) em 2029, 1,7% (um inteiro e sete décimos por cento); (Redação dada pela Lei Complementar nº 242, de 2026) Vigência b) em 2030, 3,4% (três inteiros e quatro décimos por cento); (Redação dada pela Lei Complementar nº 242, de 2026) Vigência c) em 2031, 5,1% (cinco inteiros e um décimo por cento); (Redação dada pela Lei Complementar nº 242, de 2026) Vigência d) em 2032, 6,8% (seis inteiros e oito décimos por cento); (Redação dada pela Lei Complementar nº 242, de 2026) Vigência e) a partir de 2033, 17% (dezessete por cento); e (Redação dada pela Lei Complementar nº 242, de 2026) Vigência II – para o crédito presumido de CBS, 9,5% (nove inteiros e cinco décimos por cento) a partir de 2027. (Redação dada pela Lei Complementar nº 242, de 2026) Vigência § 3º Os créditos presumidos de IBS e de CBS de que trata o caput deste artigo não serão concedidos às aquisições de: I - agrotóxicos, seus resíduos e embalagens; II - medicamentos domiciliares, de us…"
+     }
+    },
+    {
+     "id": "170-A",
+     "tipo": "incluido",
+     "rotulo": "art. 170-A",
+     "natureza": "norma",
+     "normas": [
+      "Lei Complementar nº 242, de 2026"
+     ],
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm#:~:text=Art.%20170%2DA.%20Fica%20diferido%20o%20recolhimento%20do%20IBS%20e%20da%20CBS%20no%20fornecimento%2C%20para%20contribuinte%20do%20IBS%20e%20da%20CBS%20sujeito%20ao",
+     "depois": {
+      "texto": "Art. 170-A. Fica diferido o recolhimento do IBS e da CBS no fornecimento, para contribuinte do IBS e da CBS sujeito ao regime regular, de resíduos sólidos, conforme definidos no inciso I do § 1º do art. 170 desta Lei Complementar, bem como no fornecimento de serviços de coleta, triagem, transporte e logística reversa desses resíduos, quando fornecidos por coletores incentivados de que trata o inciso II do § 1º do art. 170 desta Lei Complementar. (Incluído pela Lei Complementar nº 242, de 2026) Vigência § 1º O diferimento de que trata o caput deste artigo aplica-se exclusivamente à operação realizada por coletores incentivados, não se estendendo às operações subsequentes de fornecimento do mesmo resíduo sólido ou dos serviços mencionados no caput, as quais se sujeitam à tributação regular do IBS e da CBS. (Incluído pela Lei Complementar nº 242, de 2026) Vigência § 2º Os valores do IBS e da CBS diferidos nos termos do caput deste artigo deverão ser registrados pelo contribuinte em campos próprios do documento fiscal que acobertar a operação. (Incluído pela Lei Complementar nº 242, de 2026) Vigência § 3º O diferimento nas operações referidas no caput deste artigo encerra-se quando: (Incluído pela Lei Complementar nº 242, de 2026) Vigência I – a operação subsequente: (Incluído pela Lei Complementar nº 242, de 2026) Vigência a) não esteja alcançada pelo diferimento, por não se tratar de fornecimento realizado por coletor incentivado, nos termos do inciso II do § 1º do art. 170 de…"
+     }
+    },
+    {
+     "id": "283",
+     "tipo": "alterado",
+     "rotulo": "art. 283",
+     "natureza": "norma",
+     "normas": [
+      "Lei Complementar nº 242, de 2026"
+     ],
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm#:~:text=Art.%20283.%20Fica%20vedada%20a%20apropria%C3%A7%C3%A3o%20de%20cr%C3%A9ditos%20de%20IBS%20e%20de%20CBS%20pelo%20adquirente%20dos%20servi%C3%A7os%20de%20hotelaria%2C%20parques%20de%20divers%C3%A3o",
+     "antes": {
+      "texto": "Art. 283. Fica vedada a apropriação de créditos de IBS e de CBS pelo adquirente dos serviços de hotelaria, parques de diversão e parques temáticos."
+     },
+     "depois": {
+      "texto": "Art. 283. Fica vedada a apropriação de créditos de IBS e de CBS pelo adquirente dos serviços de hotelaria, parques de diversão e parques temáticos. Parágrafo único. O disposto no caput deste artigo e no art. 57 desta Lei Complementar não se aplica aos serviços de hotelaria adquiridos por empresa de transporte aéreo para a acomodação de tripulantes e de passageiros a que esteja obrigada por legislação específica. (Incluído pela Lei Complementar nº 242, de 2026) Vigência"
+     }
+    },
+    {
+     "id": "284",
+     "tipo": "alterado",
+     "rotulo": "art. 284",
+     "natureza": "norma",
+     "normas": [
+      "Lei Complementar nº 242, de 2026"
+     ],
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm#:~:text=Art.%20284.%20Ficam%20sujeitos%20a%20regime%20espec%C3%ADfico%20de%20incid%C3%AAncia%20do%20IBS%20e%20da%20CBS%2C%20de%20acordo%20com%20o%20disposto%20nesta%20Se%C3%A7%C3%A3o%2C%20os",
+     "antes": {
+      "texto": "…semiurbano e metropolitano o definido conforme o disposto nos incisos IV a VI do parágrafo único do art. 157 desta Lei Complementar, com itinerários e preços fixados pelo poder público; e VIII - transporte aéreo regional a aviação doméstica com voos com origem ou destino na Amazônia Legal ou em capitais regionais, centros sub-regionais, centros de zona ou centros locais, assim definidos pelo IBGE, e na forma regulamentada pelo Ministério de Portos e Aeroportos. § 2º Ficam permitidas a apropriação e a utilização de créditos de IBS e de CBS para os adquirentes dos serviços de transporte, obedecido o disposto nos arts. 47 a 56 desta Lei Complementar. § 3º As rotas previstas no inciso VIII do § 1º serão definidas por ato conjunto do Comitê Geral do IBS e do Ministro de Estado da Fazenda, com base em classificação da Agência Nacional de Aviação Civil (ANAC), vedada a exclusão de rotas em prazo inferior a 2 (dois) anos de sua inclusão. § 4º O regime específico de que tratam os incisos I a III do caput aplica-se apenas ao transporte público coletivo de passageiros, assim entendido como aquele sob regime de autorização, permissão ou concessão pública."
+     },
+     "depois": {
+      "texto": "…semiurbano e metropolitano o definido conforme o disposto nos incisos IV a VI do parágrafo único do art. 157 desta Lei Complementar, com itinerários e preços fixados pelo poder público; e VIII – transporte aéreo regional a aviação doméstica de passageiros e de carga prestada por empresa aérea cuja oferta de voos com origem ou destino na Amazônia Legal, na Região Nordeste ou em capitais regionais, centros sub-regionais, centros de zona ou centros locais, assim definidos pelo IBGE, corresponda a parcela predominante da capacidade doméstica ofertada, conforme critérios de aferição estabelecidos pelo Ministério de Portos e Aeroportos. (Redação dada pela Lei Complementar nº 242, de 2026) Vigência § 2º São permitidas a apropriação e a utilização de créditos de IBS e de CBS para os adquirentes dos serviços de transporte, obedecido o disposto nos arts. 47 a 56 desta Lei Complementar, exceto no caso de transporte aéreo regional de passageiros de que trata o inciso VIII do § 1º deste artigo, que observará o disposto no § 2º do art. 287. (Redação dada pela Lei Complementar nº 242, de 2026) Vigência § 3º Ato conjunto do CGIBS e da RFB estabelecerá as empresas aéreas que prestam transporte aéreo regional, observada a regulamentação prevista no inciso VIII do § 1º deste artigo, vedada a exclusão em prazo inferior a 2 (dois) anos. (Redação dada pela Lei Complementar nº 242, de 2026) Vigência § 4º O regime específico de que tratam os incisos I a III do caput aplica-se apenas ao transporte p…"
+     }
+    },
+    {
+     "id": "287",
+     "tipo": "alterado",
+     "rotulo": "art. 287",
+     "natureza": "norma",
+     "normas": [
+      "Lei Complementar nº 242, de 2026"
+     ],
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm#:~:text=Art.%20287.%20Ficam%20reduzidas%20em%2040%25%20%28quarenta%20por%20cento%29%20as%20al%C3%ADquotas%20do%20IBS%20e%20da%20CBS%20incidentes%20sobre%20o%20fornecimento%20do%20servi%C3%A7o",
+     "antes": {
+      "texto": "Art. 287. Ficam reduzidas em 40% (quarenta por cento) as alíquotas do IBS e da CBS incidentes sobre o fornecimento do serviço de transporte aéreo regional coletivo de passageiros ou de carga."
+     },
+     "depois": {
+      "texto": "Art. 287. Ficam reduzidas em 40% (quarenta por cento) as alíquotas do IBS e da CBS incidentes sobre o fornecimento do serviço de transporte aéreo regional coletivo de passageiros ou de carga. § 1º A redução de alíquotas de que trata o caput aplica-se à totalidade da malha aérea doméstica da empresa aérea que atenda ao disposto no inciso VIII do § 1º do art. 284 desta Lei Complementar. (Incluído pela Lei Complementar nº 242, de 2026) Vigência § 2º É vedada a apropriação de créditos de IBS e de CBS pelo adquirente dos serviços de transporte aéreo de passageiros sujeitos à redução de alíquotas de que trata este artigo. (Incluído pela Lei Complementar nº 242, de 2026) Vigência"
+     }
+    }
+   ],
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm"
+  },
+  {
+   "promovido_em": "2027-01-01T20:22:23+00:00",
+   "conjunto": "legislacao",
+   "arquivo": "lei_cf.json",
+   "nome": "Constituição Federal",
+   "incluidos": 0,
+   "alterados": 7,
+   "retirados": 0,
+   "so_registro": 0,
+   "itens": [
+    {
+     "id": "37",
+     "tipo": "alterado",
+     "rotulo": "art. 37",
+     "natureza": "pagina",
+     "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm#:~:text=%2037.",
+     "antes": {
+      "texto": "…realizar avaliação das políticas públicas, inclusive com divulgação do objeto a ser avaliado e dos resultados alcançados, na forma da lei. (Incluído pela Emenda Constitucional nº 109, de 2021) § 19. Os órgãos e entidades da administração pública direta e indireta de qualquer dos Poderes da União, dos Estados, do Distrito Federal e dos Municípios poderão instituir, na forma da lei, centros de serviços compartilhados para a gestão unificada de atividades administrativas e de apoio operacional, admitida a cooperação interfederativa e entre Poderes, com vistas à obtenção de economia de escala e eficiência do gasto público. (Incluído pela Emenda Constitucional nº 143, de 2026)"
+     },
+     "depois": {
+      "texto": "…realizar avaliação das políticas públicas, inclusive com divulgação do objeto a ser avaliado e dos resultados alcançados, na forma da lei. (Incluído pela Emenda Constitucional nº 109, de 2021) § 17. Lei complementar estabelecerá normas gerais aplicáveis às administrações tributárias da União, dos Estados, do Distrito Federal e dos Municípios, dispondo sobre deveres, direitos e garantias dos servidores das carreiras de que trata o inciso XXII do caput. (Incluído pela Emenda Constitucional nº 132, de 2023) Vigência § 18. Para os fins do disposto no inciso XI do caput deste artigo, os servidores de carreira das administrações tributárias dos Estados, do Distrito Federal e dos Municípios sujeitam-se ao limite aplicável aos servidores da União. (Incluído pela Emenda Constitucional nº 132, de 2023) Vigência § 19. Os órgãos e entidades da administração pública direta e indireta de qualquer dos Poderes da União, dos Estados, do Distrito Federal e dos Municípios poderão instituir, na forma da lei, centros de serviços compartilhados para a gestão unificada de atividades administrativas e de apoio operacional, admitida a cooperação interfederativa e entre Poderes, com vistas à obtenção de economia de escala e eficiência do gasto público. (Incluído pela Emenda Constitucional nº 143, de 2026)"
+     }
+    },
+    {
+     "id": "146",
+     "tipo": "alterado",
+     "rotulo": "art. 146",
+     "natureza": "pagina",
+     "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm#:~:text=%20146.",
+     "antes": {
+      "texto": "…tratamento diferenciado e favorecido para as microempresas e para as empresas de pequeno porte, inclusive regimes especiais ou simplificados no caso dos impostos previstos nos arts. 155, II, e 156-A, das contribuições sociais previstas no art. 195, I e V, e § 12 e da contribuição a que se refere o art. 239. (Redação dada pela Emenda Constitucional nº 132, de 2023) § 1º A lei complementar de que trata o inciso III, d, também poderá instituir um regime único de arrecadação dos impostos e contribuições da União, dos Estados, do Distrito Federal e dos Municípios, observado que: (Incluído pela Emenda Constitucional nº 132, de 2023) I - será opcional para o contribuinte; (Incluído pela Emenda Constitucional nº 132, de 2023) II - poderão ser estabelecidas condições de enquadramento diferenciadas por Estado; (Incluído pela Emenda Constitucional nº 132, de 2023) III - o recolhimento será unificado e centralizado e a distribuição da parcela de recursos pertencentes aos respectivos entes federados será imediata, vedada qualquer retenção ou condicionamento; (Incluído pela Emenda Constitucional nº 132, de 2023) IV - a arrecadação, a fiscalização e a cobrança poderão ser compartilhadas pelos entes federados, adotado cadastro nacional único de contribuintes. (Incluído pela Emenda Constitucional nº 132, de 2023) § 2º É facultado ao optante pelo regime único de que trata o § 1º apurar e recolher os tributos previstos nos arts. 156-A e 195, V, nos termos estabelecidos nesses artigos, hipótese…"
+     },
+     "depois": {
+      "texto": "…tratamento diferenciado e favorecido para as microempresas e para as empresas de pequeno porte, inclusive regimes especiais ou simplificados no caso dos impostos previstos nos arts. 155, II, e 156-A e das contribuições previstas no art. 195, I e V. (Redação dada pela Emenda Constitucional nº 132, de 2023) Vigência § 1º A lei complementar de que trata o inciso III, d, também poderá instituir um regime único de arrecadação dos impostos e contribuições da União, dos Estados, do Distrito Federal e dos Municípios, observado que: (Incluído pela Emenda Constitucional nº 132, de 2023) I - será opcional para o contribuinte; (Incluído pela Emenda Constitucional nº 132, de 2023) II - poderão ser estabelecidas condições de enquadramento diferenciadas por Estado; (Incluído pela Emenda Constitucional nº 132, de 2023) III - o recolhimento será unificado e centralizado e a distribuição da parcela de recursos pertencentes aos respectivos entes federados será imediata, vedada qualquer retenção ou condicionamento; (Incluído pela Emenda Constitucional nº 132, de 2023) IV - a arrecadação, a fiscalização e a cobrança poderão ser compartilhadas pelos entes federados, adotado cadastro nacional único de contribuintes. (Incluído pela Emenda Constitucional nº 132, de 2023) § 2º É facultado ao optante pelo regime único de que trata o § 1º apurar e recolher os tributos previstos nos arts. 156-A e 195, V, nos termos estabelecidos nesses artigos, hipótese em que as parcelas a eles relativas não serão cobr…"
+     }
+    },
+    {
+     "id": "153",
+     "tipo": "alterado",
+     "rotulo": "art. 153",
+     "natureza": "pagina",
+     "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm#:~:text=%20153.",
+     "antes": {
+      "texto": "…estrangeiros; II - exportação, para o exterior, de produtos nacionais ou nacionalizados; III - renda e proventos de qualquer natureza; IV - produtos industrializados; V - operações de crédito, câmbio e seguro, ou relativas a títulos ou valores mobiliários; VI - propriedade territorial rural; VII - grandes fortunas, nos termos de lei complementar. VIII - produção, extração, comercialização ou importação de bens e serviços prejudiciais à saúde ou ao meio ambiente, nos termos de lei complementar. (Incluído pela Emenda Constitucional nº 132, de 2023) § 1º É facultado ao Poder Executivo, atendidas as condições e os limites estabelecidos em lei, alterar as alíquotas dos impostos enumerados nos incisos I, II, IV e V. § 2º O imposto previsto no inciso III: I - será informado pelos critérios da generalidade, da universalidade e da progressividade, na forma da lei; II - (Revogado pela Emenda Constitucional nº 20, de 1998) § 3º O imposto previsto no inciso IV: I - será seletivo, em função da essencialidade do produto; II - será não-cumulativo, compensando-se o que for devido em cada operação com o montante cobrado nas anteriores; III - não incidirá sobre produtos industrializados destinados ao exterior. IV - terá reduzido seu impacto sobre a aquisição de bens de capital pelo contribuinte do imposto, na forma da lei. (Incluído pela Emenda Constitucional nº 42, de 19.12.2003) § 4º O imposto previsto no inciso VI do caput: (Redação dada pela Emenda Constitucional nº 42, de 19.12.2003) I -…"
+     },
+     "depois": {
+      "texto": "…estrangeiros; II - exportação, para o exterior, de produtos nacionais ou nacionalizados; III - renda e proventos de qualquer natureza; IV - produtos industrializados; V - operações de crédito e câmbio ou relativas a títulos ou valores mobiliários; (Redação dada pela Emenda Constitucional nº 132, de 2023) Vigência VI - propriedade territorial rural; VII - grandes fortunas, nos termos de lei complementar. VIII - produção, extração, comercialização ou importação de bens e serviços prejudiciais à saúde ou ao meio ambiente, nos termos de lei complementar. (Incluído pela Emenda Constitucional nº 132, de 2023) § 1º É facultado ao Poder Executivo, atendidas as condições e os limites estabelecidos em lei, alterar as alíquotas dos impostos enumerados nos incisos I, II, IV e V. § 2º O imposto previsto no inciso III: I - será informado pelos critérios da generalidade, da universalidade e da progressividade, na forma da lei; II - (Revogado pela Emenda Constitucional nº 20, de 1998) § 3º O imposto previsto no inciso IV: I - será seletivo, em função da essencialidade do produto; II - será não-cumulativo, compensando-se o que for devido em cada operação com o montante cobrado nas anteriores; III - não incidirá sobre produtos industrializados destinados ao exterior. IV - terá reduzido seu impacto sobre a aquisição de bens de capital pelo contribuinte do imposto, na forma da lei. (Incluído pela Emenda Constitucional nº 42, de 19.12.2003) § 4º O imposto previsto no inciso VI do caput: (Redação…"
+     }
+    },
+    {
+     "id": "156-A",
+     "tipo": "alterado",
+     "rotulo": "art. 156-A",
+     "natureza": "pagina",
+     "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm#:~:text=%20156.",
+     "antes": {
+      "texto": "…hipóteses previstas nesta Constituição; (Incluído pela Emenda Constitucional nº 132, de 2023) IX - não integrará sua própria base de cálculo nem a dos tributos previstos nos arts. 153, VIII, e 195, I, \"b\", IV e V, e da contribuição para o Programa de Integração Social de que trata o art. 239; (Incluído pela Emenda Constitucional nº 132, de 2023) X - não será objeto de concessão de incentivos e benefícios financeiros ou fiscais relativos ao imposto ou de regimes específicos, diferenciados ou favorecidos de tributação, excetuadas as hipóteses previstas nesta Constituição; (Incluído pela Emenda Constitucional nº 132, de 2023) XI - não incidirá nas prestações de serviço de comunicação nas modalidades de radiodifusão sonora e de sons e imagens de recepção livre e gratuita; (Incluído pela Emenda Constitucional nº 132, de 2023) XII - resolução do Senado Federal fixará alíquota de referência do imposto para cada esfera federativa, nos termos de lei complementar, que será aplicada se outra não houver sido estabelecida pelo próprio ente federativo; (Incluído pela Emenda Constitucional nº 132, de 2023) XIII - sempre que possível, terá seu valor informado, de forma específica, no respectivo documento fiscal. (Incluído pela Emenda Constitucional nº 132, de 2023) § 2º Para fins do disposto no § 1º, V, o Distrito Federal exercerá as competências estadual e municipal na fixação de suas alíquotas. (Incluído pela Emenda Constitucional nº 132, de 2023) § 3º Lei complementar poderá definir como…"
+     },
+     "depois": {
+      "texto": "…hipóteses previstas nesta Constituição; (Incluído pela Emenda Constitucional nº 132, de 2023) IX - não integrará sua própria base de cálculo nem a dos tributos previstos nos arts. 153, VIII, e 195, V; (Redação dada pela Emenda Constitucional nº 132, de 2023) Vigência X - não será objeto de concessão de incentivos e benefícios financeiros ou fiscais relativos ao imposto ou de regimes específicos, diferenciados ou favorecidos de tributação, excetuadas as hipóteses previstas nesta Constituição; (Incluído pela Emenda Constitucional nº 132, de 2023) XI - não incidirá nas prestações de serviço de comunicação nas modalidades de radiodifusão sonora e de sons e imagens de recepção livre e gratuita; (Incluído pela Emenda Constitucional nº 132, de 2023) XII - resolução do Senado Federal fixará alíquota de referência do imposto para cada esfera federativa, nos termos de lei complementar, que será aplicada se outra não houver sido estabelecida pelo próprio ente federativo; (Incluído pela Emenda Constitucional nº 132, de 2023) XIII - sempre que possível, terá seu valor informado, de forma específica, no respectivo documento fiscal. (Incluído pela Emenda Constitucional nº 132, de 2023) § 2º Para fins do disposto no § 1º, V, o Distrito Federal exercerá as competências estadual e municipal na fixação de suas alíquotas. (Incluído pela Emenda Constitucional nº 132, de 2023) § 3º Lei complementar poderá definir como sujeito passivo do imposto a pessoa que concorrer para a realização, a execução…"
+     }
+    },
+    {
+     "id": "195",
+     "tipo": "alterado",
+     "rotulo": "art. 195",
+     "natureza": "pagina",
+     "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm#:~:text=%20195.",
+     "antes": {
+      "texto": "…da utilização intensiva de mão de obra, do porte da empresa ou da condição estrutural do mercado de trabalho, sendo também autorizada a adoção de bases de cálculo diferenciadas apenas no caso das alíneas \"b\" e \"c\" do inciso I do caput. (Redação dada pela Emenda Constitucional nº 103, de 2019) § 10. A lei definirá os critérios de transferência de recursos para o sistema único de saúde e ações de assistência social da União para os Estados, o Distrito Federal e os Municípios, e dos Estados para os Municípios, observada a respectiva contrapartida de recursos. (Incluído pela Emenda Constitucional nº 20, de 1998) § 11. São vedados a moratória e o parcelamento em prazo superior a 60 (sessenta) meses e, na forma de lei complementar, a remissão e a anistia das contribuições sociais de que tratam a alínea \"a\" do inciso I e o inciso II do caput. (Redação dada pela Emenda Constitucional nº 103, de 2019) § 12. A lei definirá os setores de atividade econômica para os quais as contribuições incidentes na forma dos incisos I, b; e IV do caput, serão não-cumulativas. (Incluído pela Emenda Constitucional nº 42, de 19.12.2003) (Vide Emenda Constitucional nº 132, de 2023) Vigência § 13. (Revogado). (Redação dada pela Emenda Constitucional nº 103, de 2019) § 14. O segurado somente terá reconhecida como tempo de contribuição ao Regime Geral de Previdência Social a competência cuja contribuição seja igual ou superior à contribuição mínima mensal exigida para sua categoria, assegurado o agrupament…"
+     },
+     "depois": {
+      "texto": "…da utilização intensiva de mão de obra, do porte da empresa ou da condição estrutural do mercado de trabalho, sendo também autorizada a adoção de bases de cálculo diferenciadas apenas no caso da alínea \"c\" do inciso I do caput. (Redação dada pela Emenda Constitucional nº 132, de 2023) Vigência § 10. A lei definirá os critérios de transferência de recursos para o sistema único de saúde e ações de assistência social da União para os Estados, o Distrito Federal e os Municípios, e dos Estados para os Municípios, observada a respectiva contrapartida de recursos. (Incluído pela Emenda Constitucional nº 20, de 1998) § 11. São vedados a moratória e o parcelamento em prazo superior a 60 (sessenta) meses e, na forma de lei complementar, a remissão e a anistia das contribuições sociais de que tratam a alínea \"a\" do inciso I e o inciso II do caput. (Redação dada pela Emenda Constitucional nº 103, de 2019) § 12. A lei definirá os setores de atividade econômica para os quais as contribuições incidentes na forma dos incisos I, b; e IV do caput, serão não-cumulativas. (Incluído pela Emenda Constitucional nº 42, de 19.12.2003) (Vide Emenda Constitucional nº 132, de 2023) Vigência § 13. (Revogado). (Redação dada pela Emenda Constitucional nº 103, de 2019) § 14. O segurado somente terá reconhecida como tempo de contribuição ao Regime Geral de Previdência Social a competência cuja contribuição seja igual ou superior à contribuição mínima mensal exigida para sua categoria, assegurado o agrupamen…"
+     }
+    },
+    {
+     "id": "225",
+     "tipo": "alterado",
+     "rotulo": "art. 225",
+     "natureza": "pagina",
+     "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm#:~:text=%20225.",
+     "antes": {
+      "texto": "…de lei complementar, a fim de assegurar-lhes tributação inferior à incidente sobre os combustíveis fósseis, capaz de garantir diferencial competitivo em relação a estes, especialmente em relação às contribuições de que tratam o art. 195, I, \"b\", IV e V, e o art. 239 e aos impostos a que se referem os arts. 155, II, e 156-A. (Redação dada pela Emenda Constitucional nº 132, de 2023) § 2º Aquele que explorar recursos minerais fica obrigado a recuperar o meio ambiente degradado, de acordo com solução técnica exigida pelo órgão público competente, na forma da lei. § 3º As condutas e atividades consideradas lesivas ao meio ambiente sujeitarão os infratores, pessoas físicas ou jurídicas, a sanções penais e administrativas, independentemente da obrigação de reparar os danos causados. § 4º A Floresta Amazônica brasileira, a Mata Atlântica, a Serra do Mar, o Pantanal Mato-Grossense e a Zona Costeira são patrimônio nacional, e sua utilização far-se-á, na forma da lei, dentro de condições que assegurem a preservação do meio ambiente, inclusive quanto ao uso dos recursos naturais. (Regulamento) (Regulamento) § 5º São indisponíveis as terras devolutas ou arrecadadas pelos Estados, por ações discriminatórias, necessárias à proteção dos ecossistemas naturais. § 6º As usinas que operem com reator nuclear deverão ter sua localização definida em lei federal, sem o que não poderão ser instaladas. § 7º Para fins do disposto na parte final do inciso VII do § 1º deste artigo, não se consideram cru…"
+     },
+     "depois": {
+      "texto": "…de lei complementar, a fim de assegurar-lhes tributação inferior à incidente sobre os combustíveis fósseis, capaz de garantir diferencial competitivo em relação a estes, especialmente em relação à contribuição de que trata o art. 195, V, e aos impostos a que se referem os arts. 155, II, e 156-A. (Redação dada pela Emenda Constitucional nº 132, de 2023) Vigência § 2º Aquele que explorar recursos minerais fica obrigado a recuperar o meio ambiente degradado, de acordo com solução técnica exigida pelo órgão público competente, na forma da lei. § 3º As condutas e atividades consideradas lesivas ao meio ambiente sujeitarão os infratores, pessoas físicas ou jurídicas, a sanções penais e administrativas, independentemente da obrigação de reparar os danos causados. § 4º A Floresta Amazônica brasileira, a Mata Atlântica, a Serra do Mar, o Pantanal Mato-Grossense e a Zona Costeira são patrimônio nacional, e sua utilização far-se-á, na forma da lei, dentro de condições que assegurem a preservação do meio ambiente, inclusive quanto ao uso dos recursos naturais. (Regulamento) (Regulamento) § 5º São indisponíveis as terras devolutas ou arrecadadas pelos Estados, por ações discriminatórias, necessárias à proteção dos ecossistemas naturais. § 6º As usinas que operem com reator nuclear deverão ter sua localização definida em lei federal, sem o que não poderão ser instaladas. § 7º Para fins do disposto na parte final do inciso VII do § 1º deste artigo, não se consideram cruéis as práticas desp…"
+     }
+    },
+    {
+     "id": "239",
+     "tipo": "alterado",
+     "rotulo": "art. 239",
+     "natureza": "pagina",
+     "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm#:~:text=%20239.",
+     "antes": {
+      "texto": "Art. 239. A arrecadação decorrente das contribuições para o Programa de Integração Social, criado pela Lei Complementar nº 7, de 7 de setembro de 1970, e para o Programa de Formação do Patrimônio do Servidor Público, criado pela Lei Complementar nº 8, de 3 de dezembro de 1970, passa, a partir da promulgação desta Constituição, a financiar, nos termos que a lei dispuser, o programa do seguro-desemprego, outras ações da previdência social e o abono de que trata o § 3º deste artigo. (Redação dada pela Emenda Constitucional nº 103, de 2019) § 1º Dos recursos mencionados no caput, no mínimo 28% (vinte e oito por cento) serão destinados para o financiamento de programas de desenvolvimento econômico, por meio do Banco Nacional de Desenvolvimento Econômico e Social, com critérios de remuneração que preservem o seu valor. (Redação dada pela Emenda Constitucional nº 103, de 2019) § 2º Os patrimônios acumulados do Programa de Integração Social e do Programa de Formação do Patrimônio do Servidor Público são preservados, mantendo-se os critérios de saque nas situações previstas nas leis específicas, com exceção da retirada por motivo de casamento, ficando vedada a distribuição da arrecadação de que trata o \"caput\" deste artigo, para depósito nas contas individuais dos participantes. § 3º Aos empregados que percebam de empregadores que contribuem para o Programa de Integração Social ou para o Programa de Formação do Patrimônio do Servidor Público remuneração mensal de até 2 (duas) vezes o…"
+     },
+     "depois": {
+      "texto": "Art. 239. A arrecadação correspondente a 18% (dezoito por cento) da contribuição prevista no art. 195, V, e a decorrente da contribuição para o Programa de Formação do Patrimônio do Servidor Público, criado pela Lei Complementar nº 8, de 3 de dezembro de 1970, financiarão, nos termos em que a lei dispuser, o programa do seguro-desemprego, outras ações da previdência social e o abono de que trata o § 3º deste artigo. (Redação dada pela Emenda Constitucional nº 132, de 2023) Vigência § 1º Dos recursos mencionados no caput, no mínimo 28% (vinte e oito por cento) serão destinados para o financiamento de programas de desenvolvimento econômico, por meio do Banco Nacional de Desenvolvimento Econômico e Social, com critérios de remuneração que preservem o seu valor. (Redação dada pela Emenda Constitucional nº 103, de 2019) § 2º Os patrimônios acumulados do Programa de Integração Social e do Programa de Formação do Patrimônio do Servidor Público são preservados, mantendo-se os critérios de saque nas situações previstas nas leis específicas, com exceção da retirada por motivo de casamento, ficando vedada a distribuição da arrecadação de que trata o \"caput\" deste artigo, para depósito nas contas individuais dos participantes. § 3º Aos empregados que percebam de empregadores que recolhem a contribuição prevista no art. 195, V, ou a contribuição para o Programa de Formação do Patrimônio do Servidor Público até 2 (dois) salários mínimos de remuneração mensal é assegurado o pagamento de 1 …"
+     }
+    }
+   ],
+   "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+  },
+  {
    "promovido_em": "2026-12-31T02:47:47+00:00",
    "conjunto": "temas_rg_stf",
    "arquivo": "temas_rg_stf.json",

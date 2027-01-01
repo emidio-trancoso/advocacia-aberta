@@ -23,15 +23,15 @@
     "fonte": {
       "arquivo": "lei_cf.json",
       "colecao": "artigos",
-      "sha256": "d7ff18ad19a25517194e2518cbc1aaef9f3e0240d006656cbdc766d139a8bba6",
+      "sha256": "02463badc709ad701d210e0bd52aaa5e7664cae5a89a54daa5d3c250a16a7b56",
       "total_registros": 283,
-      "gerado_em": "2026-12-30T21:32:45+00:00"
+      "gerado_em": "2027-01-01T20:22:54+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
       "artigos_com_anotacao": 174,
-      "anotacoes": 1390,
+      "anotacoes": 1396,
       "anotacoes_sem_diploma_nomeado": 36
     }
   },
@@ -2207,6 +2207,28 @@
           },
           "trecho": "… das políticas públicas, inclusive com divulgação do objeto a ser avaliado e dos resultados alcançados, na forma da lei.",
           "literal": "(Incluído pela Emenda Constitucional nº 109, de 2021)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 17º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "132",
+            "ano": 2023
+          },
+          "trecho": "…nicípios, dispondo sobre deveres, direitos e garantias dos servidores das carreiras de que trata o inciso XXII do caput.",
+          "literal": "(Incluído pela Emenda Constitucional nº 132, de 2023)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "§ 18º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "132",
+            "ano": 2023
+          },
+          "trecho": "…s tributárias dos Estados, do Distrito Federal e dos Municípios sujeitam-se ao limite aplicável aos servidores da União.",
+          "literal": "(Incluído pela Emenda Constitucional nº 132, de 2023)"
         },
         {
           "tipo": "inclusao",
@@ -7877,7 +7899,7 @@
             "numero": "132",
             "ano": 2023
           },
-          "trecho": "…I, e 156-A, das contribuições sociais previstas no art. 195, I e V, e § 12 e da contribuição a que se refere o art. 239.",
+          "trecho": "…implificados no caso dos impostos previstos nos arts. 155, II, e 156-A e das contribuições previstas no art. 195, I e V.",
           "literal": "(Redação dada pela Emenda Constitucional nº 132, de 2023)"
         },
         {
@@ -8398,6 +8420,17 @@
     "153": {
       "situacao": null,
       "eventos": [
+        {
+          "tipo": "redacao",
+          "unidade": "inciso V",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "132",
+            "ano": 2023
+          },
+          "trecho": "V - operações de crédito e câmbio ou relativas a títulos ou valores mobiliários;",
+          "literal": "(Redação dada pela Emenda Constitucional nº 132, de 2023)"
+        },
         {
           "tipo": "inclusao",
           "unidade": "inciso VIII",
@@ -9275,15 +9308,15 @@
           "literal": "(Incluído pela Emenda Constitucional nº 132, de 2023)"
         },
         {
-          "tipo": "inclusao",
+          "tipo": "redacao",
           "unidade": "inciso IX",
           "diploma": {
             "especie": "Emenda Constitucional",
             "numero": "132",
             "ano": 2023
           },
-          "trecho": "… arts. 153, VIII, e 195, I, \"b\", IV e V, e da contribuição para o Programa de Integração Social de que trata o art. 239;",
-          "literal": "(Incluído pela Emenda Constitucional nº 132, de 2023)"
+          "trecho": "IX - não integrará sua própria base de cálculo nem a dos tributos previstos nos arts. 153, VIII, e 195, V;",
+          "literal": "(Redação dada pela Emenda Constitucional nº 132, de 2023)"
         },
         {
           "tipo": "inclusao",
@@ -13759,11 +13792,11 @@
           "unidade": "§ 9º",
           "diploma": {
             "especie": "Emenda Constitucional",
-            "numero": "103",
-            "ano": 2019
+            "numero": "132",
+            "ano": 2023
           },
-          "trecho": "… também autorizada a adoção de bases de cálculo diferenciadas apenas no caso das alíneas \"b\" e \"c\" do inciso I do caput.",
-          "literal": "(Redação dada pela Emenda Constitucional nº 103, de 2019)"
+          "trecho": "…o, sendo também autorizada a adoção de bases de cálculo diferenciadas apenas no caso da alínea \"c\" do inciso I do caput.",
+          "literal": "(Redação dada pela Emenda Constitucional nº 132, de 2023)"
         },
         {
           "tipo": "inclusao",
@@ -13850,14 +13883,47 @@
           "literal": "(Incluído pela Emenda Constitucional nº 132, de 2023)"
         },
         {
-          "tipo": "inclusao",
+          "tipo": "redacao",
+          "unidade": "§ 17º",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "132",
+            "ano": 2023
+          },
+          "trecho": "…o inciso V do caput não integrará sua própria base de cálculo nem a dos impostos previstos nos arts. 153, VIII, e 156-A.",
+          "literal": "(Redação dada pela Emenda Constitucional nº 132, de 2023)"
+        },
+        {
+          "tipo": "redacao",
           "unidade": "§ 19º",
           "diploma": {
             "especie": "Emenda Constitucional",
             "numero": "132",
             "ano": 2023
           },
-          "trecho": "…ada na receita corrente líquida da União para os fins do disposto nos arts. 100, § 15, 166, §§ 9º, 12 e 17, e 198, § 2º.",
+          "trecho": "§ 19. A devolução de que trata o § 18:",
+          "literal": "(Redação dada pela Emenda Constitucional nº 132, de 2023)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "132",
+            "ano": 2023
+          },
+          "trecho": "…ada na receita corrente líquida da União para os fins do disposto nos arts. 100, § 15, 166, §§ 9º, 12 e 17, e 198, § 2º;",
+          "literal": "(Incluído pela Emenda Constitucional nº 132, de 2023)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Emenda Constitucional",
+            "numero": "132",
+            "ano": 2023
+          },
+          "trecho": "II - não integrará a base de cálculo para fins do disposto no art. 239.",
           "literal": "(Incluído pela Emenda Constitucional nº 132, de 2023)"
         },
         {
@@ -15717,7 +15783,7 @@
             "numero": "132",
             "ano": 2023
           },
-          "trecho": "…uições de que tratam o art. 195, I, \"b\", IV e V, e o art. 239 e aos impostos a que se referem os arts. 155, II, e 156-A.",
+          "trecho": "…almente em relação à contribuição de que trata o art. 195, V, e aos impostos a que se referem os arts. 155, II, e 156-A.",
           "literal": "(Redação dada pela Emenda Constitucional nº 132, de 2023)"
         },
         {
@@ -15866,11 +15932,11 @@
           "unidade": "caput",
           "diploma": {
             "especie": "Emenda Constitucional",
-            "numero": "103",
-            "ano": 2019
+            "numero": "132",
+            "ano": 2023
           },
           "trecho": "…ispuser, o programa do seguro-desemprego, outras ações da previdência social e o abono de que trata o § 3º deste artigo.",
-          "literal": "(Redação dada pela Emenda Constitucional nº 103, de 2019)"
+          "literal": "(Redação dada pela Emenda Constitucional nº 132, de 2023)"
         },
         {
           "tipo": "redacao",
@@ -15888,11 +15954,11 @@
           "unidade": "§ 3º",
           "diploma": {
             "especie": "Emenda Constitucional",
-            "numero": "135",
-            "ano": 2024
+            "numero": "132",
+            "ano": 2023
           },
-          "trecho": "…individuais, no caso daqueles que já participavam dos referidos Programas, até a data de promulgação desta Constituição.",
-          "literal": "(Redação dada pela Emenda Constitucional nº 135, de 2024)"
+          "trecho": "…individuais, no caso daqueles que já participavam dos referidos programas, até a data de promulgação desta Constituição.",
+          "literal": "(Redação dada pela Emenda Constitucional nº 132, de 2023)"
         },
         {
           "tipo": "inclusao",

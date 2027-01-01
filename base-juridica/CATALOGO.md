@@ -4,7 +4,7 @@
 | Campo | Valor |
 |---|---|
 | Contagens | geradas dos arquivos publicados por `gerar_catalogo.py`; não são escritas à mão |
-| Arquivo mais recente da base | 2026-12-31 |
+| Arquivo mais recente da base | 2027-01-01 |
 | Local atual dos dados | `ferramentas/pesquisa/vade-mecum/data/` |
 | Escopo | inventário, metadados, cobertura do motor e rastreabilidade interna |
 <!-- /gerado:cabecalho -->
@@ -30,7 +30,7 @@ python3 ferramentas/manutencao/auditar_base_juridica.py --json
 <!-- gerado:visao-geral -->
 | Acervo | Arquivos principais | Quantidade observada | Tamanho ou cobertura |
 |---|---:|---:|---|
-| Legislação | 277 | 23.131 registros | 277 diplomas |
+| Legislação | 277 | 23.133 registros | 277 diplomas |
 | Súmulas | 3 | 1.475 registros | STJ, STF e vinculantes do STF |
 | Jurisprudência em Teses | 1 | 3.526 teses | 284 edições do STJ |
 | Temas repetitivos | 1 | 1.513 temas | STJ |
@@ -40,7 +40,7 @@ python3 ferramentas/manutencao/auditar_base_juridica.py --json
 | Índices auxiliares | 554 em `indices/` + 2 de súmulas + índices embutidos | derivados | palavras-chave, termos de busca e anotações de vigência |
 | Declarações de método | 2 | 18 limitações + 3 equivalências | `limitacoes.json` e `lexico_juridico.json`, curados |
 | Leis publicadas | 1 | 87 mudanças de artigo | o que já foi publicado e ainda não vale ou não foi consolidado |
-| Total em JSON | 290 | — | 107.537.646 bytes, cerca de 108 MB |
+| Total em JSON | 290 | — | 107.548.882 bytes, cerca de 108 MB |
 <!-- /gerado:visao-geral -->
 
 Os números acima são contados diretamente nos JSONs a cada atualização da base. `gerado_em` e `generatedAt`
@@ -49,30 +49,30 @@ indicam geração do arquivo, não garantem a data de vigência do conteúdo.
 ## Legislação
 
 <!-- gerado:legislacao-nucleo -->
-Todos os 23.131 registros legislativos possuem URL individual. Os metadados apontam
+Todos os 23.133 registros legislativos possuem URL individual. Os metadados apontam
 para páginas compiladas do Planalto.
 
 | Código | Diploma | Gerado em | Registros | Índice |
 |---|---|---:|---:|---|
-| `ADCT` | Ato das Disposições Constitucionais Transitórias | 2026-12-30 | 151 | curado preservado + complemento derivado |
-| `CC` | Código Civil | 2026-12-30 | 2.084 | curado preservado + complemento derivado |
-| `CDC` | Código de Defesa do Consumidor | 2026-12-30 | 131 | derivado (texto integral) |
-| `CE` | Código Eleitoral | 2026-12-31 | 387 | derivado (texto integral) |
-| `CF` | Constituição Federal | 2026-12-30 | 283 | curado preservado + complemento derivado |
-| `CLT` | Consolidação das Leis do Trabalho | 2026-12-31 | 1.040 | curado preservado + complemento derivado |
-| `CP` | Código Penal | 2026-12-31 | 434 | curado preservado + complemento derivado |
-| `CPC` | Código de Processo Civil | 2026-12-30 | 1.074 | curado preservado + complemento derivado |
-| `CPP` | Código de Processo Penal | 2026-12-30 | 849 | curado preservado + complemento derivado |
-| `CTB` | Código de Trânsito Brasileiro | 2026-12-30 | 392 | derivado (texto integral) |
-| `CTN` | Código Tributário Nacional | 2026-12-30 | 229 | curado preservado + complemento derivado |
-| `ECA` | Estatuto da Criança e do Adolescente | 2026-12-30 | 329 | derivado (texto integral) |
-| `LBPS` | Lei de Benefícios da Previdência Social | 2026-12-30 | 177 | derivado (texto integral) |
-| `LD` | Lei de Drogas | 2026-12-30 | 99 | derivado (texto integral) |
-| `LEP` | Lei de Execução Penal | 2026-12-30 | 219 | derivado (texto integral) |
-| `LGPD` | Lei Geral de Proteção de Dados Pessoais | 2026-12-30 | 79 | derivado (texto integral) |
-| `LINDB` | Lei de Introdução às Normas do Direito Brasileiro | 2026-12-30 | 30 | derivado (texto integral) |
-| `LLC` | Lei de Licitações e Contratos Administrativos | 2026-12-30 | 196 | derivado (texto integral) |
-| `LMP` | Lei Maria da Penha | 2026-12-30 | 57 | derivado (texto integral) |
+| `ADCT` | Ato das Disposições Constitucionais Transitórias | 2027-01-01 | 151 | curado preservado + complemento derivado |
+| `CC` | Código Civil | 2027-01-01 | 2.084 | curado preservado + complemento derivado |
+| `CDC` | Código de Defesa do Consumidor | 2027-01-01 | 131 | derivado (texto integral) |
+| `CE` | Código Eleitoral | 2027-01-01 | 387 | derivado (texto integral) |
+| `CF` | Constituição Federal | 2027-01-01 | 283 | curado preservado + complemento derivado |
+| `CLT` | Consolidação das Leis do Trabalho | 2027-01-01 | 1.040 | curado preservado + complemento derivado |
+| `CP` | Código Penal | 2027-01-01 | 434 | curado preservado + complemento derivado |
+| `CPC` | Código de Processo Civil | 2027-01-01 | 1.074 | curado preservado + complemento derivado |
+| `CPP` | Código de Processo Penal | 2027-01-01 | 849 | curado preservado + complemento derivado |
+| `CTB` | Código de Trânsito Brasileiro | 2027-01-01 | 392 | derivado (texto integral) |
+| `CTN` | Código Tributário Nacional | 2027-01-01 | 229 | curado preservado + complemento derivado |
+| `ECA` | Estatuto da Criança e do Adolescente | 2027-01-01 | 329 | derivado (texto integral) |
+| `LBPS` | Lei de Benefícios da Previdência Social | 2027-01-01 | 177 | derivado (texto integral) |
+| `LD` | Lei de Drogas | 2027-01-01 | 99 | derivado (texto integral) |
+| `LEP` | Lei de Execução Penal | 2027-01-01 | 219 | derivado (texto integral) |
+| `LGPD` | Lei Geral de Proteção de Dados Pessoais | 2027-01-01 | 79 | derivado (texto integral) |
+| `LINDB` | Lei de Introdução às Normas do Direito Brasileiro | 2027-01-01 | 30 | derivado (texto integral) |
+| `LLC` | Lei de Licitações e Contratos Administrativos | 2027-01-01 | 196 | derivado (texto integral) |
+| `LMP` | Lei Maria da Penha | 2027-01-01 | 57 | derivado (texto integral) |
 <!-- /gerado:legislacao-nucleo -->
 
 Na coluna "Índice", **curado preservado** é o índice invertido legado
@@ -163,7 +163,7 @@ protocolo comum. O inventário por diploma sai de
 | `esparsas_eleitoral` | 13 | 380 | 0 |
 | `decretos` | 1 | 23 | 0 |
 | `consumidor_bancario_l15040` | 1 | 134 | 0 |
-| `reforma_tributaria` | 2 | 762 | 0 |
+| `reforma_tributaria` | 2 | 764 | 0 |
 | `tributario_lc225` | 1 | 58 | 0 |
 | `educacao_lc220` | 1 | 64 | 0 |
 <!-- /gerado:legislacao-grupos -->

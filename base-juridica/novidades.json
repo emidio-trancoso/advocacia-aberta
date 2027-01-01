@@ -2,6 +2,35 @@
  "significado": "O que mudou na base a cada atualização, comparando o texto publicado antes com o que a fonte oficial traz agora. promovido_em é quando a mudança entrou na base, e não a data de publicação da norma ou da decisão. natureza: norma = a página oficial passou a citar a norma que alterou o dispositivo (em normas); pagina = o texto da página ou a leitura dela mudou sem norma nova citada; tribunal = súmula, tema, tese, informativo ou acórdão.",
  "lotes": [
   {
+   "promovido_em": "2027-01-01T21:28:29+00:00",
+   "conjunto": "legislacao_esparsas_processual_constitucional",
+   "arquivo": "lei_l9289.json",
+   "nome": "Custas na Justiça Federal",
+   "incluidos": 0,
+   "alterados": 1,
+   "retirados": 0,
+   "so_registro": 0,
+   "itens": [
+    {
+     "id": "18",
+     "tipo": "alterado",
+     "rotulo": "art. 18",
+     "natureza": "norma",
+     "normas": [
+      "Lei nº 15.498, de 2026"
+     ],
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/l9289.htm#:~:text=Art.%2018.%20Revogam%2Dse%20as%20disposi%C3%A7%C3%B5es%20em%20contr%C3%A1rio%2C%20em%20especial%20a%20Lei%20n%C2%B0%206.032%2C%20de%2030%20de%20abril%20de%201974%2C%20alterada%20pelas%20Leis",
+     "antes": {
+      "texto": "…1996; 175º da Independência e 108º da República. FERNANDO HENRIQUE CARDOSO Nelson A. Jobim Este texto não substitui o publicado no DOU de 5.7.1996 e republicado em 8.7.1996 TABELA DE CUSTAS TABELA I (Vide Lei nº 15.498, de 2026) Vigência DAS AÇÕES CÍVEIS EM GERAL a) Ações cíveis em geral: um por cento sobre o valor da causa, com o mínimo de dez UFIR e o máximo de mil e oitocentos UFIR; b) processo cautelar e procedimentos de jurisdição voluntária: cinqüenta por cento dos valores constantes da letra a; c) causas de valor inestimável e cumprimento de carta rogatória: dez UFIR. TABELA II (Vide Lei nº 15.498, de 2026) Vigência DAS AÇÕES CRIMINAIS EM GERAL a) Ações penais em geral, pelo vencido, a final: duzentas e oitenta UFIR; b) ações penais privadas: cem UFIR; c) notificações, interpelações e procedimentos cautelares: cinqüenta UFIR. TABELA III (Vide Lei nº 15.498, de 2026) Vigência DA ARREMATAÇÃO, ADJUDICAÇÃO E REMIÇÃO Arrematação, adjudicação e remição: meio por cento do respectivo valor, com o mínimo de dez UFIR e o máximo de mil e oitocentas UFIR. Observação: As custas serão pagas pela interessada antes da assinatura do auto correspondente. TABELA IV (Vide Lei nº 15.498, de 2026) Vigência DAS CERTIDÕES E CARTAS DE SENTENÇAS (Vide ADIN 2259) Certidões em geral, por folha expedida: a) mediante processamento eletrônico de dados: quarenta por cento do valor da UFIR; b) por cópia reprográfica: dez por cento do valor da UFIR. *"
+     },
+     "depois": {
+      "texto": "…1996; 175º da Independência e 108º da República. FERNANDO HENRIQUE CARDOSO Nelson A. Jobim Este texto não substitui o publicado no DOU de 5.7.1996 e republicado em 8.7.1996 TABELA DE CUSTAS TABELA I Feitos cíveis em geral (Redação dada pela Lei nº 15.498, de 2026) Vigência a) Ações cíveis em geral: 2% sobre o valor da causa, para causas com valor de até R$ 5.000,00. Mínimo de R$ 193,20 2,25% sobre o valor da causa, para causas com valor de R$ 5.000,01 a R$ 25.000,00. 2,5% sobre o valor da causa, para causas com valor de R$ 25.000,01 a R$ 50.000,00. Máximo de R$ 107.332,80 2,75% sobre o valor da causa, para causas com valor de R$ 50.000,01 a R$ 100.000,00. 3% sobre o valor da causa, para causas com valor acima de R$ 100.000,00. b) Procedimentos de jurisdição voluntária: 1% do valor da causa Mínimo de R$ 75,00 Máximo de R$ 41.600,00 c) Causas de competência dos Juizados Especiais Federais: 1% do valor da causa Mínimo de R$ 75,00 d) Incidentes processados em autos apartados R$ 75,00 e) Assistência: por assistente R$ 75,00 f) Agravo de Instrumento R$ 225,00 g) Apelação 1% do valor da causa (observados os valores mínimo e máximo, para as ações cíveis em geral) h) Recurso Inominado 1% do valor da causa (observados os valores mínimo e máximo, para as ações cíveis em geral) i) Cumprimento de Sentença 1% do valor da causa (observados os valores mínimo e máximo, para as ações cíveis em geral) j) Execução de Título Extrajudicial 2% do valor da causa (observados os valores mínimo e máxi…"
+     }
+    }
+   ],
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9289.htm"
+  },
+  {
    "promovido_em": "2027-01-01T20:22:23+00:00",
    "conjunto": "legislacao_reforma_tributaria",
    "arquivo": "lei_lc214.json",

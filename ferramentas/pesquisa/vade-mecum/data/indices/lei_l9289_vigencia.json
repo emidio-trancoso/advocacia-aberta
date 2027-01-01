@@ -23,15 +23,15 @@
     "fonte": {
       "arquivo": "lei_l9289.json",
       "colecao": "artigos",
-      "sha256": "4e0012ba676c8798f9068d4a4ca3ac2a12e39805361e4552a7c34d9c0b35c7c8",
+      "sha256": "aa7dbf3c2c84a446d3b91325e95a2ff465acedaecf896c8472954ffae170406c",
       "total_registros": 21,
-      "gerado_em": "2026-12-30T20:47:47+00:00"
+      "gerado_em": "2027-01-01T21:28:50+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
-      "artigos_com_anotacao": 6,
-      "anotacoes": 64,
+      "artigos_com_anotacao": 7,
+      "anotacoes": 67,
       "anotacoes_sem_diploma_nomeado": 17
     }
   },
@@ -698,6 +698,44 @@
             "ano": 2026
           },
           "trecho": "…á paga aos Oficiais de Justiça Avaliadores da Justiça Federal de 1º e 2º graus de acordo com critérios fixados pelo CJF.",
+          "literal": "(Redação dada pela Lei nº 15.498, de 2026)"
+        }
+      ]
+    },
+    "18": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "redacao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.498",
+            "ano": 2026
+          },
+          "trecho": "… não substitui o publicado no DOU de 5.7.1996 e republicado em 8.7.1996 TABELA DE CUSTAS TABELA I Feitos cíveis em geral",
+          "literal": "(Redação dada pela Lei nº 15.498, de 2026)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "alínea k",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.498",
+            "ano": 2026
+          },
+          "trecho": "…alor da causa (observados os valores mínimo e máximo, para as ações cíveis em geral) TABELA II Feitos criminais em geral",
+          "literal": "(Redação dada pela Lei nº 15.498, de 2026)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "alínea d",
+          "diploma": {
+            "especie": "Lei",
+            "numero": "15.498",
+            "ano": 2026
+          },
+          "trecho": "…evistos no Anexo IV. TABELA III Arrematação, adjudicação, alienação por iniciativa particular e constituição de usufruto",
           "literal": "(Redação dada pela Lei nº 15.498, de 2026)"
         }
       ]

@@ -7,6 +7,7 @@
  */
 
 import { readFileSync, statSync } from "node:fs";
+import { leiComNovoInicio, lerDecisoes } from "./adiamentos.js";
 import { buscarArtigo, codigoDoArquivo, type CodigoCodigo } from "./legislacao.js";
 import { diplomaNaPergunta } from "./pergunta.js";
 import { mudancasComData, type MudancaPublicada } from "./publicadas.js";
@@ -27,6 +28,8 @@ export interface ResumoDeLei {
   readonly noticias: ReadonlyArray<{ titulo: string; veiculo: string; url: string; data: string }>;
   /** Arquivo do diploma e os artigos dele que a lei mudou. */
   readonly artigos: Readonly<Record<string, readonly string[]>>;
+  /** O que um tribunal adiou nesta lei; as datas da comparação já são as novas. */
+  readonly adiado?: string;
 }
 
 export interface RegistroDeLeis {
@@ -45,7 +48,7 @@ export function lerRegistro(arquivo = ARQUIVO): RegistroDeLeis | null {
   } catch {
     // Arquivo no meio da troca: segue valendo o último lido.
   }
-  return guardado?.registro ?? null;
+  return guardado ? { ...guardado.registro, resumos: guardado.registro.resumos.map(leiComNovoInicio) } : null;
 }
 
 /** "2026-07-30" ou "30/07/2026"; só o mês ("2026-07", "07/2026") vira o primeiro ou o último dia. */
@@ -77,10 +80,11 @@ const ENCERRADA = /encerrada|sem vigência|perdeu a (?:eficácia|vigência)/i;
 /** "Lei Complementar 227/2026" e "Lei Complementar nº 227, de 2026" são a mesma lei. */
 export const chaveDaNorma = (norma: string) => norma.toLowerCase().replace(/nº |\./g, "").replace(/,? de (?=\d{4}$)/, "/");
 
-let datadas: Map<string, MudancaPublicada[]> | undefined;
+let datadas: { decisoes: unknown; porNorma: Map<string, MudancaPublicada[]> } | undefined;
 function artigosComData(lei: ResumoDeLei): readonly MudancaPublicada[] {
-  datadas ??= Map.groupBy(mudancasComData(), (m) => chaveDaNorma(m.norma));
-  return datadas.get(chaveDaNorma(lei.norma)) ?? [];
+  const decisoes = lerDecisoes();
+  if (datadas?.decisoes !== decisoes) datadas = { decisoes, porNorma: Map.groupBy(mudancasComData(), (m) => chaveDaNorma(m.norma)) };
+  return datadas.porNorma.get(chaveDaNorma(lei.norma)) ?? [];
 }
 
 /** O que começa a valer dentro do período, com o assunto de cada mudança. */
@@ -195,6 +199,7 @@ export function formatLei(lei: ResumoDeLei, hoje: string, detalhe: boolean, inic
   const partes = [
     `### [${lei.norma}](${lei.url}), ${publicada}\n**${lei.titulo}**\n${inicio ? `\n${inicio}\n` : ""}`,
     `${lei.resumo}\n`,
+    ...(lei.adiado ? [`${lei.adiado}\n`] : []),
     `**Vigência:** ${aindaNaoVale(lei, hoje)}${lei.vigencia}${lei.vacatio_legis ? ` Vacatio legis: ${lei.vacatio_legis}.` : ""}\n`,
   ];
   if (!detalhe) return partes.join("\n");

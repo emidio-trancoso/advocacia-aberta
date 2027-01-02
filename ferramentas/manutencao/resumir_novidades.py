@@ -131,6 +131,14 @@ def grupos_a_resumir() -> dict[str, dict[str, Any]]:
     return grupos
 
 
+def manter_publicacao(grupos: dict[str, dict[str, Any]], feitos: list[dict[str, Any]]) -> None:
+    """Refazer o resumo não apaga a data de publicação já conhecida: a lei sumiria do dia em que muda."""
+    for feito in feitos:
+        grupo = grupos.get(feito["norma"])
+        if grupo is not None and not grupo.get("publicada_em"):
+            grupo["publicada_em"] = feito.get("publicada_em") or ""
+
+
 def data_unica(grupo: dict[str, Any]) -> str:
     """A data em que a lei passa a valer, quando a cláusula dá uma só para a lei inteira."""
     if re.search(r"\b[IVX]+\s*[-–]", grupo.get("clausula") or ""):
@@ -338,6 +346,7 @@ def main() -> int:
     feitos = [*gravado.get("resumos", []), *gravado.get("sem_mudanca", [])]
     por_norma = {r["norma"]: r for r in feitos if r["norma"] not in args.refazer}
     grupos = grupos_a_resumir()
+    manter_publicacao(grupos, feitos)
     faltam = [
         n for n, g in grupos.items()
         # A mesma lei pode chegar em duas levas: artigo novo refaz o resumo.

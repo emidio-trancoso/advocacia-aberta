@@ -15,6 +15,8 @@ deve ocorrer com migração explícita dos manifestos e testes.
   auxiliares de busca.
 - [ATUALIZACAO.md](ATUALIZACAO.md) — coleta, transformação, validação, comparação e
   promoção controlada de snapshots.
+- [decisoes_vigencia.json](decisoes_vigencia.json) — decisões que mudam a data de início de uma
+  lei, com as fontes e os artigos atingidos.
 - [fontes.json](fontes.json) — manifesto executável das fontes oficiais e adaptadores.
 
 Para repetir a auditoria estrutural:

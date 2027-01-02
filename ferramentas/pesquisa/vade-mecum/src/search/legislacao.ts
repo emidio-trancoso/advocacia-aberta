@@ -1,3 +1,4 @@
+import { avisoDoArtigo } from "./adiamentos.js";
 import { IndiceBM25, type DocumentoBM25 } from "./bm25.js";
 import { createRequire } from "module";
 import { FONTE_OFICIAL, NATUREZAS_DOCUMENTAIS } from "./taxonomia.js";
@@ -1533,7 +1534,7 @@ export function formatArtigo(
 
 **${REGISTRO_CODIGOS[codigo].rotulo}**
 **Art. ${artigo.numero}** (artigo novo, ainda fora do texto compilado do Planalto)
-**Proveniência:** ${FONTE_OFICIAL} — lei publicada, no Planalto
+${avisoDoArtigo(codigo, artigo.numero, mudancas.map((m) => m.norma), hoje)}**Proveniência:** ${FONTE_OFICIAL} — lei publicada, no Planalto
 
 ${formatarMudancas(mudancas, "", hoje)}`;
   }
@@ -1551,7 +1552,7 @@ ${formatarMudancas(mudancas, "", hoje)}`;
 
 **${REGISTRO_CODIGOS[codigo].rotulo}**
 **Art. ${artigo.numero}**
-${resumirMudancas(mudancas, hoje)}${temporal}**Efeito jurídico:** A CONFIRMAR — verifique vigência, redação e aplicabilidade ao caso
+${avisoDoArtigo(codigo, artigo.numero, mudancas.map((m) => m.norma), hoje)}${resumirMudancas(mudancas, hoje)}${temporal}**Efeito jurídico:** A CONFIRMAR — verifique vigência, redação e aplicabilidade ao caso
 ${proveniencia}
 ${artigo.texto}
 ${mudancas.length > 0 ? `\n${formatarMudancas(mudancas, artigo.texto, hoje)}` : ""}`;

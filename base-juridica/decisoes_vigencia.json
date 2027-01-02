@@ -1,0 +1,44 @@
+{
+  "_sobre": "Decisões de tribunal que mudam a data em que uma lei do acervo começa a valer. Cada uma foi lida na peça oficial. O motor relê este arquivo quando ele muda. Formato e conferência em verificacoes/BASE-061.md.",
+  "decisoes": [
+    {
+      "processo": "ADI 8.053",
+      "decidida_em": "2026-12-21",
+      "suspensao": { "de": "2027-01-01", "ate": "2027-02-28" },
+      "novo_inicio": "2027-03-01",
+      "area": "Tributário",
+      "titulo": "STF adiou para 01/03/2027 o início da CBS, das novas alíquotas do IBS e do Imposto Seletivo",
+      "resumo": "A decisão suspende, de 01/01 a 28/02/2027, as normas que mudam a tributação a partir de 01/01/2027, inclusive as revogações do art. 22 da EC 132/2023 e do art. 542 da LC 214/2025. Até lá, PIS/Pasep, Cofins, IPI, IOF-Seguros, ICMS e ISS seguem como em 31/12/2026. Ela homologa acordo nas ADIs 8.053 e 8.071 (Min. Dias Toffoli, 21/12/2026), tem efeito imediato e vincula todos. A Receita Federal e o Comitê Gestor do IBS confirmaram a data em ato conjunto de 30/12/2026.",
+      "situacao": "O Plenário ainda vai votar o referendo, em sessão presencial; a decisão vale enquanto isso (andamento conferido em 01/01/2027).",
+      "assuntos": "adiamento adiou adiada adiado adiar prorrogação prorrogou suspensão suspendeu início começa cobrança reforma tributária tributo tributos imposto contribuição bens serviços consumo IVA 2027",
+      "fontes": [
+        { "nome": "decisão", "url": "https://portal.stf.jus.br/processos/downloadPeca.asp?id=15393317058&ext=.pdf" },
+        { "nome": "andamento no STF", "url": "https://portal.stf.jus.br/processos/detalhe.asp?incidente=7761308" },
+        { "nome": "Ato Conjunto RFB/CGIBS nº 30/2026", "url": "https://cgibs.gov.br/upload/arquivos/202612/31111003-ato-conjunto-rfb-cgibs-30-30-12-261231-110537.pdf" }
+      ],
+      "aviso_inicio": "a CBS, as novas alíquotas do IBS e o Imposto Seletivo só começam em 01/03/2027",
+      "norma": "Lei Complementar 214/2025",
+      "diploma": "LC214",
+      "artigos_adiados": { "ADCT": ["126", "127"] },
+      "mudancas_adiadas_em": ["LC214", "L10637", "L10833"],
+      "revogacoes_suspensas": {
+        "CF": { "pela": "EC 132/2023, art. 22", "artigos": ["195"] },
+        "L9430": { "pela": "LC 214/2025, art. 542", "artigos": ["64", "66"] },
+        "L10637": { "pela": "LC 214/2025, art. 542", "artigos": ["1 a 5-A", "7 a 8", "10 a 12", "32", "47"] },
+        "L10684": { "pela": "LC 214/2025, art. 542", "artigos": ["17 a 18"] },
+        "L10833": { "pela": "LC 214/2025, art. 542", "artigos": ["1 a 16", "25", "31", "49 a 50", "52", "55", "57 a 58", "91"] },
+        "L10865": { "pela": "LC 214/2025, art. 542", "artigos": ["1 a 20", "22 a 23", "27 a 31", "34", "36 a 38", "40", "40-A", "42"] },
+        "L10931": { "pela": "LC 214/2025, art. 542", "artigos": ["4", "8"] },
+        "L11079": { "pela": "LC 214/2025, art. 542", "artigos": ["6"] },
+        "LREF": { "pela": "LC 214/2025, art. 542", "artigos": ["50-A"] },
+        "LC123": { "pela": "LC 214/2025, art. 542", "artigos": ["13", "18", "18-A", "19 a 20", "22", "23", "25", "38"] },
+        "L12865": { "pela": "LC 214/2025, art. 542", "artigos": ["29 a 32"] },
+        "L13988": { "pela": "LC 214/2025, art. 542", "artigos": ["11"] }
+      },
+      "leis": {
+        "Lei Complementar nº 227, de 2026": "a CBS e as novas alíquotas do IBS só começam em 01/03/2027",
+        "Lei nº 15.588, de 2026": "o Imposto Seletivo só começa em 01/03/2027"
+      }
+    }
+  ]
+}

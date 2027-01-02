@@ -46,7 +46,9 @@ for nome in mcp.localhost site.localhost www.localhost conta.localhost; do
 done
 
 titulo "1. montar.sh numa máquina limpa"
-AA_ORIGEM="$ORIGEM" AA_BRANCH=ensaio \
+# O ensaio não tem cliente do Google nem chave de envio: pede o conector aberto com todas
+# as letras. Sem o pedido o montar.sh para (conferido em 3b).
+AA_ORIGEM="$ORIGEM" AA_BRANCH=ensaio AA_MCP_ABERTO=1 \
   AA_NOME_MCP=http://mcp.localhost AA_NOME_SITE=http://site.localhost AA_NOME_WWW=http://www.localhost AA_NOME_CONTA=http://conta.localhost \
   bash "$RAIZ/implantacao/montar.sh"
 
@@ -68,16 +70,48 @@ ip_da_rede="$(hostname -I | awk '{print $1}')"
 confere "o MCP responde na própria máquina (127.0.0.1:8080)" curl -fsS -m 5 http://127.0.0.1:8080/health
 confere "o MCP não responde pelo endereço de rede ($ip_da_rede:8080)" bash -c "! curl -fsS -m 5 http://$ip_da_rede:8080/health"
 
+titulo "2b. cópia de segurança do banco das contas"
+confere "timer da cópia habilitado e ativo" bash -c "systemctl is-enabled --quiet copia-conta.timer && systemctl is-active --quiet copia-conta.timer"
+confere "unidades da cópia sem erro para o systemd" systemd-analyze verify /etc/systemd/system/copia-conta.service /etc/systemd/system/copia-conta.timer
+confere "rodar a cópia uma vez termina bem" systemctl start copia-conta.service
+copia_feita="$(find /var/backups/advocacia-conta -maxdepth 1 -type f -name 'conta-*.sqlite' | head -n 1)"
+copia_feita="${copia_feita:-/var/backups/advocacia-conta/nenhuma-copia}"
+confere "a cópia gerou um arquivo, e só um" test "$(find /var/backups/advocacia-conta -mindepth 1 | wc -l)" = 1
+confere "a cópia abre, passa no exame do SQLite e tem a tabela das contas" como env BUN_RUNTIME_TRANSPILER_CACHE_PATH=0 bash -c "cd $CLONE/ferramentas/conta && /srv/advocacia/.bun/bin/bun run src/copia.ts conferir '$copia_feita'"
+confere "pasta das cópias: do usuário do serviço, modo 700" test "$(stat -c '%U %a' /var/backups/advocacia-conta)" = "advocacia 700"
+confere "arquivo da cópia: do usuário do serviço, modo 600" test "$(stat -c '%U %a' "$copia_feita" 2>/dev/null)" = "advocacia 600"
+confere "o serviço de conta segue atendendo depois da cópia" curl -fsS -m 5 http://127.0.0.1:3010/saude
+confere "clone limpo depois da cópia" test -z "$(git -C "$CLONE" status --porcelain)"
+
 titulo "3. rodar o montar.sh de novo não reinicia o que não mudou"
 antes="$(systemctl show vade-mecum-mcp -p ActiveEnterTimestampMonotonic --value)"
 printf 'Host posto-a-mao\n  HostName exemplo.invalid\n' >> /srv/advocacia/.ssh/config
-AA_ORIGEM="$ORIGEM" AA_BRANCH=ensaio \
+AA_ORIGEM="$ORIGEM" AA_BRANCH=ensaio AA_MCP_ABERTO=1 \
   AA_NOME_MCP=http://mcp.localhost AA_NOME_SITE=http://site.localhost AA_NOME_WWW=http://www.localhost AA_NOME_CONTA=http://conta.localhost \
   bash "$RAIZ/implantacao/montar.sh" > /tmp/ensaio/segunda-montagem.txt 2>&1
 confere "o processo do MCP é o mesmo depois da segunda montagem" test "$antes" = "$(systemctl show vade-mecum-mcp -p ActiveEnterTimestampMonotonic --value)"
 
 confere "o que foi posto à mão no ~/.ssh/config continua lá" grep -q '^Host posto-a-mao$' /srv/advocacia/.ssh/config
 confere "o apelido do site aparece uma vez só no ~/.ssh/config" test "$(grep -c '^Host github-site$' /srv/advocacia/.ssh/config)" = 1
+
+titulo "3b. sem o pedido explícito, o montar.sh não publica o conector aberto"
+# O conta.env desta máquina só tem o segredo do serviço, como numa restauração incompleta.
+antes="$(systemctl show vade-mecum-mcp -p ActiveEnterTimestampMonotonic --value)"
+conta_antes="$(systemctl show conta -p ActiveEnterTimestampMonotonic --value)"
+saida=0
+AA_ORIGEM="$ORIGEM" AA_BRANCH=ensaio bash "$RAIZ/implantacao/montar.sh" > /tmp/ensaio/montagem-sem-pedido.txt 2>&1 || saida=$?
+confere "sem como entrar e sem AA_MCP_ABERTO: o montar.sh sai com 1" test "$saida" = 1
+confere "a mensagem diz o que falta e como pedir o conector aberto" bash -c "grep -q 'GOOGLE_CLIENT_ID' /tmp/ensaio/montagem-sem-pedido.txt && grep -q 'CUSTOMERIO_TOKEN' /tmp/ensaio/montagem-sem-pedido.txt && grep -q 'AA_MCP_ABERTO=1' /tmp/ensaio/montagem-sem-pedido.txt"
+confere "a montagem parou antes do serviço do MCP" bash -c "! grep -q '7/11' /tmp/ensaio/montagem-sem-pedido.txt"
+confere "o MCP e o serviço de conta não foram reiniciados" test "$antes $conta_antes" = "$(systemctl show vade-mecum-mcp -p ActiveEnterTimestampMonotonic --value) $(systemctl show conta -p ActiveEnterTimestampMonotonic --value)"
+confere "o MCP segue atendendo" bash "$RAIZ/implantacao/conferir.sh" http://mcp.localhost 30
+
+# Daqui em diante o ensaio chama o atualizar.sh à mão e confere o resultado de cada
+# chamada. Os temporizadores, que a montagem deixou ligados (conferido em 1), rodam o
+# mesmo script a cada dez minutos: quando um dispara no meio, fica com a trava e a
+# chamada do ensaio sai com "outra rodada em andamento" sem fazer nada.
+systemctl stop atualizar.timer atualizar-site.timer
+while systemctl is-active --quiet atualizar.service || systemctl is-active --quiet atualizar-site.service; do sleep 1; done
 
 titulo "4. atualizar.sh: sem novidade, só documentação, motor que funciona"
 inicial="$(no_ar)"
@@ -192,6 +226,34 @@ echo "// quarto comentário de ensaio" >> "$AUTOR/$VADE/src/http.ts"; G commit -
 como "$CLONE/implantacao/atualizar.sh"
 confere "com a permissão de volta: clone na ponta e serviço reiniciado" bash -c "[ \"\$(git -C $CLONE rev-parse HEAD)\" = \"\$(git -C $AUTOR rev-parse HEAD)\" ] && [ '$antes' != \"\$(systemctl show vade-mecum-mcp -p ActiveEnterTimestampMonotonic --value)\" ]"
 
+titulo "5f. atualizar.sh: serviço de conta que reinicia e não responde não passa por sucesso"
+CONTA_SRC=ferramentas/conta/src/servidor.ts
+{ echo 'throw new Error("ensaio: serviço de conta que não sobe");'; cat "$AUTOR/$CONTA_SRC"; } > /tmp/ensaio/servidor.ts
+cp /tmp/ensaio/servidor.ts "$AUTOR/$CONTA_SRC"
+G commit -qam "conta: versão que não sobe"; G push -q
+conta_quebrada="$(git -C "$AUTOR" rev-parse HEAD)"
+saida=0; como "$CLONE/implantacao/atualizar.sh" < /dev/null || saida=$?
+confere "conta que não sobe: o script sai com 2" test "$saida" = 2
+confere "conta que não sobe: o clone fica no commit novo, sem volta atrás" test "$(git -C "$CLONE" rev-parse HEAD)" = "$conta_quebrada"
+confere "conta que não sobe: a anotação ficou" test "$(cat /srv/advocacia/.atualizacao/conta-sem-resposta)" = "$conta_quebrada"
+confere "conta que não sobe: o MCP segue atendendo" bash "$RAIZ/implantacao/conferir.sh" http://mcp.localhost 30
+saida=0; como "$CLONE/implantacao/atualizar.sh" < /dev/null || saida=$?
+confere "rodada seguinte, sem novidade: continua saindo com 2" test "$saida" = 2
+# Um commit recusado na ponta da branch não esconde a conta fora do ar.
+echo "nota de ensaio, conta fora do ar" >> "$AUTOR/CONTRIBUTING.md"; G commit -qam "docs: commit que será dado como recusado"; G push -q
+dado_como_recusado="$(git -C "$AUTOR" rev-parse HEAD)"
+como bash -c "echo $dado_como_recusado > /srv/advocacia/.atualizacao/recusado"
+saida=0; como "$CLONE/implantacao/atualizar.sh" < /dev/null || saida=$?
+confere "commit recusado na ponta, conta fora do ar: continua saindo com 2" test "$saida" = 2
+confere "commit recusado na ponta: o clone não avançou" test "$(git -C "$CLONE" rev-parse HEAD)" = "$conta_quebrada"
+como rm -f /srv/advocacia/.atualizacao/recusado
+G revert --no-edit "$conta_quebrada" >/dev/null; G push -q
+saida=0; como "$CLONE/implantacao/atualizar.sh" < /dev/null || saida=$?
+confere "conserto da conta: o script sai com 0" test "$saida" = 0
+confere "conserto da conta: o serviço responde" curl -fsS -m 5 http://127.0.0.1:3010/saude
+confere "conserto da conta: a anotação saiu" test ! -e /srv/advocacia/.atualizacao/conta-sem-resposta
+confere "conserto da conta: clone na ponta da branch" test "$(no_ar)" = "$(git -C "$AUTOR" rev-parse --short HEAD)"
+
 titulo "6. atualizar-site.sh: três publicações e uma quebrada no fim"
 git init -q --bare "$SITE"; git init -q "$SITE_AUTOR"
 publicar() {
@@ -247,6 +309,10 @@ if [ "$falhas" -gt 0 ]; then
   echo "$falhas conferência(s) falharam."
   echo; echo "--- journal do atualizar e do MCP (últimas linhas)"
   journalctl -u vade-mecum-mcp -u atualizar.service -u caddy --no-pager -n 60 || true
+  echo; echo "--- journal do serviço de conta e da cópia (últimas linhas)"
+  journalctl -u conta -u copia-conta.service --no-pager -n 40 || true
+  echo; echo "--- montagem sem o pedido do conector aberto"
+  cat /tmp/ensaio/montagem-sem-pedido.txt 2>/dev/null || true
   exit 1
 fi
 echo "todas as conferências passaram."

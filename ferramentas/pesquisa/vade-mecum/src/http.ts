@@ -20,6 +20,8 @@
  *   RATE_LIMIT_IP_RPM  teto por minuto de um mesmo IP somando todos os identificadores
  *                      que chegam por ele (default 4 × RATE_LIMIT_RPM)
  *   SESSION_TTL_MIN  minutos sem requisição até a sessão ser encerrada (default 30)
+ *   CORPO_MAX_BYTES  tamanho máximo, em bytes, do corpo de uma requisição; acima disso a
+ *                    resposta é 413 (default 262144, 256 KiB)
  */
 
 import { randomUUID } from "node:crypto";
@@ -44,6 +46,7 @@ const PORT = Number(process.env.PORT ?? 8080);
 const MCP_PATH = process.env.MCP_PATH ?? "/mcp";
 const RATE_LIMIT_RPM = cotaDoAmbiente("RATE_LIMIT_RPM", 60);
 const RATE_LIMIT_IP_RPM = cotaDoAmbiente("RATE_LIMIT_IP_RPM", RATE_LIMIT_RPM * 4);
+const CORPO_MAX_BYTES = cotaDoAmbiente("CORPO_MAX_BYTES", 256 * 1024);
 const SESSAO_OCIOSA_MIN = Number(process.env.SESSION_TTL_MIN ?? 30);
 const SESSAO_OCIOSA_MS = SESSAO_OCIOSA_MIN * 60_000;
 
@@ -127,10 +130,40 @@ limpeza.unref?.();
 
 // ── Utilidades HTTP ──────────────────────────────────────────────────────────
 
-function lerCorpo(req: IncomingMessage): Promise<unknown> {
+/** O corpo passou de CORPO_MAX_BYTES: quem chamou `lerCorpo` responde 413 e fecha a conexão. */
+class CorpoGrandeDemais extends Error {}
+
+/**
+ * Junta o corpo da requisição, até `teto` bytes.
+ *
+ * O corpo é lido antes de conferir o login, porque é ele que diz se a chamada pede login.
+ * Sem teto, qualquer um, sem conta, fazia o processo guardar na memória o que quisesse
+ * mandar, numa máquina que também roda o serviço de login. O maior pedido legítimo é
+ * pequeno: uma chamada de ferramenta leva uma consulta curta e poucos parâmetros, e mesmo
+ * um lote JSON-RPC com dezenas delas fica em poucos KiB. 256 KiB dá folga de sobra e
+ * ainda é nada perto da memória da máquina.
+ *
+ * O `Content-Length` acima do teto recusa sem ler nada. Ele pode faltar (corpo em pedaços)
+ * ou mentir para menos, e por isso a soma dos pedaços também é conferida: ao passar do
+ * teto, a leitura para e o que já chegou é largado.
+ */
+function lerCorpo(req: IncomingMessage, teto: number): Promise<unknown> {
   return new Promise((resolve, reject) => {
+    if (Number(req.headers["content-length"]) > teto) return reject(new CorpoGrandeDemais());
     const partes: Buffer[] = [];
-    req.on("data", (c) => partes.push(c as Buffer));
+    let total = 0;
+    const aoChegar = (c: Buffer): void => {
+      total += c.length;
+      if (total <= teto) {
+        partes.push(c);
+        return;
+      }
+      req.off("data", aoChegar);
+      req.pause();
+      partes.length = 0;
+      reject(new CorpoGrandeDemais());
+    };
+    req.on("data", aoChegar);
     req.on("end", () => {
       const bruto = Buffer.concat(partes).toString("utf8");
       if (!bruto) return resolve(undefined);
@@ -151,6 +184,21 @@ function responderJson(res: ServerResponse, status: number, corpo: unknown): voi
 
 function erroRpc(mensagem: string, code = -32000): unknown {
   return { jsonrpc: "2.0", error: { code, message: mensagem }, id: null };
+}
+
+/**
+ * 413 para o corpo acima do teto, e a conexão fechada em seguida.
+ *
+ * O resto do corpo não é lido: manter a conexão aberta seria continuar recebendo o que já
+ * foi recusado. A conexão só é derrubada depois de a resposta sair, para o cliente ler o
+ * 413 em vez de só ver a conexão cair.
+ */
+function recusarCorpoGrande(req: IncomingMessage, res: ServerResponse): void {
+  res.writeHead(413, { "content-type": "application/json", connection: "close" });
+  res.end(
+    JSON.stringify(erroRpc(`Requisição grande demais: o corpo passa de ${CORPO_MAX_BYTES} bytes.`)),
+    () => req.destroy(),
+  );
 }
 
 /**
@@ -253,7 +301,15 @@ const httpServer = createServer(async (req, res) => {
   const sessionId = req.headers["mcp-session-id"] as string | undefined;
 
   try {
-    const corpo = req.method === "POST" ? await lerCorpo(req) : undefined;
+    let corpo: unknown;
+    if (req.method === "POST") {
+      try {
+        corpo = await lerCorpo(req, CORPO_MAX_BYTES);
+      } catch (e) {
+        if (e instanceof CorpoGrandeDemais) return recusarCorpoGrande(req, res);
+        throw e;
+      }
+    }
 
     // Login: confere o token de quem mandou um e recusa, com 401, a chamada que pede
     // login e não trouxe. Tem de ser aqui, no HTTP: o que a ferramenta devolve sai

@@ -23,8 +23,13 @@
 #   MCP_ESPERA   segundos de espera pelo /health  (padrão: 120)
 #   MCP_ESTADO   onde fica o commit recusado      (padrão: $HOME/.atualizacao)
 #
+# O serviço de conta (o login) reinicia quando ferramentas/conta muda. Ele não tem volta
+# atrás automática: o banco das contas não volta junto com o código. Se ele reinicia e não
+# responde, a rodada termina com erro e as seguintes também, até ele responder.
+#
 # Saídas: 0 sem novidade ou atualizado; 1 voltou atrás, ou o clone está sujo ou divergiu;
-#         2 a volta não se completou: o serviço precisa de alguém.
+#         2 precisa de alguém agora: a volta não se completou, ou o serviço de conta foi
+#           reiniciado e não responde.
 
 set -euo pipefail
 
@@ -57,20 +62,54 @@ reiniciar_conta() {
   # O conector e o serviço de conta andam juntos: o conector novo entrega a contagem de uso
   # a uma rota que o serviço de conta antigo não tem. Por isso o serviço de conta reinicia
   # aqui, logo depois do conector. Se a máquina ainda não dá essa permissão (montar.sh
-  # antigo) ou o serviço não voltar, fica o aviso: nada do que já funcionava depende disto.
+  # antigo), fica o aviso: o processo antigo segue de pé e nada do que já funcionava
+  # depende disto. Se o serviço foi reiniciado e não responde, o login está fora do ar: a
+  # função devolve 2 e deixa uma anotação, para as rodadas seguintes também terminarem com
+  # erro enquanto ele não voltar (ver conta_sem_resposta). Não há volta atrás automática.
   if ( cd "$REPO/ferramentas/conta" && "$BUN" install --frozen-lockfile ) >/dev/null 2>&1 \
     && sudo -n systemctl restart conta 2>/dev/null; then
     for _ in $(seq 1 30); do
       if curl -fsS -m 3 -o /dev/null http://127.0.0.1:3010/saude; then
+        rm -f "$ESTADO/conta-sem-resposta"
         log "serviço de conta reiniciado com o código novo."
         return 0
       fi
       sleep 1
     done
-    log "ERRO: o serviço de conta foi reiniciado e não respondeu em 30 s. Veja: journalctl -u conta -n 50" >&2
-    return 0
+    echo "$remoto_sha" > "$ESTADO/conta-sem-resposta" || true
+    log "ERRO: o serviço de conta foi reiniciado em ${remoto_sha:0:8} e não respondeu em 30 s. O LOGIN ESTÁ FORA DO AR e precisa de alguém agora." >&2
+    o_que_fazer_com_a_conta
+    return 2
   fi
   log "ATENÇÃO: o serviço de conta (ferramentas/conta) mudou e não pôde ser reiniciado daqui. Só vale depois de: sudo bash $REPO/$PASTA/montar.sh"
+  # Não reiniciou agora, mas pode estar fora do ar desde uma rodada anterior.
+  conta_sem_resposta
+}
+
+# O que fazer à mão quando o serviço de conta não volta. Nada disto é feito sozinho: o
+# clone fica no commit novo e o banco das contas não é tocado.
+o_que_fazer_com_a_conta() {
+  {
+    log "      1) veja por que ele não sobe:  journalctl -u conta -n 50"
+    log "      2) se for o código novo: reverta o commit na $BRANCH; a rodada seguinte traz o conserto e reinicia o serviço."
+    log "      3) se for o banco: restaure a última cópia de /var/backups/advocacia-conta (passo a passo em $REPO/$PASTA/README.md)."
+    log "      4) confira:  curl -fsS http://127.0.0.1:3010/saude"
+  } >&2
+}
+
+# Rodada sem novidade depois de um reinício que não voltou: o erro não pode sumir do
+# `systemctl --failed` só porque dez minutos se passaram. Enquanto a anotação existir e o
+# serviço não responder, a rodada termina com 2; quando ele responde, a anotação sai.
+conta_sem_resposta() {
+  [ -e "$ESTADO/conta-sem-resposta" ] || return 0
+  if curl -fsS -m 3 -o /dev/null http://127.0.0.1:3010/saude; then
+    rm -f "$ESTADO/conta-sem-resposta"
+    log "o serviço de conta voltou a responder."
+    return 0
+  fi
+  log "ERRO: o serviço de conta segue sem responder desde o reinício em $(head -c 8 "$ESTADO/conta-sem-resposta" 2>/dev/null || true). O LOGIN ESTÁ FORA DO AR e precisa de alguém agora." >&2
+  o_que_fazer_com_a_conta
+  return 2
 }
 
 # O que mudou entre o commit no ar e o da main. Preenchidas em principal().
@@ -170,12 +209,21 @@ principal() {
   local_sha="$(git rev-parse HEAD)"
   remoto_sha="$(git rev-parse FETCH_HEAD)"
 
-  # Nada novo: sai em silêncio (o timer roda a cada 10 minutos).
-  [ "$local_sha" = "$remoto_sha" ] && exit 0
+  # Nada novo: sai em silêncio (o timer roda a cada 10 minutos), a não ser que o serviço
+  # de conta tenha ficado sem responder numa rodada anterior.
+  if [ "$local_sha" = "$remoto_sha" ]; then
+    local pendente=0
+    conta_sem_resposta || pendente=$?
+    exit "$pendente"
+  fi
 
   # Commit que já falhou na conferência não é tentado de novo.
+  # A recusa não apaga o outro aviso: se o serviço de conta ficou sem responder, a rodada
+  # segue terminando com erro.
   if [ "$(cat "$ESTADO/recusado" 2>/dev/null || true)" = "$remoto_sha" ]; then
-    exit 0
+    local com_recusa=0
+    conta_sem_resposta || com_recusa=$?
+    exit "$com_recusa"
   fi
 
   # Só avança clone limpo: a volta atrás usa `git reset --hard`, que apagaria uma
@@ -215,13 +263,23 @@ principal() {
   fi
 
   if aplicar; then
-    if [ -n "$mudou_conta" ]; then reiniciar_conta; fi
+    # O conector já atende na versão nova; o serviço de conta vem depois. Se ele não
+    # voltar, a rodada termina com erro, sem desfazer o que deu certo.
+    local saida_conta=0
+    if [ -n "$mudou_conta" ]; then
+      reiniciar_conta || saida_conta=$?
+    else
+      conta_sem_resposta || saida_conta=$?
+    fi
     if [ -n "$mudou_motor" ]; then
       log "OK: $SERVICE atende em ${remoto_sha:0:8}"
     else
       log "clone avançou; motor e dados do Vade Mecum inalterados, sem reinício."
     fi
-    exit 0
+    if [ "$saida_conta" -ne 0 ]; then
+      log "ERRO: a atualização para ${remoto_sha:0:8} terminou com o serviço de conta fora do ar (saída $saida_conta)." >&2
+    fi
+    exit "$saida_conta"
   fi
 
   log "voltando para ${local_sha:0:8}." >&2

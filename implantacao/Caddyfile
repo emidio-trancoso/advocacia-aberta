@@ -73,7 +73,13 @@
 	}
 
 	# /mcp e /health vão para o servidor Bun, que só atende a própria máquina.
+	# O conector recusa corpo acima de 256 KiB (CORPO_MAX_BYTES, em http.ts); aqui o teto
+	# tem folga e barra antes de o pedido chegar ao Bun. Fica dentro deste `handle`, e
+	# não no bloco: lá valeria antes dos `handle` e cortaria os depósitos, que vão a 20MB.
 	handle {
+		request_body {
+			max_size 1MB
+		}
 		reverse_proxy 127.0.0.1:8080
 	}
 
@@ -114,6 +120,11 @@
 	# rota não existe: o serviço já recusa o que chega por aqui, e esta linha é a segunda tranca.
 	@interno path /interno /interno/*
 	respond @interno 404
+	# O que chega de fora a este serviço é formulário e JSON pequeno: 1MB sobra, e um
+	# corpo maior não chega a ocupar a memória da máquina, que é a mesma do conector.
+	request_body {
+		max_size 1MB
+	}
 	reverse_proxy 127.0.0.1:3010
 	log {
 		output file /var/log/caddy/conta.log {

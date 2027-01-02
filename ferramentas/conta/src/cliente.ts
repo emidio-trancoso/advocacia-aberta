@@ -258,7 +258,10 @@ confirmarApagar?.addEventListener("click", async () => {
 // clicar fora ou esperar. As frases vêm todas da página: aqui não há texto.
 const conexoes = $("conexoes");
 const VOLTA_SOZINHO_MS = 6000;
-const armados = new Map<HTMLButtonElement, { rotulo: string; relogio: ReturnType<typeof setTimeout> }>();
+// Um duplo clique não pode armar e confirmar de uma vez: a confirmação só vale depois
+// deste intervalo, tempo de a pessoa ver que o rótulo mudou.
+const ESPERA_DA_CONFIRMACAO_MS = 500;
+const armados = new Map<HTMLButtonElement, { rotulo: string; quando: number; relogio: ReturnType<typeof setTimeout> }>();
 
 function avisoDeConexoes(qual: "" | "erro" | "semSessao"): void {
   const caixa = $("aviso-conexoes");
@@ -281,7 +284,7 @@ function desarmar(botao: HTMLButtonElement): void {
 
 function armar(botao: HTMLButtonElement): void {
   const rotulo = botao.textContent ?? "";
-  armados.set(botao, { rotulo, relogio: setTimeout(() => desarmar(botao), VOLTA_SOZINHO_MS) });
+  armados.set(botao, { rotulo, quando: Date.now(), relogio: setTimeout(() => desarmar(botao), VOLTA_SOZINHO_MS) });
   botao.dataset.confirmar = "1";
   botao.textContent = botao.dataset.rotuloConfirmar || rotulo;
 }
@@ -305,7 +308,21 @@ async function desconectar(botao: HTMLButtonElement): Promise<void> {
   // 404: a conexão já tinha sido desfeita em outra aba. O resultado para a pessoa é o mesmo.
   if (status === 200 || status === 404) {
     const lista = $("lista-conexoes");
-    (botao.closest("[data-conexao]") ?? botao).remove();
+    const linha = botao.closest<HTMLElement>("[data-conexao]");
+    // O botão em foco some com a linha. Quem usa teclado ou leitor de tela segue para o
+    // botão da linha seguinte (ou da anterior); sem linhas, para o título do bloco.
+    const botoes = [...(lista?.querySelectorAll<HTMLButtonElement>("button[data-desconectar]") ?? [])];
+    const lugar = botoes.indexOf(botao);
+    const proximo = botoes[lugar + 1] ?? botoes[lugar - 1] ?? null;
+    (linha ?? botao).remove();
+    if (proximo) proximo.focus();
+    else {
+      const titulo = $("titulo-conexoes");
+      if (titulo) {
+        titulo.tabIndex = -1;
+        titulo.focus();
+      }
+    }
     // Saiu a última: a lista some e aparece o estado vazio, que já está na página.
     if (lista && !lista.querySelector("[data-conexao]")) {
       lista.remove();
@@ -322,8 +339,9 @@ conexoes?.addEventListener("click", (evento) => {
   const botao = (evento.target as Element | null)?.closest<HTMLButtonElement>("button[data-desconectar]");
   if (!botao || botao.disabled) return;
   avisoDeConexoes("");
-  if (botao.dataset.confirmar === "1") void desconectar(botao);
-  else armar(botao);
+  const armado = armados.get(botao);
+  if (!armado) armar(botao);
+  else if (Date.now() - armado.quando >= ESPERA_DA_CONFIRMACAO_MS) void desconectar(botao);
 });
 
 // Clique em qualquer outro lugar desfaz a confirmação pendente.

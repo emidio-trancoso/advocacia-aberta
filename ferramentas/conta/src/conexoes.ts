@@ -52,7 +52,11 @@ export function nomeLimpo(nome: unknown): string {
     .replace(/[\p{Cc}\p{Cf}\p{Co}\p{Cs}\p{Zl}\p{Zp}]/gu, " ")
     .replace(/\s+/g, " ")
     .trim();
-  return [...limpo].slice(0, MAX_NOME).join("").trim();
+  const letras = [...limpo];
+  if (letras.length <= MAX_NOME) return limpo;
+  // Cortado, o nome termina em reticências, para não parecer que foi escrito assim. O
+  // sinal conta no limite: o resultado nunca passa de MAX_NOME.
+  return `${letras.slice(0, MAX_NOME - 1).join("").trim()}…`;
 }
 
 /** A biblioteca grava data como texto ISO; por garantia, aceita também o número em milissegundos. */

@@ -149,6 +149,7 @@ describe("conexões da pessoa", () => {
     expect(nomes["sem-nome"]).toBe("");
     expect(nomes["so-espaco"]).toBe("");
     expect([...nomes.estranho!].length).toBe(MAX_NOME);
+    expect(nomes.estranho).toEndWith("…");
     expect(nomes.estranho).toStartWith(`<script>alert("x")</script> edualc & 'cia' ééé`);
     expect(nomes.estranho).not.toMatch(/[\n\u202E\u200B]/);
 
@@ -160,7 +161,9 @@ describe("conexões da pessoa", () => {
   });
 
   test("o corte do nome não parte um caractere ao meio", () => {
-    expect(nomeLimpo("😀".repeat(100))).toBe("😀".repeat(MAX_NOME));
+    expect(nomeLimpo("😀".repeat(100))).toBe(`${"😀".repeat(MAX_NOME - 1)}…`);
+    expect(nomeLimpo("a".repeat(MAX_NOME))).toBe("a".repeat(MAX_NOME));
+    expect(nomeLimpo(`${"a".repeat(MAX_NOME - 2)} bcd`)).toBe(`${"a".repeat(MAX_NOME - 2)}…`);
     expect(nomeLimpo(42)).toBe("");
   });
 

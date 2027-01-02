@@ -3,6 +3,7 @@ import { describe, expect, test } from "bun:test";
 import { getMigrations } from "better-auth/db/migration";
 import { criarAuth } from "./auth";
 import { agendarLimpeza, limpar } from "./limpeza";
+import { anotarExportados, anotarRetiradaDeQuemApagou, GUARDA_DA_RETIRADA_MS, prepararRetirada } from "./retirada";
 import { Vez } from "./vez";
 
 const DIA = 86_400_000;
@@ -84,7 +85,7 @@ describe("limpeza dos registros de assistentes", () => {
     const r = await renovacao(ana, "abandonado", ha(DIA));
     await acesso(ana, "abandonado", ha(2 * DIA), r.id);
     await codigoPendente(ana, "abandonado", ha(60_000));
-    expect(limpar(b, AGORA)).toEqual({ registros: 1, sessoes: 0, pendencias: 1, acessos: 1, renovacoes: 1 });
+    expect(limpar(b, AGORA)).toEqual({ registros: 1, sessoes: 0, pendencias: 1, acessos: 1, renovacoes: 1, resumos: 0, retiradas: 0 });
     expect(programas(b)).toEqual([]);
   });
 
@@ -149,7 +150,42 @@ describe("limpeza de sessões e pendências vencidas", () => {
 
   test("banco sem nada para limpar: nada sai", async () => {
     const { b } = await banco();
-    expect(limpar(b, AGORA)).toEqual({ registros: 0, sessoes: 0, pendencias: 0, acessos: 0, renovacoes: 0 });
+    expect(limpar(b, AGORA)).toEqual({ registros: 0, sessoes: 0, pendencias: 0, acessos: 0, renovacoes: 0, resumos: 0, retiradas: 0 });
+  });
+});
+
+describe("limpeza do que a retirada guarda", () => {
+  const linhas = (b: Database, tabela: string) => (b.query(`SELECT COUNT(*) AS n FROM ${tabela}`).get() as { n: number }).n;
+
+  test("resumo de e-mail exportado e retirada pendente saem depois de 180 dias; os mais novos ficam", async () => {
+    const { b } = await banco();
+    prepararRetirada(b);
+    expect(GUARDA_DA_RETIRADA_MS).toBe(180 * DIA);
+    // Duas pessoas exportadas há 200 dias: uma apagou a conta logo depois, a outra não.
+    anotarExportados(b, "boletim", ["velha@exemplo.test", "saiu@exemplo.test"], AGORA - 200 * DIA);
+    expect(anotarRetiradaDeQuemApagou(b, "saiu@exemplo.test", AGORA - 190 * DIA)).toBe(1);
+    // Duas exportadas há 100 dias: uma apagou a conta há 10.
+    anotarExportados(b, "boletim", ["nova@exemplo.test", "recente@exemplo.test"], AGORA - 100 * DIA);
+    expect(anotarRetiradaDeQuemApagou(b, "recente@exemplo.test", AGORA - 10 * DIA)).toBe(1);
+    expect([linhas(b, "exportacao_resumo"), linhas(b, "retirada_pendente")]).toEqual([2, 2]);
+
+    expect(limpar(b, AGORA)).toMatchObject({ resumos: 1, retiradas: 1 });
+    expect([linhas(b, "exportacao_resumo"), linhas(b, "retirada_pendente")]).toEqual([1, 1]);
+    // No limite exato do prazo ainda fica; um milissegundo depois, sai.
+    expect(limpar(b, AGORA - 100 * DIA + GUARDA_DA_RETIRADA_MS)).toMatchObject({ resumos: 0, retiradas: 0 });
+    expect(limpar(b, AGORA - 100 * DIA + GUARDA_DA_RETIRADA_MS + 1)).toMatchObject({ resumos: 1, retiradas: 0 });
+    expect(limpar(b, AGORA - 10 * DIA + GUARDA_DA_RETIRADA_MS + 1)).toMatchObject({ resumos: 0, retiradas: 1 });
+    expect([linhas(b, "exportacao_resumo"), linhas(b, "retirada_pendente")]).toEqual([0, 0]);
+    // A chave dos resumos não tem prazo: fica.
+    expect(linhas(b, "configuracao_interna")).toBeGreaterThan(0);
+  });
+
+  test("exportar de novo renova o prazo do resumo", async () => {
+    const { b } = await banco();
+    anotarExportados(b, "contato", ["ana@exemplo.test"], AGORA - 200 * DIA);
+    anotarExportados(b, "contato", ["ANA@exemplo.test "], AGORA - DIA);
+    expect(linhas(b, "exportacao_resumo")).toBe(1);
+    expect(limpar(b, AGORA)).toMatchObject({ resumos: 0 });
   });
 });
 

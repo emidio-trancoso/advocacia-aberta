@@ -9,6 +9,7 @@
  * - sessão vencida há mais de um dia;
  * - registro de assistente com mais de 30 dias que ninguém usa. Cada assistente que se
  *   apresenta cria um registro, sem login; a maior parte nunca chega a conectar ninguém.
+ * - resumo de e-mail exportado e retirada pendente com mais de 180 dias (ver retirada.ts).
  *
  * Registro em uso nunca sai: basta uma autorização, um token de renovação, um token de
  * acesso ou um código pendente de qualquer pessoa. Registro sem data de criação ou com
@@ -19,6 +20,7 @@
  */
 
 import type { Database } from "bun:sqlite";
+import { limparRetiradas } from "./retirada";
 import type { Vez } from "./vez";
 
 const DIA_MS = 86_400_000;
@@ -35,6 +37,10 @@ export interface Limpeza {
   readonly pendencias: number;
   readonly acessos: number;
   readonly renovacoes: number;
+  /** Resumos de e-mail exportado que passaram do prazo. */
+  readonly resumos: number;
+  /** Retiradas pendentes que passaram do prazo. */
+  readonly retiradas: number;
 }
 
 /** A coluna de data em milissegundos, venha ela como texto ISO ou como número. Sem data, dá NULL, e a linha fica. */
@@ -57,7 +63,7 @@ function comCodigoPendente(banco: Database): Set<string> {
 }
 
 export function limpar(banco: Database, agora: number = Date.now()): Limpeza {
-  const feito = { registros: 0, sessoes: 0, pendencias: 0, acessos: 0, renovacoes: 0 };
+  const feito = { registros: 0, sessoes: 0, pendencias: 0, acessos: 0, renovacoes: 0, resumos: 0, retiradas: 0 };
   banco.transaction(() => {
     // O token de acesso sai antes do de renovação, de que ele depende.
     feito.acessos = banco.run(`DELETE FROM oauthAccessToken WHERE ${ms("expiresAt")} < ?`, [agora]).changes;
@@ -82,6 +88,7 @@ export function limpar(banco: Database, agora: number = Date.now()): Limpeza {
       banco.run("DELETE FROM oauthClientResource WHERE clientId = ?", [clientId]);
       feito.registros += banco.run("DELETE FROM oauthClient WHERE clientId = ?", [clientId]).changes;
     }
+    Object.assign(feito, limparRetiradas(banco, agora));
   })();
   return feito;
 }

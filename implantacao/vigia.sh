@@ -14,11 +14,19 @@
 #   f) o disco da raiz está abaixo de 85% e existe cópia do banco das contas de ontem ou de
 #      hoje (pela marca que o copia-conta.sh deixa), sem falha no envio para fora.
 #
-# Se algo falha, a rodada espera um pouco e confere tudo de novo: um reinício do conector
-# leva dezenas de segundos e não é motivo de aviso. Se a falha continua, a unidade termina
-# com erro (aparece em `systemctl --failed`) e, havendo AA_ALERTA_URL, sai UM aviso dizendo
-# o que falhou. O aviso não se repete a cada rodada: sai outro só se o conjunto de falhas
-# mudar, e um último quando tudo volta ao normal. O que já foi avisado fica em VIGIA_ESTADO.
+# Se algo falha, a rodada espera um pouco e confere de novo só o que falhou: um reinício do
+# conector leva dezenas de segundos e não é motivo de aviso. Se a falha continua, a unidade
+# termina com erro (aparece em `systemctl --failed`) e, havendo AA_ALERTA_URL, sai UM aviso
+# dizendo o que falhou. O aviso não se repete a cada rodada: sai outro só se o conjunto de
+# falhas mudar, e um último quando tudo volta ao normal. O que já foi avisado fica em
+# VIGIA_ESTADO, e só é anotado depois de o aviso sair de fato: falha que apareceu antes de
+# haver AA_ALERTA_URL é avisada na primeira rodada depois de a variável existir.
+#
+# O tempo tem conta fechada, para a unidade nunca ser morta antes de avisar. Cada pedido
+# tem teto de 6 s. No pior caso (tudo em tempo esgotado) são dez pedidos por conferência:
+# 60 s, mais 30 s de espera, mais 60 s da segunda conferência. Por cima disso há um teto
+# geral (VIGIA_ORCAMENTO, 160 s): passado ele, cada pedido que faltar ganha 1 s. O aviso
+# leva no máximo 21 s. Soma: menos de 200 s, contra os 240 s do TimeoutStartSec da unidade.
 #
 # Não muda nada na máquina além do próprio estado, e não usa conta nem segredo nenhum.
 #
@@ -31,7 +39,8 @@
 #   VIGIA_MCP_ABERTO "1" numa máquina montada com o conector aberto de propósito
 #                    (AA_MCP_ABERTO=1 no montar.sh): o esperado passa a ser a conexão aceita
 #                    sem login, e os documentos do login não são conferidos (padrão: vazio)
-#   VIGIA_ESPERA     segundos até a segunda conferência, quando a primeira falha (padrão: 45)
+#   VIGIA_ESPERA     segundos até a segunda conferência, quando a primeira falha (padrão: 30)
+#   VIGIA_ORCAMENTO  segundos que as conferências podem levar ao todo (padrão: 160)
 #   VIGIA_DISCO_MAX  ocupação da raiz, em %, a partir da qual é falha (padrão: 85)
 #   VIGIA_CERT_DIAS  validade mínima do certificado, em dias (padrão: 14)
 #
@@ -47,7 +56,11 @@ WWW="$(endereco "${AA_NOME_WWW:-www.advocaciaaberta.org}")"
 ALERTA="${AA_ALERTA_URL:-}"
 ESTADO="${VIGIA_ESTADO:-/var/lib/advocacia-vigia}"
 MARCA="${COPIA_MARCA:-/var/lib/advocacia-copia/ultima}"
-ESPERA="${VIGIA_ESPERA:-45}"
+ESPERA="${VIGIA_ESPERA:-30}"
+ORCAMENTO="${VIGIA_ORCAMENTO:-160}"
+TETO=6
+# SECONDS é o relógio do bash: segundos desde que o script começou.
+LIMITE=$(( SECONDS + ORCAMENTO ))
 DISCO_MAX="${VIGIA_DISCO_MAX:-85}"
 CERT_DIAS="${VIGIA_CERT_DIAS:-14}"
 MCP_ABERTO="${VIGIA_MCP_ABERTO:-}"
@@ -104,23 +117,33 @@ elif modo == "saude":
 '
 ler_json() { python3 -c "$LEITOR" "$@"; }
 
-# Baixa um endereço e devolve o código HTTP ("000" se nem conectou).
+# Quantos segundos o próximo pedido pode levar: o teto por pedido, ou o que sobra do
+# orçamento geral, e nunca menos de 1.
+prazo() {
+  local sobra=$(( LIMITE - SECONDS ))
+  if [ "$sobra" -gt "$TETO" ]; then sobra="$TETO"; fi
+  if [ "$sobra" -lt 1 ]; then sobra=1; fi
+  echo "$sobra"
+}
+
+# Baixa um endereço e devolve o código HTTP ("000" se nem conectou ou não respondeu a tempo).
+# Sem nova tentativa aqui: quem repete é a segunda conferência.
 baixar() {  # baixar <endereço> <arquivo>
   local codigo
-  codigo="$(curl -sS -m 15 --retry 1 -o "$2" -w '%{http_code}' "$1" 2>/dev/null)" || codigo="000"
+  codigo="$(curl -sS -m "$(prazo)" -o "$2" -w '%{http_code}' "$1" 2>/dev/null)" || codigo="000"
   echo "$codigo"
 }
 
 conferir_login() {
   local codigo documento caminho sessao erro
   # a) initialize sem token.
-  codigo="$(curl -sS -m 20 -D "$tmp/cabecalhos" -o "$tmp/corpo" -w '%{http_code}' \
+  codigo="$(curl -sS -m "$(prazo)" -D "$tmp/cabecalhos" -o "$tmp/corpo" -w '%{http_code}' \
     -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' -X POST "$MCP/mcp" \
     -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"vigia-da-maquina","version":"1"}}}' 2>/dev/null)" || codigo="000"
   if [ "$codigo" = "200" ]; then
     # O conector aceitou uma conexão sem token: está ABERTO. Fecha a sessão que abriu.
     sessao="$(grep -i '^mcp-session-id:' "$tmp/cabecalhos" | awk '{print $2}' | tr -d '\r')"
-    if [ -n "$sessao" ]; then curl -sS -m 10 -o /dev/null -X DELETE -H "mcp-session-id: $sessao" "$MCP/mcp" 2>/dev/null || true; fi
+    if [ -n "$sessao" ]; then curl -sS -m "$(prazo)" -o /dev/null -X DELETE -H "mcp-session-id: $sessao" "$MCP/mcp" 2>/dev/null || true; fi
     if [ "$MCP_ABERTO" = "1" ]; then
       log "o conector aceita conexão sem login, como pedido (VIGIA_MCP_ABERTO=1); os documentos do login não são conferidos."
       return
@@ -198,7 +221,7 @@ conferir_certificados() {
     nome="${base#https://}"; nome="${nome%%/*}"
     porta=443
     case "$nome" in *:*) porta="${nome##*:}"; nome="${nome%%:*}" ;; esac
-    if ! timeout 20 openssl s_client -connect "$nome:$porta" -servername "$nome" </dev/null 2>/dev/null > "$tmp/certificado" \
+    if ! timeout "$(prazo)" openssl s_client -connect "$nome:$porta" -servername "$nome" </dev/null 2>/dev/null > "$tmp/certificado" \
       || ! grep -q 'BEGIN CERTIFICATE' "$tmp/certificado"; then
       falha "certificado-$nome" "não consegui ler o certificado de $nome"
     elif ! openssl x509 -noout -checkend $(( CERT_DIAS * 86400 )) < "$tmp/certificado" >/dev/null 2>&1; then
@@ -233,28 +256,37 @@ conferir_maquina() {
   fi
 }
 
-rodada() {
+# Uma conferência: roda os grupos pedidos e anota quais tiveram falha.
+GRUPOS=(conferir_login conferir_conta conferir_certificados conferir_maquina)
+COM_FALHA=()
+rodada() {  # rodada <grupo>...
+  local grupo antes
   CHAVES=()
   FRASES=()
-  conferir_login
-  conferir_conta
-  conferir_certificados
-  conferir_maquina
+  COM_FALHA=()
+  for grupo in "$@"; do
+    antes="${#CHAVES[@]}"
+    "$grupo"
+    if [ "${#CHAVES[@]}" -gt "$antes" ]; then COM_FALHA+=("$grupo"); fi
+  done
 }
 
 # Manda o aviso. O endereço de destino costuma carregar um segredo: vai para o curl pela
 # entrada padrão, e não pela linha de comando. Devolve 1 se o aviso não saiu.
 avisar() {  # avisar <texto>
   python3 -c 'import json, sys; print(json.dumps({"text": sys.argv[1]}, ensure_ascii=False))' "$1" > "$tmp/aviso" || return 1
-  printf 'url = "%s"\n' "$ALERTA" | curl -fsS -m 15 --retry 2 -o /dev/null -K - \
+  printf 'url = "%s"\n' "$ALERTA" | curl -fsS -m 10 --retry 1 -o /dev/null -K - \
     -H 'content-type: application/json' --data-binary "@$tmp/aviso" 2>/dev/null
 }
 
-rodada
+rodada "${GRUPOS[@]}"
 if [ "${#CHAVES[@]}" -gt 0 ] && [ "$ESPERA" -gt 0 ]; then
-  log "falha na primeira conferência; conferindo de novo em ${ESPERA}s antes de dar o erro."
+  # A espera também cabe no orçamento: se já não cabe, a segunda conferência vem logo.
+  if [ $(( SECONDS + ESPERA )) -gt "$LIMITE" ]; then ESPERA=$(( LIMITE - SECONDS )); fi
+  if [ "$ESPERA" -lt 0 ]; then ESPERA=0; fi
+  log "falha na primeira conferência; conferindo de novo em ${ESPERA}s, só o que falhou, antes de dar o erro."
   sleep "$ESPERA"
-  rodada
+  rodada "${COM_FALHA[@]}"
 fi
 
 mkdir -p "$ESTADO" 2>/dev/null || true
@@ -282,8 +314,8 @@ if [ "$atual" = "$anterior" ]; then
 fi
 texto="Advocacia Aberta ($maquina): o vigia encontrou ${#CHAVES[@]} falha(s): $(printf '%s; ' "${FRASES[@]}" | sed 's/; $//'). Na máquina: journalctl -u vigia -n 30"
 if [ -z "$ALERTA" ]; then
+  # Nada é anotado: quando houver para onde avisar, esta falha, se ainda existir, é avisada.
   log "sem AA_ALERTA_URL em /etc/advocacia/vigia.env: a falha fica só como erro desta unidade."
-  echo "$atual" > "$ESTADO/avisado" 2>/dev/null || true
 elif avisar "$texto"; then
   log "aviso enviado."
   echo "$atual" > "$ESTADO/avisado" 2>/dev/null || log "aviso: não consegui guardar o estado em $ESTADO; o aviso pode se repetir."

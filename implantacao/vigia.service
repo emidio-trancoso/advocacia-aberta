@@ -22,7 +22,10 @@ EnvironmentFile=-/etc/caddy/ambiente
 # falha aparece só como erro desta unidade. Ver implantacao/README.md.
 EnvironmentFile=-/etc/advocacia/vigia.env
 ExecStart=/srv/advocacia/advocacia-aberta/implantacao/vigia.sh
-TimeoutStartSec=4min
+# O vigia.sh fecha a própria conta de tempo em menos de 200 s no pior caso (todos os
+# pedidos em tempo esgotado, duas conferências e o envio do aviso): este prazo tem folga
+# sobre isso, para a unidade nunca ser morta antes de avisar. Ao mexer num, confira o outro.
+TimeoutStartSec=240
 
 UMask=0077
 NoNewPrivileges=true

@@ -6,7 +6,7 @@ nesta pasta. Nenhum segredo mora aqui.
 
 | Arquivo | O que faz |
 |---|---|
-| `montar.sh` | Monta a máquina do zero: pacotes, os três usuários, Bun na versão fixada, serviço de conta, serviço do MCP, Caddy, guarda do journal, chave de leitura do site e os quatro timers. Pode rodar de novo; só reinicia o que mudou, e acerta uma máquina montada por versão anterior (ver "Máquina já montada"). Para se o `conta.env` não tem como entrar (ver "Login: a montagem não publica o conector aberto sem pedido") |
+| `montar.sh` | Monta a máquina do zero: pacotes, os quatro usuários, Bun na versão fixada, serviço de conta, serviço do MCP, Caddy, guarda do journal, chave de leitura do site e os quatro timers. Pode rodar de novo; só reinicia o que mudou, e acerta uma máquina montada por versão anterior (ver "Máquina já montada"). Para se o `conta.env` não tem como entrar (ver "Login: a montagem não publica o conector aberto sem pedido") |
 | `Caddyfile` | HTTPS automático, o MCP atrás de proxy, o site estático e o registro de acesso com o endereço incompleto |
 | `vade-mecum-mcp.service` | O servidor do MCP, atendendo só a própria máquina |
 | `atualizar.sh`, `.service`, `.timer` | A cada 10 minutos, leva à máquina o que entrou na `main`; se a versão nova não atende, volta à anterior |
@@ -72,20 +72,30 @@ Com o arquivo preenchido, a variável não muda nada: o conector pede login.
 Rodar o `montar.sh` numa máquina montada por uma versão anterior aplica o que mudou. Duas
 mudanças mexem em serviço no ar, e convém escolher a hora:
 
+- **Usuário próprio do conector.** O conector deixa de rodar como `advocacia`, o dono do
+  clone, e passa a `advocacia-mcp`. Ele não guarda nada em disco: não há arquivo a trocar
+  de dono, só a unidade nova e o reinício (dezenas de segundos fora do ar, enquanto o
+  acervo carrega). Antes de reiniciar, a montagem confere que esse usuário lê o código e o
+  Bun e que não consegue escrever em nada de `/srv/advocacia`; se consegue, ela para, diz
+  em quê, e o conector fica como estava.
+
 - **Usuário próprio do serviço de conta.** Numa máquina em que o banco das contas ainda é
   do usuário `advocacia`, a montagem segura a trava da atualização automática, para o
   serviço de conta e a cópia, troca dono e modo do banco (com os arquivos `-wal` e `-shm`),
   das cópias e do `conta.env`, e sobe o serviço como `advocacia-conta`. Nada é copiado nem
   apagado, e a pasta do banco fica em 700 o tempo todo: em nenhum momento o banco fica
   legível por outro usuário. **O login fica fora do ar por alguns segundos** (parar, trocar
-  dono, subir). Se a montagem parar no meio, rode de novo: ela retoma daí.
-- **Unidade do MCP.** Unidade nova reinicia o conector: o endereço fica fora do ar enquanto
-  o acervo carrega (dezenas de segundos).
+  dono, subir).
+
+Se a montagem cair no meio, rode de novo: ela retoma daí. Um serviço que ficou de pé com o
+usuário antigo, com a unidade nova já instalada, é reiniciado na rodada seguinte.
 
 Depois, confira:
 
 ```bash
 systemctl show conta -p User --value                       # advocacia-conta
+ps -o user:20=,cmd= -p "$(systemctl show -p MainPID --value vade-mecum-mcp)"   # advocacia-mcp
+sudo -u advocacia-mcp find /srv/advocacia ! -type l -writable 2>/dev/null   # nada
 sudo stat -c '%U %G %a %n' /var/lib/advocacia-conta /var/lib/advocacia-conta/* /var/backups/advocacia-conta /etc/advocacia/conta.env
 sudo -u advocacia cat /var/lib/advocacia-conta/conta.sqlite # tem de dar "Permission denied"
 curl -fsS http://127.0.0.1:3010/saude
@@ -319,26 +329,42 @@ não só o `/saude`), apague a pasta `antes-da-restauracao`.
 
 ## Quem pode o quê na máquina
 
-São três usuários, e nenhum lê o que é do outro sem precisar:
+São quatro usuários, e nenhum lê nem altera o que é do outro sem precisar:
 
 | Usuário | O que roda | O que alcança |
 |---|---|---|
-| `advocacia` | O conector (`vade-mecum-mcp.service`) e os timers de atualização do MCP e do site | Dono do clone. De root, três permissões sem senha: reiniciar o MCP, reiniciar o serviço de conta e recarregar o Caddy. **Não lê** o banco das contas, as cópias, o `conta.env` nem o ambiente do processo de conta |
+| `advocacia` | Só a implantação: os timers de atualização do MCP e do site | Dono do clone e do Bun, e quem instala as dependências. De root, três permissões sem senha: reiniciar o MCP, reiniciar o serviço de conta e recarregar o Caddy. **Não atende a internet.** Não lê o banco das contas, as cópias, o `conta.env` nem o ambiente do processo de conta |
+| `advocacia-mcp` | O conector (`vade-mecum-mcp.service`), que é quem atende a internet | Lê o clone e o Bun e **não escreve em nada**: nem no clone, nem no Bun, nem em pasta de estado (o conector não guarda nada em disco; a soma de uso vai para o journal). Recebe do systemd o segredo interno. Não lê o `conta.env`, o `interno.env`, o banco das contas nem as cópias. Sem shell, sem senha, sem `sudo`, sem rede além da própria máquina |
 | `advocacia-conta` | O serviço de conta (`conta.service`) e a cópia diária (`copia-conta.service`) | Dono de `/var/lib/advocacia-conta` e de `/var/backups/advocacia-conta` (pastas 700, arquivos 600). Lê o `conta.env` pelo grupo (root:`advocacia-conta`, 640) e não o altera. Lê o código no clone e não escreve nele. Sem shell, sem senha, sem `sudo` |
 | `advocacia-vigia` | O vigia (`vigia.service`) | Só o próprio estado, em `/var/lib/advocacia-vigia`, e a marca da última cópia (uma data). Sem shell, sem senha, sem `sudo` |
 
-O motivo da separação: o conector é quem fala com a internet e processa o que terceiros
-mandam. Se ele for comprometido, o invasor fica com o que o usuário `advocacia` alcança, e
-isso não inclui as contas nem os segredos do login. O `interno.env` (o segredo da rota
-interna, que os dois serviços usam) é só do root: quem o lê é o systemd, na subida de cada
-unidade.
+A caixa de entrada dos depósitos (`caixa-de-entrada.service`) é outro processo, com um
+usuário passageiro que o systemd cria só para ela.
 
-O limite desta separação: o código que o serviço de conta executa é o do clone, que
-pertence ao usuário `advocacia`. O processo do conector não consegue alterá-lo (sistema de
-arquivos somente leitura, sem `sudo`), mas quem conseguir agir como o usuário `advocacia`
-fora desse processo, ou escrever na `main`, troca o código que o login roda. E como o
-`Caddyfile` servido é o do clone, quem escreve na `main` deste repositório decide o que o
-Caddy serve. A fronteira da máquina é a proteção da `main` no GitHub.
+O motivo da separação: o conector é quem fala com a internet e processa o que terceiros
+mandam. Se ele for comprometido, o invasor fica com o que o usuário `advocacia-mcp`
+alcança, e isso não inclui as contas, os segredos do login **nem o código que o login
+executa**: o clone, as dependências e o Bun são de outro usuário, e o conector não os
+altera nem por fora da própria unidade (não é o dono dos arquivos nem dos processos do
+atualizador). O `interno.env` (o segredo da rota interna, que os dois serviços usam) é só
+do root: quem o lê é o systemd, na subida de cada unidade. O `montar.sh` e o `atualizar.sh`
+tiram a escrita de grupo e de outros das dependências instaladas, e o `montar.sh` se
+recusa a subir o conector se o usuário dele conseguir escrever em algo de `/srv/advocacia`.
+
+O que continua valendo, e é o limite desta separação:
+
+- **Quem escreve na `main` troca o código.** A máquina executa o que está na `main`: o
+  conector, o serviço de conta, os scripts desta pasta e o `Caddyfile`. A fronteira da
+  máquina é a proteção da `main` no GitHub.
+- **O usuário de implantação comprometido, idem.** Quem agir como `advocacia` na máquina
+  altera o clone, as dependências e o Bun, e pode reiniciar os serviços: o código trocado
+  roda depois como `advocacia-conta`, com o banco e os segredos. Esse usuário não atende a
+  internet; o que ele traz de fora é o que o `git` e o `bun install` baixam.
+- O segredo interno está no ambiente do conector. Com ele, um conector comprometido grava
+  contagem de uso em nome de qualquer conta pela rota interna; não lê conta nenhuma.
+
+Os relatórios de uso leem o journal e o registro do Caddy, e quem os roda é uma pessoa com
+`sudo`: a troca de usuário do conector não muda nada neles.
 
 As unidades do conector, do serviço de conta, da cópia e do vigia rodam com o sistema de
 arquivos somente leitura (`ProtectSystem=strict`), `/tmp` particular, sem ganhar
@@ -363,8 +389,11 @@ Caddy), o caminho que um programa percorre ao conectar:
 6. o disco da raiz está abaixo de 85%, existe cópia boa do banco das contas de ontem ou de
    hoje e o último envio para fora não falhou.
 
-Quando algo falha, a rodada espera 45 segundos e confere de novo (um reinício do conector
-não é motivo de aviso). Se a falha continua, o `vigia.service` termina com erro e aparece
+Quando algo falha, a rodada espera 30 segundos e confere de novo só o que falhou (um
+reinício do conector não é motivo de aviso). O tempo tem conta fechada: cada pedido tem
+teto de 6 segundos e as conferências todas, de 160, de modo que mesmo com todos os nomes
+sem responder o vigia termina e avisa em menos de 200 segundos, dentro dos 240 que a
+unidade lhe dá. Se a falha continua, o `vigia.service` termina com erro e aparece
 em `systemctl --failed`. Para receber aviso, ponha em `/etc/advocacia/vigia.env` um
 endereço que aceite `POST` com JSON `{"text": "..."}` (o formato dos ganchos de entrada
 dos programas de mensagem):
@@ -377,8 +406,9 @@ sudo systemctl start vigia.service; journalctl -u vigia -n 10
 
 Sai **um** aviso quando a falha aparece, dizendo o que falhou; outro só se o conjunto de
 falhas mudar; e um último quando tudo volta ao normal. Nunca um a cada 5 minutos. O que já
-foi avisado fica em `/var/lib/advocacia-vigia/avisado`; se o aviso não consegue sair, a
-rodada seguinte tenta de novo. O endereço do aviso costuma carregar um segredo: o arquivo é
+foi avisado fica em `/var/lib/advocacia-vigia/avisado`, e só é anotado depois de o aviso
+sair de fato: se ele não consegue sair, a rodada seguinte tenta de novo, e uma falha que
+já existia quando o endereço foi configurado é avisada na rodada seguinte. O endereço do aviso costuma carregar um segredo: o arquivo é
 só do root e o endereço não aparece na linha de comando de nenhum processo.
 
 O vigia não tem conta e não faz busca: o `initialize` sem token é recusado antes de abrir

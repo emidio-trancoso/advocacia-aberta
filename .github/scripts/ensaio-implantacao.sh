@@ -45,6 +45,9 @@ montar() {  # a montagem do ensaio: conector aberto a pedido, nos nomes locais
 # O vigia chamado direto, com estado à parte e sem endereço de aviso.
 vigia_a_parte() {  # vigia_a_parte VAR=valor... ; a saída fica em /tmp/ensaio/vigia-a-parte.txt
   rm -f /tmp/ensaio/vigia-a-parte/avisado
+  vigia_com_estado "$@"
+}
+vigia_com_estado() {  # o mesmo, guardando o estado da chamada anterior
   como_vigia VIGIA_ESTADO=/tmp/ensaio/vigia-a-parte VIGIA_ESPERA=0 VIGIA_DISCO_MAX=99 \
     AA_NOME_MCP=http://mcp.localhost AA_NOME_SITE=http://site.localhost AA_NOME_WWW=http://www.localhost AA_NOME_CONTA=http://conta.localhost \
     "$@" bash "$CLONE/implantacao/vigia.sh" > /tmp/ensaio/vigia-a-parte.txt 2>&1
@@ -162,7 +165,17 @@ confere "o MCP não responde pelo endereço de rede ($ip_da_rede:8080)" bash -c 
 titulo "2a. usuários separados: o conector não lê o que é do login"
 confere "o serviço de conta ativo e respondendo" bash -c "systemctl is-active --quiet conta && curl -fsS -m 5 http://127.0.0.1:3010/saude"
 confere "o serviço de conta roda como advocacia-conta" test "$(dono_do_processo conta)" = advocacia-conta
-confere "o conector roda como advocacia" test "$(dono_do_processo vade-mecum-mcp)" = advocacia
+confere "o conector roda como advocacia-mcp" test "$(dono_do_processo vade-mecum-mcp)" = advocacia-mcp
+confere "o usuário do conector não tem shell" test "$(getent passwd advocacia-mcp | cut -d: -f7)" = /usr/sbin/nologin
+confere "o usuário do conector não tem sudo" bash -c "! sudo -l -U advocacia-mcp | grep -q NOPASSWD && ! runuser -u advocacia-mcp -- sudo -n true"
+confere "o usuário do conector lê o código e executa o Bun" bash -c "cd / && runuser -u advocacia-mcp -- test -r '$CLONE/$VADE/src/http.ts' && runuser -u advocacia-mcp -- /srv/advocacia/.bun/bin/bun --version"
+confere "o usuário do conector NÃO consegue escrever em nada do clone, do Bun nem do resto de /srv/advocacia" bash -c "[ -z \"\$(runuser -u advocacia-mcp -- find /srv/advocacia ! -type l -writable -print 2>/dev/null | head -n 1)\" ]"
+confere "o usuário do conector NÃO cria arquivo no clone, na pasta do login nem ao lado do Bun" bash -c "! runuser -u advocacia-mcp -- touch '$CLONE/ferramentas/conta/src/escrita-de-ensaio' && ! runuser -u advocacia-mcp -- touch '$CLONE/implantacao/escrita-de-ensaio' && ! runuser -u advocacia-mcp -- touch /srv/advocacia/.bun/bin/escrita-de-ensaio"
+confere "o usuário do conector NÃO altera o código do login nem o Bun" bash -c "! runuser -u advocacia-mcp -- sh -c 'echo x >> $CLONE/ferramentas/conta/src/servidor.ts' && ! runuser -u advocacia-mcp -- sh -c 'echo x >> /srv/advocacia/.bun/bin/bun'"
+confere "o usuário do conector NÃO lê o banco das contas, o conta.env nem o interno.env" bash -c "! runuser -u advocacia-mcp -- cat '$BANCO' && ! runuser -u advocacia-mcp -- cat /etc/advocacia/conta.env && ! runuser -u advocacia-mcp -- cat /etc/advocacia/interno.env"
+confere "o usuário do conector NÃO lê o ambiente do processo de conta nem alcança a raiz do processo" bash -c "! runuser -u advocacia-mcp -- cat /proc/\$(systemctl show -p MainPID --value conta)/environ && ! runuser -u advocacia-mcp -- ls /proc/\$(systemctl show -p MainPID --value conta)/root/"
+confere "o usuário do conector NÃO lê a chave de leitura do site" bash -c "! runuser -u advocacia-mcp -- cat /srv/advocacia/.ssh/site_ed25519"
+confere "o conector recebe o segredo interno pelo systemd" bash -c "grep -qa AA_SEGREDO_INTERNO /proc/\$(systemctl show -p MainPID --value vade-mecum-mcp)/environ"
 confere "unidades do login e do vigia sem erro para o systemd" systemd-analyze verify /etc/systemd/system/conta.service /etc/systemd/system/vigia.service /etc/systemd/system/vigia.timer
 confere "as duas unidades com o aperto ligado" bash -c "for u in conta vade-mecum-mcp; do [ \"\$(systemctl show \$u -p ProtectSystem --value) \$(systemctl show \$u -p NoNewPrivileges --value) \$(systemctl show \$u -p ProtectHome --value)\" = 'strict yes yes' ] || exit 1; done"
 confere "o usuário do serviço de conta não tem shell" test "$(getent passwd advocacia-conta | cut -d: -f7)" = /usr/sbin/nologin
@@ -192,6 +205,7 @@ confere "a cópia roda como advocacia-conta" test "$(systemctl show copia-conta.
 confere "pasta das cópias: do usuário do serviço de conta, modo 700" test "$(stat -c '%U %a' "$COPIAS")" = "advocacia-conta 700"
 confere "arquivo da cópia: do usuário do serviço de conta, modo 600" test "$(stat -c '%U %a' "$copia_feita" 2>/dev/null)" = "advocacia-conta 600"
 confere "o usuário advocacia NÃO lê a cópia nem lista a pasta das cópias" bash -c "! runuser -u advocacia -- cat '$copia_feita' && ! runuser -u advocacia -- ls '$COPIAS'"
+confere "o usuário do conector NÃO lê a cópia nem lista a pasta das cópias" bash -c "! runuser -u advocacia-mcp -- cat '$copia_feita' && ! runuser -u advocacia-mcp -- ls '$COPIAS'"
 confere "sem destino de fora: a marca diz que a cópia de hoje é só local" bash -c "grep -qx 'local=$(date +%F)' $MARCA && grep -qx 'fora=so-local' $MARCA"
 confere "sem destino de fora: o registro diz que a cópia é só local" bash -c "journalctl -u copia-conta.service --no-pager | grep -q 'a cópia é só local'"
 confere "a marca da cópia é legível pelo vigia e só tem a data e o estado do envio" bash -c "runuser -u advocacia-vigia -- cat $MARCA > /tmp/ensaio/marca-lida && [ \"\$(grep -cE '^(local|fora)=' /tmp/ensaio/marca-lida)\" = 2 ] && [ \"\$(wc -l < /tmp/ensaio/marca-lida)\" = 2 ]"
@@ -291,6 +305,29 @@ antes="$(inicio vade-mecum-mcp) $(inicio conta) $(inicio caixa-de-entrada)"
 saida=0; montar > /tmp/ensaio/montagem-depois-do-acerto.txt 2>&1 || saida=$?
 confere "montagem seguinte: termina bem, sem acerto e sem reinício" bash -c "[ '$saida' = 0 ] && ! grep -q 'dono e modo acertados' /tmp/ensaio/montagem-depois-do-acerto.txt && [ '$antes' = \"\$(systemctl show vade-mecum-mcp -p ActiveEnterTimestampMonotonic --value) \$(systemctl show conta -p ActiveEnterTimestampMonotonic --value) \$(systemctl show caixa-de-entrada -p ActiveEnterTimestampMonotonic --value)\" ]"
 rm -rf /var/lib/advocacia-conta/antes-da-restauracao
+
+titulo "3d. montagem interrompida: unidade nova instalada e o conector ainda com o usuário antigo"
+# Refaz o meio de uma montagem que caiu: a unidade no disco já é a nova, e o processo de pé
+# ainda é o de antes, rodando como `advocacia`.
+cp /etc/systemd/system/vade-mecum-mcp.service /tmp/ensaio/unidade-do-mcp
+sed -i -e 's/^User=advocacia-mcp$/User=advocacia/' -e '/^Group=advocacia-mcp$/d' /etc/systemd/system/vade-mecum-mcp.service
+systemctl daemon-reload; systemctl restart vade-mecum-mcp
+bash "$RAIZ/implantacao/conferir.sh" http://127.0.0.1:8080 180 >/dev/null 2>&1 || true
+cp /tmp/ensaio/unidade-do-mcp /etc/systemd/system/vade-mecum-mcp.service
+systemctl daemon-reload
+confere "estado refeito: unidade nova no disco, conector ainda como advocacia" bash -c "[ \"\$(stat -c %U /proc/\$(systemctl show -p MainPID --value vade-mecum-mcp))\" = advocacia ] && grep -q '^User=advocacia-mcp\$' /etc/systemd/system/vade-mecum-mcp.service"
+antes="$(inicio conta)"
+saida=0; montar > /tmp/ensaio/montagem-interrompida.txt 2>&1 || saida=$?
+confere "montagem interrompida: a rodada seguinte termina bem" test "$saida" = 0
+confere "montagem interrompida: o conector passou a rodar como advocacia-mcp" test "$(dono_do_processo vade-mecum-mcp)" = advocacia-mcp
+confere "montagem interrompida: o conector atende" bash "$RAIZ/implantacao/conferir.sh" http://mcp.localhost 30
+confere "montagem interrompida: o serviço de conta não foi reiniciado" test "$antes" = "$(inicio conta)"
+chmod o+w "$CLONE/CONTRIBUTING.md"
+antes="$(inicio vade-mecum-mcp)"
+saida=0; montar > /tmp/ensaio/montagem-com-arquivo-aberto.txt 2>&1 || saida=$?
+confere "arquivo do clone com escrita para todos: a montagem para com erro e diz qual" bash -c "[ '$saida' = 1 ] && grep -q 'CONTRIBUTING.md' /tmp/ensaio/montagem-com-arquivo-aberto.txt"
+confere "arquivo do clone com escrita para todos: o conector não foi tocado" test "$antes" = "$(inicio vade-mecum-mcp)"
+chmod o-w "$CLONE/CONTRIBUTING.md"
 
 # Daqui em diante o ensaio chama o atualizar.sh à mão e confere o resultado de cada
 # chamada. Os temporizadores, que a montagem deixou ligados (conferido em 1), rodam o
@@ -558,6 +595,35 @@ confere "chamado direto, tudo certo: o vigia sai com 0" test "$saida" = 0
 saida=0; vigia_a_parte VIGIA_MCP_ABERTO=1 || saida=$?
 confere "conector com login e o vigia avisado de que estaria aberto: sai com 1" bash -c "[ '$saida' = 1 ] && grep -q 'FALHA (mcp-pede-login)' /tmp/ensaio/vigia-a-parte.txt"
 
+# Endereço de aviso configurado no meio de uma falha: o primeiro aviso tem de sair.
+saida=0; vigia_a_parte VIGIA_DISCO_MAX=1 || saida=$?
+confere "falha sem endereço de aviso: sai com 1 e nada fica anotado como avisado" bash -c "[ '$saida' = 1 ] && [ ! -e /tmp/ensaio/vigia-a-parte/avisado ] && [ \"\$(wc -l < $FALSO/alertas)\" = 2 ]"
+saida=0; vigia_com_estado VIGIA_DISCO_MAX=1 AA_ALERTA_URL=http://127.0.0.1:9911/alerta || saida=$?
+confere "endereço configurado com a falha ainda ativa: o aviso sai na rodada seguinte" bash -c "[ '$saida' = 1 ] && [ \"\$(wc -l < $FALSO/alertas)\" = 3 ] && tail -n 1 $FALSO/alertas | grep -q 'disco' && [ -s /tmp/ensaio/vigia-a-parte/avisado ]"
+saida=0; vigia_com_estado VIGIA_DISCO_MAX=1 AA_ALERTA_URL=http://127.0.0.1:9911/alerta || saida=$?
+confere "mesma falha de novo: nenhum aviso novo" bash -c "[ '$saida' = 1 ] && [ \"\$(wc -l < $FALSO/alertas)\" = 3 ]"
+saida=0; vigia_com_estado VIGIA_DISCO_MAX=1 AA_ALERTA_URL=http://127.0.0.1:9/fora-do-ar VIGIA_MCP_ABERTO=1 || saida=$?
+confere "falha nova e o aviso não sai: o estado não muda, para a rodada seguinte tentar de novo" bash -c "[ '$saida' = 1 ] && [ \"\$(cat /tmp/ensaio/vigia-a-parte/avisado)\" = disco ]"
+saida=0; vigia_com_estado AA_ALERTA_URL=http://127.0.0.1:9911/alerta || saida=$?
+confere "falha resolvida: sai o aviso de volta ao normal" bash -c "[ '$saida' = 0 ] && [ \"\$(wc -l < $FALSO/alertas)\" = 4 ] && tail -n 1 $FALSO/alertas | grep -q 'voltou ao normal' && [ ! -e /tmp/ensaio/vigia-a-parte/avisado ]"
+
+# Nome que aceita a conexão e não responde: o vigia tem de terminar sozinho, com erro e
+# com o aviso enviado, dentro do prazo da unidade, em vez de ser morto pelo systemd.
+python3 -c 'import socket, time
+s = socket.socket(); s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); s.bind(("127.0.0.1", 9933)); s.listen(64)
+abertas = []
+while True:
+    abertas.append(s.accept()[0])' > /tmp/ensaio/mudo.log 2>&1 &
+sleep 1
+printf 'AA_ALERTA_URL=http://127.0.0.1:9911/alerta\nVIGIA_DISCO_MAX=99\nAA_NOME_MCP=http://127.0.0.1:9933\nAA_NOME_CONTA=http://127.0.0.1:9933\n' > /etc/advocacia/vigia.env
+comeco="$(date +%s)"
+saida=0; partir vigia.service || saida=$?
+levou=$(( $(date +%s) - comeco ))
+confere "nomes que não respondem: o vigia termina sozinho com erro, sem ser morto pelo prazo da unidade (levou ${levou}s)" bash -c "[ '$saida' != 0 ] && [ \"\$(systemctl show vigia.service -p Result --value)\" = exit-code ] && [ '$levou' -lt 200 ]"
+confere "nomes que não respondem: a segunda conferência aconteceu, com a espera padrão" bash -c "journalctl -u vigia.service --no-pager -n 30 | grep -q 'conferindo de novo em 30s'"
+confere "nomes que não respondem: o aviso saiu, dizendo que o conector não respondeu" bash -c "[ \"\$(wc -l < $FALSO/alertas)\" = 5 ] && tail -n 1 $FALSO/alertas | grep -q 'respondeu 000'"
+printf 'AA_ALERTA_URL=http://127.0.0.1:9911/alerta\nVIGIA_ESPERA=2\nVIGIA_DISCO_MAX=99\n' > /etc/advocacia/vigia.env
+
 titulo "resultado"
 if [ "$falhas" -gt 0 ]; then
   echo "$falhas conferência(s) falharam."
@@ -567,7 +633,7 @@ if [ "$falhas" -gt 0 ]; then
   journalctl -u conta -u copia-conta.service --no-pager -n 40 || true
   echo; echo "--- journal do vigia (últimas linhas)"
   journalctl -u vigia.service --no-pager -n 40 || true
-  for arquivo in montagem-sem-pedido segunda-montagem montagem-de-maquina-antiga montagem-depois-do-acerto montagem-com-login vigia-a-parte; do
+  for arquivo in montagem-sem-pedido segunda-montagem montagem-de-maquina-antiga montagem-depois-do-acerto montagem-interrompida montagem-com-arquivo-aberto montagem-com-login vigia-a-parte; do
     echo; echo "--- /tmp/ensaio/$arquivo.txt (últimas linhas)"
     tail -n 40 "/tmp/ensaio/$arquivo.txt" 2>/dev/null || true
   done

@@ -35,6 +35,7 @@ import resumir_novidades as resumos  # noqa: E402
 
 SAIDA = resumos.DADOS / "leis_publicadas.json"
 LISTA = "https://legis.senado.leg.br/dadosabertos/legislacao/lista?tipo={tipo}&ano={ano}"
+SEM_DATA_NA_PAGINA = "a página ainda não diz quando a lei foi publicada"
 ESPECIES = {"LEI": "Lei", "LCP": "Lei Complementar", "EMC": "Emenda Constitucional", "MPV": "Medida Provisória"}
 SIGNIFICADO = (
     "Leis já publicadas cujo texto novo ainda não vale, ou ainda não está no texto compilado da base. "
@@ -439,7 +440,7 @@ def ler(chave: str, norma: str, diplomas: dict[str, dict[str, Any]], pasta: Path
     auto.base.baixar(url, arquivo)
     lida = ler_lei(decodificar(arquivo), norma)
     if not lida["publicada_em"] and not norma.startswith("Medida"):
-        raise RuntimeError("a página ainda não diz quando a lei foi publicada")
+        raise RuntimeError(SEM_DATA_NA_PAGINA)
     return do_acervo(norma, url, lida, diplomas, hoje)
 
 
@@ -447,6 +448,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--tudo", action="store_true", help="lê de novo todas as leis deste ano e do anterior")
     parser.add_argument("--publicar", action="store_true")
+    parser.add_argument("--relato", type=Path, help="grava aqui as leis que não foram lidas")
     args = parser.parse_args()
 
     hoje = datetime.now(timezone(timedelta(hours=-3))).date()
@@ -480,6 +482,11 @@ def main() -> int:
     ids = sorted(lidas & set(normas)) or sorted(lidas)
     for norma, motivo in falhas.items():
         print(f"não li {norma}: {motivo}", file=sys.stderr)
+    if args.relato:
+        # Lei do dia cuja página ainda não traz a data é espera normal, não falha.
+        args.relato.write_text(json.dumps({"falhas": {
+            norma: motivo for norma, motivo in falhas.items() if motivo != SEM_DATA_NA_PAGINA
+        }}, ensure_ascii=False), encoding="utf-8")
     if mudancas == anterior["alteracoes"] and ids == anterior["_meta"].get("lidas"):
         print("nenhuma lei nova")
         return 0

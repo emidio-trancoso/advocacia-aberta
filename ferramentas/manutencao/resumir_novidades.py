@@ -321,8 +321,8 @@ def no_formato(r: Any) -> bool:
     )
 
 
-def recebidos(pasta: Path) -> dict[str, dict[str, Any]]:
-    """Os resumos que o Muse depositou, por lei; registro fora do formato fica de fora."""
+def recebidos(pasta: Path, recusados: dict[str, str] | None = None) -> dict[str, dict[str, Any]]:
+    """Os resumos que o Muse depositou, por lei; registro fora do formato fica de fora, em `recusados`."""
     caminho = pasta / "resumos" / "resumos.json"
     if not caminho.exists():
         return {}
@@ -332,6 +332,9 @@ def recebidos(pasta: Path) -> dict[str, dict[str, Any]]:
             bons[r["norma"]] = r
         else:
             print(f"resumo recebido fora do formato: {str(r)[:120]}", file=sys.stderr)
+            if recusados is not None:
+                norma = r.get("norma") if isinstance(r, dict) else None
+                recusados[str(norma or "resumo sem o nome da lei")] = "o resumo recebido está fora do formato"
     return bons
 
 
@@ -340,6 +343,7 @@ def main() -> int:
     parser.add_argument("--refazer", action="append", default=[], help="nome da norma, como em resumos.json")
     parser.add_argument("--receber", type=Path, help="usa os resumos desta pasta de depósito, sem chamar a IA daqui")
     parser.add_argument("--publicar", action="store_true")
+    parser.add_argument("--relato", type=Path, help="grava aqui os resumos que não entraram")
     args = parser.parse_args()
 
     gravado = json.loads(RESUMOS.read_text(encoding="utf-8")) if RESUMOS.exists() else {}
@@ -354,14 +358,19 @@ def main() -> int:
     ]
     print(f"a resumir: {', '.join(faltam) or 'nada'}", flush=True)
 
-    prontos = recebidos(args.receber) if args.receber else {}
+    recusados: dict[str, str] = {}
+    prontos = recebidos(args.receber, recusados) if args.receber else {}
     if args.receber:
         print(f"esperando resumo: {', '.join(n for n in faltam if n not in prontos) or 'nada'}", flush=True)
         faltam = [n for n in faltam if n in prontos]
+        # Recusa de lei que já tem resumo válido é sobra de um pacote antigo, não falta nada.
+        esperadas = {n for n, g in grupos.items() if n not in por_norma or por_norma[n]["promovido_em"] < g["promovido_em"]}
+        recusados = {n: m for n, m in recusados.items() if n in esperadas or n not in grupos and n not in por_norma}
         # Resumo escrito antes de a lei ganhar artigo novo não vale pelo estado de agora.
         velhos = [n for n in faltam if prontos[n]["promovido_em"] != grupos[n]["promovido_em"]]
         for n in velhos:
             print(f"{n}: o resumo recebido é de {prontos[n]['promovido_em']}; a lei mudou depois", file=sys.stderr)
+            recusados[n] = "o resumo recebido é anterior à última mudança da lei"
         faltam = [n for n in faltam if n not in velhos]
 
     def tentar(norma: str) -> tuple[str, dict[str, Any] | None, str]:
@@ -383,6 +392,9 @@ def main() -> int:
                 print(f"{norma}: {resumo.get('titulo') or 'só anotação, sem mudança de regra'}", flush=True)
             else:
                 print(f"{norma}: fica para a próxima rodada: {falha}", file=sys.stderr)
+                recusados[norma] = falha.strip()[:200] or "o resumo não pôde ser montado"
+    if args.relato:
+        args.relato.write_text(json.dumps({"falhas": recusados}, ensure_ascii=False), encoding="utf-8")
     # A lista que o Muse lê para saber o que escrever.
     pendentes = [
         {"norma": n, "promovido_em": g["promovido_em"], "url": endereco_da_lei(n)} for n, g in sorted(grupos.items())

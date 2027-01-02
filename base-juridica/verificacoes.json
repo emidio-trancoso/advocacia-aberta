@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2027-01-02T16:03:52+00:00",
+  "gerado_em": "2027-01-02T16:26:00+00:00",
   "significado": "conferido_em é a última verificação da fonte oficial que respondeu; não é a data da última mudança promovida (essa está em snapshots.json). Situação sem_mudanca com conferido_em recente significa fonte estável, não base parada. metodo=sinal é o monitor barato, que não detecta alteração de enunciado; metodo=recoleta compara o conteúdo inteiro contra a fonte, e recoletado_em guarda a última vez que isso foi feito.",
   "conjuntos": {
     "espelhos_stj": {
@@ -12,16 +12,16 @@
     "informativo_stf": {
       "situacao": "sem_mudanca",
       "fontes": 1,
-      "conferido_em": "2027-01-02T15:26:30+00:00",
+      "conferido_em": "2027-01-02T16:24:43+00:00",
       "metodo": "recoleta",
-      "recoletado_em": "2027-01-02T15:26:30+00:00"
+      "recoletado_em": "2027-01-02T16:24:43+00:00"
     },
     "jurisprudencia_teses_stj": {
       "situacao": "sem_mudanca",
       "fontes": 1,
-      "conferido_em": "2027-01-02T15:23:03+00:00",
+      "conferido_em": "2027-01-02T16:23:07+00:00",
       "metodo": "recoleta",
-      "recoletado_em": "2027-01-02T15:23:03+00:00"
+      "recoletado_em": "2027-01-02T16:23:07+00:00"
     },
     "legislacao": {
       "situacao": "sem_mudanca",
@@ -180,21 +180,21 @@
     "sumulas_stf": {
       "situacao": "sem_mudanca",
       "fontes": 1,
-      "conferido_em": "2027-01-02T15:28:00+00:00",
+      "conferido_em": "2027-01-02T16:25:00+00:00",
       "metodo": "sinal",
       "recoletado_em": "2026-11-23T21:56:33+00:00"
     },
     "sumulas_stj": {
       "situacao": "sem_mudanca",
       "fontes": 1,
-      "conferido_em": "2027-01-02T15:23:26+00:00",
+      "conferido_em": "2027-01-02T16:23:18+00:00",
       "metodo": "recoleta",
-      "recoletado_em": "2027-01-02T15:23:26+00:00"
+      "recoletado_em": "2027-01-02T16:23:18+00:00"
     },
     "sumulas_vinculantes": {
       "situacao": "sem_mudanca",
       "fontes": 1,
-      "conferido_em": "2027-01-02T15:28:00+00:00",
+      "conferido_em": "2027-01-02T16:26:00+00:00",
       "metodo": "sinal",
       "recoletado_em": "2026-11-23T21:56:33+00:00"
     },
@@ -208,9 +208,9 @@
     "temas_rg_stf": {
       "situacao": "sem_mudanca",
       "fontes": 1,
-      "conferido_em": "2027-01-02T15:28:00+00:00",
+      "conferido_em": "2027-01-02T16:25:35+00:00",
       "metodo": "recoleta",
-      "recoletado_em": "2027-01-02T15:28:00+00:00"
+      "recoletado_em": "2027-01-02T16:25:35+00:00"
     }
   }
 }

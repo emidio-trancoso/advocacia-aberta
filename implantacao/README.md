@@ -49,6 +49,9 @@ O conector pede login quando há como entrar: o cliente do Google (`GOOGLE_CLIEN
 à mão em `/etc/advocacia/conta.env` (dono root, modo 600). Sem nenhum dos dois, a unidade
 do MCP teria de ser instalada sem as linhas do login, e o conector ficaria aberto.
 
+O serviço de conta lê o `conta.env` só quando sobe. Depois de mudar o arquivo, rode
+`sudo systemctl restart conta`.
+
 Por isso, com o `conta.env` sem como entrar, o `montar.sh` **para com erro**, diz o que
 falta e não toca no serviço de conta, no MCP nem no Caddy. É o que acontece na primeira
 montagem de uma máquina limpa (o arquivo nasce só com o segredo do serviço) e numa

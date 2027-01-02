@@ -16,6 +16,7 @@ import { emailOTP, jwt } from "better-auth/plugins";
 import { oauthProvider } from "@better-auth/oauth-provider";
 import type { Config } from "./config";
 import { enviarCodigo } from "./email";
+import { enviarComLimite, LimiteDeEnvio } from "./pedido-de-codigo";
 
 const SEM_TOKENS_DO_PROVEDOR = {
   accessToken: null,
@@ -57,6 +58,7 @@ export function pedidoDeDentro(pedido: Request): boolean {
 }
 
 export function criarAuth(config: Config, banco: Database) {
+  const limiteDeEnvio = new LimiteDeEnvio();
   return betterAuth({
     appName: "Advocacia Aberta",
     baseURL: config.url,
@@ -107,7 +109,7 @@ export function criarAuth(config: Config, banco: Database) {
         allowedAttempts: 5,
         async sendVerificationOTP({ email, otp, type }) {
           if (type !== "sign-in") return;
-          await enviarCodigo(config, email, otp);
+          await enviarComLimite(limiteDeEnvio, email, () => enviarCodigo(config, email, otp));
         },
       }),
       jwt({ disableSettingJwtHeader: true }),

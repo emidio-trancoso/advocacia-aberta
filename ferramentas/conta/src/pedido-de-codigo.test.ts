@@ -36,15 +36,16 @@ async function pedirCodigo(resposta: () => Promise<Response>) {
     CONTA_URL: "https://conta.exemplo.test", CONTA_SEGREDO: "x".repeat(32), CONTA_RECURSOS: "https://mcp.exemplo.test/mcp",
     CUSTOMERIO_TOKEN: "t", CUSTOMERIO_ESPACO: "1",
   });
-  const auth = criarAuth(config, new Database(":memory:"));
+  const limite = new LimiteDeEnvio();
+  const auth = criarAuth(config, new Database(":memory:"), limite);
   await (await getMigrations(auth.options)).runMigrations();
   const rede = spyOn(globalThis, "fetch").mockImplementation(resposta as unknown as typeof fetch);
   try {
-    return await atenderPedidoDeCodigo(() => auth.handler(new Request(`${config.url}${CAMINHO_DO_CODIGO}`, {
+    return await atenderPedidoDeCodigo(new Request(`${config.url}${CAMINHO_DO_CODIGO}`, {
       method: "POST",
       headers: { "content-type": "application/json", origin: config.url },
       body: JSON.stringify({ email: "pessoa@exemplo.test", type: "sign-in" }),
-    })));
+    }), limite, (req) => auth.handler(req));
   } finally {
     rede.mockRestore();
   }
@@ -54,6 +55,21 @@ test("a tela só ouve que deu certo quando o provedor aceitou", async () => {
   expect((await pedirCodigo(async () => Response.json({ delivery_id: "1" }))).status).toBe(200);
   expect((await pedirCodigo(async () => new Response("", { status: 500 }))).status).toBe(502);
   expect((await pedirCodigo(async () => { throw new Error("fora do ar"); })).status).toBe(502);
+});
+
+test("pedido acima do limite não chega à biblioteca, que trocaria o código já recebido", async () => {
+  const limite = new LimiteDeEnvio();
+  const pedir = async () => {
+    let chegou = "";
+    const resposta = await atenderPedidoDeCodigo(new Request(`https://conta.exemplo.test${CAMINHO_DO_CODIGO}`, {
+      method: "POST", body: JSON.stringify({ email: "Pessoa+1@exemplo.test", type: "sign-in" }),
+    }), limite, async (req) => { chegou = await req.text(); return new Response(); });
+    return [resposta.status, chegou.includes("Pessoa+1@exemplo.test")];
+  };
+  for (let i = 1; i < MAX_POR_PESSOA; i++) limite.permite("pessoa@exemplo.test");
+  expect(await pedir()).toEqual([200, true]);
+  limite.permite("pessoa@exemplo.test");
+  expect(await pedir()).toEqual([429, false]);
 });
 
 test("o corpo do pedido de token chega inteiro, e o grande demais é recusado", async () => {

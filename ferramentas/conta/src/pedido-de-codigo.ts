@@ -8,6 +8,7 @@
  */
 
 import { AsyncLocalStorage } from "node:async_hooks";
+import { corpoGrande, lerInteiro, TETO_DA_PAGINA } from "./corpo";
 
 export const CAMINHO_DO_CODIGO = "/api/auth/email-otp/send-verification-otp";
 
@@ -22,6 +23,13 @@ const caixa = (email: string): string => email.trim().toLowerCase().replace(/\+[
 export class LimiteDeEnvio {
   private porPessoa = new Map<string, number[]>();
   private todos: number[] = [];
+
+  /** Diz se cabe mais um envio, sem contar. */
+  cabe(email: string, agora = Date.now()): boolean {
+    const recente = (quando: number) => agora - quando < HORA_MS;
+    return (this.porPessoa.get(caixa(email)) ?? []).filter(recente).length < MAX_POR_PESSOA
+      && this.todos.filter(recente).length < MAX_NO_TOTAL;
+  }
 
   /** Registra o pedido e diz se ele pode sair. */
   permite(email: string, agora = Date.now()): boolean {
@@ -63,10 +71,21 @@ export async function enviarComLimite(limite: LimiteDeEnvio, email: string, envi
   }
 }
 
-/** Atende o pedido de código; se o e-mail não saiu, a resposta é de erro. */
-export async function atenderPedidoDeCodigo(atender: () => Promise<Response>): Promise<Response> {
+/**
+ * Atende o pedido de código; se o e-mail não saiu, a resposta é de erro. O limite é olhado
+ * antes de chamar a biblioteca, porque ela troca o código guardado antes de mandar enviar: o
+ * pedido recusado invalidaria o código que a pessoa já tem na caixa.
+ */
+export async function atenderPedidoDeCodigo(
+  req: Request, limite: LimiteDeEnvio, atender: (req: Request) => Promise<Response>,
+): Promise<Response> {
+  const inteiro = await lerInteiro(req, TETO_DA_PAGINA);
+  if (!inteiro) return corpoGrande();
+  const corpo = (await inteiro.clone().json().catch(() => null)) as { email?: unknown } | null;
   const resultado: Resultado = { situacao: "nada" };
-  const resposta = await pedido.run(resultado, atender);
+  let resposta = new Response();
+  if (typeof corpo?.email === "string" && !limite.cabe(corpo.email)) resultado.situacao = "limite";
+  else resposta = await pedido.run(resultado, () => atender(inteiro));
   const erro = (status: number, message: string) => Response.json({ message }, { status, headers: { "cache-control": "no-store" } });
   if (resultado.situacao === "limite") return erro(429, "Muitos códigos pedidos. Tente de novo em uma hora.");
   if (resultado.situacao === "falhou") return erro(502, "O código não foi enviado.");

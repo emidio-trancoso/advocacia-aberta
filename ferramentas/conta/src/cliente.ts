@@ -9,14 +9,24 @@ const auth = createAuthClient({ plugins: [emailOTPClient(), oauthProviderClient(
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
 
-/** `certo` marca o aviso de sucesso, que a tela pinta diferente do de erro. */
-function aviso(texto: string, tom?: "certo"): void {
+/** Todo aviso tem tom: erro, salvo quando quem chama diz que deu certo. */
+function aviso(texto: string, tom: "certo" | "erro" = "erro"): void {
   const caixa = $("aviso");
   if (!caixa) return;
   caixa.textContent = texto;
   caixa.hidden = texto === "";
-  if (tom && texto !== "") caixa.dataset.tom = tom;
-  else delete caixa.dataset.tom;
+  if (texto === "") delete caixa.dataset.tom;
+  else caixa.dataset.tom = tom;
+}
+
+// O pedido de conexão vem assinado no endereço e vale dez minutos. Vencido, nada do que a
+// pessoa fizer nesta tela funciona: o único caminho é recomeçar pelo assistente.
+const consulta = new URLSearchParams(window.location.search);
+const conectando = consulta.has("sig");
+const VENCEU = "Este pedido de conexão venceu. Volte ao seu assistente e conecte de novo.";
+function venceu(): boolean {
+  const ate = Number(consulta.get("exp"));
+  return conectando && Number.isFinite(ate) && ate > 0 && ate * 1000 < Date.now();
 }
 
 function ocupado(botao: HTMLButtonElement | null, sim: boolean): void {
@@ -29,8 +39,14 @@ const google = $<HTMLButtonElement>("google");
 google?.addEventListener("click", async () => {
   aviso("");
   ocupado(google, true);
-  // Sem pedido de autorização no endereço, a pessoa veio direto: vai para a conta.
-  const { error } = await auth.signIn.social({ provider: "google", callbackURL: "/conta" });
+  if (venceu()) return aviso(VENCEU);
+  // Conectando um programa, a volta do Google cai na tela dos aceites com o mesmo pedido
+  // assinado; quem veio direto vai para a conta. Desistir no Google volta para cá.
+  const { error } = await auth.signIn.social({
+    provider: "google",
+    callbackURL: conectando ? `/autorizar${window.location.search}` : "/conta",
+    errorCallbackURL: `/nao-entrou${window.location.search}`,
+  });
   if (error) {
     aviso("Não foi possível abrir o login do Google. Tente de novo.");
     ocupado(google, false);
@@ -49,7 +65,7 @@ formEmail?.addEventListener("submit", async (evento) => {
   emailInformado = ($<HTMLInputElement>("email")?.value ?? "").trim();
   const { error } = await auth.emailOtp.sendVerificationOtp({ email: emailInformado, type: "sign-in" });
   ocupado(botao, false);
-  if (error) return aviso("Não foi possível enviar o código. Confira o e-mail e tente de novo.");
+  if (error) return aviso(venceu() ? VENCEU : "Não foi possível enviar o código. Confira o e-mail e tente de novo.");
   formEmail.hidden = true;
   if (formCodigo) formCodigo.hidden = false;
   const destino = $("destino");
@@ -101,7 +117,7 @@ formCodigo?.addEventListener("submit", async (evento) => {
     campo?.setAttribute("aria-invalid", "true");
     campo?.focus();
     campo?.select();
-    return aviso("Código incorreto ou vencido. Confira e tente de novo.");
+    return aviso(venceu() ? VENCEU : "Código incorreto ou vencido. Confira e tente de novo.");
   }
   // Com pedido de autorização, a resposta traz para onde seguir; sem ele, vai para a conta.
   const destino = (data as { url?: string } | null)?.url;
@@ -112,46 +128,67 @@ formCodigo?.addEventListener("submit", async (evento) => {
 
 const formAceites = $<HTMLFormElement>("form-aceites");
 
-async function gravarAceites(): Promise<boolean> {
-  const resposta = await fetch("/aceites", {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    credentials: "same-origin",
-    body: JSON.stringify({
-      boletim: $<HTMLInputElement>("boletim")?.checked === true,
-      contato_apolus: $<HTMLInputElement>("contato_apolus")?.checked === true,
-    }),
-  });
-  return resposta.ok;
+async function gravarAceites(): Promise<"ok" | "sem-sessao" | "falha"> {
+  try {
+    const resposta = await fetch("/aceites", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify({
+        boletim: $<HTMLInputElement>("boletim")?.checked === true,
+        contato_apolus: $<HTMLInputElement>("contato_apolus")?.checked === true,
+      }),
+    });
+    if (resposta.status === 401) return "sem-sessao";
+    return resposta.ok ? "ok" : "falha";
+  } catch {
+    return "falha";
+  }
 }
+
+/** Leva a pessoa de volta ao programa. Aplicativo que não devolve o navegador ganha a tela de "conectado". */
+function voltarAoPrograma(destino: string): void {
+  window.location.assign(destino);
+  if (/^https?:/i.test(destino)) return;
+  const cliente = consulta.get("client_id");
+  setTimeout(() => window.location.assign(`/conectado${cliente ? `?client_id=${encodeURIComponent(cliente)}` : ""}`), 1200);
+}
+
+const destinoDe = (data: unknown) => (data as { url?: string; uri?: string } | null)?.url ?? (data as { uri?: string } | null)?.uri;
 
 formAceites?.addEventListener("submit", async (evento) => {
   evento.preventDefault();
   aviso("");
   const botao = formAceites.querySelector<HTMLButtonElement>("button[type=submit]");
+  const naConta = formAceites.dataset.modo === "conta";
+  // Pedido vencido não grava nada: a pessoa não fica com aceite salvo e conexão recusada.
+  if (!naConta && venceu()) return aviso(VENCEU);
   ocupado(botao, true);
-  if (!(await gravarAceites())) {
+  const gravou = await gravarAceites();
+  if (gravou !== "ok") {
     ocupado(botao, false);
-    return aviso("Não foi possível salvar. Tente de novo.");
+    return aviso(gravou === "sem-sessao" ? "A sua sessão acabou. Entre de novo para continuar." : "Não foi possível salvar. Confira a conexão e tente de novo.");
   }
   // Na página de conta não há pedido de autorização: é só salvar.
-  if (formAceites.dataset.modo === "conta") {
+  if (naConta) {
     ocupado(botao, false);
     return aviso("Salvo.", "certo");
   }
   const { data, error } = await auth.oauth2.consent({ accept: true });
-  if (error) {
+  const destino = destinoDe(data);
+  if (error || !destino) {
     ocupado(botao, false);
-    return aviso("Não foi possível concluir a conexão. Feche esta janela e conecte de novo.");
+    return aviso(venceu() ? VENCEU : "Não foi possível concluir a conexão. Volte ao seu assistente e conecte de novo.");
   }
-  const destino = (data as { url?: string; uri?: string } | null)?.url ?? (data as { uri?: string } | null)?.uri;
-  if (destino) window.location.assign(destino);
+  voltarAoPrograma(destino);
 });
 
 $("recusar")?.addEventListener("click", async () => {
-  const { data } = await auth.oauth2.consent({ accept: false });
-  const destino = (data as { url?: string; uri?: string } | null)?.url ?? (data as { uri?: string } | null)?.uri;
-  if (destino) window.location.assign(destino);
+  aviso("");
+  const { data, error } = await auth.oauth2.consent({ accept: false });
+  const destino = destinoDe(data);
+  if (error || !destino) return aviso("Nada foi conectado. Você pode fechar esta janela.", "certo");
+  window.location.assign(destino);
 });
 
 $("sair")?.addEventListener("click", async () => {

@@ -32,12 +32,24 @@ export function criarAuth(config: Config, banco: Database) {
     secret: config.segredo,
     database: banco,
     emailAndPassword: { enabled: false },
+    // O limite de pedidos da biblioteca só liga sozinho com NODE_ENV=production. Aqui fica
+    // ligado sempre: o endereço é público. Conta por endereço de rede e por caminho.
+    rateLimit: { enabled: true, window: 60, max: 120 },
     socialProviders: config.google
       ? { google: { clientId: config.google.id, clientSecret: config.google.segredo, prompt: "select_account" } }
       : undefined,
     // O Google devolve tokens dele junto com a identidade. Este serviço só precisa saber
     // quem a pessoa é, e nunca chama o Google em nome dela: os tokens não são guardados.
     databaseHooks: {
+      // A foto do perfil do Google não serve para nada aqui: não é guardada.
+      user: {
+        create: { before: async (pessoa) => ({ data: { ...pessoa, image: null } }) },
+        update: { before: async (pessoa) => ({ data: "image" in pessoa ? { ...pessoa, image: null } : pessoa }) },
+      },
+      // A sessão de login não guarda o endereço de rede nem o navegador de quem entrou.
+      session: {
+        create: { before: async (sessao) => ({ data: { ...sessao, ipAddress: null, userAgent: null } }) },
+      },
       account: {
         create: { before: async (conta) => ({ data: { ...conta, ...SEM_TOKENS_DO_PROVEDOR } }) },
         update: { before: async (conta) => ({ data: { ...conta, ...SEM_TOKENS_DO_PROVEDOR } }) },

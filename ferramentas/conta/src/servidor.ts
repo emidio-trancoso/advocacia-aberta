@@ -20,7 +20,7 @@ import { oauthProviderAuthServerMetadata, oauthProviderOpenIdConfigMetadata } fr
 import { criarAuth } from "./auth";
 import { estadoDosAceites, prepararAceites, registrarAceites } from "./aceites";
 import { lerConfig } from "./config";
-import { paginaAutorizar, paginaConta, paginaEntrar } from "./paginas";
+import { paginaAutorizar, paginaConectado, paginaConta, paginaEntrar, paginaNaoEntrou } from "./paginas";
 
 const config = lerConfig();
 const banco = new Database(config.banco, { create: true });
@@ -118,6 +118,19 @@ const servidor = Bun.serve({
 
     if (req.method === "GET" && caminho === "/entrar") {
       return pagina(paginaEntrar({ google: config.google !== null, codigo: config.resend !== null || config.codigoNoRegistro, conectando: url.searchParams.has("sig") }));
+    }
+
+    // Desistiu ou falhou no Google: volta para a tela de entrar com o mesmo pedido. O endereço
+    // de volta é montado aqui, sempre dentro deste serviço.
+    if (req.method === "GET" && caminho === "/nao-entrou") {
+      const pedido = new URLSearchParams(url.search);
+      for (const sobra of ["error", "error_description", "state"]) if (!pedido.has("sig")) pedido.delete(sobra);
+      const consultaDeVolta = pedido.has("sig") ? `?${pedido}` : "";
+      return pagina(paginaNaoEntrou({ voltar: `/entrar${consultaDeVolta}`, conectando: pedido.has("sig") }));
+    }
+
+    if (req.method === "GET" && caminho === "/conectado") {
+      return pagina(paginaConectado({ programa: nomeDoPrograma(url.searchParams.get("client_id")) }));
     }
 
     if (req.method === "GET" && (caminho === "/autorizar" || caminho === "/conta" || caminho === "/")) {

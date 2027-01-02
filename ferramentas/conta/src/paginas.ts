@@ -28,7 +28,7 @@ const ESTILO = `
       --botao: #2A2A2A; --borda-botao: #45443F; --controle: #85827A; --alerta: #F87171; --certo: #74D181;
     }
     main { --borda: #3A3A38; }
-    button.forte .g { background: none; margin-left: -8px; }
+    .forte .g { background: none; margin-left: -8px; }
   }
   *, *::before, *::after { box-sizing: border-box; }
   [hidden] { display: none !important; }
@@ -51,17 +51,17 @@ const ESTILO = `
   a:hover { text-decoration-thickness: 2px; }
   :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 6px; }
 
-  button {
+  button, .botao {
     display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 48px; padding: 10px 20px;
     border: 1px solid var(--borda-botao); border-radius: 6px; background: var(--superficie); color: var(--texto);
-    font: 500 var(--t-apoio)/1.3 var(--sans); text-align: center; cursor: pointer;
+    font: 500 var(--t-apoio)/1.3 var(--sans); text-align: center; text-decoration: none; cursor: pointer;
   }
-  button:hover { border-color: var(--texto-2); }
-  button.conectar, button.forte { min-height: 56px; border-color: transparent; font-weight: 600; font-size: var(--t-corpo); }
-  button.conectar { background: var(--azul); color: #fff; }
-  button.conectar:hover { background: var(--azul-forte); border-color: transparent; }
-  button.forte { background: var(--texto); color: var(--fundo); }
-  button.forte:hover { background: color-mix(in srgb, var(--texto) 86%, var(--fundo)); border-color: transparent; }
+  button:hover, .botao:hover { border-color: var(--texto-2); }
+  .conectar, .forte { min-height: 56px; border-color: transparent; font-weight: 600; font-size: var(--t-corpo); }
+  .conectar { background: var(--azul); color: #fff; }
+  .conectar:hover { background: var(--azul-forte); border-color: transparent; }
+  .forte { background: var(--texto); color: var(--fundo); }
+  .forte:hover { background: color-mix(in srgb, var(--texto) 86%, var(--fundo)); border-color: transparent; }
   button.discreto { min-height: 44px; margin-top: 8px; border-color: transparent; background: none; color: var(--texto-2); font-weight: 400; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
   button.discreto:hover { border-color: transparent; color: var(--texto); }
   button.discreto + button.discreto { margin-top: 0; }
@@ -208,5 +208,26 @@ ${camposDosAceites(opcoes.aceites)}
   <div id="aviso" role="status" hidden></div>
   <button id="sair" type="button" class="discreto">Sair</button>
 </form>`,
+  );
+}
+
+// As duas telas abaixo têm frase PROVISÓRIA, curta e factual, à espera do sim do Emidio.
+
+/** Quando o login com o Google não se conclui (a pessoa desistiu ou o Google recusou). `voltar` é o endereço para tentar de novo. */
+export function paginaNaoEntrou(opcoes: { voltar: string; conectando: boolean }): string {
+  return moldura(
+    "Entrar",
+    `<h1>O login não foi concluído</h1>
+<p class="apoio">A entrada com o Google foi interrompida antes do fim.</p>
+<a class="botao ${opcoes.conectando ? "conectar" : "forte"}" href="${escapar(opcoes.voltar)}">Tentar de novo</a>`,
+  );
+}
+
+/** Depois de conectar, quando o programa não traz a pessoa de volta sozinho. */
+export function paginaConectado(opcoes: { programa: string }): string {
+  return moldura(
+    "Conectado",
+    `<h1>Conexão feita</h1>
+<p class="apoio">A conexão com ${escapar(opcoes.programa)} está ativa. Você pode fechar esta janela.</p>`,
   );
 }

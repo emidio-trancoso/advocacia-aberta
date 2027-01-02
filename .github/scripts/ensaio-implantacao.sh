@@ -31,7 +31,28 @@ confere() {  # confere "descrição" comando...
 }
 G() { git -C "$AUTOR" -c user.name=ensaio -c user.email=ensaio@exemplo.invalid "$@"; }
 como() { ( cd /srv/advocacia && runuser -u advocacia -- env HOME=/srv/advocacia MCP_BRANCH=ensaio MCP_ESPERA=90 "$@" ); }
+# O usuário do serviço de conta e o do vigia não têm shell: o comando roda direto.
+como_conta() { ( cd / && runuser -u advocacia-conta -- env BUN_RUNTIME_TRANSPILER_CACHE_PATH=0 "$@" ); }
+como_vigia() { ( cd / && runuser -u advocacia-vigia -- env "$@" ); }
 no_ar() { git -C "$CLONE" rev-parse --short HEAD; }
+inicio() { systemctl show "$1" -p ActiveEnterTimestampMonotonic --value; }
+dono_do_processo() { stat -c %U "/proc/$(systemctl show -p MainPID --value "$1")"; }
+montar() {  # a montagem do ensaio: conector aberto a pedido, nos nomes locais
+  AA_ORIGEM="$ORIGEM" AA_BRANCH=ensaio AA_MCP_ABERTO=1 \
+    AA_NOME_MCP=http://mcp.localhost AA_NOME_SITE=http://site.localhost AA_NOME_WWW=http://www.localhost AA_NOME_CONTA=http://conta.localhost \
+    bash "$RAIZ/implantacao/montar.sh"
+}
+# O vigia chamado direto, com estado à parte e sem endereço de aviso.
+vigia_a_parte() {  # vigia_a_parte VAR=valor... ; a saída fica em /tmp/ensaio/vigia-a-parte.txt
+  rm -f /tmp/ensaio/vigia-a-parte/avisado
+  como_vigia VIGIA_ESTADO=/tmp/ensaio/vigia-a-parte VIGIA_ESPERA=0 VIGIA_DISCO_MAX=99 \
+    AA_NOME_MCP=http://mcp.localhost AA_NOME_SITE=http://site.localhost AA_NOME_WWW=http://www.localhost AA_NOME_CONTA=http://conta.localhost \
+    "$@" bash "$CLONE/implantacao/vigia.sh" > /tmp/ensaio/vigia-a-parte.txt 2>&1
+}
+BANCO=/var/lib/advocacia-conta/conta.sqlite
+COPIAS=/var/backups/advocacia-conta
+MARCA=/var/lib/advocacia-copia/ultima
+FALSO=/tmp/ensaio/falso
 
 titulo "0. origem local com o commit em teste, na branch ensaio"
 mkdir -p /tmp/ensaio
@@ -45,12 +66,72 @@ for nome in mcp.localhost site.localhost www.localhost conta.localhost; do
   grep -q " $nome\$" /etc/hosts || echo "127.0.0.1 $nome" >> /etc/hosts
 done
 
+# Servidor falso, só desta máquina: faz as vezes do servidor de metadados da nuvem, da API
+# do Cloud Storage (2d) e do endereço que recebe o aviso do vigia (8).
+mkdir -p "$FALSO/objetos"
+cat > /tmp/ensaio/falso.py <<'PYEOF'
+import json, os, sys
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import parse_qs, urlsplit
+
+PASTA = sys.argv[1]
+
+class Falso(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def responder(self, codigo, corpo):
+        dados = json.dumps(corpo).encode()
+        self.send_response(codigo)
+        self.send_header("content-type", "application/json")
+        self.send_header("content-length", str(len(dados)))
+        self.end_headers()
+        self.wfile.write(dados)
+
+    def do_GET(self):
+        if urlsplit(self.path).path == "/token" and self.headers.get("Metadata-Flavor") == "Google":
+            self.responder(200, {"access_token": "token-de-ensaio", "expires_in": 3599, "token_type": "Bearer"})
+        else:
+            self.responder(403, {"error": "sem o cabeçalho Metadata-Flavor"})
+
+    def do_POST(self):
+        partes = urlsplit(self.path)
+        corpo = self.rfile.read(int(self.headers.get("content-length", "0")))
+        if partes.path == "/alerta":
+            with open(os.path.join(PASTA, "alertas"), "ab") as f:
+                f.write(corpo.replace(b"\n", b" ") + b"\n")
+            self.responder(200, {"ok": True})
+            return
+        if partes.path.startswith("/upload/storage/v1/b/") and partes.path.endswith("/o"):
+            balde = partes.path.split("/")[5]
+            consulta = parse_qs(partes.query)
+            nome = consulta.get("name", [""])[0]
+            if os.path.exists(os.path.join(PASTA, "recusar")):
+                self.responder(403, {"error": {"code": 403, "message": "recusado pelo ensaio"}})
+                return
+            if self.headers.get("Authorization") != "Bearer token-de-ensaio" or consulta.get("uploadType") != ["media"] or not nome:
+                self.responder(401, {"error": {"code": 401, "message": "pedido sem token ou sem nome"}})
+                return
+            with open(os.path.join(PASTA, "objetos", nome.replace("/", "__")), "wb") as f:
+                f.write(corpo)
+            with open(os.path.join(PASTA, "recebidos"), "a", encoding="utf-8") as f:
+                f.write(f"{balde} {nome}\n")
+            self.responder(200, {"kind": "storage#object", "bucket": balde, "name": nome, "size": str(len(corpo))})
+            return
+        self.responder(404, {"error": "rota desconhecida"})
+
+HTTPServer(("127.0.0.1", 9911), Falso).serve_forever()
+PYEOF
+python3 /tmp/ensaio/falso.py "$FALSO" > /tmp/ensaio/falso.log 2>&1 &
+for _ in $(seq 1 20); do
+  if curl -s -m 2 -o /dev/null http://127.0.0.1:9911/; then break; fi
+  sleep 0.5
+done
+
 titulo "1. montar.sh numa máquina limpa"
 # O ensaio não tem cliente do Google nem chave de envio: pede o conector aberto com todas
 # as letras. Sem o pedido o montar.sh para (conferido em 3b).
-AA_ORIGEM="$ORIGEM" AA_BRANCH=ensaio AA_MCP_ABERTO=1 \
-  AA_NOME_MCP=http://mcp.localhost AA_NOME_SITE=http://site.localhost AA_NOME_WWW=http://www.localhost AA_NOME_CONTA=http://conta.localhost \
-  bash "$RAIZ/implantacao/montar.sh"
+montar
 
 titulo "2. o que a máquina montada tem"
 # shellcheck disable=SC1091
@@ -70,26 +151,85 @@ ip_da_rede="$(hostname -I | awk '{print $1}')"
 confere "o MCP responde na própria máquina (127.0.0.1:8080)" curl -fsS -m 5 http://127.0.0.1:8080/health
 confere "o MCP não responde pelo endereço de rede ($ip_da_rede:8080)" bash -c "! curl -fsS -m 5 http://$ip_da_rede:8080/health"
 
+titulo "2a. usuários separados: o conector não lê o que é do login"
+confere "o serviço de conta ativo e respondendo" bash -c "systemctl is-active --quiet conta && curl -fsS -m 5 http://127.0.0.1:3010/saude"
+confere "o serviço de conta roda como advocacia-conta" test "$(dono_do_processo conta)" = advocacia-conta
+confere "o conector roda como advocacia" test "$(dono_do_processo vade-mecum-mcp)" = advocacia
+confere "unidades do login e do vigia sem erro para o systemd" systemd-analyze verify /etc/systemd/system/conta.service /etc/systemd/system/vigia.service /etc/systemd/system/vigia.timer
+confere "as duas unidades com o aperto ligado" bash -c "for u in conta vade-mecum-mcp; do [ \"\$(systemctl show \$u -p ProtectSystem --value) \$(systemctl show \$u -p NoNewPrivileges --value) \$(systemctl show \$u -p ProtectHome --value)\" = 'strict yes yes' ] || exit 1; done"
+confere "o usuário do serviço de conta não tem shell" test "$(getent passwd advocacia-conta | cut -d: -f7)" = /usr/sbin/nologin
+confere "o banco das contas: de advocacia-conta, modo 600, em pasta 700" test "$(stat -c '%U %a' "$BANCO") $(stat -c '%U %a' /var/lib/advocacia-conta)" = "advocacia-conta 600 advocacia-conta 700"
+confere "nada nas pastas do login é de outro usuário nem aberto a grupo ou a outros" test -z "$(find /var/lib/advocacia-conta "$COPIAS" \( ! -user advocacia-conta -o -perm /077 \) -print -quit)"
+confere "o conta.env: do root, lido só pelo grupo do serviço de conta" test "$(stat -c '%U %G %a' /etc/advocacia/conta.env)" = "root advocacia-conta 640"
+confere "o interno.env: só do root" test "$(stat -c '%U %G %a' /etc/advocacia/interno.env)" = "root root 600"
+confere "o usuário advocacia NÃO lê o banco das contas" bash -c "! runuser -u advocacia -- cat '$BANCO'"
+confere "o usuário advocacia NÃO lista a pasta do banco" bash -c "! runuser -u advocacia -- ls /var/lib/advocacia-conta"
+confere "o usuário advocacia NÃO lê o conta.env" bash -c "! runuser -u advocacia -- cat /etc/advocacia/conta.env"
+confere "o usuário advocacia NÃO lê o interno.env" bash -c "! runuser -u advocacia -- cat /etc/advocacia/interno.env"
+confere "o usuário advocacia NÃO lê o ambiente do processo de conta" bash -c "! runuser -u advocacia -- cat /proc/\$(systemctl show -p MainPID --value conta)/environ"
+confere "o usuário do vigia também não lê o banco nem o conta.env" bash -c "! runuser -u advocacia-vigia -- cat '$BANCO' && ! runuser -u advocacia-vigia -- cat /etc/advocacia/conta.env"
+confere "o serviço de conta lê o conta.env e não o altera" bash -c "runuser -u advocacia-conta -- cat /etc/advocacia/conta.env && ! runuser -u advocacia-conta -- touch /etc/advocacia/conta.env"
+confere "o serviço de conta não escreve no clone" bash -c "! runuser -u advocacia-conta -- touch '$CLONE/ferramentas/conta/src/escrita-de-ensaio'"
+
 titulo "2b. cópia de segurança do banco das contas"
 confere "timer da cópia habilitado e ativo" bash -c "systemctl is-enabled --quiet copia-conta.timer && systemctl is-active --quiet copia-conta.timer"
 confere "unidades da cópia sem erro para o systemd" systemd-analyze verify /etc/systemd/system/copia-conta.service /etc/systemd/system/copia-conta.timer
 confere "rodar a cópia uma vez termina bem" systemctl start copia-conta.service
-copia_feita="$(find /var/backups/advocacia-conta -maxdepth 1 -type f -name 'conta-*.sqlite' | head -n 1)"
-copia_feita="${copia_feita:-/var/backups/advocacia-conta/nenhuma-copia}"
-confere "a cópia gerou um arquivo, e só um" test "$(find /var/backups/advocacia-conta -mindepth 1 | wc -l)" = 1
-confere "a cópia abre, passa no exame do SQLite e tem a tabela das contas" como env BUN_RUNTIME_TRANSPILER_CACHE_PATH=0 bash -c "cd $CLONE/ferramentas/conta && /srv/advocacia/.bun/bin/bun run src/copia.ts conferir '$copia_feita'"
-confere "pasta das cópias: do usuário do serviço, modo 700" test "$(stat -c '%U %a' /var/backups/advocacia-conta)" = "advocacia 700"
-confere "arquivo da cópia: do usuário do serviço, modo 600" test "$(stat -c '%U %a' "$copia_feita" 2>/dev/null)" = "advocacia 600"
+copia_feita="$(find "$COPIAS" -maxdepth 1 -type f -name 'conta-*.sqlite' | head -n 1)"
+copia_feita="${copia_feita:-$COPIAS/nenhuma-copia}"
+conferir_copia() { como_conta bash -c "cd $CLONE/ferramentas/conta && /srv/advocacia/.bun/bin/bun run src/copia.ts conferir '$1'"; }
+confere "a cópia gerou um arquivo, e só um" test "$(find "$COPIAS" -mindepth 1 | wc -l)" = 1
+confere "a cópia abre, passa no exame do SQLite e tem a tabela das contas" conferir_copia "$copia_feita"
+confere "a cópia roda como advocacia-conta" test "$(systemctl show copia-conta.service -p User --value)" = advocacia-conta
+confere "pasta das cópias: do usuário do serviço de conta, modo 700" test "$(stat -c '%U %a' "$COPIAS")" = "advocacia-conta 700"
+confere "arquivo da cópia: do usuário do serviço de conta, modo 600" test "$(stat -c '%U %a' "$copia_feita" 2>/dev/null)" = "advocacia-conta 600"
+confere "o usuário advocacia NÃO lê a cópia nem lista a pasta das cópias" bash -c "! runuser -u advocacia -- cat '$copia_feita' && ! runuser -u advocacia -- ls '$COPIAS'"
+confere "sem destino de fora: a marca diz que a cópia de hoje é só local" bash -c "grep -qx 'local=$(date +%F)' $MARCA && grep -qx 'fora=so-local' $MARCA"
+confere "sem destino de fora: o registro diz que a cópia é só local" bash -c "journalctl -u copia-conta.service --no-pager | grep -q 'a cópia é só local'"
+confere "a marca da cópia é legível pelo vigia e só tem a data e o estado do envio" bash -c "runuser -u advocacia-vigia -- cat $MARCA > /tmp/ensaio/marca-lida && [ \"\$(grep -cE '^(local|fora)=' /tmp/ensaio/marca-lida)\" = 2 ] && [ \"\$(wc -l < /tmp/ensaio/marca-lida)\" = 2 ]"
 confere "o serviço de conta segue atendendo depois da cópia" curl -fsS -m 5 http://127.0.0.1:3010/saude
 confere "clone limpo depois da cópia" test -z "$(git -C "$CLONE" status --porcelain)"
 
+titulo "2c. vigia numa máquina com o conector aberto"
+mkdir -p /tmp/ensaio/vigia-a-parte; chown advocacia-vigia /tmp/ensaio/vigia-a-parte
+saida=0; vigia_a_parte || saida=$?
+confere "conector aberto sem o vigia saber: sai com 1 e diz que o conector está aberto" bash -c "[ '$saida' = 1 ] && grep -q 'FALHA (mcp-aberto)' /tmp/ensaio/vigia-a-parte.txt"
+saida=0; vigia_a_parte VIGIA_MCP_ABERTO=1 || saida=$?
+confere "conector aberto a pedido (VIGIA_MCP_ABERTO=1): o vigia sai com 0" test "$saida" = 0
+
+titulo "2d. cópia fora da máquina, contra um servidor falso"
+printf 'AA_COPIA_DESTINO=gs://balde-de-ensaio/contas\nAA_COPIA_METADADOS=http://127.0.0.1:9911/token\nAA_COPIA_API=http://127.0.0.1:9911\n' > /etc/advocacia/copia.env
+confere "com destino de fora: a cópia termina bem" systemctl start copia-conta.service
+confere "o balde recebeu um objeto, e só um, com o prefixo e a data no nome" bash -c "[ \"\$(wc -l < $FALSO/recebidos)\" = 1 ] && grep -qE '^balde-de-ensaio contas/conta-$(date +%F)-[0-9]{6}Z\.sqlite\$' $FALSO/recebidos"
+confere "o que chegou ao balde é a cópia local, byte a byte" bash -c "cmp \"\$(find $FALSO/objetos -type f | head -n 1)\" '$copia_feita'"
+confere "a marca diz que a cópia foi enviada" grep -qx 'fora=enviada' "$MARCA"
+confere "o token não ficou no registro da cópia" bash -c "! journalctl -u copia-conta.service --no-pager | grep -q 'token-de-ensaio'"
+touch "$FALSO/recusar"
+saida=0; systemctl start copia-conta.service || saida=$?
+confere "envio recusado: a unidade termina com erro" test "$saida" != 0
+confere "envio recusado: a unidade aparece em falha" systemctl is-failed --quiet copia-conta.service
+confere "envio recusado: a cópia local continua lá e boa" conferir_copia "$copia_feita"
+confere "envio recusado: a marca diz que o envio falhou, com a cópia local de hoje" bash -c "grep -qx 'local=$(date +%F)' $MARCA && grep -qx 'fora=falhou' $MARCA"
+confere "envio recusado: nada novo chegou ao balde" test "$(wc -l < "$FALSO/recebidos")" = 1
+rm -f "$FALSO/recusar"
+printf 'AA_COPIA_DESTINO=gs://balde-de-ensaio/contas\nAA_COPIA_METADADOS=http://127.0.0.1:9/token\nAA_COPIA_API=http://127.0.0.1:9911\n' > /etc/advocacia/copia.env
+saida=0; systemctl start copia-conta.service || saida=$?
+confere "sem servidor de metadados: a unidade termina com erro e a cópia local fica" bash -c "[ '$saida' != 0 ] && [ -s '$copia_feita' ]"
+printf 'AA_COPIA_DESTINO=balde-sem-gs\n' > /etc/advocacia/copia.env
+saida=0; systemctl start copia-conta.service || saida=$?
+confere "destino mal escrito: a unidade termina com erro" test "$saida" != 0
+rm -f /etc/advocacia/copia.env
+confere "sem o arquivo de destino: a cópia volta a ser só local e termina bem" bash -c "systemctl start copia-conta.service && grep -qx 'fora=so-local' $MARCA"
+confere "a cópia segue sendo um arquivo só na pasta" test "$(find "$COPIAS" -mindepth 1 | wc -l)" = 1
+
 titulo "3. rodar o montar.sh de novo não reinicia o que não mudou"
-antes="$(systemctl show vade-mecum-mcp -p ActiveEnterTimestampMonotonic --value)"
+antes="$(inicio vade-mecum-mcp) $(inicio conta) $(inicio caixa-de-entrada) $(systemctl show caddy -p MainPID --value)"
 printf 'Host posto-a-mao\n  HostName exemplo.invalid\n' >> /srv/advocacia/.ssh/config
-AA_ORIGEM="$ORIGEM" AA_BRANCH=ensaio AA_MCP_ABERTO=1 \
-  AA_NOME_MCP=http://mcp.localhost AA_NOME_SITE=http://site.localhost AA_NOME_WWW=http://www.localhost AA_NOME_CONTA=http://conta.localhost \
-  bash "$RAIZ/implantacao/montar.sh" > /tmp/ensaio/segunda-montagem.txt 2>&1
-confere "o processo do MCP é o mesmo depois da segunda montagem" test "$antes" = "$(systemctl show vade-mecum-mcp -p ActiveEnterTimestampMonotonic --value)"
+saida=0; montar > /tmp/ensaio/segunda-montagem.txt 2>&1 || saida=$?
+confere "a segunda montagem termina bem" test "$saida" = 0
+confere "segunda montagem: o MCP, o serviço de conta, a caixa de entrada e o Caddy não foram reiniciados" test "$antes" = "$(inicio vade-mecum-mcp) $(inicio conta) $(inicio caixa-de-entrada) $(systemctl show caddy -p MainPID --value)"
+confere "segunda montagem: nenhum acerto de dono foi preciso" bash -c "! grep -q 'dono e modo acertados' /tmp/ensaio/segunda-montagem.txt"
+confere "segunda montagem: os quatro timers seguem ativos" systemctl is-active --quiet atualizar.timer atualizar-site.timer copia-conta.timer vigia.timer
 
 confere "o que foi posto à mão no ~/.ssh/config continua lá" grep -q '^Host posto-a-mao$' /srv/advocacia/.ssh/config
 confere "o apelido do site aparece uma vez só no ~/.ssh/config" test "$(grep -c '^Host github-site$' /srv/advocacia/.ssh/config)" = 1
@@ -105,6 +245,44 @@ confere "a mensagem diz o que falta e como pedir o conector aberto" bash -c "gre
 confere "a montagem parou antes do serviço do MCP" bash -c "! grep -q '7/11' /tmp/ensaio/montagem-sem-pedido.txt"
 confere "o MCP e o serviço de conta não foram reiniciados" test "$antes $conta_antes" = "$(systemctl show vade-mecum-mcp -p ActiveEnterTimestampMonotonic --value) $(systemctl show conta -p ActiveEnterTimestampMonotonic --value)"
 confere "o MCP segue atendendo" bash "$RAIZ/implantacao/conferir.sh" http://mcp.localhost 30
+
+titulo "3c. máquina montada antes dos usuários separados: a montagem acerta dono e modo sem perder dado"
+# Refaz o estado antigo: o serviço rodando como `advocacia`, dono do banco e das cópias,
+# banco legível pelo grupo, conta.env só do root, e uma pasta deixada pelo root.
+systemctl stop conta
+sed -i -e 's/^User=advocacia-conta$/User=advocacia/' -e '/^Group=advocacia-conta$/d' /etc/systemd/system/conta.service
+systemctl daemon-reload
+chown -R advocacia:advocacia /var/lib/advocacia-conta "$COPIAS"
+chmod 644 "$BANCO"
+mkdir -p /var/lib/advocacia-conta/antes-da-restauracao
+echo "guardado" > /var/lib/advocacia-conta/antes-da-restauracao/arquivo-antigo
+chown root:root /etc/advocacia /etc/advocacia/conta.env; chmod 700 /etc/advocacia; chmod 600 /etc/advocacia/conta.env
+systemctl start conta
+for _ in $(seq 1 30); do
+  if curl -fsS -m 3 -o /dev/null http://127.0.0.1:3010/saude; then break; fi
+  sleep 1
+done
+confere "estado antigo refeito: o serviço de conta roda como advocacia e o conector lê o banco" bash -c "[ \"\$(stat -c %U /proc/\$(systemctl show -p MainPID --value conta))\" = advocacia ] && runuser -u advocacia -- head -c 16 '$BANCO'"
+inode_antes="$(stat -c %i "$BANCO")"
+antes="$(inicio vade-mecum-mcp)"
+saida=0; montar > /tmp/ensaio/montagem-de-maquina-antiga.txt 2>&1 || saida=$?
+confere "máquina antiga: a montagem termina bem" test "$saida" = 0
+confere "máquina antiga: a montagem diz que acertou dono e modo" grep -q 'dono e modo acertados' /tmp/ensaio/montagem-de-maquina-antiga.txt
+confere "máquina antiga: tudo nas pastas do login passou a advocacia-conta, fechado a grupo e a outros" test -z "$(find /var/lib/advocacia-conta "$COPIAS" \( ! -user advocacia-conta -o ! -group advocacia-conta -o -perm /077 \) -print -quit)"
+confere "máquina antiga: o banco é o mesmo arquivo, sem cópia nem troca" test "$inode_antes" = "$(stat -c %i "$BANCO")"
+confere "máquina antiga: o banco abre, passa no exame do SQLite e tem a tabela das contas" conferir_copia "$BANCO"
+confere "máquina antiga: o que estava guardado ao lado do banco continua lá" grep -qx guardado /var/lib/advocacia-conta/antes-da-restauracao/arquivo-antigo
+confere "máquina antiga: a cópia já feita continua lá e boa" conferir_copia "$copia_feita"
+confere "máquina antiga: o serviço de conta voltou, como advocacia-conta" bash -c "curl -fsS -m 5 http://127.0.0.1:3010/saude && [ \"\$(stat -c %U /proc/\$(systemctl show -p MainPID --value conta))\" = advocacia-conta ]"
+confere "máquina antiga: o conta.env voltou a root, grupo advocacia-conta, 640" test "$(stat -c '%U %G %a' /etc/advocacia/conta.env)" = "root advocacia-conta 640"
+confere "máquina antiga: o usuário advocacia não lê mais o banco, a cópia nem o conta.env" bash -c "! runuser -u advocacia -- cat '$BANCO' && ! runuser -u advocacia -- cat '$copia_feita' && ! runuser -u advocacia -- cat /etc/advocacia/conta.env"
+confere "máquina antiga: o MCP não foi reiniciado pelo acerto" test "$antes" = "$(inicio vade-mecum-mcp)"
+confere "máquina antiga: o timer da cópia voltou a ficar ativo" systemctl is-active --quiet copia-conta.timer
+confere "máquina antiga: a trava da atualização foi solta" como flock -n /srv/advocacia/.atualizacao/trava true
+antes="$(inicio vade-mecum-mcp) $(inicio conta) $(inicio caixa-de-entrada)"
+saida=0; montar > /tmp/ensaio/montagem-depois-do-acerto.txt 2>&1 || saida=$?
+confere "montagem seguinte: termina bem, sem acerto e sem reinício" bash -c "[ '$saida' = 0 ] && ! grep -q 'dono e modo acertados' /tmp/ensaio/montagem-depois-do-acerto.txt && [ '$antes' = \"\$(systemctl show vade-mecum-mcp -p ActiveEnterTimestampMonotonic --value) \$(systemctl show conta -p ActiveEnterTimestampMonotonic --value) \$(systemctl show caixa-de-entrada -p ActiveEnterTimestampMonotonic --value)\" ]"
+rm -rf /var/lib/advocacia-conta/antes-da-restauracao
 
 # Daqui em diante o ensaio chama o atualizar.sh à mão e confere o resultado de cada
 # chamada. Os temporizadores, que a montagem deixou ligados (conferido em 1), rodam o
@@ -304,6 +482,70 @@ sleep 1
 confere "nenhum endereço completo no registro do MCP" bash -c "! grep -q '\"remote_ip\":\"127.0.0.1\"' /var/log/caddy/mcp.log"
 confere "o registro do MCP tem linhas" test -s /var/log/caddy/mcp.log
 
+titulo "8. vigia de saúde: tudo certo sai com 0; falha dá um aviso só; a volta dá o de normalizado"
+# O vigia confere o pedido de login. O ensaio liga o login com um cliente do Google de
+# mentira (ninguém entra com ele), e a montagem passa a valer sem o pedido do conector aberto.
+sleep 1
+printf 'GOOGLE_CLIENT_ID=cliente-de-ensaio\nGOOGLE_CLIENT_SECRET=segredo-de-ensaio\n' >> /etc/advocacia/conta.env
+antes="$(inicio conta)"
+saida=0
+AA_ORIGEM="$ORIGEM" AA_BRANCH=ensaio \
+  AA_NOME_MCP=http://mcp.localhost AA_NOME_SITE=http://site.localhost AA_NOME_WWW=http://www.localhost AA_NOME_CONTA=http://conta.localhost \
+  bash "$RAIZ/implantacao/montar.sh" > /tmp/ensaio/montagem-com-login.txt 2>&1 || saida=$?
+confere "com como entrar no conta.env: a montagem termina bem sem o pedido do conector aberto" test "$saida" = 0
+confere "conta.env editado à mão: a montagem reiniciou o serviço de conta" test "$antes" != "$(inicio conta)"
+confere "timer do vigia habilitado e ativo" bash -c "systemctl is-enabled --quiet vigia.timer && systemctl is-active --quiet vigia.timer"
+confere "o vigia roda como advocacia-vigia" test "$(systemctl show vigia.service -p User --value)" = advocacia-vigia
+# Até aqui o timer rodou o vigia com o conector aberto, e ele deu falha (é o que se espera
+# dele). O ensaio para o timer, limpa esse estado e passa a chamar a unidade à mão.
+systemctl stop vigia.timer
+while systemctl is-active --quiet vigia.service || [ "$(systemctl show vigia.service -p ActiveState --value)" = activating ]; do sleep 1; done
+rm -f /var/lib/advocacia-vigia/avisado
+systemctl reset-failed vigia.service 2>/dev/null || true
+printf 'AA_ALERTA_URL=http://127.0.0.1:9911/alerta\nVIGIA_ESPERA=2\nVIGIA_DISCO_MAX=99\n' > /etc/advocacia/vigia.env
+: > "$FALSO/alertas"
+avisos() { wc -l < "$FALSO/alertas"; }
+
+saida=0; systemctl start vigia.service || saida=$?
+confere "tudo certo: o vigia sai com 0" test "$saida" = 0
+confere "tudo certo: o registro diz o que foi conferido" bash -c "journalctl -u vigia.service --no-pager -n 5 | grep -q 'ok: login, documentos, chaves'"
+confere "tudo certo: nenhum aviso enviado" test "$(avisos)" = 0
+
+systemctl stop conta
+saida=0; systemctl start vigia.service || saida=$?
+confere "serviço de conta parado: o vigia sai com erro" test "$saida" != 0
+confere "serviço de conta parado: a unidade aparece em falha" systemctl is-failed --quiet vigia.service
+confere "serviço de conta parado: um aviso só, em JSON com o campo text, dizendo o que falhou" bash -c "[ \"\$(wc -l < $FALSO/alertas)\" = 1 ] && python3 -c 'import json,sys; t=json.loads(open(sys.argv[1], encoding=\"utf-8\").readline())[\"text\"]; sys.exit(0 if \"serviço de conta\" in t and \"falha\" in t else 1)' $FALSO/alertas"
+saida=0; systemctl start vigia.service || saida=$?
+confere "rodada seguinte com a mesma falha: erro de novo, e nenhum aviso novo" bash -c "[ '$saida' != 0 ] && [ \"\$(wc -l < $FALSO/alertas)\" = 1 ]"
+
+systemctl start conta
+for _ in $(seq 1 30); do
+  if curl -fsS -m 3 -o /dev/null http://127.0.0.1:3010/saude; then break; fi
+  sleep 1
+done
+saida=0; systemctl start vigia.service || saida=$?
+confere "serviço de conta de volta: o vigia sai com 0" test "$saida" = 0
+confere "serviço de conta de volta: saiu o aviso de volta ao normal, e só ele" bash -c "[ \"\$(wc -l < $FALSO/alertas)\" = 2 ] && tail -n 1 $FALSO/alertas | grep -q 'voltou ao normal'"
+saida=0; systemctl start vigia.service || saida=$?
+confere "rodada seguinte, tudo certo: sai com 0 e nenhum aviso novo" bash -c "[ '$saida' = 0 ] && [ \"\$(wc -l < $FALSO/alertas)\" = 2 ]"
+
+# As conferências da máquina, chamando o script direto, com estado à parte e sem aviso.
+saida=0; vigia_a_parte VIGIA_DISCO_MAX=1 || saida=$?
+confere "disco acima do limite: o vigia sai com 1 e diz que é o disco" bash -c "[ '$saida' = 1 ] && grep -q 'FALHA (disco)' /tmp/ensaio/vigia-a-parte.txt"
+printf 'local=2020-01-01\nfora=so-local\n' > /tmp/ensaio/marca-velha
+saida=0; vigia_a_parte COPIA_MARCA=/tmp/ensaio/marca-velha || saida=$?
+confere "cópia velha: o vigia sai com 1 e diz que falta a cópia" bash -c "[ '$saida' = 1 ] && grep -q 'FALHA (copia-do-banco)' /tmp/ensaio/vigia-a-parte.txt"
+printf 'local=%s\nfora=falhou\n' "$(date +%F)" > /tmp/ensaio/marca-velha
+saida=0; vigia_a_parte COPIA_MARCA=/tmp/ensaio/marca-velha || saida=$?
+confere "envio da cópia falhou: o vigia sai com 1 e diz que a cópia não foi para fora" bash -c "[ '$saida' = 1 ] && grep -q 'FALHA (copia-para-fora)' /tmp/ensaio/vigia-a-parte.txt"
+saida=0; vigia_a_parte COPIA_MARCA=/tmp/ensaio/marca-que-nao-existe || saida=$?
+confere "sem marca de cópia: o vigia sai com 1" bash -c "[ '$saida' = 1 ] && grep -q 'FALHA (copia-do-banco)' /tmp/ensaio/vigia-a-parte.txt"
+saida=0; vigia_a_parte || saida=$?
+confere "chamado direto, tudo certo: o vigia sai com 0" test "$saida" = 0
+saida=0; vigia_a_parte VIGIA_MCP_ABERTO=1 || saida=$?
+confere "conector com login e o vigia avisado de que estaria aberto: sai com 1" bash -c "[ '$saida' = 1 ] && grep -q 'FALHA (mcp-pede-login)' /tmp/ensaio/vigia-a-parte.txt"
+
 titulo "resultado"
 if [ "$falhas" -gt 0 ]; then
   echo "$falhas conferência(s) falharam."
@@ -311,8 +553,14 @@ if [ "$falhas" -gt 0 ]; then
   journalctl -u vade-mecum-mcp -u atualizar.service -u caddy --no-pager -n 60 || true
   echo; echo "--- journal do serviço de conta e da cópia (últimas linhas)"
   journalctl -u conta -u copia-conta.service --no-pager -n 40 || true
-  echo; echo "--- montagem sem o pedido do conector aberto"
-  cat /tmp/ensaio/montagem-sem-pedido.txt 2>/dev/null || true
+  echo; echo "--- journal do vigia (últimas linhas)"
+  journalctl -u vigia.service --no-pager -n 40 || true
+  for arquivo in montagem-sem-pedido segunda-montagem montagem-de-maquina-antiga montagem-depois-do-acerto montagem-com-login vigia-a-parte; do
+    echo; echo "--- /tmp/ensaio/$arquivo.txt (últimas linhas)"
+    tail -n 40 "/tmp/ensaio/$arquivo.txt" 2>/dev/null || true
+  done
+  echo; echo "--- o que o servidor falso recebeu"
+  cat "$FALSO/recebidos" "$FALSO/alertas" 2>/dev/null || true
   exit 1
 fi
 echo "todas as conferências passaram."

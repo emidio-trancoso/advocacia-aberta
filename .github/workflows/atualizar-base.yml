@@ -52,7 +52,13 @@ jobs:
         if: ${{ !cancelled() }}
         env:
           TUDO: ${{ (inputs.recoletar || github.event.schedule == '47 6 * * 0') && '--tudo' || '' }}
-        run: python3 ferramentas/manutencao/leis_publicadas.py $TUDO --publicar
+        run: |
+          # Parte do que está na main: o que a etapa anterior deixou pela metade não entra.
+          git fetch -q origin main
+          git reset -q --hard origin/main
+          git clean -fdq
+          python3 ferramentas/manutencao/leis_publicadas.py $TUDO --relato "$RUNNER_TEMP/relato-leis.json" --publicar \
+            || { rm -f "$RUNNER_TEMP/relato-leis.json"; exit 1; }  # sem relato, a falha vai para a issue
 
       # O STF recusa o coletor (BASE-057). O Muse baixa a exportação de repercussão geral e a
       # planilha do Informativo pelo navegador, escreve o resumo das leis novas e envia tudo
@@ -70,25 +76,41 @@ jobs:
       - name: Processar os arquivos depositados
         if: ${{ !cancelled() }}
         run: |
+          # Parte do que está na main: o que a etapa anterior deixou pela metade não entra.
+          git fetch -q origin main
+          git reset -q --hard origin/main
+          git clean -fdq
           python3 ferramentas/manutencao/atualizar_sozinho.py \
             --conjunto temas_rg_stf,informativo_stf,sumulas_stj,jurisprudencia_teses_stj,sumulas_stf,sumulas_vinculantes --deposito "$RUNNER_TEMP/deposito" \
             --relato "$RUNNER_TEMP/relato-deposito.json" --publicar
 
       - name: Publicar os resumos das leis novas
         if: ${{ !cancelled() }}
-        run: python3 ferramentas/manutencao/resumir_novidades.py --receber "$RUNNER_TEMP/deposito" --publicar
+        run: |
+          # Parte do que está na main: o que a etapa anterior deixou pela metade não entra.
+          git fetch -q origin main
+          git reset -q --hard origin/main
+          git clean -fdq
+          python3 ferramentas/manutencao/resumir_novidades.py --receber "$RUNNER_TEMP/deposito" \
+            --relato "$RUNNER_TEMP/relato-resumos.json" --publicar \
+            || { rm -f "$RUNNER_TEMP/relato-resumos.json"; exit 1; }  # sem relato, a falha vai para a issue
 
       # Um relato só para os passos seguintes. Parte que caiu sem deixar relato vira falha.
       - name: Juntar os relatos
         if: ${{ !cancelled() }}
         run: |
           cd "$RUNNER_TEMP"
-          for parte in relato relato-caixa relato-deposito; do
+          for parte in relato relato-leis relato-caixa relato-deposito relato-resumos; do
             [ -s "$parte.json" ] || jq -n --arg p "$parte" \
               '{promovidos: [], falhas: {($p): "a etapa parou antes do fim; veja o registro da rodada"}}' > "$parte.json"
           done
-          jq -s '{promovidos: (map(.promovidos) | add), falhas: (map(.falhas) | add)}' \
-            relato.json relato-caixa.json relato-deposito.json > relato-junto.json
+          # O catálogo das súmulas do STF só dá sinal, sem o enunciado: verbete novo ou alterado
+          # não entra sozinho, e por isso vira aviso até alguém fazer a conferência completa.
+          jq -s '{promovidos: (map(.promovidos // []) | add),
+                  falhas: ((map(.falhas // {}) | add) + (map(.sinais // {}) | add
+                    | with_entries(select(.value.situacao != "sem_mudanca")
+                    | .value = "o STF mudou verbete e o texto não entra sozinho: \(.value.detalhe)")))}' \
+            relato.json relato-leis.json relato-caixa.json relato-deposito.json relato-resumos.json > relato-junto.json
           mv relato-junto.json relato.json
 
       # Push feito com o token do Actions não dispara a validação; ela é chamada aqui e
@@ -103,18 +125,26 @@ jobs:
           fi
 
       # O site mora em outro repositório, que o token do Actions não alcança. SITE_TOKEN é uma
-      # chave restrita a ele, só com a permissão de chamar rotinas. Sem ela, ou se a chamada
-      # falhar, o site se atualiza pelo agendador dele, que atrasa horas.
+      # chave restrita a ele, só com a permissão de ler e chamar rotinas; vence em 02/01/2028.
+      # A pergunta é "entrou algo na main desde a última atualização do site que deu certo?":
+      # pega dado, lei, resumo e o que outra máquina gravou, e repete se a anterior falhou.
+      # O registro de conferência, que muda a cada rodada, fica para o agendador do site.
       - name: Avisar o site de que a base mudou
+        id: site
         if: ${{ !cancelled() }}
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.SITE_TOKEN }}
+          SITE: emidio-trancoso/advocacia-aberta-site
+        run: bash .github/scripts/avisar-site.sh
+
+      - name: Pôr no relato a falha do aviso ao site
+        if: ${{ !cancelled() && steps.site.outcome == 'failure' }}
         run: |
-          [ -n "$GH_TOKEN" ] || { echo "sem SITE_TOKEN: o site espera o agendador dele"; exit 0; }
-          if [ "$(jq '.promovidos | length' "$RUNNER_TEMP/relato.json")" != "0" ]; then
-            gh workflow run atualizar-acervo.yml -R emidio-trancoso/advocacia-aberta-site --ref main
-          fi
+          cd "$RUNNER_TEMP"
+          jq '.falhas["aviso ao site"] = "a chamada falhou; confira a chave SITE_TOKEN. O site espera o agendador dele, que atrasa horas"' \
+            relato.json > relato-com-site.json
+          mv relato-com-site.json relato.json
 
       # Uma issue só, reescrita a cada rodada e fechada quando tudo volta a responder.
       - name: Relatar as fontes que não responderam

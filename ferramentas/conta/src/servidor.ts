@@ -25,7 +25,8 @@ import { apagadasRecentes, apagarConta, prepararApagadas } from "./apagar";
 import { prepararUso, somarUso, resumoDoUso } from "./uso";
 import { conexoesDaPessoa, desconectar } from "./conexoes";
 import { Vez } from "./vez";
-import { corpoGrande, lerJson, TETO_DA_PAGINA, TETO_DO_USO } from "./corpo";
+import { corpoGrande, lerInteiro, lerJson, TETO_DA_PAGINA, TETO_DO_OAUTH, TETO_DO_USO } from "./corpo";
+import { atenderPedidoDeCodigo, CAMINHO_DO_CODIGO } from "./pedido-de-codigo";
 import { lerConfig } from "./config";
 import { paginaAutorizar, paginaConectado, paginaConta, paginaContaApagada, paginaEntrar, paginaNaoEntrou } from "./paginas";
 
@@ -131,7 +132,11 @@ const servidor = Bun.serve({
 
     if (caminho === "/saude") return Response.json({ status: "ok", service: "conta" });
     // Emissão de código e de token espera a vez com o desconectar e o apagar (ver vez.ts).
-    if (caminho.startsWith("/api/auth/oauth2/")) return vez.emitir(() => auth.handler(req));
+    if (caminho.startsWith("/api/auth/oauth2/")) {
+      const inteiro = await lerInteiro(req, TETO_DO_OAUTH);
+      return inteiro ? vez.emitir(() => auth.handler(inteiro)) : corpoGrande();
+    }
+    if (caminho === CAMINHO_DO_CODIGO) return atenderPedidoDeCodigo(() => auth.handler(req));
     if (caminho.startsWith("/api/auth/")) return auth.handler(req);
     if (req.method === "GET" && DESCOBERTA_OAUTH.has(caminho)) return metadadosOAuth(req);
     if (req.method === "GET" && DESCOBERTA_OIDC.has(caminho)) return metadadosOidc(req);

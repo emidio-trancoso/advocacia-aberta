@@ -34,6 +34,9 @@ jobs:
         with:
           ref: main
 
+      - name: Marcar de onde a rodada partiu
+        run: git rev-parse HEAD > "$RUNNER_TEMP/partida"
+
       # STF e SCON do STJ respondem 403 a IP de datacenter. As duas famílias do SCON são
       # atualizadas pelo mesmo script, de uma máquina em rede aceita.
       - name: Conferir, recoletar e gravar na main
@@ -112,7 +115,10 @@ jobs:
           GH_TOKEN: ${{ secrets.SITE_TOKEN }}
         run: |
           [ -n "$GH_TOKEN" ] || { echo "sem SITE_TOKEN: o site espera o agendador dele"; exit 0; }
-          if [ "$(jq '.promovidos | length' "$RUNNER_TEMP/relato.json")" != "0" ]; then
+          # Conta tudo o que a rodada gravou: dados, leis publicadas e resumos. O registro de
+          # conferência, que muda a cada rodada, fica para o agendador do site.
+          mudou=$(git diff --name-only "$(cat "$RUNNER_TEMP/partida")" HEAD -- . ':!base-juridica/verificacoes.json')
+          if [ -n "$mudou" ]; then
             gh workflow run atualizar-acervo.yml -R emidio-trancoso/advocacia-aberta-site --ref main
           fi
 

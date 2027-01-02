@@ -90,4 +90,45 @@ describe("uso por conta", () => {
     somarUso(b, [], "lote-vazio");
     expect((b.query("SELECT COUNT(*) AS n FROM uso_lote").get() as { n: number }).n).toBe(2);
   });
+
+  test("guarda por conta o instante do primeiro lote com uso e o do último, e nada por consulta", () => {
+    const b = banco();
+    const t0 = Date.parse("2027-01-02T15:00:00Z");
+    const instantes = () => b.query("SELECT user_id, primeiro, ultimo FROM uso_instante ORDER BY user_id").all();
+    somarUso(b, [linha("ana", "2027-01-02", "buscar_sumula", 3), linha("ana", "2027-01-02", "buscar_tese", 1)], "lote-0001", t0);
+    expect(instantes()).toEqual([{ user_id: "ana", primeiro: t0, ultimo: t0 }]);
+    somarUso(b, [linha("ana", "2027-01-02", "buscar_sumula", 1), linha("bia", "2027-01-02", "buscar_sumula", 1)], "lote-0002", t0 + 120_000);
+    expect(instantes()).toEqual([
+      { user_id: "ana", primeiro: t0, ultimo: t0 + 120_000 },
+      { user_id: "bia", primeiro: t0 + 120_000, ultimo: t0 + 120_000 },
+    ]);
+    // Lote que chega com o relógio atrasado não puxa o último para trás.
+    somarUso(b, [linha("ana", "2027-01-02", "buscar_sumula", 1)], "lote-0003", t0 + 60_000);
+    expect((instantes() as { ultimo: number }[])[0]!.ultimo).toBe(t0 + 120_000);
+    expect((b.query("PRAGMA table_info(uso_instante)").all() as { name: string }[]).map((c) => c.name)).toEqual(["user_id", "primeiro", "ultimo"]);
+  });
+
+  test("lote repetido, linha recusada, conta que não existe e lote vazio não mexem nos instantes", () => {
+    const b = banco();
+    const t0 = Date.parse("2027-01-02T15:00:00Z");
+    const linhas = [linha("ana", "2027-01-02", "buscar_sumula", 3)];
+    somarUso(b, linhas, "lote-0001", t0);
+    expect(somarUso(b, linhas, "lote-0001", t0 + 500_000).repetido).toBe(true);
+    somarUso(b, [linha("ana", "2027-99-99", "buscar_sumula", 1), linha("foi", "2027-01-02", "buscar_sumula", 1)], "lote-0002", t0 + 600_000);
+    somarUso(b, [], "lote-0003", t0 + 700_000);
+    expect(b.query("SELECT user_id, primeiro, ultimo FROM uso_instante").all()).toEqual([{ user_id: "ana", primeiro: t0, ultimo: t0 }]);
+  });
+
+  test("conta que já tinha uso antes de os instantes existirem: o primeiro fica vazio, não é inventado", () => {
+    const b = banco();
+    // Como ficou o banco antes desta versão: uso somado, nenhum instante.
+    b.run("INSERT INTO uso VALUES ('ana', '2026-12-01', 'buscar_sumula', 'Claude', 5)");
+    const t0 = Date.parse("2027-01-02T15:00:00Z");
+    somarUso(b, [linha("ana", "2027-01-02", "buscar_sumula", 1), linha("bia", "2027-01-02", "buscar_sumula", 1)], "lote-0001", t0);
+    somarUso(b, [linha("ana", "2027-01-03", "buscar_sumula", 1)], "lote-0002", t0 + 86_400_000);
+    expect(b.query("SELECT user_id, primeiro, ultimo FROM uso_instante ORDER BY user_id").all()).toEqual([
+      { user_id: "ana", primeiro: null, ultimo: t0 + 86_400_000 },
+      { user_id: "bia", primeiro: t0, ultimo: t0 },
+    ]);
+  });
 });

@@ -4,6 +4,11 @@
  * É o que a página da conta mostra. O conector entrega as somas em lote (ver
  * remessa-de-uso.ts, no motor); aqui elas são somadas por dia. Não há hora de cada
  * busca nem o que foi pesquisado: essas duas coisas não chegam a este serviço.
+ *
+ * Além das somas por dia, fica por conta o instante em que chegou o primeiro lote com uso
+ * dela e o instante do último (`uso_instante`). É a hora em que o conector entregou o
+ * lote, poucos minutos depois da consulta, não a hora de cada consulta. Serve ao relatório
+ * das contas (tempo entre criar a conta e a primeira consulta) e sai junto com a conta.
  */
 
 import type { Database } from "bun:sqlite";
@@ -38,6 +43,9 @@ export function prepararUso(banco: Database): void {
   // Lotes já somados, pelo identificador que o conector manda. Um lote repetido (a resposta
   // se perdeu e o conector tentou de novo) é reconhecido aqui e não soma outra vez.
   banco.run("CREATE TABLE IF NOT EXISTS uso_lote (id TEXT PRIMARY KEY, quando INTEGER NOT NULL)");
+  // `primeiro` fica vazio na conta que já tinha uso somado quando este registro começou:
+  // a hora da primeira consulta dela não foi guardada, e não se inventa.
+  banco.run("CREATE TABLE IF NOT EXISTS uso_instante (user_id TEXT PRIMARY KEY, primeiro INTEGER, ultimo INTEGER NOT NULL)");
 }
 
 /** Por quanto tempo o identificador de um lote é lembrado. O conector repete em minutos. */
@@ -97,6 +105,14 @@ export function somarUso(
     `INSERT INTO uso (user_id, dia, ferramenta, programa, chamadas) VALUES (?, ?, ?, ?, ?)
      ON CONFLICT (user_id, dia, ferramenta, programa) DO UPDATE SET chamadas = chamadas + excluded.chamadas`,
   );
+  // Na primeira linha de cada conta neste lote, antes de somar: se ela já tinha uso e não
+  // tinha instante, o primeiro fica vazio; senão, é agora. O último é sempre o mais recente.
+  const marcar = banco.prepare(
+    `INSERT INTO uso_instante (user_id, primeiro, ultimo)
+     VALUES (?1, CASE WHEN EXISTS (SELECT 1 FROM uso WHERE user_id = ?1) THEN NULL ELSE ?2 END, ?2)
+     ON CONFLICT (user_id) DO UPDATE SET ultimo = MAX(ultimo, excluded.ultimo)`,
+  );
+  const marcadas = new Set<string>();
   let entraram = 0;
   banco.transaction(() => {
     // Lote sem linhas é só a pergunta do conector pelas contas apagadas: não deixa marca.
@@ -117,6 +133,10 @@ export function somarUso(
       }
       // Lote repetido: as contas que não existem ainda são devolvidas, mas nada é somado.
       if (repetido) continue;
+      if (!marcadas.has(linha.conta)) {
+        marcadas.add(linha.conta);
+        marcar.run(linha.conta, agora);
+      }
       somar.run(linha.conta, linha.dia, linha.ferramenta, linha.programa.trim().slice(0, MAX_PROGRAMA) || "(sem identificação)", linha.chamadas);
       entraram += 1;
     }

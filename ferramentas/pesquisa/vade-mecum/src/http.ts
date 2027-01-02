@@ -26,11 +26,11 @@ import { randomUUID } from "node:crypto";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { isInitializeRequest } from "@modelcontextprotocol/sdk/types.js";
-import { buildServer } from "./server.js";
+import { FERRAMENTAS_MEDIDAS, buildServer } from "./server.js";
 import { aquecerBuscaDeLegislacao } from "./search/legislacao.js";
 import { identificarAtor } from "./identidade.js";
 import type { AuthInfo } from "@modelcontextprotocol/sdk/server/auth/types.js";
-import { caminhosDoDocumento, criarConferencia, decidir, documentoDoRecurso, ferramentasChamadas, formaDoPedido, lerConfigDeLogin, metodosDoCorpo } from "./autorizacao.js";
+import { caminhosDoDocumento, criarConferencia, decidir, documentoDoRecurso, lerConfigDeLogin, resumoParaEnsaio } from "./autorizacao.js";
 import { doCadastroAntigo, recadoDeReconexao } from "./cadastro-antigo.js";
 import { JANELA_MS, LimiteDeTaxa } from "./limite.js";
 import { contador, instalarDescarga } from "./telemetria.js";
@@ -273,10 +273,9 @@ const httpServer = createServer(async (req, res) => {
             ts: new Date().toISOString(),
             cliente: ator.cliente,
             http: req.method,
-            metodos: metodosDoCorpo(corpo),
-            ferramentas: ferramentasChamadas(corpo),
-            forma: formaDoPedido(corpo),
-            cabecalhos: Object.keys(req.headers).sort(),
+            ...resumoParaEnsaio(corpo, FERRAMENTAS_MEDIDAS),
+            google: req.headers["user-agent"] === "Google",
+            emConversa: !!req.headers["x-openai-subject"],
             token: conferencia.estado,
             formato: conferencia.estado === "valido" ? conferencia.formato : undefined,
             motivo: decisao.acao === "recusar" ? decisao.motivo : undefined,

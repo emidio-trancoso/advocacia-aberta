@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, setDefaultTimeout, test } from "bun:test";
 import { createServer, type AddressInfo } from "node:net";
 import { SignJWT, exportJWK, generateKeyPair } from "jose";
-import { caminhosDoDocumento, decidir, desafio, ferramentasChamadas, formaDoPedido, lerConfigDeLogin } from "./autorizacao";
+import { caminhosDoDocumento, decidir, desafio, ferramentasChamadas, lerConfigDeLogin, resumoParaEnsaio } from "./autorizacao";
 import { recadoDeReconexao } from "./cadastro-antigo";
 
 // O servidor carrega o acervo antes de ouvir.
@@ -265,7 +265,7 @@ describe("login na conexão", () => {
     const { result } = await resultado(await chamar(porConexao, ferramenta("cobertura_da_base"), { ...EM_CONVERSA, ...sessao }));
     expect(result.content[0].text).toBe(recadoDeReconexao("ChatGPT", RECURSO));
     for (const method of ["GET", "DELETE"]) {
-      const r = await fetch(`${porConexao.url}/mcp`, { method, headers: { ...EM_CONVERSA, ...sessao, accept: "text/event-stream" } });
+      const r = await fetch(`${porConexao.url}/mcp`, { method, headers: { ...EM_CONVERSA, ...sessao, "mcp-protocol-version": "2025-06-18", accept: "text/event-stream" } });
       expect(r.status).toBe(405);
     }
   });
@@ -286,6 +286,14 @@ describe("login na conexão", () => {
       expect(result.content).toEqual([{ type: "text", text: recadoDeReconexao("Gemini", RECURSO) }]);
     }
     expect((await fetch(`${porConexao.url}/mcp`, { headers: { ...GEMINI, accept: "text/event-stream" } })).status).toBe(405);
+  });
+
+  test("lote e método que o recado não usa ficam em 401", async () => {
+    for (const cabecalhos of [EM_CONVERSA, GEMINI]) {
+      for (const corpo of [[LISTAR], [LISTAR, LISTAR], [], { ...LISTAR, method: "resources/list" }, { ...LISTAR, method: 3 }, {}]) {
+        expect((await chamar(porConexao, corpo, cabecalhos)).status).toBe(401);
+      }
+    }
   });
 
   test("a primeira conexão do Gemini continua em 401", async () => {
@@ -369,12 +377,21 @@ describe("regras, sem servidor", () => {
     }
   });
 
-  test("a forma do pedido traz nomes de campos, nunca o conteúdo", () => {
-    const segredo = "consulta sigilosa";
-    const forma = formaDoPedido({ method: "tools/call", params: { name: "x", arguments: { query: segredo }, _meta: { "openai/session": segredo } } });
-    expect(JSON.stringify(forma)).not.toContain(segredo);
-    expect(forma[0]!.meta).toEqual(["openai/session"]);
-    for (const corpo of [undefined, null, "texto", 7, [null, 3], { params: null }, { params: 4 }]) expect(formaDoPedido(corpo)).toEqual([]);
+  test("o registro do ensaio não guarda texto livre de quem chama", () => {
+    const segredo = "segredo-123";
+    const sujo = {
+      method: segredo,
+      [segredo]: 1,
+      params: { name: segredo, [segredo]: 1, protocolVersion: segredo, clientInfo: { name: segredo, version: segredo }, _meta: { [segredo]: segredo } },
+    };
+    const catalogo = new Set(["buscar_sumula"]);
+    for (const corpo of [sujo, [sujo], { ...sujo, method: "tools/call" }]) {
+      expect(JSON.stringify(resumoParaEnsaio(corpo, catalogo))).not.toContain(segredo);
+    }
+    expect(resumoParaEnsaio(ferramenta("buscar_sumula"), catalogo)).toEqual({ metodos: ["tools/call"], ferramentas: ["buscar_sumula"], programas: [] });
+    for (const corpo of [undefined, null, "texto", 7, [null, 3], { params: null }, { params: 4 }]) {
+      expect(resumoParaEnsaio(corpo, catalogo)).toEqual({ metodos: [], ferramentas: [], programas: [] });
+    }
   });
 
   test("o sinal pode ser forçado para o ensaio", () => {

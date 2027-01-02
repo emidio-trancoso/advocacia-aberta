@@ -28,17 +28,35 @@ export type ProgramaAntigo = "ChatGPT" | "Gemini";
 
 const tem = (valor: string | string[] | undefined): boolean => (Array.isArray(valor) ? valor.length > 0 : !!valor?.trim());
 
+// O que um cliente usa até chegar à ferramenta. Lote fica de fora: o limite de taxa conta a
+// requisição, e um lote anônimo multiplicaria a resposta dentro de uma cota só.
+const METODOS_DO_RECADO: ReadonlySet<string> = new Set([
+  "server/discover", "initialize", "notifications/initialized", "ping", "tools/list", "tools/call",
+]);
+
+function metodoDoRecado(corpo: unknown): string | null {
+  if (typeof corpo !== "object" || corpo === null || Array.isArray(corpo)) return null;
+  const { method } = corpo as { method?: unknown };
+  return typeof method === "string" && METODOS_DO_RECADO.has(method) ? method : null;
+}
+
 /** Só vale para chamada sem token; quem confere o token é o servidor HTTP. */
 export function doCadastroAntigo(req: Pick<IncomingMessage, "headers" | "method">, corpo: unknown): ProgramaAntigo | null {
   if (tem(req.headers.authorization)) return null;
-  const programa = String(req.headers["user-agent"] ?? "").toLowerCase();
-  if (programa.startsWith("openai-mcp")) return tem(req.headers["x-openai-subject"]) ? "ChatGPT" : null;
-  if (programa !== "google") return null;
-  // O fluxo de eventos do MCP. O HEAD da primeira conexão não passa por aqui e segue em 401.
-  if (req.method === "GET" || req.method === "DELETE") return tem(req.headers["mcp-protocol-version"]) ? "Gemini" : null;
-  if (req.method !== "POST" || typeof corpo !== "object" || corpo === null || Array.isArray(corpo)) return null;
-  if ((corpo as { method?: unknown }).method !== "initialize") return "Gemini";
-  return isInitializeRequest(corpo) && corpo.params.clientInfo.name === "Gemini" ? "Gemini" : null;
+  const agente = String(req.headers["user-agent"] ?? "").toLowerCase();
+  const programa: ProgramaAntigo | null =
+    agente.startsWith("openai-mcp") && tem(req.headers["x-openai-subject"]) ? "ChatGPT" : agente === "google" ? "Gemini" : null;
+  if (!programa) return null;
+
+  // O fluxo de eventos do MCP. O HEAD da primeira conexão do Gemini segue em 401.
+  if (req.method === "GET" || req.method === "DELETE") return tem(req.headers["mcp-protocol-version"]) ? programa : null;
+  if (req.method !== "POST") return null;
+  const metodo = metodoDoRecado(corpo);
+  if (!metodo) return null;
+  if (programa === "Gemini" && metodo === "initialize") {
+    return isInitializeRequest(corpo) && corpo.params.clientInfo.name === "Gemini" ? programa : null;
+  }
+  return programa;
 }
 
 const PASSOS: Record<ProgramaAntigo, (endereco: string) => string[]> = {

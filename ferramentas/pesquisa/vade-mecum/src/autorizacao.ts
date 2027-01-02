@@ -163,6 +163,11 @@ export interface ConferirToken {
    * token, que ainda não está guardado. JWT é conferido aqui mesmo, com a chave guardada.
    */
   consultaOEmissor(req: IncomingMessage): boolean;
+  /**
+   * Diz se conferir este token vai custar a conferência de uma assinatura: JWT que passou
+   * pelo que dá para recusar só lendo. É a conta que se faz antes de gastar processador.
+   */
+  confereAssinatura(req: IncomingMessage): boolean;
 }
 
 /** Erros da busca de chave que falam do token, não do emissor. */
@@ -217,8 +222,9 @@ export function criarConferencia(
   // cópia não conhece, continua fazendo a biblioteca buscar de novo na hora.
   chaves: JWTVerifyGetKey = createRemoteJWKSet(new URL(config.jwks), { cacheMaxAge: 24 * 60 * 60 * 1000 }),
   buscar: typeof fetch = fetch,
+  tetoDeOpacos: number = TETO_DE_OPACOS,
 ): ConferirToken {
-  const opacos = criarConferenciaDeOpaco(config, buscar);
+  const opacos = criarConferenciaDeOpaco(config, buscar, tetoDeOpacos);
   // Falha ao buscar a chave é do emissor, salvo as que dizem que o token pede uma chave que
   // o emissor não tem. A separação é feita aqui, onde a chave é buscada: depois, dentro da
   // conferência, já não dá para saber de onde o erro veio.
@@ -281,6 +287,10 @@ export function criarConferencia(
       const token = tokenDoCabecalho(req);
       return !!token && token.split(".").length !== 3 && opacos.consultaOEmissor(token);
     },
+    confereAssinatura: (req: IncomingMessage): boolean => {
+      const token = tokenDoCabecalho(req);
+      return !!token && token.split(".").length === 3 && !recusaSemChave(token, config);
+    },
   });
 }
 
@@ -303,6 +313,13 @@ export function criarConferencia(
  * A resposta fica guardada por um minuto, pela impressão do token e nunca por ele: sem
  * isso cada consulta viraria uma chamada ao emissor. O preço é o token revogado valer
  * por até um minuto a mais.
+ *
+ * O "vale" e o "não vale" ficam guardados em lugares separados, cada um com o seu teto.
+ * Token inventado não custa nada a quem inventa, e numa guarda só uma enchente deles
+ * encheria o teto e levaria embora as respostas de quem tem token bom: cada pessoa voltaria
+ * a custar uma chamada ao emissor e uma contagem na origem de rede, que pode ser de muitos.
+ * Separadas, o lixo só desaloja lixo. Os válidos só saem ao vencer; com o teto deles cheio
+ * de tokens ainda em prazo, o válido novo não é guardado e é conferido de novo a cada vez.
  */
 const VALIDADE_DO_OPACO_MS = 60_000;
 const TETO_DE_OPACOS = 5_000;
@@ -316,12 +333,21 @@ const CARA_DE_OPACO = /^[A-Za-z0-9_-]{20,512}$/;
 /** Respostas do emissor que falam do token. As outras falam do emissor. */
 const RECUSAS_DO_EMISSOR: ReadonlySet<number> = new Set([400, 401, 403]);
 
-function criarConferenciaDeOpaco(config: ConfigDeLogin, buscar: typeof fetch) {
-  const guardados = new Map<string, { ate: number; conferencia: Conferencia }>();
+function criarConferenciaDeOpaco(config: ConfigDeLogin, buscar: typeof fetch, teto: number) {
+  type Guarda = Map<string, { ate: number; conferencia: Conferencia }>;
+  const validos: Guarda = new Map();
+  const invalidos: Guarda = new Map();
   const impressao = (token: string): string => createHash("sha256").update(token).digest("base64url");
   const guardado = (token: string, agora: number): Conferencia | undefined => {
-    const achado = guardados.get(impressao(token));
+    const chave = impressao(token);
+    const achado = validos.get(chave) ?? invalidos.get(chave);
     return achado && achado.ate > agora ? achado.conferencia : undefined;
+  };
+  /** Abre lugar tirando os vencidos. Diz se sobrou lugar. */
+  const temLugar = (guarda: Guarda, agora: number): boolean => {
+    if (guarda.size < teto) return true;
+    for (const [k, v] of guarda) if (v.ate <= agora) guarda.delete(k);
+    return guarda.size < teto;
   };
   const conferir = async (token: string): Promise<Conferencia> => {
     if (!CARA_DE_OPACO.test(token)) return { estado: "invalido", motivo: "token fora do formato" };
@@ -370,11 +396,14 @@ function criarConferenciaDeOpaco(config: ConfigDeLogin, buscar: typeof fetch) {
       return fora("sem resposta");
     }
 
-    if (guardados.size >= TETO_DE_OPACOS) {
-      for (const [k, v] of guardados) if (v.ate <= agora) guardados.delete(k);
-      if (guardados.size >= TETO_DE_OPACOS) guardados.clear();
+    const item = { ate: agora + VALIDADE_DO_OPACO_MS, conferencia };
+    if (conferencia.estado === "valido") {
+      if (temLugar(validos, agora)) validos.set(impressao(token), item);
+    } else {
+      // Sem lugar nem depois de tirar os vencidos: saem os inválidos, e só eles.
+      if (!temLugar(invalidos, agora)) invalidos.clear();
+      invalidos.set(impressao(token), item);
     }
-    guardados.set(impressao(token), { ate: agora + VALIDADE_DO_OPACO_MS, conferencia });
     return conferencia;
   };
   return {

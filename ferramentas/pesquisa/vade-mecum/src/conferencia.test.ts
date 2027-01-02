@@ -36,17 +36,17 @@ function jwt(mudancas: { aud?: string | string[]; iss?: string; exp?: string; ch
 const pedido = (token?: string) => ({ headers: token === undefined ? {} : { authorization: `Bearer ${token}` } }) as IncomingMessage;
 
 /** Monta a conferência com um emissor de mentira e diz quantas vezes ele foi chamado. */
-function montar(opcoes: { chaves?: JWTVerifyGetKey; userinfo?: () => Response | Promise<Response> } = {}) {
+function montar(opcoes: { chaves?: JWTVerifyGetKey; userinfo?: (req: { token: string }) => Response | Promise<Response>; teto?: number } = {}) {
   const chamadas = { chaves: 0, userinfo: 0 };
   const chaves: JWTVerifyGetKey = (cabecalho, token) => {
     chamadas.chaves += 1;
     return (opcoes.chaves ?? chavesLocais)(cabecalho, token);
   };
-  const buscar = (async () => {
+  const buscar = (async (_endereco: string, pedido: { headers: { authorization: string } }) => {
     chamadas.userinfo += 1;
-    return (opcoes.userinfo ?? (() => Response.json({ sub: "pessoa-2" })))();
+    return (opcoes.userinfo ?? (() => Response.json({ sub: "pessoa-2" })))({ token: pedido.headers.authorization.slice(7) });
   }) as unknown as typeof fetch;
-  return { conferir: criarConferencia(config, chaves, buscar), chamadas };
+  return { conferir: criarConferencia(config, chaves, buscar, opcoes.teto), chamadas };
 }
 
 describe("token que não tem como valer é recusado sem chamar o emissor", () => {
@@ -145,6 +145,44 @@ describe("token opaco", () => {
       expect((await conferir(pedido(OPACO))).estado).toBe("valido");
       expect(chamadas.userinfo).toBe(2);
     }
+  });
+});
+
+describe("enchente de token opaco inventado", () => {
+  const inventado = (i: number) => `opacoInventadoParaEncher${String(i).padStart(4, "0")}`;
+  const userinfo = ({ token }: { token: string }) =>
+    token.startsWith("opacoQueVale") ? Response.json({ sub: `pessoa-${token.slice(-1)}` }) : Response.json({ error: "invalid_token" }, { status: 401 });
+
+  test("não tira do lugar a conferência de quem tem token que vale", async () => {
+    const { conferir, chamadas } = montar({ userinfo, teto: 4 });
+    const validos = ["opacoQueValeNoEmissorDeTeste1", "opacoQueValeNoEmissorDeTeste2"];
+    for (const token of validos) expect((await conferir(pedido(token))).estado).toBe("valido");
+    for (let i = 0; i < 50; i++) expect((await conferir(pedido(inventado(i)))).estado).toBe("invalido");
+    expect(chamadas.userinfo).toBe(52);
+    // Os dois continuam guardados: nem chamada ao emissor, nem contagem na origem de rede.
+    for (const token of validos) {
+      expect(conferir.consultaOEmissor(pedido(token))).toBe(false);
+      expect(await conferir(pedido(token))).toMatchObject({ estado: "valido", pessoa: { sub: `pessoa-${token.slice(-1)}` } });
+    }
+    expect(chamadas.userinfo).toBe(52);
+  });
+
+  test("o inválido mais recente continua guardado, e o guardado de inválidos não cresce além do teto", async () => {
+    const { conferir, chamadas } = montar({ userinfo, teto: 4 });
+    for (let i = 0; i < 50; i++) await conferir(pedido(inventado(i)));
+    await conferir(pedido(inventado(49)));
+    expect(chamadas.userinfo).toBe(50);
+    expect(Array.from({ length: 50 }, (_, i) => conferir.consultaOEmissor(pedido(inventado(i)))).filter((c) => !c).length).toBeLessThanOrEqual(4);
+  });
+
+  test("válidos além do teto próprio não são guardados, e os já guardados ficam", async () => {
+    const { conferir, chamadas } = montar({ userinfo, teto: 2 });
+    for (const n of [1, 2, 3]) await conferir(pedido(`opacoQueValeNoEmissorDeTeste${n}`));
+    expect(conferir.consultaOEmissor(pedido("opacoQueValeNoEmissorDeTeste1"))).toBe(false);
+    expect(conferir.consultaOEmissor(pedido("opacoQueValeNoEmissorDeTeste2"))).toBe(false);
+    expect(conferir.consultaOEmissor(pedido("opacoQueValeNoEmissorDeTeste3"))).toBe(true);
+    expect((await conferir(pedido("opacoQueValeNoEmissorDeTeste3"))).estado).toBe("valido");
+    expect(chamadas.userinfo).toBe(4);
   });
 });
 

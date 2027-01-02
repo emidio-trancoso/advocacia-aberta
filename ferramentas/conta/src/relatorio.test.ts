@@ -5,7 +5,10 @@ import { prepararAceites, registrarAceites } from "./aceites";
 import { apagarConta, prepararApagadas } from "./apagar";
 import { criarAuth } from "./auth";
 import { desconectar } from "./conexoes";
-import { emTexto, mediana, montarRelatorio, opcao, percentil, rotuloDaConta, segundaDaSemana, somarDias } from "./relatorio";
+import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { abrirParaLeitura, emTexto, lerOpcoes, mediana, montarRelatorio, percentil, principal, rotuloDaConta, segundaDaSemana, somarDias } from "./relatorio";
 import { prepararUso, registrarUso } from "./uso";
 
 // 2027-01-15 é uma sexta-feira; meio-dia em Brasília.
@@ -235,10 +238,65 @@ describe("relatório das contas", () => {
     expect(() => montarRelatorio(new Database(":memory:"), { dias: 0 })).toThrow("--dias");
   });
 
-  test("opções da linha de comando", () => {
-    expect(opcao(["--dias", "7"], "--dias")).toBe("7");
-    expect(opcao(["--dias=7"], "--dias")).toBe("7");
-    expect(opcao(["--json"], "--dias")).toBeUndefined();
-    expect(() => opcao(["--dias", "--json"], "--dias")).toThrow("falta o valor");
+  test("opções da linha de comando: com valor, sem valor e posicionais", () => {
+    const ler = (argumentos: string[]) => lerOpcoes(argumentos, ["--dias", "--banco"], ["--json"], "uso: teste");
+    expect(ler(["--dias", "7"]).valores.get("--dias")).toBe("7");
+    expect(ler(["--dias=7", "--json"]).valores.get("--dias")).toBe("7");
+    expect(ler(["--dias=7", "--json"]).ligadas.has("--json")).toBe(true);
+    expect(ler(["--json"]).valores.has("--dias")).toBe(false);
+    expect(ler(["boletim", "--dias", "7"]).posicionais).toEqual(["boletim"]);
+    expect(() => ler(["--dias", "--json"])).toThrow("falta o valor de --dias");
+    expect(() => ler(["--dias"])).toThrow("falta o valor de --dias");
+    expect(() => ler(["--dias", "7", "--dias", "8"])).toThrow("opção repetida");
+    expect(() => ler(["--json=sim"])).toThrow("não leva valor");
+  });
+
+  test("opção desconhecida ou com o nome errado é erro, com a linha de uso", () => {
+    const ler = (argumentos: string[]) => lerOpcoes(argumentos, ["--dias"], ["--json"], "uso: teste");
+    expect(() => ler(["--dia", "7"])).toThrow("opção desconhecida: --dia\nuso: teste");
+    expect(() => ler(["--jsn"])).toThrow("opção desconhecida: --jsn");
+    expect(() => ler(["--dias=7", "--csv"])).toThrow("opção desconhecida: --csv");
+  });
+
+  test("a linha de comando do relatório: texto, JSON, e recusa o que não conhece", async () => {
+    const { b } = await cenario();
+    const raiz = mkdtempSync(join(tmpdir(), "relatorio-conta-"));
+    try {
+      const arquivo = join(raiz, "conta.sqlite");
+      b.run("VACUUM INTO ?", [arquivo]);
+      const env = { CONTA_BANCO: arquivo };
+      expect(principal([], { env, agora: AGORA })).toStartWith("Relatório das contas — 2027-01-15");
+      const json = JSON.parse(principal(["--json", "--dias", "7"], { env, agora: AGORA })) as { dias: number; contas: { total: number } };
+      expect(json.dias).toBe(7);
+      expect(json.contas.total).toBe(5);
+      expect(JSON.parse(principal(["--banco", arquivo, "--json"], { env: {}, agora: AGORA })).contas.total).toBe(5);
+      // Nome errado não vira "30 dias" em silêncio.
+      expect(() => principal(["--dia", "7"], { env })).toThrow("opção desconhecida: --dia");
+      expect(() => principal(["--dias", "sete"], { env })).toThrow("--dias inválido");
+      expect(() => principal(["boletim"], { env })).toThrow("argumento a mais");
+      const outro = join(raiz, "nao-existe.sqlite");
+      expect(() => principal(["--banco", outro])).toThrow("o banco não existe");
+      expect(existsSync(outro)).toBe(false);
+    } finally {
+      rmSync(raiz, { recursive: true, force: true });
+    }
+  });
+
+  test("a conexão do relatório espera a vez e não escreve", async () => {
+    const { b } = await cenario();
+    const raiz = mkdtempSync(join(tmpdir(), "relatorio-conta-"));
+    try {
+      const arquivo = join(raiz, "conta.sqlite");
+      b.run("VACUUM INTO ?", [arquivo]);
+      const banco = abrirParaLeitura(arquivo);
+      try {
+        expect(banco.query<{ timeout: number }, []>("PRAGMA busy_timeout").get()?.timeout).toBe(5000);
+        expect(() => banco.run("CREATE TABLE x (y)")).toThrow();
+      } finally {
+        banco.close();
+      }
+    } finally {
+      rmSync(raiz, { recursive: true, force: true });
+    }
   });
 });

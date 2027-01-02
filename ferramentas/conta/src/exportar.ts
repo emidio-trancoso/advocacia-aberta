@@ -6,7 +6,8 @@
  *                                           [--saida-retirados arquivo.csv] [--banco arquivo]
  *
  *   --desde             só quem aceitou nesse dia (de Brasília) ou depois
- *   --saida             arquivo da lista, criado com modo 600; sem ela, a lista vai para a saída padrão
+ *   --saida             arquivo da lista, criado com modo 600, fora de qualquer repositório git;
+ *                       sem ela, a lista só aparece se a saída padrão for um terminal
  *   --retirados-desde   gera também a lista de quem desligou esse aceite desde o dia dado
  *   --anterior          uma lista tirada antes por este programa: quem está nela e não está
  *                       mais com o aceite ligado entra na lista de retirados
@@ -25,7 +26,13 @@
  *   pessoa autorizou o contato, não a entrega do quanto usa. Em nenhum caso vai o que
  *   foi pesquisado, que este serviço não recebe.
  * - Cada lista tirada deixa uma linha na tabela `exportacao` (quando, qual lista, quantas
- *   linhas), sem e-mail nenhum. É a única coisa que este programa grava no banco.
+ *   linhas), sem e-mail nenhum. É a única coisa que este programa grava no banco. A
+ *   lista é lida sem segurar a vez de escrever do serviço; o registro entra depois, numa
+ *   escrita curta. Se o registro falhar com a lista já entregue, o programa diz e sai
+ *   com erro.
+ * - O e-mail sai como está no banco, sem apóstrofo. E-mail que uma planilha leria como
+ *   fórmula (começa com `=` ou `@`) ou que não tem formato de endereço fica fora da
+ *   lista, e o programa diz quantos ficaram.
  *
  * Retirada. Uma lista que saiu daqui não se atualiza sozinha: quem a recebeu precisa
  * retirar as pessoas que voltaram atrás. Há dois caminhos, que podem ser usados juntos:
@@ -40,7 +47,9 @@
 
 import { Database } from "bun:sqlite";
 import { closeSync, existsSync, fchmodSync, openSync, readFileSync, writeSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 import type { Finalidade } from "./aceites";
+import { ESPERA_DO_BANCO_MS, lerOpcoes } from "./relatorio";
 import { diaDeBrasilia, resumoDoUso } from "./uso";
 
 export const LISTAS = { boletim: "boletim", contato: "contato_apolus" } as const satisfies Record<string, Finalidade>;
@@ -53,9 +62,9 @@ const COLUNAS_DOS_RETIRADOS = ["email", "motivo", "quando"] as const;
 export const colunasDaLista = (lista: Lista): readonly string[] => (lista === "contato" ? [...COLUNAS_DO_ACEITE, ...COLUNAS_DO_USO] : COLUNAS_DO_ACEITE);
 
 /**
- * Um campo do CSV. Texto que começa com `=`, `+`, `-`, `@`, tabulação ou retorno de carro
- * ganha um apóstrofo na frente: sem isso, a planilha que abre o arquivo o leria como
- * fórmula. O nome da pessoa é texto de terceiro.
+ * Um campo do CSV que não é o e-mail. Texto que começa com `=`, `+`, `-`, `@`, tabulação
+ * ou retorno de carro ganha um apóstrofo na frente: sem isso, a planilha que abre o
+ * arquivo o leria como fórmula. O nome da pessoa é texto de terceiro.
  */
 export function campo(valor: string | number): string {
   if (typeof valor === "number") return String(valor);
@@ -63,8 +72,35 @@ export function campo(valor: string | number): string {
   return /[",\n\r]/.test(seguro) ? `"${seguro.replace(/"/g, '""')}"` : seguro;
 }
 
-const emCsv = (colunas: readonly string[], linhas: readonly (readonly (string | number)[])[]): string =>
-  `${[colunas, ...linhas].map((linha) => linha.map(campo).join(",")).join("\n")}\n`;
+// Sem espaço, tabulação, quebra de linha, vírgula, ponto e vírgula nem aspas; um @ só.
+const EMAIL = /^[^\s,;"@\p{Cc}]+@[\p{L}\p{N}.-]+$/u;
+// Começando com sinal, só o conjunto mais comum de caracteres: nada de parênteses, barra
+// vertical, exclamação ou apóstrofo, que são o que uma fórmula precisa para fazer algo.
+const EMAIL_COM_SINAL = /^[+-][A-Za-z0-9._%+-]*@[A-Za-z0-9.-]+$/;
+
+/**
+ * O e-mail pode ir para a lista como está? O apóstrofo que protege os outros campos não
+ * serve aqui: `'-ana@exemplo.test` é outro endereço, a mensagem não chega e a retirada
+ * não casa. Então a coluna do e-mail não é alterada, e o que seria perigoso fica fora:
+ *
+ * - começa com `=` ou `@`: a planilha lê como fórmula. Fica fora.
+ * - começa com `+` ou `-`: é endereço incomum, não fórmula útil — com os caracteres
+ *   aceitos aqui não dá para chamar função nem outro programa. Sai intacto, entre aspas.
+ * - não tem formato de endereço (espaço, vírgula, aspas, quebra de linha, mais de um @):
+ *   fica fora.
+ */
+export function emailSeguro(email: string): boolean {
+  if (!EMAIL.test(email) || email.startsWith("=")) return false;
+  return /^[+-]/.test(email) ? EMAIL_COM_SINAL.test(email) : true;
+}
+
+/** O campo do e-mail: nunca alterado. Só vale para e-mail que passou em `emailSeguro`. */
+export const campoDoEmail = (email: string): string => (/^[+-]/.test(email) ? `"${email}"` : email);
+
+const emCsv = (colunas: readonly string[], linhas: readonly (readonly (string | number)[])[]): string => {
+  const corpo = linhas.map((linha) => linha.map((valor, i) => (colunas[i] === "email" && typeof valor === "string" ? campoDoEmail(valor) : campo(valor))).join(","));
+  return `${[colunas.join(","), ...corpo].join("\n")}\n`;
+};
 
 /** Lê um CSV: campos entre aspas, aspas dobradas e quebra de linha dentro do campo. */
 export function lerCsv(texto: string): string[][] {
@@ -162,16 +198,22 @@ export interface OpcoesDaLista {
   readonly usoDesdeVersao?: string | null;
 }
 
-/** As linhas da lista, já na ordem das colunas de `colunasDaLista`. */
+/** As linhas da lista, já na ordem das colunas de `colunasDaLista`. Só com e-mail que pode sair. */
 export function linhasDaLista(banco: Database, lista: Lista, opcoes: OpcoesDaLista = {}): (string | number)[][] {
+  return lerLista(banco, lista, opcoes).linhas;
+}
+
+/** A lista e quantas pessoas ficaram fora dela porque o e-mail não pode ir para uma planilha. */
+export function lerLista(banco: Database, lista: Lista, opcoes: OpcoesDaLista = {}): { linhas: (string | number)[][]; recusados: number } {
   const desde = opcoes.desde === undefined ? undefined : diaValido(opcoes.desde, "--desde");
   const agora = opcoes.agora ?? new Date();
   const usoDesde = opcoes.usoDesdeVersao === undefined ? USO_NA_LISTA_DE_CONTATO_DESDE : opcoes.usoDesdeVersao;
-  const ligados = aceitesEmVigor(banco, LISTAS[lista]).filter((a) => a.aceito === 1 && (!desde || diaDoInstante(a.em) >= desde));
+  const todos = aceitesEmVigor(banco, LISTAS[lista]).filter((a) => a.aceito === 1 && (!desde || diaDoInstante(a.em) >= desde));
+  const ligados = todos.filter((a) => emailSeguro(a.email));
   const programa = banco.prepare<{ nome: string }, [string]>(
     "SELECT programa AS nome FROM uso WHERE user_id = ? GROUP BY programa ORDER BY SUM(chamadas) DESC, programa LIMIT 1",
   );
-  return ligados.map((a) => {
+  const linhas = ligados.map((a) => {
     const aceite: (string | number)[] = [a.email, a.nome ?? "", a.em, a.versao];
     if (lista !== "contato") return aceite;
     // As versões são datas (AAAA-MM-DD): a ordem do texto é a ordem do tempo.
@@ -179,12 +221,15 @@ export function linhasDaLista(banco: Database, lista: Lista, opcoes: OpcoesDaLis
     const uso = resumoDoUso(banco, a.id, agora);
     return [...aceite, uso.ultimos30, uso.dias, uso.porFerramenta[0]?.nome ?? "", programa.get(a.id)?.nome ?? "", uso.desde ?? "", uso.ultimoDia ?? ""];
   });
+  return { linhas, recusados: todos.length - ligados.length };
 }
 
 export interface Retirados {
   readonly linhas: string[][];
   /** Contas apagadas há pouco, de que o banco só guarda o identificador: não dá para listar o e-mail. */
   readonly apagadasSemEmail: number;
+  /** E-mails que não podem ir para uma planilha e por isso ficaram fora (nunca saíram numa lista). */
+  readonly recusados: number;
 }
 
 export const MOTIVO_DESLIGOU = "desligou o aceite";
@@ -198,22 +243,27 @@ export function retirados(banco: Database, lista: Lista, opcoes: { readonly desd
   const emVigor = aceitesEmVigor(banco, LISTAS[lista]);
   const ligados = new Set(emVigor.filter((a) => a.aceito === 1).map((a) => a.email.toLowerCase()));
   const saem = new Map<string, string[]>();
+  const recusados = new Set<string>();
   if (opcoes.desde !== undefined) {
     const desde = diaValido(opcoes.desde, "--retirados-desde");
     // Só há linha de desligado para quem esteve ligado: só a mudança é gravada.
     for (const a of emVigor) {
-      if (a.aceito !== 1 && diaDoInstante(a.em) >= desde) saem.set(a.email.toLowerCase(), [a.email, MOTIVO_DESLIGOU, a.em]);
+      if (a.aceito === 1 || diaDoInstante(a.em) < desde) continue;
+      if (emailSeguro(a.email)) saem.set(a.email.toLowerCase(), [a.email, MOTIVO_DESLIGOU, a.em]);
+      else recusados.add(a.email.toLowerCase());
     }
   }
   if (opcoes.anterior !== undefined) {
     for (const email of emailsDaLista(opcoes.anterior)) {
       const chave = email.toLowerCase();
-      if (!ligados.has(chave) && !saem.has(chave)) saem.set(chave, [email, MOTIVO_FORA_DA_LISTA, ""]);
+      if (ligados.has(chave) || saem.has(chave)) continue;
+      if (emailSeguro(email)) saem.set(chave, [email, MOTIVO_FORA_DA_LISTA, ""]);
+      else recusados.add(chave);
     }
   }
   const temApagadas = banco.query("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'conta_apagada'").get() !== null;
   const apagadasSemEmail = temApagadas ? banco.query<{ n: number }, []>("SELECT COUNT(*) AS n FROM conta_apagada").get()!.n : 0;
-  return { linhas: [...saem.values()], apagadasSemEmail };
+  return { linhas: [...saem.values()], apagadasSemEmail, recusados: recusados.size };
 }
 
 /** O registro de que uma lista foi tirada: quando, qual e com quantas linhas. Sem e-mail. */
@@ -236,33 +286,71 @@ export interface Pedido extends OpcoesDaLista {
 export interface Exportacao {
   readonly csv: string;
   readonly linhas: number;
-  readonly retirados: { readonly csv: string; readonly linhas: number; readonly apagadasSemEmail: number } | null;
+  /** Pessoas com o aceite ligado que ficaram fora porque o e-mail não pode ir para uma planilha. */
+  readonly recusados: number;
+  readonly retirados: { readonly csv: string; readonly linhas: number; readonly apagadasSemEmail: number; readonly recusados: number } | null;
 }
 
+/** A lista foi entregue e o registro em `exportacao` não entrou. */
+export class ListaSemRegistro extends Error {}
+
 /**
- * Tira a lista e registra que ela foi tirada, na mesma transação: `entregar` escreve os
- * arquivos e, se falhar, o registro não fica. Não há registro de lista que não saiu nem
- * lista que saiu sem registro.
+ * Tira a lista em três tempos, para não segurar a vez de escrever do serviço:
+ *
+ * 1. lê tudo numa transação de leitura (o banco dá a ela uma visão única e coerente, e
+ *    o serviço segue escrevendo enquanto isso);
+ * 2. `entregar` escreve os arquivos, fora de qualquer transação;
+ * 3. grava a linha de `exportacao` numa escrita curta.
+ *
+ * Se `entregar` falha, nada é registrado. Se o registro falha depois da entrega, lança
+ * `ListaSemRegistro`: não há lista entregue sem registro em silêncio.
  */
 export function exportar(banco: Database, pedido: Pedido, entregar: (saida: Exportacao) => void = () => {}): Exportacao {
   const agora = pedido.agora ?? new Date();
-  prepararExportacao(banco);
-  return banco.transaction((): Exportacao => {
-    const linhas = linhasDaLista(banco, pedido.lista, { desde: pedido.desde, agora, usoDesdeVersao: pedido.usoDesdeVersao });
+  const saida = banco.transaction((): Exportacao => {
+    const { linhas, recusados } = lerLista(banco, pedido.lista, { desde: pedido.desde, agora, usoDesdeVersao: pedido.usoDesdeVersao });
     const querRetirados = pedido.retiradosDesde !== undefined || pedido.anterior !== undefined;
     const fora = querRetirados ? retirados(banco, pedido.lista, { desde: pedido.retiradosDesde, anterior: pedido.anterior }) : null;
-    const saida: Exportacao = {
+    return {
       csv: emCsv(colunasDaLista(pedido.lista), linhas),
       linhas: linhas.length,
-      retirados: fora && { csv: emCsv(COLUNAS_DOS_RETIRADOS, fora.linhas), linhas: fora.linhas.length, apagadasSemEmail: fora.apagadasSemEmail },
+      recusados,
+      retirados: fora && { csv: emCsv(COLUNAS_DOS_RETIRADOS, fora.linhas), linhas: fora.linhas.length, apagadasSemEmail: fora.apagadasSemEmail, recusados: fora.recusados },
     };
-    entregar(saida);
-    const registrar = banco.prepare("INSERT INTO exportacao (quando, lista, linhas) VALUES (?, ?, ?)");
-    registrar.run(agora.toISOString(), pedido.lista, saida.linhas);
-    if (saida.retirados) registrar.run(agora.toISOString(), `${pedido.lista}:retirados`, saida.retirados.linhas);
-    return saida;
-    // Pede a vez de escrever logo no começo: a lista é lida e registrada sem mudança no meio.
-  }).immediate();
+  })();
+  entregar(saida);
+  try {
+    banco.transaction(() => {
+      prepararExportacao(banco);
+      const registrar = banco.prepare("INSERT INTO exportacao (quando, lista, linhas) VALUES (?, ?, ?)");
+      registrar.run(agora.toISOString(), pedido.lista, saida.linhas);
+      if (saida.retirados) registrar.run(agora.toISOString(), `${pedido.lista}:retirados`, saida.retirados.linhas);
+    }).immediate();
+  } catch (erro) {
+    throw new ListaSemRegistro(
+      `ATENÇÃO: A LISTA SAIU E NÃO FICOU REGISTRADA. A lista ${pedido.lista} (${saida.linhas} linha(s)) foi entregue, mas a linha na tabela exportacao não entrou: ${erro instanceof Error ? erro.message : String(erro)}. Apague o arquivo que saiu e tire a lista de novo; se for usá-lo assim mesmo, anote à mão quando e qual lista saiu.`,
+    );
+  }
+  return saida;
+}
+
+/** Abre o banco para a exportação, sem criar um vazio, esperando a vez quando o serviço está escrevendo. */
+export function abrirBanco(caminho: string, esperaMs: number = ESPERA_DO_BANCO_MS): Database {
+  if (!existsSync(caminho)) throw new Error(`o banco não existe: ${caminho}`);
+  const banco = new Database(caminho, { readwrite: true, create: false });
+  banco.run(`PRAGMA busy_timeout = ${Math.max(0, Math.trunc(esperaMs))}`);
+  return banco;
+}
+
+/** O repositório git em que o caminho cairia, se houver: a pasta acima que tem `.git`. */
+export function repositorioDe(caminho: string): string | null {
+  let pasta = dirname(resolve(caminho));
+  for (;;) {
+    if (existsSync(join(pasta, ".git"))) return pasta;
+    const acima = dirname(pasta);
+    if (acima === pasta) return null;
+    pasta = acima;
+  }
 }
 
 /** Escreve o arquivo só para o dono, mesmo que ele já existisse com outro modo. */
@@ -276,58 +364,68 @@ export function gravarArquivo(caminho: string, texto: string): void {
   }
 }
 
-function opcao(argumentos: readonly string[], nome: string): string | undefined {
-  const junto = argumentos.find((a) => a.startsWith(`${nome}=`));
-  if (junto) return junto.slice(nome.length + 1);
-  const i = argumentos.indexOf(nome);
-  if (i < 0) return undefined;
-  const valor = argumentos[i + 1];
-  if (valor === undefined || valor.startsWith("--")) throw new Error(`falta o valor de ${nome}`);
-  return valor;
-}
-
 const USO = "uso: bun run src/exportar.ts boletim|contato [--desde AAAA-MM-DD] [--saida arquivo.csv] [--retirados-desde AAAA-MM-DD] [--anterior lista-antiga.csv] [--saida-retirados arquivo.csv] [--banco arquivo]";
 
 export interface Ambiente {
   readonly env?: Record<string, string | undefined>;
   /** Para onde vai a lista quando não há --saida. */
   readonly saidaPadrao?: (texto: string) => void;
+  /** A saída padrão é um terminal? Redirecionada para arquivo ou para outro programa, não é. */
+  readonly saidaEhTerminal?: boolean;
   /** Avisos e resumo: nunca trazem e-mail. */
   readonly aviso?: (texto: string) => void;
   readonly agora?: Date;
+  /** Quanto esperar pela vez de escrever no banco. Só os testes mudam. */
+  readonly esperaMs?: number;
 }
 
 /** A linha de comando. Lança erro com a explicação; quem chama decide o código de saída. */
 export function principal(argumentos: readonly string[], ambiente: Ambiente = {}): Exportacao {
   const saidaPadrao = ambiente.saidaPadrao ?? ((texto) => void process.stdout.write(texto));
+  const saidaEhTerminal = ambiente.saidaEhTerminal ?? process.stdout.isTTY === true;
   const aviso = ambiente.aviso ?? ((texto) => console.error(texto));
-  const lista = argumentos[0];
-  if (lista !== "boletim" && lista !== "contato") throw new Error(USO);
-  const caminho = opcao(argumentos, "--banco") ?? ((ambiente.env ?? process.env).CONTA_BANCO?.trim() || "./conta.sqlite");
-  if (!existsSync(caminho)) throw new Error(`o banco não existe: ${caminho}`);
-  const saida = opcao(argumentos, "--saida");
-  const retiradosDesde = opcao(argumentos, "--retirados-desde");
-  const arquivoAnterior = opcao(argumentos, "--anterior");
+  const { valores, posicionais } = lerOpcoes(argumentos, ["--desde", "--saida", "--retirados-desde", "--anterior", "--saida-retirados", "--banco"], [], USO);
+  const lista = posicionais[0];
+  if (posicionais.length !== 1 || (lista !== "boletim" && lista !== "contato")) throw new Error(USO);
+  const caminho = valores.get("--banco") ?? ((ambiente.env ?? process.env).CONTA_BANCO?.trim() || "./conta.sqlite");
+  const saida = valores.get("--saida");
+  const retiradosDesde = valores.get("--retirados-desde");
+  const arquivoAnterior = valores.get("--anterior");
   const querRetirados = retiradosDesde !== undefined || arquivoAnterior !== undefined;
-  const saidaRetirados = opcao(argumentos, "--saida-retirados") ?? (saida ? saida.replace(/\.csv$/i, "") + ".retirados.csv" : undefined);
+  const saidaRetirados = valores.get("--saida-retirados") ?? (saida ? saida.replace(/\.csv$/i, "") + ".retirados.csv" : undefined);
   if (querRetirados && !saidaRetirados) {
     throw new Error("a lista de retirados precisa de um arquivo: use --saida (ela sai ao lado, com .retirados.csv) ou --saida-retirados");
   }
   if (saidaRetirados !== undefined && saidaRetirados === saida) throw new Error("--saida e --saida-retirados apontam para o mesmo arquivo");
+  // Redirecionada (`> arquivo`), a saída padrão criaria um arquivo aberto a todos, talvez
+  // dentro do repositório. A lista só vai para a saída padrão para ser lida na tela.
+  if (!saida && !saidaEhTerminal) {
+    throw new Error("sem --saida a lista só aparece no terminal, e a saída está redirecionada. Use --saida arquivo.csv: o arquivo sai com modo 600.");
+  }
+  for (const arquivo of [saida, querRetirados ? saidaRetirados : undefined]) {
+    const repositorio = arquivo === undefined ? null : repositorioDe(arquivo);
+    if (repositorio) {
+      throw new Error(`${arquivo} fica dentro de um repositório git (${repositorio}). A lista tem e-mail de pessoas e não pode ir para o repositório: escolha uma pasta fora dele.`);
+    }
+  }
   const anterior = arquivoAnterior === undefined ? undefined : readFileSync(arquivoAnterior, "utf8");
 
-  const banco = new Database(caminho, { readwrite: true, create: false });
+  const banco = abrirBanco(caminho, ambiente.esperaMs);
   try {
-    // O serviço escreve no mesmo banco: espera a vez em vez de falhar na primeira tentativa.
-    banco.run("PRAGMA busy_timeout = 5000");
-    const feito = exportar(banco, { lista, desde: opcao(argumentos, "--desde"), retiradosDesde, anterior, agora: ambiente.agora }, (pronto) => {
+    const feito = exportar(banco, { lista, desde: valores.get("--desde"), retiradosDesde, anterior, agora: ambiente.agora }, (pronto) => {
       if (saida) gravarArquivo(saida, pronto.csv);
       else saidaPadrao(pronto.csv);
       if (pronto.retirados && saidaRetirados) gravarArquivo(saidaRetirados, pronto.retirados.csv);
     });
     aviso(`[exportar] lista ${lista}: ${feito.linhas} pessoa(s) com o aceite ligado agora${saida ? `, em ${saida} (modo 600)` : ""}. Registrado em exportacao.`);
+    if (feito.recusados > 0) {
+      aviso(`[exportar] ATENÇÃO: ${feito.recusados} pessoa(s) com o aceite ligado ficaram FORA da lista: o e-mail começa com = ou @, ou não tem formato de endereço, e uma planilha o leria como fórmula.`);
+    }
     if (feito.retirados) {
       aviso(`[exportar] retirados: ${feito.retirados.linhas} e-mail(s) a retirar de onde a lista foi posta, em ${saidaRetirados} (modo 600).`);
+      if (feito.retirados.recusados > 0) {
+        aviso(`[exportar] ATENÇÃO: ${feito.retirados.recusados} e-mail(s) ficaram fora da lista de retirados pelo mesmo motivo (formato que uma planilha leria como fórmula).`);
+      }
       if (retiradosDesde !== undefined && arquivoAnterior === undefined) {
         aviso("[exportar] ATENÇÃO: --retirados-desde só alcança quem desligou o aceite. Quem apagou a conta não aparece: o banco não guarda o e-mail de conta apagada. Para pegar também essas pessoas, passe a lista tirada antes em --anterior.");
       }

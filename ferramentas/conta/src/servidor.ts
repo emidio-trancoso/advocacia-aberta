@@ -26,7 +26,7 @@ import { prepararUso, somarUso, resumoDoUso } from "./uso";
 import { conexoesDaPessoa, desconectar } from "./conexoes";
 import { Vez } from "./vez";
 import { corpoGrande, lerInteiro, lerJson, TETO_DA_PAGINA, TETO_DO_OAUTH, TETO_DO_USO } from "./corpo";
-import { atenderPedidoDeCodigo, CAMINHO_DO_CODIGO } from "./pedido-de-codigo";
+import { atenderPedidoDeCodigo, CAMINHO_DO_CODIGO, LimiteDeEnvio } from "./pedido-de-codigo";
 import { lerConfig } from "./config";
 import { paginaAutorizar, paginaConectado, paginaConta, paginaContaApagada, paginaEntrar, paginaNaoEntrou } from "./paginas";
 
@@ -35,7 +35,8 @@ const banco = new Database(config.banco, { create: true });
 banco.run("PRAGMA journal_mode = WAL");
 banco.run("PRAGMA foreign_keys = ON");
 
-const auth = criarAuth(config, banco);
+const limiteDeEnvio = new LimiteDeEnvio();
+const auth = criarAuth(config, banco, limiteDeEnvio);
 
 const vez = new Vez();
 /** Há emissão de token em curso que não terminou no prazo: nada foi desfeito, a pessoa tenta de novo. */
@@ -136,7 +137,7 @@ const servidor = Bun.serve({
       const inteiro = await lerInteiro(req, TETO_DO_OAUTH);
       return inteiro ? vez.emitir(() => auth.handler(inteiro)) : corpoGrande();
     }
-    if (caminho === CAMINHO_DO_CODIGO) return atenderPedidoDeCodigo(() => auth.handler(req));
+    if (caminho === CAMINHO_DO_CODIGO) return atenderPedidoDeCodigo(req, limiteDeEnvio, (inteiro) => auth.handler(inteiro));
     if (caminho.startsWith("/api/auth/")) return auth.handler(req);
     if (req.method === "GET" && DESCOBERTA_OAUTH.has(caminho)) return metadadosOAuth(req);
     if (req.method === "GET" && DESCOBERTA_OIDC.has(caminho)) return metadadosOidc(req);

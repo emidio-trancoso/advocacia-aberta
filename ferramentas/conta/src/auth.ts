@@ -45,8 +45,7 @@ export function dadosDaPessoaNoToken(info: {
   };
 }
 
-export function criarAuth(config: Config, banco: Database) {
-  const limiteDeEnvio = new LimiteDeEnvio();
+export function criarAuth(config: Config, banco: Database, limiteDeEnvio = new LimiteDeEnvio()) {
   return betterAuth({
     appName: "Advocacia Aberta",
     baseURL: config.url,

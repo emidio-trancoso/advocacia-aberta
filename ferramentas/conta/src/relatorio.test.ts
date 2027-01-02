@@ -9,7 +9,7 @@ import { prepararEntrada, registrarEntrada } from "./entrada";
 import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { abrirParaLeitura, emTexto, lerOpcoes, mediana, montarRelatorio, percentil, principal, rotuloDaConta, segundaDaSemana, somarDias } from "./relatorio";
+import { abrirParaLeitura, emTexto, paraCircular, lerOpcoes, mediana, montarRelatorio, percentil, principal, rotuloDaConta, segundaDaSemana, somarDias } from "./relatorio";
 import { prepararUso, registrarUso, somarUso } from "./uso";
 
 // 2027-01-15 é uma sexta-feira; meio-dia em Brasília.
@@ -132,7 +132,7 @@ describe("relatório das contas", () => {
       { ferramenta: "buscar_legislacao", consultas: 1, na_janela: 1 },
     ]);
     expect(r.uso.por_programa).toEqual([
-      { programa: "Claude", consultas: 63, na_janela: 13 },
+      { programa: "claude.ai", consultas: 63, na_janela: 13 },
       { programa: "ChatGPT", consultas: 1, na_janela: 1 },
     ]);
     expect(r.uso.por_dia.filter((d) => d.consultas > 0)).toEqual([
@@ -235,17 +235,101 @@ describe("relatório das contas", () => {
     expect(r.saidas.assistentes_desconectados_total).toBe(5);
     expect(r.saidas.assistentes_desconectados_na_janela).toBe(4);
     expect(r.saidas.desconectados_por_dia).toEqual([
-      { dia: "2027-01-10", programa: "chatgpt", desconexoes: 1 },
-      { dia: "2027-01-10", programa: "claude", desconexoes: 2 },
-      { dia: "2027-01-14", programa: "chatgpt", desconexoes: 1 },
+      { dia: "2027-01-10", programa: "ChatGPT", desconexoes: 1 },
+      { dia: "2027-01-10", programa: "claude.ai", desconexoes: 2 },
+      { dia: "2027-01-14", programa: "ChatGPT", desconexoes: 1 },
     ]);
     expect(r.saidas.desconectados_por_programa).toEqual([
-      { programa: "claude", desconexoes: 3, na_janela: 2 },
-      { programa: "chatgpt", desconexoes: 2, na_janela: 2 },
+      { programa: "claude.ai", desconexoes: 3, na_janela: 2 },
+      { programa: "ChatGPT", desconexoes: 2, na_janela: 2 },
     ]);
     // Apagar a conta desfaz as conexões dela, e não entra aqui.
     apagarConta(b, bia, AGORA.getTime());
     expect(montarRelatorio(b, { agora: AGORA }).saidas.assistentes_desconectados_total).toBe(5);
+  });
+
+  test("nome de programa que não é do vocabulário não aparece no relatório: soma em outros, no uso e nas desconexões", async () => {
+    const { b, ana, bia, usar } = await cenario();
+    // O conector entrega o programa já classificado; se chegar texto livre, ele não sai.
+    usar(ana, "2027-01-15", "buscar_tese", "Assistente de ana@exemplo.test", 2);
+    usar(bia, "2027-01-15", "buscar_tese", "Bia Souza", 3);
+    usar(bia, "2027-01-15", "buscar_tese", "Claude Code", 4);
+    usar(bia, "2027-01-15", "buscar_tese", "outro", 1);
+    // Banco que ainda tem linha do contador com o nome declarado (lido antes de o serviço subir de novo).
+    b.run("INSERT INTO desconexoes_por_dia VALUES ('2027-01-14', 'Assistente de ana@exemplo.test', 2), ('2027-01-14', 'outros', 1), ('2027-01-14', 'Google', 1)");
+    const r = montarRelatorio(b, { dias: 14, agora: AGORA });
+    expect(r.uso.por_programa).toEqual([
+      { programa: "claude.ai", consultas: 63, na_janela: 23 },
+      { programa: "outros", consultas: 6, na_janela: 6 },
+      { programa: "Claude Code", consultas: 4, na_janela: 4 },
+      { programa: "ChatGPT", consultas: 1, na_janela: 1 },
+    ]);
+    expect(r.saidas.desconectados_por_dia).toEqual([
+      { dia: "2027-01-14", programa: "Gemini", desconexoes: 1 },
+      { dia: "2027-01-14", programa: "outros", desconexoes: 3 },
+    ]);
+    expect(r.saidas.desconectados_por_programa).toEqual([
+      { programa: "outros", desconexoes: 3, na_janela: 3 },
+      { programa: "Gemini", desconexoes: 1, na_janela: 1 },
+    ]);
+    for (const saida of [emTexto(r), JSON.stringify(r), emTexto(paraCircular(r))]) {
+      expect(saida).not.toContain("exemplo.test");
+      expect(saida).not.toContain("Souza");
+    }
+  });
+
+  test("--para-circular: criadas, apagadas e desconexões saem por semana, e célula menor que 5 sai como <5; sem a opção nada muda", async () => {
+    const c = await cenario();
+    // Seis contas criadas na semana de 4 de janeiro e apagadas na de 11: conta apagada não
+    // entra nas criadas, que contam as contas que existem.
+    const novas = await Promise.all(Array.from({ length: 6 }, (_, i) => c.pessoa(`n${i}`, `2027-01-0${5 + (i % 3)}T12:00:00Z`)));
+    for (const [i, id] of novas.entries()) apagarConta(c.b, id, Date.parse(`2027-01-1${1 + (i % 2)}T15:00:00Z`));
+    apagarConta(c.b, c.davi, Date.parse("2027-01-06T15:00:00Z"));
+    for (let i = 0; i < 5; i++) {
+      await c.conectar(c.eva, "claude");
+      desconectar(c.b, c.eva, "claude", new Date(`2027-01-1${1 + (i % 3)}T15:00:00Z`));
+    }
+    desconectar(c.b, c.caio, "chatgpt", new Date("2027-01-12T15:00:00Z"));
+    const completo = montarRelatorio(c.b, { dias: 14, agora: AGORA });
+    const circular = paraCircular(completo);
+
+    // Sem a opção: por dia, com os números.
+    expect(completo.saidas.contas_apagadas_por_dia).toEqual([
+      { dia: "2027-01-06", contas: 1 },
+      { dia: "2027-01-11", contas: 3 },
+      { dia: "2027-01-12", contas: 3 },
+    ]);
+    expect("para_circular" in completo).toBe(false);
+
+    // Com a opção: por semana, e nada abaixo de 5 aparece.
+    expect(circular.para_circular).toBe(true);
+    expect("criadas_por_dia" in circular.contas).toBe(false);
+    expect(circular.contas.criadas_por_semana).toEqual([
+      { semana_de: "2026-12-28", contas: "<5" },
+      { semana_de: "2027-01-04", contas: "<5" },
+      { semana_de: "2027-01-11", contas: "<5" },
+    ]);
+    expect("contas_apagadas_por_dia" in circular.saidas).toBe(false);
+    expect("desconectados_por_dia" in circular.saidas).toBe(false);
+    expect(circular.saidas.contas_apagadas_por_semana).toEqual([
+      { semana_de: "2027-01-04", contas: "<5" },
+      { semana_de: "2027-01-11", contas: 6 },
+    ]);
+    expect(circular.saidas.desconectados_por_semana).toEqual([
+      { semana_de: "2027-01-11", programa: "ChatGPT", desconexoes: "<5" },
+      { semana_de: "2027-01-11", programa: "claude.ai", desconexoes: 5 },
+    ]);
+    expect(circular.saidas.desconectados_por_programa).toEqual([
+      { programa: "claude.ai", desconexoes: 5, na_janela: 5 },
+      { programa: "ChatGPT", desconexoes: "<5", na_janela: "<5" },
+    ]);
+    expect(circular.limites.at(-1)).toContain("Versão para circular");
+    // O resto é o mesmo relatório.
+    expect(circular.uso).toEqual(completo.uso);
+    expect(circular.ativacao).toEqual(completo.ativacao);
+    const texto = emTexto(circular);
+    expect(texto).toMatch(/contas_apagadas_por_semana\n +semana_de +contas\n +2027-01-04 +<5\n +2027-01-11 +6\n/);
+    expect(texto).not.toContain("criadas_por_dia");
   });
 
   test("tempo até a primeira consulta em horas: mediana, primeira hora, primeiro dia, e quem fica de fora", async () => {
@@ -418,6 +502,13 @@ describe("relatório das contas", () => {
       expect(JSON.parse(principal(["--banco", arquivo, "--json"], { env: {}, agora: AGORA })).contas.total).toBe(5);
       // Nome errado não vira "30 dias" em silêncio.
       expect(() => principal(["--dia", "7"], { env })).toThrow("opção desconhecida: --dia");
+      // --para-circular vale no texto e no JSON; sem ela, a saída continua a de antes.
+      const circular = JSON.parse(principal(["--json", "--para-circular"], { env, agora: AGORA })) as { para_circular?: boolean; contas: Record<string, unknown> };
+      expect(circular.para_circular).toBe(true);
+      expect(Object.keys(circular.contas)).not.toContain("criadas_por_dia");
+      expect(principal(["--para-circular"], { env, agora: AGORA })).toContain("<5");
+      expect(principal([], { env, agora: AGORA })).not.toContain("<5");
+      expect(Object.keys((JSON.parse(principal(["--json"], { env, agora: AGORA })) as { contas: Record<string, unknown> }).contas)).toContain("criadas_por_dia");
       expect(() => principal(["--dias", "sete"], { env })).toThrow("--dias inválido");
       expect(() => principal(["boletim"], { env })).toThrow("argumento a mais");
       const outro = join(raiz, "nao-existe.sqlite");

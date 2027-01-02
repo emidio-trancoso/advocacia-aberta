@@ -3,11 +3,12 @@
  * aceitaram e quantas saíram. Só números: não sai e-mail, nome nem identificador de
  * ninguém.
  *
- *   bun run src/relatorio.ts [--dias N] [--json] [--banco arquivo]
+ *   bun run src/relatorio.ts [--dias N] [--json] [--para-circular] [--banco arquivo]
  *
  *   --dias N    janela das séries por dia e por semana (padrão: 30, contando hoje)
  *   --json      o mesmo relatório em JSON, com as mesmas chaves da saída de texto
  *   --banco     o banco a ler (padrão: CONTA_BANCO, como no serviço; depois ./conta.sqlite)
+ *   --para-circular  para mandar a alguém: contas criadas, apagadas e desconexões saem por semana, e célula menor que 5 sai como "<5"
  *
  * O banco é aberto só para leitura e nada é gravado. Os dias são os de Brasília, como na
  * contagem de uso e na tela da conta.
@@ -15,7 +16,7 @@
  * De onde vem cada número que o banco antes não permitia tirar:
  *
  * - Contas apagadas: contador por dia, sem identificador (`apagadas_por_dia`, apagar.ts).
- * - Assistentes desconectados: contador por dia e por nome do programa
+ * - Assistentes desconectados: contador por dia e por categoria do programa
  *   (`desconexoes_por_dia`, conexoes.ts).
  * - Tempo até a primeira consulta, em horas: o instante em que chegou o primeiro lote com
  *   uso da conta (`uso_instante`, uso.ts).
@@ -34,6 +35,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { existsSync } from "node:fs";
 import { FINALIDADES, type Finalidade } from "./aceites";
 import { temTabela, valorInterno } from "./interno";
+import { categoriaDoPrograma } from "./programa";
 import { diaDeBrasilia } from "./uso";
 
 const HORA_MS = 3_600_000;
@@ -279,6 +281,20 @@ export function montarRelatorio(banco: Database, opcoes: Opcoes = {}): Relatorio
           )
           .all(inicio)
       : [];
+  // O programa de cada consulta chega do conector já classificado (`familiaDoCliente`, em
+  // identidade.ts do conector), mas este serviço guarda o texto que recebeu. Na saída vale
+  // a categoria: o que não é do vocabulário soma em `outros`.
+  const somaPorPrograma = new Map<string, { consultas: number; na_janela: number }>();
+  for (const l of serie("programa")) {
+    const categoria = categoriaDoPrograma(l.nome);
+    const soma = somaPorPrograma.get(categoria) ?? { consultas: 0, na_janela: 0 };
+    soma.consultas += l.consultas;
+    soma.na_janela += l.na_janela;
+    somaPorPrograma.set(categoria, soma);
+  }
+  const usoPorPrograma = [...somaPorPrograma]
+    .map(([programa, soma]) => ({ programa, ...soma }))
+    .sort((a, b) => b.consultas - a.consultas || a.programa.localeCompare(b.programa));
   const usoNoDia = new Map(
     (temUso
       ? banco
@@ -323,9 +339,19 @@ export function montarRelatorio(banco: Database, opcoes: Opcoes = {}): Relatorio
     ? banco.query<{ dia: string; contas: number }, []>("SELECT dia, quantas AS contas FROM apagadas_por_dia ORDER BY dia").all()
     : [];
   const temDesconexoes = temTabela(banco, "desconexoes_por_dia");
-  const desconexoes = temDesconexoes
-    ? banco.query<{ dia: string; programa: string; desconexoes: number }, []>("SELECT dia, programa, quantas AS desconexoes FROM desconexoes_por_dia ORDER BY dia, programa").all()
-    : [];
+  // O programa sai sempre pela categoria (programa.ts), mesmo que o banco lido ainda tenha
+  // um rótulo antigo, de antes de o serviço subir com o vocabulário fechado.
+  const desconexoesNoDia = new Map<string, { dia: string; programa: string; desconexoes: number }>();
+  if (temDesconexoes) {
+    for (const l of banco.query<{ dia: string; programa: string; desconexoes: number }, []>("SELECT dia, programa, quantas AS desconexoes FROM desconexoes_por_dia").all()) {
+      const programa = categoriaDoPrograma(l.programa);
+      const chave = `${l.dia}\n${programa}`;
+      const soma = desconexoesNoDia.get(chave) ?? { dia: l.dia, programa, desconexoes: 0 };
+      soma.desconexoes += l.desconexoes;
+      desconexoesNoDia.set(chave, soma);
+    }
+  }
+  const desconexoes = [...desconexoesNoDia.values()].sort((a, b) => a.dia.localeCompare(b.dia) || a.programa.localeCompare(b.programa));
   const naJanela = <T extends { readonly dia: string }>(linhas: readonly T[]) => linhas.filter((l) => l.dia >= inicio && l.dia <= hoje);
   const porPrograma = new Map<string, { desconexoes: number; na_janela: number }>();
   for (const l of desconexoes) {
@@ -344,7 +370,7 @@ export function montarRelatorio(banco: Database, opcoes: Opcoes = {}): Relatorio
   } else {
     limites.push(
       `Contas apagadas e assistentes desconectados são contados desde ${contadasDesde ?? "o dia em que o serviço subiu com os contadores"}: o que saiu antes não está nos totais.`,
-      "Assistentes desconectados: conta cada desconexão, não cada pessoa, e o nome é o que o programa declarou ao se registrar. Apagar a conta não entra aqui; entra em contas apagadas.",
+      "Assistentes desconectados: conta cada desconexão, não cada pessoa. O programa sai por categoria: os assistentes conhecidos pelo nome exato com que se registram, e `outros` para todo o resto; o nome declarado não é guardado. Apagar a conta não entra aqui; entra em contas apagadas.",
     );
   }
   if (!temTabela(banco, "uso_instante")) {
@@ -395,7 +421,7 @@ export function montarRelatorio(banco: Database, opcoes: Opcoes = {}): Relatorio
       consultas_na_janela: usoPorDia.reduce((soma, d) => soma + d.consultas, 0),
       por_conta: { contas_com_uso: totais.length, mediana: mediana(totais), p90: percentil(totais, 90), maximo: totais.length ? Math.max(...totais) : 0 },
       por_ferramenta: serie("ferramenta").map((l) => ({ ferramenta: l.nome, consultas: l.consultas, na_janela: l.na_janela })),
-      por_programa: serie("programa").map((l) => ({ programa: l.nome, consultas: l.consultas, na_janela: l.na_janela })),
+      por_programa: usoPorPrograma,
       maiores_contas: [...usoPorConta]
         .sort((a, b) => b.consultas - a.consultas || b.dias - a.dias)
         .slice(0, 10)
@@ -424,6 +450,63 @@ export function montarRelatorio(banco: Database, opcoes: Opcoes = {}): Relatorio
   };
 }
 
+/** Abaixo disto, a célula sai como "<5" no relatório para circular. */
+export const MENOR_CELULA = 5;
+export type Celula = number | "<5";
+const celulaParaCircular = (n: number): Celula => (n < MENOR_CELULA ? "<5" : n);
+
+/** O relatório para circular: as mesmas seções, com as tabelas de poucas pessoas por semana e mascaradas. */
+export type RelatorioParaCircular = Omit<Relatorio, "contas" | "saidas"> & {
+  readonly para_circular: true;
+  readonly contas: Omit<Relatorio["contas"], "criadas_por_dia" | "criadas_por_semana"> & {
+    readonly criadas_por_semana: readonly { readonly semana_de: string; readonly contas: Celula }[];
+  };
+  readonly saidas: Omit<Relatorio["saidas"], "contas_apagadas_por_dia" | "desconectados_por_dia" | "desconectados_por_programa"> & {
+    readonly contas_apagadas_por_semana: readonly { readonly semana_de: string; readonly contas: Celula }[];
+    readonly desconectados_por_programa: readonly { readonly programa: string; readonly desconexoes: Celula; readonly na_janela: Celula }[];
+    readonly desconectados_por_semana: readonly { readonly semana_de: string; readonly programa: string; readonly desconexoes: Celula }[];
+  };
+};
+
+/**
+ * A versão do relatório para mandar a alguém (`--para-circular`). Nas tabelas em que uma
+ * linha pode ser uma pessoa só — contas criadas, contas apagadas e desconexões — os dias
+ * viram semanas (a que começa na segunda-feira) e toda célula menor que 5, o zero
+ * inclusive, sai como "<5". O resto do relatório não muda.
+ */
+export function paraCircular(relatorio: Relatorio): RelatorioParaCircular {
+  const porSemana = <T extends { readonly dia: string }>(linhas: readonly T[], chave: (linha: T) => string, valor: (linha: T) => number) => {
+    const somas = new Map<string, { semana_de: string; linha: T; soma: number }>();
+    for (const linha of linhas) {
+      const semana_de = segundaDaSemana(linha.dia);
+      const id = `${semana_de}\n${chave(linha)}`;
+      const atual = somas.get(id) ?? { semana_de, linha, soma: 0 };
+      atual.soma += valor(linha);
+      somas.set(id, atual);
+    }
+    return [...somas.values()];
+  };
+  const { criadas_por_dia: _criadasPorDia, criadas_por_semana, ...contas } = relatorio.contas;
+  const { contas_apagadas_por_dia, desconectados_por_dia, desconectados_por_programa, ...saidas } = relatorio.saidas;
+  return {
+    ...relatorio,
+    para_circular: true,
+    contas: { ...contas, criadas_por_semana: criadas_por_semana.map((l) => ({ semana_de: l.semana_de, contas: celulaParaCircular(l.contas) })) },
+    saidas: {
+      ...saidas,
+      contas_apagadas_por_semana: porSemana(contas_apagadas_por_dia, () => "", (l) => l.contas).map((s) => ({ semana_de: s.semana_de, contas: celulaParaCircular(s.soma) })),
+      desconectados_por_programa: desconectados_por_programa.map((l) => ({ programa: l.programa, desconexoes: celulaParaCircular(l.desconexoes), na_janela: celulaParaCircular(l.na_janela) })),
+      desconectados_por_semana: porSemana(desconectados_por_dia, (l) => l.programa, (l) => l.desconexoes)
+        .sort((a, b) => a.semana_de.localeCompare(b.semana_de) || a.linha.programa.localeCompare(b.linha.programa))
+        .map((s) => ({ semana_de: s.semana_de, programa: s.linha.programa, desconexoes: celulaParaCircular(s.soma) })),
+    },
+    limites: [
+      ...relatorio.limites,
+      `Versão para circular: contas criadas, contas apagadas e desconexões saem por semana (a que começa na segunda-feira), e célula menor que ${MENOR_CELULA} sai como "<5", o zero inclusive.`,
+    ],
+  };
+}
+
 const ehLista = (valor: unknown): valor is readonly Record<string, unknown>[] => Array.isArray(valor);
 const celula = (valor: unknown): string => (valor === null || valor === undefined ? "não dá para medir" : String(valor));
 
@@ -434,12 +517,12 @@ function tabela(linhas: readonly Record<string, unknown>[], recuo: string): stri
   const largura = colunas.map((c) => Math.max(c.length, ...linhas.map((l) => celula(l[c]).length)));
   const linha = (valores: readonly unknown[], numeros: readonly boolean[]) =>
     recuo + valores.map((v, i) => (numeros[i] ? celula(v).padStart(largura[i]!) : celula(v).padEnd(largura[i]!))).join("  ").trimEnd();
-  const numeros = colunas.map((c) => typeof linhas[0]![c] === "number");
+  const numeros = colunas.map((c) => typeof linhas[0]![c] === "number" || linhas[0]![c] === "<5");
   return [linha(colunas, numeros), ...linhas.map((l) => linha(colunas.map((c) => l[c]), numeros))];
 }
 
 /** O relatório em texto, com as mesmas chaves do JSON. */
-export function emTexto(relatorio: Relatorio): string {
+export function emTexto(relatorio: Relatorio | RelatorioParaCircular): string {
   const saida: string[] = [`Relatório das contas — ${relatorio.hoje} (dia de Brasília), janela de ${relatorio.dias} dia(s)`];
   const bloco = (objeto: Record<string, unknown>, recuo: string) => {
     const simples = Object.entries(objeto).filter(([, v]) => v === null || typeof v !== "object");
@@ -510,18 +593,19 @@ export function abrirParaLeitura(caminho: string): Database {
   return banco;
 }
 
-const USO = "uso: bun run src/relatorio.ts [--dias N] [--json] [--banco arquivo]";
+const USO = "uso: bun run src/relatorio.ts [--dias N] [--json] [--para-circular] [--banco arquivo]";
 
 /** A linha de comando: devolve o relatório já no formato pedido. Lança erro com a explicação. */
 export function principal(argumentos: readonly string[], ambiente: { readonly env?: Record<string, string | undefined>; readonly agora?: Date } = {}): string {
-  const { valores, ligadas, posicionais } = lerOpcoes(argumentos, ["--dias", "--banco"], ["--json"], USO);
+  const { valores, ligadas, posicionais } = lerOpcoes(argumentos, ["--dias", "--banco"], ["--json", "--para-circular"], USO);
   if (posicionais.length > 0) throw new Error(`argumento a mais: ${posicionais[0]}\n${USO}`);
   const caminho = valores.get("--banco") ?? ((ambiente.env ?? process.env).CONTA_BANCO?.trim() || "./conta.sqlite");
   const dias = Number(valores.get("--dias") ?? 30);
   const banco = abrirParaLeitura(caminho);
   try {
     // Uma transação só: todos os números saem do mesmo instante do banco.
-    const relatorio = banco.transaction(() => montarRelatorio(banco, { dias, agora: ambiente.agora }))();
+    const completo = banco.transaction(() => montarRelatorio(banco, { dias, agora: ambiente.agora }))();
+    const relatorio = ligadas.has("--para-circular") ? paraCircular(completo) : completo;
     return ligadas.has("--json") ? JSON.stringify(relatorio, null, 2) : emTexto(relatorio);
   } finally {
     banco.close();

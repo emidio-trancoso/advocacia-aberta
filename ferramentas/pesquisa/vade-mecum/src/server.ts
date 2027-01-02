@@ -389,9 +389,9 @@ Use para verificar o texto exato de um dispositivo legal antes de citar.`,
         {
           name: "buscar_novidades",
           title: "Ver o que mudou, por área e por data",
-          description: `Lista o que mudou no Direito desde janeiro de 2026, da mais nova para a mais antiga: leis federais publicadas ou que passaram a valer (resumo, como era, como ficou, desde quando vale), temas do STJ e decisões do STF, com data, situação e link oficial. Filtra por área, período e fonte.
+          description: `Lista o que mudou no Direito desde janeiro de 2026, da mais nova para a mais antiga: leis federais publicadas ou que passaram a valer (resumo, como era, como ficou, desde quando vale), temas do STJ e decisões do STF, com data, situação e link oficial. Mostra também quando o STF adiou o início de uma lei. Filtra por área, período e fonte.
 
-Use quando a pessoa perguntar por novidade: "o que mudou na lei hoje?", "o que entrou na base hoje?", "o que mudou em Direito do Trabalho este mês?", "que lei saiu em 30 de julho?", "o que o STJ decidiu em tributário em dezembro?", "o que mudou no CPC?". Sem datas, traz as mais recentes. Para um dia só, repita a mesma data em \`de\` e \`ate\`.
+Use quando a pessoa perguntar por novidade: "o que mudou na lei hoje?", "o que entrou na base hoje?", "o que mudou em Direito do Trabalho este mês?", "que lei saiu em 30 de julho?", "o que o STJ decidiu em tributário em dezembro?", "o que mudou no CPC?"; e também se uma regra já vale: "a CBS já começou?", "ainda se paga PIS e Cofins?", "quando entra em vigor a licença-paternidade nova?". Sem datas, traz as mais recentes. Para um dia só, repita a mesma data em \`de\` e \`ate\`.
 
 Cada item informa se a lei já vale e se o tema já tem tese. O resumo da lei é escrito por IA. O texto dos artigos está em buscar_legislacao.`,
           annotations: { ...ANOTACOES_LEITURA, title: "Ver o que mudou, por área e por data" },

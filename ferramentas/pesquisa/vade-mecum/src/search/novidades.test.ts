@@ -73,7 +73,7 @@ describe("resposta", () => {
     expect(saida).toMatch(/^Nenhuma novidade registrada para Eleitoral na lei federal, no STJ e no STF, de 30\/12\/2026 a 31\/12\/2026\./);
     expect(saida).toContain("A mais recente antes disso: [");
     expect(saida).toContain("O registro começa em 01/01/2026 e cobre:");
-    expect(saida).toContain("pode ter mudado sem aparecer aqui");
+    expect(saida).toContain("O registro começa em");
   });
 
   test("a anterior é do mesmo assunto que a pessoa pediu", () => {

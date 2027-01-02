@@ -12,28 +12,31 @@
  * O banco é aberto só para leitura e nada é gravado. Os dias são os de Brasília, como na
  * contagem de uso e na tela da conta.
  *
- * O que o banco guarda limita o que dá para medir, e o relatório diz onde:
+ * De onde vem cada número que o banco antes não permitia tirar:
  *
- * - A contagem de uso é por dia (uso.ts): não há hora de cada consulta. O tempo entre
- *   criar a conta e a primeira consulta sai em dias, não em horas.
- * - Conta apagada leva junto tudo o que era dela. Fica só o identificador, por cerca de
- *   65 minutos (apagar.ts). O relatório conta o que ainda está lá; não há total histórico.
- * - Desconectar um assistente apaga a autorização e os tokens (conexoes.ts) e não deixa
- *   registro. O que dá para ver é a conta que tem consulta somada e nenhum assistente
- *   conectado agora.
- * - As dez contas de maior uso aparecem por um rótulo que muda a cada execução (resumo
- *   do identificador com um sal sorteado na hora): serve para ler uma execução, não para
- *   acompanhar alguém de um relatório para outro.
+ * - Contas apagadas: contador por dia, sem identificador (`apagadas_por_dia`, apagar.ts).
+ * - Assistentes desconectados: contador por dia e por nome do programa
+ *   (`desconexoes_por_dia`, conexoes.ts).
+ * - Tempo até a primeira consulta, em horas: o instante em que chegou o primeiro lote com
+ *   uso da conta (`uso_instante`, uso.ts).
+ * - Forma de entrada: gravada na criação da conta (`entrada_original`, entrada.ts).
+ *
+ * O que continua limitado sai no bloco "limites" da saída, só quando vale para o banco
+ * lido: o dia em que os contadores começaram, as contas anteriores a esses registros e a
+ * precisão da hora (a da chegada do lote, não a de cada consulta). As dez contas de maior
+ * uso aparecem por um rótulo que muda a cada execução (resumo do identificador com um sal
+ * sorteado na hora): serve para ler uma execução, não para acompanhar alguém de um
+ * relatório para outro.
  */
 
 import { Database } from "bun:sqlite";
 import { createHash, randomBytes } from "node:crypto";
 import { existsSync } from "node:fs";
 import { FINALIDADES, type Finalidade } from "./aceites";
+import { temTabela, valorInterno } from "./interno";
 import { diaDeBrasilia } from "./uso";
 
-/** Igual ao prazo de apagar.ts. Aqui é só para dizer a limitação na saída. */
-const GUARDA_DA_APAGADA_MINUTOS = 65;
+const HORA_MS = 3_600_000;
 
 export interface PorVersao {
   readonly versao: string;
@@ -56,8 +59,17 @@ export interface Relatorio {
   readonly contas: {
     readonly total: number;
     readonly criadas_na_janela: number;
-    /** `null` quando o banco não tem a tabela que distingue as entradas. */
-    readonly por_forma_de_entrada: { readonly google: number; readonly codigo_por_email: number } | null;
+    /**
+     * Pela forma gravada na criação da conta. Conta sem esse registro (anterior a ele) é
+     * contada pelo método antigo: com vínculo com o Google, Google; sem, código.
+     * `null` quando o banco não tem nem o registro nem a tabela dos vínculos.
+     */
+    readonly por_forma_de_entrada: {
+      readonly google: number;
+      readonly codigo_por_email: number;
+      readonly contas_pelo_registro_da_criacao: number;
+      readonly contas_pelo_metodo_antigo: number;
+    } | null;
     readonly criadas_por_semana: readonly { readonly semana_de: string; readonly contas: number }[];
     readonly criadas_por_dia: readonly { readonly dia: string; readonly contas: number }[];
   };
@@ -72,6 +84,16 @@ export interface Relatorio {
     /** Em dias, porque o uso é guardado por dia. `null` sem nenhuma conta com consulta. */
     readonly dias_medianos_ate_a_primeira_consulta: number | null;
     readonly contas_na_mediana: number;
+    /** Entre criar a conta e a chegada do primeiro lote com uso dela. `null` sem conta com esse instante. */
+    readonly horas_medianas_ate_a_primeira_consulta: number | null;
+    readonly contas_na_mediana_em_horas: number;
+    readonly consultaram_na_primeira_hora: number;
+    /** Nas primeiras 24 horas depois de criar a conta (inclui as da primeira hora). */
+    readonly consultaram_no_primeiro_dia: number;
+    /** Contas com consulta cuja primeira é anterior ao registro do instante: fora da mediana em horas. */
+    readonly contas_com_consulta_sem_hora_da_primeira: number;
+    /** Pelo instante do último lote com uso da conta. */
+    readonly com_consulta_nas_ultimas_24_horas: number;
   };
   readonly uso: {
     readonly consultas_total: number;
@@ -84,20 +106,34 @@ export interface Relatorio {
   };
   readonly aceites: Record<Finalidade, AceiteDaFinalidade> & { readonly com_os_dois_ligados: number };
   readonly saidas: {
+    /** Dia em que os contadores de saída começaram neste banco. `null` se ele ainda não os tem. */
+    readonly contadas_desde: string | null;
+    readonly contas_apagadas_total: number;
+    readonly contas_apagadas_na_janela: number;
+    /** Identificadores guardados por cerca de uma hora para o conector recusar o token antigo. */
     readonly contas_apagadas_ainda_na_guarda: number;
+    readonly assistentes_desconectados_total: number;
+    readonly assistentes_desconectados_na_janela: number;
     readonly contas_com_uso_e_sem_assistente_conectado: number;
+    /** Só os dias da janela em que houve conta apagada. */
+    readonly contas_apagadas_por_dia: readonly { readonly dia: string; readonly contas: number }[];
+    readonly desconectados_por_programa: readonly { readonly programa: string; readonly desconexoes: number; readonly na_janela: number }[];
+    /** Só os dias da janela em que houve desconexão. */
+    readonly desconectados_por_dia: readonly { readonly dia: string; readonly programa: string; readonly desconexoes: number }[];
   };
   readonly limites: readonly string[];
 }
 
-const temTabela = (banco: Database, nome: string): boolean =>
-  banco.query("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?").get(nome) !== null;
-
 /** A biblioteca de login grava data como texto ISO; por garantia, aceita milissegundos. */
-function diaDoValor(valor: unknown): string | null {
+function instanteDoValor(valor: unknown): number | null {
   if (valor === null || valor === undefined || valor === "") return null;
-  const data = new Date(typeof valor === "number" ? valor : String(valor));
-  return Number.isNaN(data.getTime()) ? null : diaDeBrasilia(data);
+  const ms = new Date(typeof valor === "number" ? valor : String(valor)).getTime();
+  return Number.isNaN(ms) ? null : ms;
+}
+
+function diaDoValor(valor: unknown): string | null {
+  const ms = instanteDoValor(valor);
+  return ms === null ? null : diaDeBrasilia(new Date(ms));
 }
 
 /** Soma dias a um dia "AAAA-MM-DD". */
@@ -150,20 +186,38 @@ export function montarRelatorio(banco: Database, opcoes: Opcoes = {}): Relatorio
   // Contas.
   const pessoas = temTabela(banco, "user") ? banco.query<{ id: string; createdAt: unknown }, []>("SELECT id, createdAt FROM user").all() : [];
   const criadaEm = new Map<string, string | null>(pessoas.map((p) => [p.id, diaDoValor(p.createdAt)]));
+  const criadaNoInstante = new Map<string, number | null>(pessoas.map((p) => [p.id, instanteDoValor(p.createdAt)]));
   const criadasNoDia = new Map<string, number>();
   for (const dia of criadaEm.values()) if (dia) criadasNoDia.set(dia, (criadasNoDia.get(dia) ?? 0) + 1);
   const criadasPorDia = janela.map((dia) => ({ dia, contas: criadasNoDia.get(dia) ?? 0 }));
   const semanas = new Map<string, number>();
   for (const { dia, contas } of criadasPorDia) semanas.set(segundaDaSemana(dia), (semanas.get(segundaDaSemana(dia)) ?? 0) + contas);
 
-  // Entrada pelo código por e-mail não cria linha em `account`; a do Google cria. Quem
-  // entrou pelos dois caminhos conta como Google.
+  // Forma de entrada: vale a que foi gravada na criação da conta. Para a conta sem esse
+  // registro, o método antigo: entrada pelo código não cria linha em `account`, a do
+  // Google cria, e quem entrou pelos dois caminhos conta como Google.
   let porEntrada: Relatorio["contas"]["por_forma_de_entrada"] = null;
-  if (temTabela(banco, "account")) {
-    const google = banco
-      .query<{ n: number }, []>("SELECT COUNT(DISTINCT a.userId) AS n FROM account a JOIN user u ON u.id = a.userId WHERE a.providerId = 'google'")
-      .get()!.n;
-    porEntrada = { google, codigo_por_email: pessoas.length - google };
+  const temEntrada = temTabela(banco, "entrada_original");
+  if (temEntrada || temTabela(banco, "account")) {
+    const gravada = new Map(
+      (temEntrada ? banco.query<{ id: string; forma: string }, []>("SELECT user_id AS id, forma FROM entrada_original").all() : []).map((l) => [l.id, l.forma]),
+    );
+    const comGoogle = new Set(
+      (temTabela(banco, "account") ? banco.query<{ id: string }, []>("SELECT DISTINCT userId AS id FROM account WHERE providerId = 'google'").all() : []).map((l) => l.id),
+    );
+    let google = 0;
+    let peloRegistro = 0;
+    for (const { id } of pessoas) {
+      const forma = gravada.get(id);
+      if (forma !== undefined) peloRegistro += 1;
+      if (forma === undefined ? comGoogle.has(id) : forma === "google") google += 1;
+    }
+    porEntrada = {
+      google,
+      codigo_por_email: pessoas.length - google,
+      contas_pelo_registro_da_criacao: peloRegistro,
+      contas_pelo_metodo_antigo: pessoas.length - peloRegistro,
+    };
   }
 
   // Uso, por conta. Só de conta que existe.
@@ -184,6 +238,25 @@ export function montarRelatorio(banco: Database, opcoes: Opcoes = {}): Relatorio
     const criada = criadaEm.get(u.id);
     if (criada) esperas.push(Math.max(0, diasEntre(criada, u.primeiro)));
   }
+
+  // Em horas: do instante em que a conta foi criada ao da chegada do primeiro lote com uso
+  // dela. Só entra a conta que tem os dois instantes.
+  const instantes = new Map(
+    (temTabela(banco, "uso_instante")
+      ? banco.query<{ id: string; primeiro: number | null; ultimo: number }, []>("SELECT user_id AS id, primeiro, ultimo FROM uso_instante").all()
+      : []
+    ).map((l) => [l.id, l]),
+  );
+  const esperasEmHoras: number[] = [];
+  for (const u of usoPorConta) {
+    const criada = criadaNoInstante.get(u.id);
+    const primeiro = instantes.get(u.id)?.primeiro;
+    if (typeof criada === "number" && typeof primeiro === "number") esperasEmHoras.push(Math.max(0, primeiro - criada) / HORA_MS);
+  }
+  const nasUltimas24 = usoPorConta.filter((u) => {
+    const ultimo = instantes.get(u.id)?.ultimo;
+    return typeof ultimo === "number" && agora.getTime() - ultimo < 24 * HORA_MS;
+  }).length;
 
   // Assistentes conectados agora: a autorização ou um token de renovação que ainda vale,
   // como em conexoes.ts.
@@ -244,6 +317,52 @@ export function montarRelatorio(banco: Database, opcoes: Opcoes = {}): Relatorio
 
   const apagadas = temTabela(banco, "conta_apagada") ? banco.query<{ n: number }, []>("SELECT COUNT(*) AS n FROM conta_apagada").get()!.n : 0;
 
+  // Saídas: os dois contadores por dia. Nenhum deles tem a pessoa.
+  const temApagadasPorDia = temTabela(banco, "apagadas_por_dia");
+  const apagadasPorDia = temApagadasPorDia
+    ? banco.query<{ dia: string; contas: number }, []>("SELECT dia, quantas AS contas FROM apagadas_por_dia ORDER BY dia").all()
+    : [];
+  const temDesconexoes = temTabela(banco, "desconexoes_por_dia");
+  const desconexoes = temDesconexoes
+    ? banco.query<{ dia: string; programa: string; desconexoes: number }, []>("SELECT dia, programa, quantas AS desconexoes FROM desconexoes_por_dia ORDER BY dia, programa").all()
+    : [];
+  const naJanela = <T extends { readonly dia: string }>(linhas: readonly T[]) => linhas.filter((l) => l.dia >= inicio && l.dia <= hoje);
+  const porPrograma = new Map<string, { desconexoes: number; na_janela: number }>();
+  for (const l of desconexoes) {
+    const soma = porPrograma.get(l.programa) ?? { desconexoes: 0, na_janela: 0 };
+    soma.desconexoes += l.desconexoes;
+    if (l.dia >= inicio && l.dia <= hoje) soma.na_janela += l.desconexoes;
+    porPrograma.set(l.programa, soma);
+  }
+  const contadasDesde = temApagadasPorDia && temDesconexoes ? valorInterno(banco, "rastros_desde") : null;
+  const semHora = usoPorConta.length - esperasEmHoras.length;
+  const peloMetodoAntigo = porEntrada?.contas_pelo_metodo_antigo ?? 0;
+
+  const limites: string[] = [];
+  if (!temApagadasPorDia || !temDesconexoes) {
+    limites.push("Este banco ainda não tem os contadores de contas apagadas e de assistentes desconectados: eles são criados quando o serviço sobe com esta versão. Até lá, os totais de saída ficam em zero.");
+  } else {
+    limites.push(
+      `Contas apagadas e assistentes desconectados são contados desde ${contadasDesde ?? "o dia em que o serviço subiu com os contadores"}: o que saiu antes não está nos totais.`,
+      "Assistentes desconectados: conta cada desconexão, não cada pessoa, e o nome é o que o programa declarou ao se registrar. Apagar a conta não entra aqui; entra em contas apagadas.",
+    );
+  }
+  if (!temTabela(banco, "uso_instante")) {
+    limites.push("Este banco ainda não guarda a hora da primeira consulta: o tempo até ela sai só em dias.");
+  } else {
+    limites.push(
+      "Tempo até a primeira consulta, em horas: a hora é a da chegada do lote que o conector entrega a cada poucos minutos, não a de cada consulta; se a entrega atrasou, a hora atrasa junto." +
+        (semHora > 0 ? ` ${semHora} conta(s) com consulta anterior a esse registro ficam fora da mediana em horas e das contagens da primeira hora e do primeiro dia; entram na mediana em dias.` : ""),
+    );
+  }
+  if (porEntrada === null) limites.push("Forma de entrada: este banco não tem o registro da criação nem a tabela dos vínculos com o Google.");
+  else if (peloMetodoAntigo > 0) {
+    limites.push(
+      `Forma de entrada: ${peloMetodoAntigo} conta(s) criada(s) antes do registro da forma de entrada são contadas pelo método antigo: quem tem vínculo com o Google conta como Google, mesmo que tenha criado a conta pelo código.`,
+    );
+  }
+  limites.push("O rótulo das contas de maior uso muda a cada execução: não serve para comparar dois relatórios.");
+
   return {
     gerado_em: agora.toISOString(),
     hoje,
@@ -264,6 +383,12 @@ export function montarRelatorio(banco: Database, opcoes: Opcoes = {}): Relatorio
       ativas_nos_ultimos_30_dias: ativasDesde(somarDias(hoje, -29)),
       dias_medianos_ate_a_primeira_consulta: esperas.length ? mediana(esperas) : null,
       contas_na_mediana: esperas.length,
+      horas_medianas_ate_a_primeira_consulta: esperasEmHoras.length ? Math.round(mediana(esperasEmHoras) * 100) / 100 : null,
+      contas_na_mediana_em_horas: esperasEmHoras.length,
+      consultaram_na_primeira_hora: esperasEmHoras.filter((h) => h <= 1).length,
+      consultaram_no_primeiro_dia: esperasEmHoras.filter((h) => h <= 24).length,
+      contas_com_consulta_sem_hora_da_primeira: semHora,
+      com_consulta_nas_ultimas_24_horas: nasUltimas24,
     },
     uso: {
       consultas_total: totais.reduce((soma, n) => soma + n, 0),
@@ -282,16 +407,20 @@ export function montarRelatorio(banco: Database, opcoes: Opcoes = {}): Relatorio
       com_os_dois_ligados: osDois,
     },
     saidas: {
+      contadas_desde: contadasDesde,
+      contas_apagadas_total: apagadasPorDia.reduce((soma, l) => soma + l.contas, 0),
+      contas_apagadas_na_janela: naJanela(apagadasPorDia).reduce((soma, l) => soma + l.contas, 0),
       contas_apagadas_ainda_na_guarda: apagadas,
+      assistentes_desconectados_total: desconexoes.reduce((soma, l) => soma + l.desconexoes, 0),
+      assistentes_desconectados_na_janela: naJanela(desconexoes).reduce((soma, l) => soma + l.desconexoes, 0),
       contas_com_uso_e_sem_assistente_conectado: [...comUso].filter((id) => !conectadas.has(id)).length,
+      contas_apagadas_por_dia: naJanela(apagadasPorDia),
+      desconectados_por_programa: [...porPrograma]
+        .map(([programa, soma]) => ({ programa, ...soma }))
+        .sort((a, b) => b.desconexoes - a.desconexoes || a.programa.localeCompare(b.programa)),
+      desconectados_por_dia: naJanela(desconexoes),
     },
-    limites: [
-      `Contas apagadas: o banco guarda só o identificador, por cerca de ${GUARDA_DA_APAGADA_MINUTOS} minutos, e a linha sai quando o conector pergunta por ela. O número acima é o que ainda está lá, não o total de quem já saiu.`,
-      "Assistente desconectado não deixa registro. O que aparece é a conta com consulta somada e nenhum assistente conectado agora.",
-      "Tempo até a primeira consulta: em dias, porque o uso é guardado por dia, sem hora. Zero é consulta no mesmo dia do cadastro.",
-      "Forma de entrada: quem tem vínculo com o Google conta como Google, mesmo que também tenha entrado pelo código.",
-      "O rótulo das contas de maior uso muda a cada execução: não serve para comparar dois relatórios.",
-    ],
+    limites,
   };
 }
 

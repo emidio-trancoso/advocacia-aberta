@@ -2,11 +2,12 @@ import { Database } from "bun:sqlite";
 import { describe, expect, test } from "bun:test";
 import { getMigrations } from "better-auth/db/migration";
 import { prepararAceites, registrarAceites } from "./aceites";
-import { apagarConta, prepararApagadas } from "./apagar";
+import { apagadasRecentes, apagarConta, prepararApagadas } from "./apagar";
 import { criarAuth } from "./auth";
-import { desconectar } from "./conexoes";
+import { desconectar, prepararConexoes } from "./conexoes";
+import { prepararEntrada, registrarEntrada } from "./entrada";
 import { emTexto, mediana, montarRelatorio, opcao, percentil, rotuloDaConta, segundaDaSemana, somarDias } from "./relatorio";
-import { prepararUso, registrarUso } from "./uso";
+import { prepararUso, somarUso } from "./uso";
 
 // 2027-01-15 é uma sexta-feira; meio-dia em Brasília.
 const AGORA = new Date("2027-01-15T15:00:00Z");
@@ -24,6 +25,8 @@ async function banco() {
   prepararUso(b);
   prepararAceites(b);
   prepararApagadas(b);
+  prepararConexoes(b);
+  prepararEntrada(b);
   const { adapter } = await auth.$context;
   const criar = (model: string, data: Record<string, unknown>) => adapter.create<Record<string, unknown>, { id: string }>({ model, data });
   /** Conta criada no instante dado; `google` cria também o vínculo com o Google. */
@@ -39,8 +42,9 @@ async function banco() {
     }
     await criar("oauthConsent", { clientId, userId, scopes: ["openid"], createdAt: AGORA, updatedAt: AGORA });
   };
-  const usar = (conta: string, dia: string, ferramenta: string, programa: string, chamadas: number) =>
-    expect(registrarUso(b, [{ conta, dia, ferramenta, programa, chamadas }])).toBe(1);
+  /** O lote chega ao meio-dia de Brasília do dia do uso, ou no instante dado. */
+  const usar = (conta: string, dia: string, ferramenta: string, programa: string, chamadas: number, chegou = `${dia}T15:00:00Z`) =>
+    expect(somarUso(b, [{ conta, dia, ferramenta, programa, chamadas }], undefined, Date.parse(chegou)).entraram).toBe(1);
   return { b, pessoa, conectar, usar };
 }
 
@@ -73,7 +77,8 @@ describe("relatório das contas", () => {
     expect(r.hoje).toBe("2027-01-15");
     expect(r.contas.total).toBe(5);
     expect(r.contas.criadas_na_janela).toBe(4);
-    expect(r.contas.por_forma_de_entrada).toEqual({ google: 2, codigo_por_email: 3 });
+    // Nenhuma destas contas tem a forma gravada na criação: vale o vínculo com o Google.
+    expect(r.contas.por_forma_de_entrada).toEqual({ google: 2, codigo_por_email: 3, contas_pelo_registro_da_criacao: 0, contas_pelo_metodo_antigo: 5 });
     expect(r.contas.criadas_por_dia).toHaveLength(14);
     expect(r.contas.criadas_por_dia[0]).toEqual({ dia: "2027-01-02", contas: 0 });
     expect(r.contas.criadas_por_dia.filter((d) => d.contas > 0)).toEqual([
@@ -101,6 +106,14 @@ describe("relatório das contas", () => {
       // ana 2 dias, bia 0, caio 3, eva 19.
       dias_medianos_ate_a_primeira_consulta: 2.5,
       contas_na_mediana: 4,
+      // ana 51 h, bia 3 h, caio 61,5 h, eva 459 h.
+      horas_medianas_ate_a_primeira_consulta: 56.25,
+      contas_na_mediana_em_horas: 4,
+      consultaram_na_primeira_hora: 0,
+      consultaram_no_primeiro_dia: 1,
+      contas_com_consulta_sem_hora_da_primeira: 0,
+      // ana e caio: o último lote chegou no dia 15.
+      com_consulta_nas_ultimas_24_horas: 2,
     });
   });
 
@@ -167,16 +180,149 @@ describe("relatório das contas", () => {
   test("saídas: a conta apagada some dos números e fica só na guarda; quem desconectou tudo aparece", async () => {
     const { b, ana, bia } = await cenario();
     registrarAceites(b, ana, { boletim: true, contato_apolus: true });
-    apagarConta(b, ana);
-    desconectar(b, bia, "claude");
+    apagarConta(b, ana, AGORA.getTime());
+    desconectar(b, bia, "claude", AGORA);
     const r = montarRelatorio(b, { agora: AGORA });
     expect(r.contas.total).toBe(4);
     expect(r.aceites.boletim.ligado_agora).toBe(0);
     expect(r.uso.consultas_total).toBe(44);
-    expect(r.saidas).toEqual({ contas_apagadas_ainda_na_guarda: 1, contas_com_uso_e_sem_assistente_conectado: 1 });
+    expect(r.saidas).toMatchObject({
+      contas_apagadas_total: 1,
+      contas_apagadas_na_janela: 1,
+      contas_apagadas_ainda_na_guarda: 1,
+      assistentes_desconectados_total: 1,
+      assistentes_desconectados_na_janela: 1,
+      contas_com_uso_e_sem_assistente_conectado: 1,
+    });
     expect(r.ativacao.com_assistente_conectado_agora).toBe(2);
     expect(r.ativacao.conectaram_ao_menos_um_assistente).toBe(3);
-    expect(r.limites.join(" ")).toContain("65 minutos");
+  });
+
+  test("contas apagadas: por dia e o total histórico, que fica depois que a guarda de uma hora esvazia", async () => {
+    const { b, ana, bia, caio, davi } = await cenario();
+    apagarConta(b, ana, Date.parse("2026-11-10T15:00:00Z")); // fora da janela de 14 dias
+    apagarConta(b, bia, Date.parse("2027-01-13T15:00:00Z"));
+    apagarConta(b, caio, Date.parse("2027-01-13T18:00:00Z"));
+    apagarConta(b, davi, Date.parse("2027-01-15T14:00:00Z"));
+    // Mais de 65 minutos depois de todas, a lista curta do conector já esvaziou.
+    apagadasRecentes(b, AGORA.getTime() + 2 * 3_600_000);
+    const r = montarRelatorio(b, { dias: 14, agora: AGORA });
+    expect(r.contas.total).toBe(1);
+    expect(r.saidas.contas_apagadas_ainda_na_guarda).toBe(0);
+    expect(r.saidas.contas_apagadas_total).toBe(4);
+    expect(r.saidas.contas_apagadas_na_janela).toBe(3);
+    expect(r.saidas.contas_apagadas_por_dia).toEqual([
+      { dia: "2027-01-13", contas: 2 },
+      { dia: "2027-01-15", contas: 1 },
+    ]);
+    expect(emTexto(r)).toMatch(/\n  contas_apagadas_total +4\n/);
+  });
+
+  test("assistentes desconectados: por dia e por programa, sem a pessoa", async () => {
+    const { b, ana, bia, caio, eva, conectar } = await cenario();
+    await conectar(ana, "chatgpt");
+    desconectar(b, eva, "claude", new Date("2026-12-01T15:00:00Z")); // fora da janela
+    desconectar(b, ana, "claude", new Date("2027-01-10T15:00:00Z"));
+    desconectar(b, bia, "claude", new Date("2027-01-10T20:00:00Z"));
+    desconectar(b, caio, "chatgpt", new Date("2027-01-10T15:00:00Z"));
+    desconectar(b, ana, "chatgpt", new Date("2027-01-14T15:00:00Z"));
+    // Não havia o que desfazer: não conta.
+    desconectar(b, ana, "chatgpt", new Date("2027-01-15T15:00:00Z"));
+    const r = montarRelatorio(b, { dias: 14, agora: AGORA });
+    expect(r.saidas.assistentes_desconectados_total).toBe(5);
+    expect(r.saidas.assistentes_desconectados_na_janela).toBe(4);
+    expect(r.saidas.desconectados_por_dia).toEqual([
+      { dia: "2027-01-10", programa: "chatgpt", desconexoes: 1 },
+      { dia: "2027-01-10", programa: "claude", desconexoes: 2 },
+      { dia: "2027-01-14", programa: "chatgpt", desconexoes: 1 },
+    ]);
+    expect(r.saidas.desconectados_por_programa).toEqual([
+      { programa: "claude", desconexoes: 3, na_janela: 2 },
+      { programa: "chatgpt", desconexoes: 2, na_janela: 2 },
+    ]);
+    // Apagar a conta desfaz as conexões dela, e não entra aqui.
+    apagarConta(b, bia, AGORA.getTime());
+    expect(montarRelatorio(b, { agora: AGORA }).saidas.assistentes_desconectados_total).toBe(5);
+  });
+
+  test("tempo até a primeira consulta em horas: mediana, primeira hora, primeiro dia, e quem fica de fora", async () => {
+    const c = await banco();
+    const criadaEm = "2027-01-10T12:00:00Z";
+    const [rapida, nahora, nodia, lenta, antiga, parada] = await Promise.all(["rapida", "nahora", "nodia", "lenta", "antiga", "parada"].map((n) => c.pessoa(n, criadaEm)));
+    c.usar(rapida!, "2027-01-10", "buscar_sumula", "Claude", 1, "2027-01-10T12:30:00Z"); // 0,5 h
+    c.usar(nahora!, "2027-01-10", "buscar_sumula", "Claude", 1, "2027-01-10T13:00:00Z"); // 1 h: ainda é a primeira hora
+    c.usar(nodia!, "2027-01-10", "buscar_sumula", "Claude", 1, "2027-01-10T22:00:00Z"); // 10 h
+    c.usar(lenta!, "2027-01-13", "buscar_sumula", "Claude", 1, "2027-01-13T12:00:00Z"); // 72 h
+    // O segundo lote não muda a primeira consulta.
+    c.usar(rapida!, "2027-01-14", "buscar_sumula", "Claude", 1, "2027-01-14T12:00:00Z");
+    // Conta que já consultava antes de os instantes existirem: tem uso somado e nenhum instante.
+    c.b.run("INSERT INTO uso VALUES (?, '2027-01-11', 'buscar_sumula', 'Claude', 9)", [antiga!]);
+    c.usar(antiga!, "2027-01-15", "buscar_sumula", "Claude", 1, "2027-01-15T14:00:00Z");
+    void parada;
+    const r = montarRelatorio(c.b, { agora: AGORA });
+    expect(r.ativacao).toMatchObject({
+      com_ao_menos_uma_consulta: 5,
+      // 0,5, 1, 10 e 72: a mediana é 5,5.
+      horas_medianas_ate_a_primeira_consulta: 5.5,
+      contas_na_mediana_em_horas: 4,
+      consultaram_na_primeira_hora: 2,
+      consultaram_no_primeiro_dia: 3,
+      contas_com_consulta_sem_hora_da_primeira: 1,
+      // A antiga entra na mediana em dias, que não depende do instante.
+      contas_na_mediana: 5,
+      // A antiga, às 14h do dia 15; a rápida consultou pela última vez na véspera, às 12h, há mais de 24 horas.
+      com_consulta_nas_ultimas_24_horas: 1,
+    });
+    expect(r.limites.join("\n")).toContain("1 conta(s) com consulta anterior a esse registro ficam fora da mediana em horas");
+    // Sem conta antiga, a frase das que ficam de fora não aparece.
+    apagarConta(c.b, antiga!, AGORA.getTime());
+    const depois = montarRelatorio(c.b, { agora: AGORA });
+    expect(depois.ativacao.contas_com_consulta_sem_hora_da_primeira).toBe(0);
+    expect(depois.limites.join("\n")).not.toContain("ficam fora da mediana");
+  });
+
+  test("forma de entrada: vale a gravada na criação; conta sem ela cai no método antigo", async () => {
+    const c = await banco();
+    const quando = "2027-01-10T12:00:00Z";
+    // Criou pelo código e depois vinculou o Google: o método antigo diria Google.
+    registrarEntrada(c.b, await c.pessoa("ana", quando, true), "codigo_por_email");
+    registrarEntrada(c.b, await c.pessoa("bia", quando, true), "google");
+    registrarEntrada(c.b, await c.pessoa("caio", quando), "codigo_por_email");
+    // Duas contas anteriores ao registro: uma com vínculo com o Google, outra sem.
+    await c.pessoa("davi", quando, true);
+    await c.pessoa("eva", quando);
+    const r = montarRelatorio(c.b, { agora: AGORA });
+    expect(r.contas.por_forma_de_entrada).toEqual({ google: 2, codigo_por_email: 3, contas_pelo_registro_da_criacao: 3, contas_pelo_metodo_antigo: 2 });
+    expect(r.limites.join("\n")).toContain("2 conta(s) criada(s) antes do registro da forma de entrada");
+    // Com todas registradas, a ressalva do método antigo some.
+    for (const nome of ["davi", "eva"]) {
+      registrarEntrada(c.b, c.b.query<{ id: string }, [string]>("SELECT id FROM user WHERE name = ?").get(nome)!.id, "codigo_por_email");
+    }
+    const todas = montarRelatorio(c.b, { agora: AGORA });
+    expect(todas.contas.por_forma_de_entrada).toEqual({ google: 1, codigo_por_email: 4, contas_pelo_registro_da_criacao: 5, contas_pelo_metodo_antigo: 0 });
+    expect(todas.limites.join("\n")).not.toContain("método antigo");
+  });
+
+  test("limites: o que deixou de ser limite não aparece; o que resta diz desde quando se conta", async () => {
+    const { b } = await cenario();
+    b.run("UPDATE configuracao_interna SET valor = '2027-01-03' WHERE chave = 'rastros_desde'");
+    const r = montarRelatorio(b, { agora: AGORA });
+    const limites = r.limites.join("\n");
+    expect(r.saidas.contadas_desde).toBe("2027-01-03");
+    expect(limites).toContain("contados desde 2027-01-03");
+    for (const antigo of ["65 minutos", "não deixa registro", "em dias, porque o uso é guardado por dia", "não o total de quem já saiu"]) expect(limites).not.toContain(antigo);
+    expect(r.limites).toHaveLength(5);
+
+    // Banco que ainda não subiu com esta versão: o relatório abre e diz o que falta.
+    const velho = new Database(":memory:");
+    velho.run("CREATE TABLE user (id TEXT PRIMARY KEY, email TEXT, createdAt TEXT)");
+    velho.run("CREATE TABLE account (id TEXT PRIMARY KEY, userId TEXT, providerId TEXT)");
+    velho.run("INSERT INTO user VALUES ('u1', 'ana@exemplo.test', '2027-01-10T12:00:00Z')");
+    const semRastros = montarRelatorio(velho, { agora: AGORA });
+    expect(semRastros.saidas).toMatchObject({ contadas_desde: null, contas_apagadas_total: 0, assistentes_desconectados_total: 0 });
+    expect(semRastros.contas.por_forma_de_entrada).toEqual({ google: 0, codigo_por_email: 1, contas_pelo_registro_da_criacao: 0, contas_pelo_metodo_antigo: 1 });
+    expect(semRastros.limites.join("\n")).toContain("ainda não tem os contadores");
+    expect(semRastros.limites.join("\n")).toContain("ainda não guarda a hora da primeira consulta");
   });
 
   test("nenhuma saída traz e-mail, nome ou identificador de conta", async () => {

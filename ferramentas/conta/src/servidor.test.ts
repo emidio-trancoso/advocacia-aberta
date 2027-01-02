@@ -37,6 +37,9 @@ async function subir(): Promise<Servico> {
       CONTA_RECURSOS: "http://127.0.0.1:8099/mcp",
       CONTA_BANCO: arquivo,
       CONTA_CODIGO_NO_REGISTRO: "1",
+      // Credenciais de mentira: bastam para o serviço montar o endereço do Google, que o teste só lê.
+      GOOGLE_CLIENT_ID: "cliente-de-teste.apps.googleusercontent.com",
+      GOOGLE_CLIENT_SECRET: "segredo-de-teste",
       PORT: String(porta),
     },
     stdout: "pipe",
@@ -157,7 +160,10 @@ describe("o serviço de pé", () => {
     expect(semVersao.status).toBe(400);
     expect((await marcados(servico, cookie)).boletim).toBe(false);
 
-    expect((await postar(servico, "/aceites", cookie, { versao: VERSAO_DO_TEXTO, boletim: true, contato_apolus: true })).status).toBe(200);
+    const ligou = await postar(servico, "/aceites", cookie, { versao: VERSAO_DO_TEXTO, boletim: true, contato_apolus: true });
+    expect(ligou.status).toBe(200);
+    // A resposta traz o estado como ficou, para a tela se acertar por ele.
+    expect(await ligou.json()).toEqual({ ok: true, aceites: { boletim: true, contato_apolus: true } });
     expect(await marcados(servico, cookie)).toMatchObject({ boletim: true, contato_apolus: true });
 
     // Aba aberta com o texto antigo, e pedido sem versão: desligar vale nos dois casos.
@@ -171,6 +177,71 @@ describe("o serviço de pé", () => {
     expect(await marcados(servico, cookie)).toMatchObject({ boletim: false, contato_apolus: true });
     const gravadas = noBanco((b) => b.query("SELECT DISTINCT versao_do_texto AS v FROM aceite").all());
     expect(gravadas).toEqual([{ v: VERSAO_DO_TEXTO }]);
+
+    // Aba aberta antes da implantação: manda os dois aceites, sem versão. Repetir o que
+    // está gravado passa; ligar o que está desligado continua recusado.
+    const repetiu = await postar(servico, "/aceites", cookie, { boletim: false, contato_apolus: true });
+    expect(repetiu.status).toBe(200);
+    expect(await repetiu.json()).toEqual({ ok: true, aceites: { boletim: false, contato_apolus: true } });
+    expect((await postar(servico, "/aceites", cookie, { boletim: true, contato_apolus: true })).status).toBe(400);
+    expect(await marcados(servico, cookie)).toMatchObject({ boletim: false, contato_apolus: true });
+  }, PRAZO);
+
+  test("GET /aceites devolve o estado de quem está na sessão, e só dela", async () => {
+    const semSessao = await fetch(`${servico.url}/aceites`);
+    expect(semSessao.status).toBe(401);
+    const cookie = await entrar(servico, "dora@exemplo.test");
+    const antes = await fetch(`${servico.url}/aceites`, { headers: { cookie } });
+    expect(antes.status).toBe(200);
+    expect(antes.headers.get("cache-control")).toBe("no-store");
+    expect(await antes.json()).toEqual({ aceites: { boletim: false, contato_apolus: false } });
+    await postar(servico, "/aceites", cookie, { versao: VERSAO_DO_TEXTO, boletim: true });
+    expect(await (await fetch(`${servico.url}/aceites`, { headers: { cookie } })).json()).toEqual({ aceites: { boletim: true, contato_apolus: false } });
+    // Consultar não grava nada.
+    expect(noBanco((b) => (b.query("SELECT COUNT(*) AS n FROM aceite a JOIN user u ON u.id = a.user_id WHERE u.email = 'dora@exemplo.test'").get() as { n: number }).n)).toBe(1);
+  }, PRAZO);
+
+  test("outro processo escrevendo no banco: a escrita do serviço espera e passa", async () => {
+    const cookie = await entrar(servico, "edu@exemplo.test");
+    const outro = new Database(arquivo);
+    let resposta: Response;
+    let demorou: number;
+    try {
+      // A trava de escrita fica com a outra conexão por 300 ms.
+      outro.run("BEGIN IMMEDIATE");
+      const inicio = Date.now();
+      const pedido = postar(servico, "/aceites", cookie, { versao: VERSAO_DO_TEXTO, boletim: true });
+      await Bun.sleep(300);
+      outro.run("COMMIT");
+      resposta = await pedido;
+      demorou = Date.now() - inicio;
+    } finally {
+      outro.close();
+    }
+    expect(resposta.status).toBe(200);
+    expect(await resposta.json()).toEqual({ ok: true, aceites: { boletim: true, contato_apolus: false } });
+    expect(demorou).toBeGreaterThanOrEqual(300);
+  }, PRAZO);
+
+  test("quem vem confirmar o login tem a reautenticação pedida ao Google; o login comum segue como era", async () => {
+    const pedir = async (extra: Record<string, unknown>) => {
+      const resposta = await fetch(`${servico.url}/api/auth/sign-in/social`, {
+        method: "POST",
+        headers: { "content-type": "application/json", origin: servico.url },
+        body: JSON.stringify({ provider: "google", callbackURL: "/conta", disableRedirect: true, ...extra }),
+      });
+      expect(resposta.status).toBe(200);
+      return new URL(((await resposta.json()) as { url: string }).url);
+    };
+    const comum = await pedir({});
+    expect(comum.hostname).toBe("accounts.google.com");
+    expect(comum.searchParams.getAll("prompt")).toEqual(["select_account"]);
+    const confirmando = await pedir({ additionalParams: { prompt: "login" } });
+    expect(confirmando.searchParams.getAll("prompt")).toEqual(["login"]);
+    // Desistir no Google, vindo de confirmar, volta para a tela de entrar com o mesmo pedido.
+    const desistiu = await (await fetch(`${servico.url}/nao-entrou?confirmar=1&error=access_denied`)).text();
+    expect(desistiu).toContain('href="/entrar?confirmar=1"');
+    expect(await (await fetch(`${servico.url}/nao-entrou?confirmar=2`)).text()).toContain('href="/entrar"');
   }, PRAZO);
 
   test("apagar a conta pede login de menos de 15 minutos, além do e-mail digitado", async () => {
@@ -204,7 +275,7 @@ describe("o serviço de pé", () => {
     expect(existe()).toBe(false);
   }, PRAZO);
 
-  test("na subida seguinte, o registro de assistente velho e sem uso sai; o novo e o que está em uso ficam", async () => {
+  test("na subida seguinte, o registro velho que nunca foi usado sai; o novo, o que está em uso e o que foi desconectado ficam", async () => {
     const registrar = async (nome: string) => {
       const resposta = await fetch(`${servico.url}/api/auth/oauth2/register`, {
         method: "POST",
@@ -214,15 +285,29 @@ describe("o serviço de pé", () => {
       expect(resposta.status).toBeLessThan(300);
       return ((await resposta.json()) as { client_id: string }).client_id;
     };
-    const [velho, emUso, novo] = [await registrar("Velho"), await registrar("Em uso"), await registrar("Novo")];
-    await entrar(servico, "caio@exemplo.test");
+    const [velho, emUso, novo, desconectado] = [await registrar("Velho"), await registrar("Em uso"), await registrar("Novo"), await registrar("Desconectado")];
+    const cookie = await entrar(servico, "caio@exemplo.test");
+
+    // Uma conexão de verdade com o quarto registro: pedido de autorização, aceite na tela.
+    const desafio = Buffer.from(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("v".repeat(64)))).toString("base64url");
+    const pedido = new URLSearchParams({ response_type: "code", client_id: desconectado, redirect_uri: "http://localhost:9999/volta", scope: "openid offline_access", state: "estado-de-teste", code_challenge: desafio, code_challenge_method: "S256", resource: "http://127.0.0.1:8099/mcp" });
+    const autorizar = await fetch(`${servico.url}/api/auth/oauth2/authorize?${pedido}`, { headers: { cookie }, redirect: "manual" });
+    const tela = new URL(autorizar.headers.get("location") ?? "", servico.url);
+    expect(tela.pathname).toBe("/autorizar");
+    const aceite = await postar(servico, "/api/auth/oauth2/consent", cookie, { accept: true, oauth_query: tela.search.slice(1) });
+    expect(aceite.status).toBe(200);
+    // Dada a autorização, o registro entra no rastro dos já usados, sem a pessoa.
+    expect(noBanco((b) => b.query("SELECT clientId FROM programa_usado").all())).toEqual([{ clientId: desconectado }]);
+    // E a pessoa desconecta na página da conta: não sobra autorização nem token.
+    expect((await postar(servico, "/conta/desconectar", cookie, { cliente: desconectado })).status).toBe(200);
+    expect(noBanco((b) => (b.query("SELECT COUNT(*) AS n FROM oauthConsent").get() as { n: number }).n)).toBe(0);
     await servico.parar();
     noBanco((b) => {
       // Quarenta dias depois, no formato de data que o registro de verdade deixou.
       const criado = b.query<{ createdAt: string }, [string]>("SELECT createdAt FROM oauthClient WHERE clientId = ?").get(velho)!.createdAt;
       expect(typeof criado).toBe("string");
       const antes = new Date(Date.parse(criado) - 40 * 86_400_000).toISOString();
-      b.run("UPDATE oauthClient SET createdAt = ? WHERE clientId IN (?, ?)", [antes, velho, emUso]);
+      b.run("UPDATE oauthClient SET createdAt = ? WHERE clientId IN (?, ?, ?)", [antes, velho, emUso, desconectado]);
       const caio = b.query<{ id: string }, []>("SELECT id FROM user WHERE email = 'caio@exemplo.test'").get()!.id;
       b.run("INSERT INTO oauthConsent (id, clientId, userId, scopes, createdAt, updatedAt) VALUES ('c1', ?, ?, '[\"openid\"]', ?, ?)", [emUso, caio, antes, antes]);
       // E a sessão do Caio venceu há dois dias.
@@ -233,7 +318,10 @@ describe("o serviço de pé", () => {
     while (eventos(servico, "limpeza").length === 0 && Date.now() < limite) await Bun.sleep(20);
     expect(eventos(servico, "limpeza")[0]).toMatchObject({ registros: 1, sessoes: 1 });
     const ficaram = noBanco((b) => b.query<{ clientId: string }, []>("SELECT clientId FROM oauthClient").all().map((l) => l.clientId));
-    expect(ficaram.sort()).toEqual([emUso, novo].sort());
+    // O desconectado fica: o assistente guarda esse registro e o reusa ao reconectar.
+    expect(ficaram.sort()).toEqual([emUso, novo, desconectado].sort());
+    // A primeira limpeza semeou o rastro com quem tem autorização.
+    expect(noBanco((b) => b.query<{ clientId: string }, []>("SELECT clientId FROM programa_usado").all().map((l) => l.clientId)).sort()).toEqual([emUso, desconectado].sort());
   }, 2 * PRAZO);
 
   test("/saude sem as chaves de assinatura: 503 com o motivo, sem detalhe de dentro", async () => {

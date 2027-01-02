@@ -1,13 +1,84 @@
 {
  "significado": "Resumos escritos por IA, um por lei nova que mudou a base. O texto da lei está em novidades.json e na fonte oficial, sem IA. noticias traz só endereço que respondeu.",
- "faltam": [
+ "faltam": [],
+ "resumos": [
   {
    "norma": "Lei Complementar nº 227, de 2026",
    "promovido_em": "2027-01-02T00:26:28+00:00",
-   "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp227.htm"
-  }
- ],
- "resumos": [
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp227.htm",
+   "publicada_em": "",
+   "vacatio_legis": "",
+   "titulo": "Comitê Gestor é criado para regulamentar, arrecadar e julgar litígios do IBS",
+   "resumo": "A lei institui o Comitê Gestor do IBS, trata do processo administrativo do imposto e da divisão da arrecadação e fixa normas gerais do ITCMD. Estados, Municípios e contribuintes passam a lidar com um regulamento único do IBS, e micro e pequenas empresas e MEIs têm novas regras no Simples Nacional.",
+   "vigencia": "Em vigor desde a publicação. As mudanças no Simples Nacional e a alínea \"c\" do inciso II do art. 76 produzem efeitos desde 1º de janeiro de 2027. Os §§ 4º e 5º do art. 52 dependem da eleição do presidente do Comitê Gestor.",
+   "atencao": "O MEI que comunicar em 2027 o desenquadramento por opção só terá efeitos em 1º de janeiro de 2028.",
+   "areas": [
+    "Direito Tributário"
+   ],
+   "comparacao": [
+    {
+     "tema": "Saída do MEI por opção",
+     "onde": "art. 18-A, § 7º, I, da LC 123",
+     "era": "Comunicação no início do ano-calendário, com efeitos a partir de 1º de janeiro do próprio ano da comunicação.",
+     "ficou": "Comunicação até 31 de dezembro, com efeitos a partir de 1º de janeiro do ano-calendário subsequente.",
+     "vale_desde": "2027-01-01"
+    },
+    {
+     "tema": "Redução de multa por obrigação acessória",
+     "onde": "art. 38-B, II, da LC 123",
+     "era": "Redução de 50% para microempresas e empresas de pequeno porte do Simples Nacional, em multas de valor fixo ou mínimo, observadas as condições do artigo.",
+     "ficou": "Redução de 60% para microempresas e empresas de pequeno porte do Simples Nacional, observadas as condições do artigo. A do MEI continua em 90%.",
+     "vale_desde": "2027-01-01"
+    },
+    {
+     "tema": "Casos sem redução da multa",
+     "onde": "art. 38-B, parágrafo único, I, da LC 123",
+     "era": "Fraude, resistência ou embaraço à fiscalização.",
+     "ficou": "Sonegação, fraude, simulação, conluio, resistência ou embaraço à fiscalização.",
+     "vale_desde": "2027-01-01"
+    },
+    {
+     "tema": "Alíquota do ISS retido na fonte",
+     "onde": "art. 21, § 4º, I, da LC 123",
+     "era": "Alíquota efetiva de ISS do mês anterior ao da prestação do serviço.",
+     "ficou": "Alíquota efetiva de ISS do mês da prestação do serviço.",
+     "vale_desde": "2027-01-01"
+    },
+    {
+     "tema": "Receitas com IBS e CBS no Simples",
+     "onde": "art. 18, § 4º, VIII e IX, da LC 123",
+     "era": "não havia regra",
+     "ficou": "Serviços e bens imateriais sem ISS e ICMS: Anexo III, deduzido o ISS. Demais bens materiais sem ICMS: Anexo I, observado o inciso II, deduzido o ICMS.",
+     "vale_desde": "2027-01-01"
+    },
+    {
+     "tema": "Fiscalização do Simples Nacional",
+     "onde": "art. 33, caput, da LC 123",
+     "era": "Receita Federal e Fazendas estaduais ou do DF, conforme o local do estabelecimento. O Município também era competente nos serviços de sua competência tributária.",
+     "ficou": "Receita Federal e secretarias de fazenda ou de finanças do Estado, do DF ou do Município, sem aquelas ressalvas no caput.",
+     "vale_desde": "2027-01-01"
+    }
+   ],
+   "noticias": [
+    {
+     "titulo": "Reforma Tributária: sancionada a Lei Complementar 227/2026",
+     "veiculo": "Cescon Barrieu",
+     "url": "https://cesconbarrieu.com.br/reforma-tributaria-sancionada-a-lei-complementar-227-2026/",
+     "data": ""
+    }
+   ],
+   "artigos": {
+    "lei_lc123.json": [
+     "18",
+     "18-A",
+     "21",
+     "33",
+     "38-B"
+    ]
+   },
+   "escrito_por": "claude-sonnet-5-6",
+   "escrito_em": "2027-01-02T00:45:12+00:00"
+  },
   {
    "norma": "Lei nº 15.619, de 2026",
    "promovido_em": "2026-12-30T20:09:52+00:00",
@@ -6776,140 +6847,6 @@
    "artigos": {},
    "escrito_por": "claude-sonnet-5-6",
    "escrito_em": "2026-12-31T03:48:05+00:00"
-  },
-  {
-   "norma": "Lei Complementar nº 227, de 2026",
-   "promovido_em": "2026-01-14",
-   "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp227.htm",
-   "publicada_em": "2026-01-14",
-   "vacatio_legis": "",
-   "titulo": "Impugnação e recurso voluntário no processo fiscal federal têm prazo de 20 dias úteis",
-   "resumo": "A lei cria o Comitê Gestor do IBS, institui normas gerais do ITCMD e altera o processo fiscal federal, o CTN, o Simples Nacional e as regras do IBS e da CBS. Contribuintes, advogados, Estados e Municípios sentem os efeitos em prazos de defesa, na base de cálculo do ITBI e na fiscalização e cobrança do IBS.",
-   "vigencia": "Em regra, desde a publicação, em 14/01/2026. O Imposto Seletivo passa a integrar a base de cálculo do ICMS a partir de 01/01/2027.",
-   "atencao": "No processo fiscal federal, impugnação e recurso voluntário são de 20 dias úteis, o prazo sem previsão expressa no Decreto 70.235 é de 10 dias úteis e há suspensão de 20 de dezembro a 20 de janeiro, inclusive.",
-   "areas": [
-    "Direito Tributário"
-   ],
-   "comparacao": [
-    {
-     "tema": "Suspensão de prazos no processo fiscal federal",
-     "onde": "art. 5º-A do Decreto 70.235",
-     "era": "Não havia regra no decreto.",
-     "ficou": "Prazo processual suspenso de 20 de dezembro a 20 de janeiro, inclusive, sem sessões de julgamento no órgão do art. 25, II, nesse período.",
-     "vale_desde": "2026-01-14"
-    },
-    {
-     "tema": "Base de cálculo do ITBI",
-     "onde": "art. 38 do CTN",
-     "era": "A base era o valor venal dos bens ou direitos, sem definição no artigo.",
-     "ficou": "Valor venal é o de venda à vista em condições normais de mercado, estimado por critérios técnicos divulgados pelo Município ou DF. O contribuinte pode contestar com avaliação contraditória.",
-     "vale_desde": "2026-01-14"
-    },
-    {
-     "tema": "IBS e CBS em fornecimentos gratuitos ou abaixo do mercado",
-     "onde": "art. 5º, I, da LC 214",
-     "era": "Incidiam nas hipóteses previstas na própria lei complementar, sem detalhamento no inciso.",
-     "ficou": "O inciso lista bens e serviços destinados a sócios, administradores, empregados e parentes até o 3º grau, entre outros. Há exceção para uso preponderante na atividade econômica.",
-     "vale_desde": "2026-01-14"
-    },
-    {
-     "tema": "Fato gerador do IBS e da CBS em execução continuada ou fracionada",
-     "onde": "art. 10, § 3º, da LC 214",
-     "era": "Nas operações sem momento identificável de entrega ou término, como água, energia e internet, ocorria quando o pagamento se tornava devido.",
-     "ficou": "Ocorre no que vier primeiro: quando a parcela da contraprestação se torna exigível ou quando há o pagamento.",
-     "vale_desde": "2026-01-14"
-    },
-    {
-     "tema": "Responsabilidade de plataformas digitais por fornecedor do País",
-     "onde": "art. 22, II, da LC 214",
-     "era": "Solidária quando o fornecedor era contribuinte e não registrava a operação em documento fiscal eletrônico.",
-     "ficou": "Solidária também se a plataforma não prestar as informações exigidas. A lei passa a falar em fornecedor contribuinte que não emite documento fiscal no valor da operação.",
-     "vale_desde": "2026-01-14"
-    },
-    {
-     "tema": "FII e Fiagro no IBS e na CBS",
-     "onde": "art. 26 da LC 214",
-     "era": "Fundos de investimento não eram contribuintes, com ressalvas; os que liquidavam antecipadamente recebíveis eram contribuintes.",
-     "ficou": "FII e Fiagro com imóveis ficam fora se cumprirem requisitos, como cotas negociadas só em bolsa ou balcão e no mínimo 100 cotistas, ou outra hipótese legal. Podem optar pelo regime regular.",
-     "vale_desde": "2026-01-14"
-    }
-   ],
-   "noticias": [
-    {
-     "titulo": "Reforma tributária: lei cria Comitê Gestor do IBS e define regras do imposto",
-     "veiculo": "Agência Senado",
-     "url": "https://www12.senado.leg.br/noticias/materias/2026/01/14/reforma-tributaria-lei-cria-comite-gestor-do-ibs-e-define-regras-do-imposto",
-     "data": "2026-01-14"
-    },
-    {
-     "titulo": "Reforma tributária complica prazos no processo administrativo fiscal",
-     "veiculo": "ConJur",
-     "url": "https://www.conjur.com.br/2026-fev-02/reforma-tributaria-complica-prazos-no-processo-administrativo-fiscal/",
-     "data": "2026-02-02"
-    },
-    {
-     "titulo": "Processo tributário e a LC 227",
-     "veiculo": "Migalhas",
-     "url": "https://www.migalhas.com.br/depeso/448256/processo-tributario-e-a-lc-227",
-     "data": "2026-01-21"
-    }
-   ],
-   "artigos": {
-    "lei_ctn.json": [
-     "35",
-     "38",
-     "41",
-     "82-A"
-    ],
-    "lei_lc87.json": [
-     "13"
-    ],
-    "lei_lc123.json": [
-     "22",
-     "33",
-     "39",
-     "41",
-     "18",
-     "18-A",
-     "21",
-     "38-B"
-    ],
-    "lei_l14113.json": [
-     "3"
-    ],
-    "lei_d70235.json": [
-     "5",
-     "5-A",
-     "5-B",
-     "7",
-     "10",
-     "15",
-     "27",
-     "33",
-     "37"
-    ],
-    "lei_lc214.json": [
-     "3",
-     "4",
-     "5",
-     "6",
-     "7-A",
-     "10",
-     "11",
-     "12",
-     "16",
-     "22",
-     "26",
-     "28",
-     "29",
-     "31",
-     "32",
-     "33",
-     "34"
-    ]
-   },
-   "escrito_por": "claude-sonnet-5-6",
-   "escrito_em": "2026-12-31T03:50:11+00:00"
   },
   {
    "norma": "Lei nº 15.335, de 2026",

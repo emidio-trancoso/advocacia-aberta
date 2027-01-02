@@ -106,7 +106,8 @@ describe("conexões da pessoa", () => {
     expect((b.query("SELECT COUNT(*) AS n FROM oauthClient").get() as { n: number }).n).toBe(2);
     // O código de autorização ainda não trocado sai junto; os outros dois ficam.
     const codigos = (b.query("SELECT identifier FROM verification ORDER BY identifier").all() as { identifier: string }[]).map((l) => l.identifier);
-    expect(codigos).toEqual([`codigo-${ana}-codex`, `codigo-${bia}-claude`]);
+    // Os identificadores das pessoas são sorteados: a ordem esperada acompanha a do banco.
+    expect(codigos).toEqual([`codigo-${ana}-codex`, `codigo-${bia}-claude`].sort());
     // A contagem de uso é da conta: fica.
     expect(resumoDoUso(b, ana).total).toBe(4);
     // Já desconectado: não há mais o que remover.

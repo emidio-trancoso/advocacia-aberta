@@ -1,0 +1,47 @@
+# Vigia de saúde: confere de fora para dentro, pelos nomes públicos, que o login e o
+# conector funcionam, e avisa quando algo falha. Acionado pelo vigia.timer.
+
+[Unit]
+Description=Vigia de saúde do conector e do login — Advocacia Aberta
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Usuário próprio e sem privilégio: não lê o banco, as cópias nem segredo nenhum, e só
+# escreve o próprio estado (qual falha já foi avisada).
+User=advocacia-vigia
+Group=advocacia-vigia
+StateDirectory=advocacia-vigia
+StateDirectoryMode=0700
+Environment=VIGIA_ESTADO=/var/lib/advocacia-vigia
+Environment=COPIA_MARCA=/var/lib/advocacia-copia/ultima
+# Os nomes públicos, quando a máquina atende em nomes de teste (AA_NOME_MCP e os outros).
+EnvironmentFile=-/etc/caddy/ambiente
+# Para onde vai o aviso (opcional): AA_ALERTA_URL. Sem o arquivo ou sem a variável, a
+# falha aparece só como erro desta unidade. Ver implantacao/README.md.
+EnvironmentFile=-/etc/advocacia/vigia.env
+ExecStart=/srv/advocacia/advocacia-aberta/implantacao/vigia.sh
+TimeoutStartSec=4min
+
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectProc=invisible
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+RestrictNamespaces=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+LockPersonality=true
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=

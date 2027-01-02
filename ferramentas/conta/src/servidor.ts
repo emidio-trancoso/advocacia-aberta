@@ -24,6 +24,7 @@ import { timingSafeEqual } from "node:crypto";
 import { apagadasRecentes, apagarConta, prepararApagadas } from "./apagar";
 import { prepararUso, somarUso, resumoDoUso } from "./uso";
 import { conexoesDaPessoa, desconectar } from "./conexoes";
+import { Vez } from "./vez";
 import { corpoGrande, lerJson, TETO_DA_PAGINA, TETO_DO_USO } from "./corpo";
 import { lerConfig } from "./config";
 import { paginaAutorizar, paginaConectado, paginaConta, paginaContaApagada, paginaEntrar, paginaNaoEntrou } from "./paginas";
@@ -34,6 +35,11 @@ banco.run("PRAGMA journal_mode = WAL");
 banco.run("PRAGMA foreign_keys = ON");
 
 const auth = criarAuth(config, banco);
+
+const vez = new Vez();
+/** Há emissão de token em curso que não terminou no prazo: nada foi desfeito, a pessoa tenta de novo. */
+const ocupadoAgora = (): Response =>
+  Response.json({ erro: "ocupado, tente de novo" }, { status: 503, headers: { "retry-after": "5", "cache-control": "no-store" } });
 
 // As tabelas do login são criadas e atualizadas na subida, antes de abrir a porta.
 const { runMigrations } = await getMigrations(auth.options);
@@ -124,6 +130,8 @@ const servidor = Bun.serve({
     const caminho = url.pathname;
 
     if (caminho === "/saude") return Response.json({ status: "ok", service: "conta" });
+    // Emissão de código e de token espera a vez com o desconectar e o apagar (ver vez.ts).
+    if (caminho.startsWith("/api/auth/oauth2/")) return vez.emitir(() => auth.handler(req));
     if (caminho.startsWith("/api/auth/")) return auth.handler(req);
     if (req.method === "GET" && DESCOBERTA_OAUTH.has(caminho)) return metadadosOAuth(req);
     if (req.method === "GET" && DESCOBERTA_OIDC.has(caminho)) return metadadosOidc(req);
@@ -202,11 +210,17 @@ const servidor = Bun.serve({
         return Response.json({ erro: "e-mail não confere" }, { status: 400 });
       }
       // A saída vem antes: é ela que devolve os cabeçalhos que limpam o cookie do navegador.
-      const saida = await auth.api.signOut({ headers: req.headers, asResponse: true }).catch(() => null);
-      const { apagou } = apagarConta(banco, sessao.user.id);
-      if (!apagou) return Response.json({ erro: "conta não encontrada" }, { status: 404 });
+      // As duas coisas só começam com a vez na mão: se não der para apagar agora, a pessoa
+      // continua com a sessão e tenta de novo.
+      let saida: Response | null = null;
+      const apagada = await vez.desfazer(async () => {
+        saida = await auth.api.signOut({ headers: req.headers, asResponse: true }).catch(() => null);
+        return apagarConta(banco, sessao.user.id);
+      });
+      if (!apagada) return ocupadoAgora();
+      if (!apagada.valor.apagou) return Response.json({ erro: "conta não encontrada" }, { status: 404 });
       const cabecalhos = new Headers({ "content-type": "application/json", "cache-control": "no-store" });
-      for (const cookie of saida?.headers.getSetCookie() ?? []) cabecalhos.append("set-cookie", cookie);
+      for (const cookie of (saida as Response | null)?.headers.getSetCookie() ?? []) cabecalhos.append("set-cookie", cookie);
       return new Response(JSON.stringify({ ok: true }), { headers: cabecalhos });
     }
 
@@ -222,7 +236,9 @@ const servidor = Bun.serve({
       if (lido.grande) return corpoGrande();
       const cliente = (lido.valor as { cliente?: unknown } | null)?.cliente;
       if (typeof cliente !== "string" || cliente === "" || cliente.length > 200) return Response.json({ erro: "corpo inválido" }, { status: 400 });
-      if (!desconectar(banco, sessao.user.id, cliente)) return Response.json({ erro: "conexão não encontrada" }, { status: 404 });
+      const desfeita = await vez.desfazer(() => desconectar(banco, sessao.user.id, cliente));
+      if (!desfeita) return ocupadoAgora();
+      if (!desfeita.valor) return Response.json({ erro: "conexão não encontrada" }, { status: 404 });
       return Response.json({ ok: true }, { headers: { "cache-control": "no-store" } });
     }
 

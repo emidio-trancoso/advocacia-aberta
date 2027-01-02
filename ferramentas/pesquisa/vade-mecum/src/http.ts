@@ -7,16 +7,17 @@
  * Consulta que chega sem sessão viva (o serviço reiniciou, a sessão venceu ou o cliente
  * não guarda sessão) é atendida assim mesmo; ver `atenderSemSessao`.
  *
- * Acesso aberto — o conteúdo é público e as ferramentas são só de leitura — com limite de
- * taxa por ator e por origem de rede (limite.ts). HTTPS e o
+ * O conteúdo é público e as ferramentas são só de leitura. Com login ligado
+ * (autorizacao.ts), a consulta pede um token do serviço de conta. Há limite de taxa por
+ * ator (a conta, quando há login) e por origem de rede (limite.ts). HTTPS e o
  * /.well-known/openai-apps-challenge ficam a cargo do reverse proxy (Caddy); ver
  * implantacao/, na raiz do repositório.
  *
  * Variáveis de ambiente:
  *   PORT             porta HTTP (default 8080)
  *   MCP_PATH         caminho do endpoint MCP (default "/mcp")
- *   RATE_LIMIT_RPM     requisições por minuto por ator: a pessoa, quando o cliente a
- *                      identifica, ou o IP (default 60)
+ *   RATE_LIMIT_RPM     requisições por minuto por ator: a conta de quem entrou; sem login,
+ *                      a pessoa, quando o cliente a identifica, ou o IP (default 60)
  *   RATE_LIMIT_IP_RPM  teto por minuto de um mesmo IP somando todos os identificadores
  *                      que chegam por ele (default 4 × RATE_LIMIT_RPM)
  *   SESSION_TTL_MIN  minutos sem requisição até a sessão ser encerrada (default 30)
@@ -30,9 +31,18 @@ import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/
 import { isInitializeRequest } from "@modelcontextprotocol/sdk/types.js";
 import { FERRAMENTAS_MEDIDAS, buildServer } from "./server.js";
 import { aquecerBuscaDeLegislacao } from "./search/legislacao.js";
-import { identificarAtor } from "./identidade.js";
+import { atorDaConta, identificarAtor, type Ator } from "./identidade.js";
 import type { AuthInfo } from "@modelcontextprotocol/sdk/server/auth/types.js";
-import { caminhosDoDocumento, criarConferencia, decidir, documentoDoRecurso, lerConfigDeLogin, resumoParaEnsaio } from "./autorizacao.js";
+import {
+  caminhosDoDocumento,
+  criarAvisoDeEmissorFora,
+  criarConferencia,
+  decidir,
+  documentoDoRecurso,
+  lerConfigDeLogin,
+  resumoParaEnsaio,
+  type Conferencia,
+} from "./autorizacao.js";
 import { doCadastroAntigo, recadoDeReconexao } from "./cadastro-antigo.js";
 import { JANELA_MS, LimiteDeTaxa } from "./limite.js";
 import { contador, instalarDescarga } from "./telemetria.js";
@@ -54,6 +64,9 @@ const SESSAO_OCIOSA_MS = SESSAO_OCIOSA_MIN * 60_000;
 const LOGIN = lerConfigDeLogin();
 const conferirToken = LOGIN ? criarConferencia(LOGIN) : null;
 const CAMINHOS_DO_DOCUMENTO = LOGIN ? new Set(caminhosDoDocumento(LOGIN)) : null;
+const avisarEmissorFora = criarAvisoDeEmissorFora();
+/** Segundos que o 503 do emissor fora do ar pede ao programa antes de tentar de novo. */
+const ESPERA_DO_EMISSOR_S = 15;
 
 // Sessões vivas: mcp-session-id → transporte.
 const transportes = new Map<string, StreamableHTTPServerTransport>();
@@ -284,23 +297,49 @@ const httpServer = createServer(async (req, res) => {
   }
 
   const ip = clientIp(req);
+  // O ator da rede: o IP, ou o identificador que o programa manda. É o que vai à contagem
+  // de uso de quem não entrou, e ao limite enquanto não se sabe quem é a conta.
   const ator = identificarAtor(req, ip);
-  const veredito = limite.conferir(ator, ip);
-  if (veredito.excedeu) {
+  /** Conta a requisição no limite; se passou do teto, responde 429 e devolve true. */
+  const barrou = (contado: Ator): boolean => {
+    const veredito = limite.conferir(contado, ip);
+    if (!veredito.excedeu) return false;
     // Barrado pelo teto do IP, ou pelo teto de chaves: quem conta é a origem de rede, não
     // a pessoa que o cabeçalho diz ser.
     const daOrigem = veredito.motivo !== "ator";
     contador.registrarBloqueio({
-      ator: daOrigem ? `ip:${ip}` : ator.chave,
-      cliente: ator.cliente,
-      identificaPessoa: daOrigem ? false : ator.identificaPessoa,
+      ator: daOrigem ? `ip:${ip}` : contado.chave,
+      cliente: contado.cliente,
+      identificaPessoa: daOrigem ? false : contado.identificaPessoa,
     });
-    return responderJson(res, 429, erroRpc("Limite de requisições excedido. Tente novamente em instantes."));
-  }
+    responderJson(res, 429, erroRpc("Limite de requisições excedido. Tente novamente em instantes."));
+    return true;
+  };
 
   const sessionId = req.headers["mcp-session-id"] as string | undefined;
 
   try {
+    // O token é conferido antes do limite, para o limite saber quem é a conta: quem entrou
+    // é contado pela conta, de qualquer IP e em qualquer assistente. A conferência só lê o
+    // cabeçalho. A única que custa uma chamada ao emissor é a de token opaco ainda não
+    // visto, e essa a origem de rede paga antes, para token inventado em série não virar
+    // chamada em série ao serviço de conta.
+    let conferencia: Conferencia | null = null;
+    let contouARede = false;
+    if (LOGIN && conferirToken) {
+      if (conferirToken.consultaOEmissor(req)) {
+        if (barrou(ator)) return;
+        contouARede = true;
+      }
+      conferencia = await conferirToken(req);
+      // Conta apagada: o token ainda passa na assinatura, mas a pessoa já não existe.
+      if (conferencia.estado === "valido" && remessaDeUso?.apagada(conferencia.pessoa.sub)) {
+        conferencia = { estado: "invalido", motivo: "conta apagada" };
+      }
+    }
+    const conta = conferencia?.estado === "valido" ? atorDaConta(conferencia.pessoa.sub, ator.cliente) : null;
+    if ((conta || !contouARede) && barrou(conta ?? ator)) return;
+
     let corpo: unknown;
     if (req.method === "POST") {
       try {
@@ -311,15 +350,10 @@ const httpServer = createServer(async (req, res) => {
       }
     }
 
-    // Login: confere o token de quem mandou um e recusa, com 401, a chamada que pede
+    // Login: com o token já conferido e o corpo lido, recusa com 401 a chamada que pede
     // login e não trouxe. Tem de ser aqui, no HTTP: o que a ferramenta devolve sai
     // dentro de um 200, e o 200 não faz o cliente abrir a tela de entrar.
-    if (LOGIN && conferirToken) {
-      let conferencia = await conferirToken(req);
-      // Conta apagada: o token ainda passa na assinatura, mas a pessoa já não existe.
-      if (conferencia.estado === "valido" && remessaDeUso?.apagada(conferencia.pessoa.sub)) {
-        conferencia = { estado: "invalido", motivo: "conta apagada" };
-      }
+    if (LOGIN && conferencia) {
       const decisao = decidir(LOGIN, conferencia, corpo, ator.cliente);
       const daRecado = decisao.acao === "recusar" && conferencia.estado === "ausente" ? doCadastroAntigo(req, corpo) : null;
       if (LOGIN.ensaio) {
@@ -334,8 +368,8 @@ const httpServer = createServer(async (req, res) => {
             emConversa: !!req.headers["x-openai-subject"],
             token: conferencia.estado,
             formato: conferencia.estado === "valido" ? conferencia.formato : undefined,
-            motivo: decisao.acao === "recusar" ? decisao.motivo : undefined,
-            resposta: daRecado ? "recado" : decisao.acao === "recusar" ? 401 : "segue",
+            motivo: decisao.acao !== "seguir" ? decisao.motivo : undefined,
+            resposta: daRecado ? "recado" : decisao.acao === "recusar" ? 401 : decisao.acao === "aguardar" ? 503 : "segue",
           }),
         );
       }
@@ -353,6 +387,15 @@ const httpServer = createServer(async (req, res) => {
       if (decisao.acao === "recusar") {
         res.writeHead(401, { "content-type": "application/json", "www-authenticate": decisao.desafio });
         res.end(JSON.stringify(erroRpc("Entre na sua conta para continuar.")));
+        return;
+      }
+      // O emissor não respondeu, e o token ficou sem conferência. Não é 401, que faria o
+      // programa largar o login e mandar a pessoa autorizar de novo: é "tente daqui a pouco",
+      // sem WWW-Authenticate.
+      if (conferencia.estado === "indisponivel") avisarEmissorFora(conferencia.via, conferencia.motivo);
+      if (decisao.acao === "aguardar") {
+        res.writeHead(503, { "content-type": "application/json", "retry-after": String(ESPERA_DO_EMISSOR_S) });
+        res.end(JSON.stringify(erroRpc("O serviço de conta não respondeu. Tente de novo em instantes.")));
         return;
       }
       if (decisao.pessoa && decisao.token) {

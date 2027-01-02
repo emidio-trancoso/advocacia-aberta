@@ -108,7 +108,7 @@ beforeAll(async () => {
       if (caminho === "/jwks") return Response.json({ keys: [publica] });
       // Token opaco: o emissor de mentira conhece um só.
       if (caminho === "/oauth2/userinfo") {
-        return req.headers.get("authorization") === "Bearer opaco-que-vale"
+        return req.headers.get("authorization") === "Bearer opacoQueValeNoEmissorDeTeste"
           ? Response.json({ sub: "pessoa-2", email: "outra@exemplo.test", email_verified: true })
           : Response.json({ error: "invalid_token" }, { status: 401 });
       }
@@ -187,7 +187,8 @@ describe("login por ferramenta", () => {
       "vencido": await token({ exp: "-1m" }),
       "assinado com outra chave": await token({ chave: chaveAlheia }),
       "que não é token": "abc.def.ghi",
-      "opaco desconhecido": "qualquer-coisa",
+      "opaco desconhecido": "opacoQueOEmissorNaoConhece",
+      "opaco sem cara de token": "qualquer-coisa",
     };
     for (const [nome, valor] of Object.entries(casos)) {
       for (const chamada of [ferramenta("minha_conta"), ferramenta("cobertura_da_base")]) {
@@ -199,7 +200,7 @@ describe("login por ferramenta", () => {
   });
 
   test("token opaco vale quando o emissor o reconhece, e só então", async () => {
-    const boa = await chamar(porFerramenta, ferramenta("minha_conta"), { authorization: "Bearer opaco-que-vale" });
+    const boa = await chamar(porFerramenta, ferramenta("minha_conta"), { authorization: "Bearer opacoQueValeNoEmissorDeTeste" });
     expect(boa.status).toBe(200);
     expect((await resultado(boa)).result.content[0].text).toContain("outra@exemplo.test (confirmado)");
     const ruim = await chamar(porFerramenta, ferramenta("minha_conta"), { authorization: "Bearer opaco-inventado" });

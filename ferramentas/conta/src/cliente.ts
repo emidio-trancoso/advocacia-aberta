@@ -4,7 +4,7 @@
 import { createAuthClient } from "better-auth/client";
 import { emailOTPClient } from "better-auth/client/plugins";
 import { oauthProviderClient } from "@better-auth/oauth-provider/client";
-import { corpoDosAceites, resultadoDaGravacao, resultadoDeApagar, sairDaConta, UmPorVez, type Gravacao } from "./cliente-passos";
+import { acertarPeloServidor, corpoDosAceites, ENTRAR_DE_NOVO, lerEstadoDosAceites, pedidoAoGoogle, resultadoDaGravacao, resultadoDeApagar, sairDaConta, temMudanca, UmPorVez, type CaixaDeAceite, type Gravacao } from "./cliente-passos";
 
 const auth = createAuthClient({ plugins: [emailOTPClient(), oauthProviderClient()] });
 
@@ -47,6 +47,8 @@ google?.addEventListener("click", async () => {
     provider: "google",
     callbackURL: conectando ? `/autorizar${window.location.search}` : "/conta",
     errorCallbackURL: `/nao-entrou${window.location.search}`,
+    // Quem veio confirmar o login para apagar a conta passa pela reautenticação do Google.
+    additionalParams: pedidoAoGoogle(consulta),
   });
   if (error) {
     aviso("A tela para entrar com o Google não abriu. Tente de novo.");
@@ -145,27 +147,62 @@ window.addEventListener("pageshow", () => {
   for (const { finalidade, caixa } of caixasDeAceite) if (!aceitesTocados.has(finalidade)) caixa.checked = caixa.defaultChecked;
 });
 
-async function gravarAceites(): Promise<Gravacao> {
-  const corpo = corpoDosAceites(
-    formAceites?.dataset.versao,
-    caixasDeAceite.map(({ finalidade, caixa }) => ({ finalidade, marcado: caixa.checked, daPagina: caixa.defaultChecked, tocado: aceitesTocados.has(finalidade) })),
-  );
-  let status = 0;
+const caixasComoEstao = (): CaixaDeAceite[] =>
+  caixasDeAceite.map(({ finalidade, caixa }) => ({ finalidade, marcado: caixa.checked, daPagina: caixa.defaultChecked, tocado: aceitesTocados.has(finalidade) }));
+
+/** Põe na tela o que uma consulta ao servidor acertou: a caixa e o valor "que a página trouxe". */
+function mostrar(caixas: readonly CaixaDeAceite[]): void {
+  for (const { finalidade, caixa } of caixasDeAceite) {
+    const acertada = caixas.find((c) => c.finalidade === finalidade);
+    if (!acertada) continue;
+    caixa.checked = acertada.marcado;
+    caixa.defaultChecked = acertada.daPagina;
+  }
+}
+
+async function pedirAceites(corpo?: Record<string, string | boolean>): Promise<{ status: number; estado: Record<string, boolean> | null }> {
   try {
     const resposta = await fetch("/aceites", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
+      method: corpo ? "POST" : "GET",
+      headers: corpo ? { "content-type": "application/json" } : {},
       credentials: "same-origin",
-      body: JSON.stringify(corpo),
+      cache: "no-store",
+      body: corpo ? JSON.stringify(corpo) : undefined,
     });
-    status = resposta.status;
+    return { status: resposta.status, estado: resposta.ok ? lerEstadoDosAceites(await resposta.json().catch(() => null)) : null };
   } catch {
-    status = 0;
+    return { status: 0, estado: null };
   }
-  const resultado = resultadoDaGravacao(status);
+}
+
+async function gravarAceites(): Promise<Gravacao> {
+  let corpo = corpoDosAceites(formAceites?.dataset.versao, caixasComoEstao());
+  // Nada diferente do que a página trouxe: antes de dizer que está salvo, a tela confere o
+  // que está gravado. Outra aba pode ter mudado o cadastro, e então ou a tela se acerta,
+  // ou o que a pessoa clicou aqui passa a ser uma mudança e é enviado.
+  if (!temMudanca(corpo)) {
+    const lido = await pedirAceites();
+    const resultado = resultadoDaGravacao(lido.status);
+    if (resultado !== "ok") return resultado;
+    if (!lido.estado) return "falha";
+    const acertadas = acertarPeloServidor(caixasComoEstao(), lido.estado);
+    mostrar(acertadas);
+    corpo = corpoDosAceites(formAceites?.dataset.versao, acertadas);
+    if (!temMudanca(corpo)) {
+      aceitesTocados.clear();
+      return "ok";
+    }
+  }
+  const envio = await pedirAceites(corpo);
+  const resultado = resultadoDaGravacao(envio.status);
   if (resultado === "ok") {
-    // O que foi salvo passa a ser o ponto de partida: o próximo envio leva só o que mudar daqui em diante.
-    for (const { caixa } of caixasDeAceite) caixa.defaultChecked = caixa.checked;
+    // A tela fica como o servidor diz que ficou; sem esse estado na resposta, como foi
+    // enviada. Daqui em diante o próximo envio leva só o que mudar.
+    for (const { finalidade, caixa } of caixasDeAceite) {
+      const gravado = envio.estado?.[finalidade];
+      if (gravado !== undefined) caixa.checked = gravado;
+      caixa.defaultChecked = caixa.checked;
+    }
     aceitesTocados.clear();
   }
   return resultado;
@@ -299,7 +336,7 @@ confirmarApagar?.addEventListener("click", () => {
       // de novo. A tela de entrar não guarda para onde voltar; depois de entrar ela cai na conta.
       const frase = $("aviso-apagar")?.dataset.loginAntigo ?? "";
       avisoDeApagar(frase);
-      setTimeout(() => window.location.assign("/entrar"), frase === "" ? 0 : LEITURA_ANTES_DE_ENTRAR_MS);
+      setTimeout(() => window.location.assign(ENTRAR_DE_NOVO), frase === "" ? 0 : LEITURA_ANTES_DE_ENTRAR_MS);
       return new Promise<void>(() => {});
     }
     if (resultado === "email") return avisoDeApagar("O e-mail digitado não é o da conta. Confira e tente de novo.");

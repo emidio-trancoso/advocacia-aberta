@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, setDefaultTimeout, test } from "bun:test";
 import { createServer, type AddressInfo } from "node:net";
 import { SignJWT, exportJWK, generateKeyPair } from "jose";
-import { caminhosDoDocumento, decidir, desafio, ferramentasChamadas, formaDoPedido, lerConfigDeLogin } from "./autorizacao";
+import { caminhosDoDocumento, decidir, desafio, ferramentasChamadas, lerConfigDeLogin, resumoParaEnsaio } from "./autorizacao";
 import { recadoDeReconexao } from "./cadastro-antigo";
 
 // O servidor carrega o acervo antes de ouvir.
@@ -254,7 +254,7 @@ describe("login na conexão", () => {
       const { result } = await resultado(await chamar(porConexao, ferramenta(name, { query: "7" }), EM_CONVERSA));
       expect(result.isError).toBe(true);
       expect(result.content).toHaveLength(1);
-      expect(result.content[0].text).toBe(recadoDeReconexao(RECURSO));
+      expect(result.content[0].text).toBe(recadoDeReconexao("ChatGPT", RECURSO));
     }
   });
 
@@ -263,11 +263,45 @@ describe("login na conexão", () => {
     const sessao = { "mcp-session-id": entrou.headers.get("mcp-session-id")! };
     expect(sessao["mcp-session-id"]).toBeTruthy();
     const { result } = await resultado(await chamar(porConexao, ferramenta("cobertura_da_base"), { ...EM_CONVERSA, ...sessao }));
-    expect(result.content[0].text).toBe(recadoDeReconexao(RECURSO));
+    expect(result.content[0].text).toBe(recadoDeReconexao("ChatGPT", RECURSO));
     for (const method of ["GET", "DELETE"]) {
-      const r = await fetch(`${porConexao.url}/mcp`, { method, headers: { ...EM_CONVERSA, ...sessao, accept: "text/event-stream" } });
+      const r = await fetch(`${porConexao.url}/mcp`, { method, headers: { ...EM_CONVERSA, ...sessao, "mcp-protocol-version": "2025-06-18", accept: "text/event-stream" } });
       expect(r.status).toBe(405);
     }
+  });
+
+  // Em conversa, o Gemini se apresenta como "Gemini"; ao conectar, como "mcp".
+  const GEMINI = { "user-agent": "Google", "mcp-protocol-version": "2025-11-25" };
+  const apresentar = (name: string) => ({ ...INITIALIZE, params: { ...INITIALIZE.params, protocolVersion: "2025-11-25", clientInfo: { name, version: "1.0.0" } } });
+
+  test("cadastro antigo do Gemini conecta em conversa e recebe o recado dele", async () => {
+    const inicio = await chamar(porConexao, apresentar("Gemini"), GEMINI);
+    expect(inicio.status).toBe(200);
+    expect(inicio.headers.get("mcp-session-id")).toBeNull();
+    expect((await chamar(porConexao, { jsonrpc: "2.0", method: "notifications/initialized" }, GEMINI)).status).toBe(202);
+    const lista = await resultado(await chamar(porConexao, LISTAR, GEMINI));
+    for (const { name } of lista.result.tools) {
+      const { result } = await resultado(await chamar(porConexao, ferramenta(name, { query: "7" }), GEMINI));
+      expect(result.isError).toBe(true);
+      expect(result.content).toEqual([{ type: "text", text: recadoDeReconexao("Gemini", RECURSO) }]);
+    }
+    expect((await fetch(`${porConexao.url}/mcp`, { headers: { ...GEMINI, accept: "text/event-stream" } })).status).toBe(405);
+  });
+
+  test("lote e método que o recado não usa ficam em 401", async () => {
+    for (const cabecalhos of [EM_CONVERSA, GEMINI]) {
+      for (const corpo of [[LISTAR], [LISTAR, LISTAR], [], { ...LISTAR, method: "resources/list" }, { ...LISTAR, method: 3 }, {}]) {
+        expect((await chamar(porConexao, corpo, cabecalhos)).status).toBe(401);
+      }
+    }
+  });
+
+  test("a primeira conexão do Gemini continua em 401", async () => {
+    expect((await fetch(`${porConexao.url}/mcp`, { method: "HEAD", headers: { "user-agent": "Google" } })).status).toBe(401);
+    for (const corpo of [apresentar("mcp"), [apresentar("Gemini")], { ...apresentar("Gemini"), params: {} }]) {
+      expect((await chamar(porConexao, corpo, GEMINI)).status).toBe(401);
+    }
+    expect((await chamar(porConexao, apresentar("Gemini"), { ...GEMINI, authorization: "Bearer lixo" })).status).toBe(401);
   });
 
   test("conectar pela primeira vez e token que não serve continuam em 401", async () => {
@@ -292,7 +326,7 @@ describe("login na conexão", () => {
       await chamar(porConexao, ferramenta("cobertura_da_base"), { ...EM_CONVERSA, authorization: `Bearer ${await token()}` }),
     );
     expect(result.isError).not.toBe(true);
-    expect(result.content[0].text).not.toBe(recadoDeReconexao(RECURSO));
+    expect(result.content[0].text).not.toBe(recadoDeReconexao("ChatGPT", RECURSO));
   });
 
   test("com token, conecta e pesquisa", async () => {
@@ -343,12 +377,21 @@ describe("regras, sem servidor", () => {
     }
   });
 
-  test("a forma do pedido traz nomes de campos, nunca o conteúdo", () => {
-    const segredo = "consulta sigilosa";
-    const forma = formaDoPedido({ method: "tools/call", params: { name: "x", arguments: { query: segredo }, _meta: { "openai/session": segredo } } });
-    expect(JSON.stringify(forma)).not.toContain(segredo);
-    expect(forma[0]!.meta).toEqual(["openai/session"]);
-    for (const corpo of [undefined, null, "texto", 7, [null, 3], { params: null }, { params: 4 }]) expect(formaDoPedido(corpo)).toEqual([]);
+  test("o registro do ensaio não guarda texto livre de quem chama", () => {
+    const segredo = "segredo-123";
+    const sujo = {
+      method: segredo,
+      [segredo]: 1,
+      params: { name: segredo, [segredo]: 1, protocolVersion: segredo, clientInfo: { name: segredo, version: segredo }, _meta: { [segredo]: segredo } },
+    };
+    const catalogo = new Set(["buscar_sumula"]);
+    for (const corpo of [sujo, [sujo], { ...sujo, method: "tools/call" }]) {
+      expect(JSON.stringify(resumoParaEnsaio(corpo, catalogo))).not.toContain(segredo);
+    }
+    expect(resumoParaEnsaio(ferramenta("buscar_sumula"), catalogo)).toEqual({ metodos: ["tools/call"], ferramentas: ["buscar_sumula"], programas: [] });
+    for (const corpo of [undefined, null, "texto", 7, [null, 3], { params: null }, { params: 4 }]) {
+      expect(resumoParaEnsaio(corpo, catalogo)).toEqual({ metodos: [], ferramentas: [], programas: [] });
+    }
   });
 
   test("o sinal pode ser forçado para o ensaio", () => {

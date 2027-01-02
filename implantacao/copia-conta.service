@@ -2,27 +2,55 @@
 
 [Unit]
 Description=Cópia de segurança do banco das contas — Advocacia Aberta
+After=network-online.target
+Wants=network-online.target
 
 [Service]
 Type=oneshot
-User=advocacia
-Environment=HOME=/srv/advocacia
+# O mesmo usuário do serviço de conta, e nenhum outro: só ele lê o banco e as cópias.
+User=advocacia-conta
+Group=advocacia-conta
 WorkingDirectory=/srv/advocacia/advocacia-aberta/ferramentas/conta
 Environment=CONTA_BANCO=/var/lib/advocacia-conta/conta.sqlite
 Environment=COPIA_DESTINO=/var/backups/advocacia-conta
 Environment=COPIA_GUARDA=14
+Environment=COPIA_MARCA=/var/lib/advocacia-copia/ultima
+Environment=CONTA_PASTA=/srv/advocacia/advocacia-aberta/ferramentas/conta
+Environment=BUN=/srv/advocacia/.bun/bin/bun
+# Cópia fora da máquina (opcional): AA_COPIA_DESTINO=gs://<balde>/<prefixo>. Sem o arquivo
+# ou sem a variável, a cópia é só local. Ver implantacao/README.md.
+EnvironmentFile=-/etc/advocacia/copia.env
 ExecStart=/srv/advocacia/advocacia-aberta/implantacao/copia-conta.sh
+# O envio para fora tem prazo próprio em cada pedido; este é o teto da rodada inteira.
+TimeoutStartSec=15min
 
 # Mesmo aperto do conta.service: o sistema de arquivos inteiro fica somente leitura, e só
-# duas pastas aceitam escrita. A das cópias, que o montar.sh cria (dono advocacia, modo
-# 700). E a do banco, a mesma StateDirectory do conta.service: o banco está em WAL, e ler
+# três pastas aceitam escrita. A das cópias e a da marca da última cópia, que o montar.sh
+# cria. E a do banco, a mesma StateDirectory do conta.service: o banco está em WAL, e ler
 # um banco em WAL pede escrita no arquivo de trava que fica ao lado dele. A cópia não
 # altera o banco.
 StateDirectory=advocacia-conta
 StateDirectoryMode=0700
-ReadWritePaths=/var/backups/advocacia-conta
+ReadWritePaths=/var/backups/advocacia-conta /var/lib/advocacia-copia
+UMask=0077
+Environment=BUN_RUNTIME_TRANSPILER_CACHE_PATH=0
 NoNewPrivileges=true
 PrivateTmp=true
+PrivateDevices=true
 ProtectSystem=strict
 ProtectHome=true
-Environment=BUN_RUNTIME_TRANSPILER_CACHE_PATH=0
+ProtectProc=invisible
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+RestrictNamespaces=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+LockPersonality=true
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=

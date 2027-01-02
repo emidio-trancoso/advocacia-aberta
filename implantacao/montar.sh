@@ -3,7 +3,9 @@
 # Monta do zero a máquina que serve o MCP e o site da Advocacia Aberta.
 #
 # Roda numa Ubuntu limpa, como root, e pode rodar de novo quantas vezes for preciso:
-# cada passo confere o que já existe antes de mexer. Nenhum segredo entra aqui nem sai
+# cada passo confere o que já existe antes de mexer, e nada é reiniciado sem motivo.
+# Numa máquina montada por uma versão anterior, acerta o que mudou (por exemplo, passa o
+# banco das contas para o usuário próprio do serviço de conta) sem perder dado. Nenhum segredo entra aqui nem sai
 # daqui; o que a máquina precisa guardar em segredo (a chave de leitura do site) nasce
 # nela e fica nela.
 #
@@ -30,6 +32,13 @@
 set -euo pipefail
 
 USUARIO="advocacia"
+# O serviço de conta e a cópia do banco rodam como outro usuário, e o vigia como um
+# terceiro: quem comprometer o conector não lê o banco das contas nem os segredos do login.
+USUARIO_CONTA="advocacia-conta"
+USUARIO_VIGIA="advocacia-vigia"
+DADOS_CONTA="/var/lib/advocacia-conta"
+COPIAS_CONTA="/var/backups/advocacia-conta"
+MARCA_DA_COPIA="/var/lib/advocacia-copia"
 CASA="/srv/advocacia"
 REPO="$CASA/advocacia-aberta"
 ORIGEM="${AA_ORIGEM:-https://github.com/emidio-trancoso/advocacia-aberta.git}"
@@ -53,6 +62,28 @@ instalar_se_mudou() {
   return 0
 }
 
+# Usuário de sistema sem shell, sem senha e sem pasta própria.
+criar_usuario_sem_entrada() {
+  if ! id "$1" >/dev/null 2>&1; then
+    useradd --system --user-group --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin "$1"
+  fi
+}
+
+# Quando a unidade entrou em atividade pela última vez, em segundos. 0 se nunca entrou.
+inicio_de() {
+  local quando
+  quando="$(systemctl show -p ActiveEnterTimestamp --value "$1" 2>/dev/null || true)"
+  if [ -n "$quando" ]; then date -d "$quando" +%s 2>/dev/null || echo 0; else echo 0; fi
+}
+
+# Há arquivo mais novo que o processo? mais_novo_que <início em segundos> <caminho>...
+# As dependências instaladas (node_modules) não contam: quem diz que mudaram é o bun.lock.
+mais_novo_que() {
+  local inicio="$1"; shift
+  [ "$inicio" -gt 0 ] || return 1
+  [ -n "$(find "$@" -path '*/node_modules' -prune -o -type f -newermt "@$inicio" -print -quit 2>/dev/null)" ]
+}
+
 # O corpo fica numa função para o bash ler o arquivo inteiro antes de executar. Rodando
 # por `curl | bash`, um comando que lesse a entrada padrão engoliria o resto do script.
 principal() {
@@ -68,7 +99,7 @@ export DEBIAN_FRONTEND=noninteractive
 # apt: espera por ela em vez de falhar.
 APT=(apt-get -o DPkg::Lock::Timeout=300)
 "${APT[@]}" update -qq
-"${APT[@]}" install -y -qq curl ca-certificates gnupg unzip git rsync python3 openssh-client \
+"${APT[@]}" install -y -qq curl ca-certificates gnupg unzip git rsync python3 openssh-client openssl \
   sudo util-linux debian-keyring debian-archive-keyring apt-transport-https
 
 passo "2/11 Memória de troca (folga para o pico de carga do acervo)"
@@ -112,11 +143,13 @@ else
   echo "    ok (RAM ${mem_mb} MB, troca ${swap_mb} MB)"
 fi
 
-passo "3/11 Usuário do serviço ($USUARIO, sem senha e sem sudo além de duas linhas)"
+passo "3/11 Usuários: $USUARIO (clone, conector e timers; de root, só três linhas de sudo), $USUARIO_CONTA (login e cópia) e $USUARIO_VIGIA"
 if ! id "$USUARIO" >/dev/null 2>&1; then
   useradd --system --create-home --home-dir "$CASA" --shell /bin/bash "$USUARIO"
 fi
 chmod 755 "$CASA"
+criar_usuario_sem_entrada "$USUARIO_CONTA"
+criar_usuario_sem_entrada "$USUARIO_VIGIA"
 
 passo "4/11 Repositório ($ORIGEM, branch $BRANCH)"
 if [ ! -d "$REPO/.git" ]; then
@@ -146,19 +179,28 @@ passo "Serviço de conta (login do MCP)"
 # são postos à mão em /etc/advocacia/conta.env. Sem o cliente do Google a tela de entrar
 # não tem botão do Google; sem a chave de envio, não oferece o código por e-mail.
 CONTA="$REPO/ferramentas/conta"
-install -d -m 700 /etc/advocacia
+# A pasta dos segredos é do root; o grupo do serviço de conta entra nela só para ler o
+# conta.env, que além do root só ele lê. Os outros arquivos da pasta são só do root: quem
+# os lê é o systemd, na subida de cada unidade.
+install -d -m 750 -o root -g "$USUARIO_CONTA" /etc/advocacia
 if [ ! -f /etc/advocacia/conta.env ]; then
   ( umask 077 && echo "CONTA_SEGREDO=$(head -c 48 /dev/urandom | base64 | tr -d '\n')" > /etc/advocacia/conta.env )
   echo "    /etc/advocacia/conta.env criado com o segredo do serviço; falta o cliente do Google"
 fi
-chmod 600 /etc/advocacia/conta.env
+chown root:"$USUARIO_CONTA" /etc/advocacia/conta.env
+chmod 640 /etc/advocacia/conta.env
 # Segredo que só o conector e o serviço de conta conhecem: é o que autoriza a entrega da
 # contagem de uso pela rota interna. As duas unidades leem o mesmo arquivo.
 if [ ! -f /etc/advocacia/interno.env ]; then
   ( umask 077 && echo "AA_SEGREDO_INTERNO=$(head -c 48 /dev/urandom | base64 | tr -d '\n/+=')" > /etc/advocacia/interno.env )
   echo "    /etc/advocacia/interno.env criado com o segredo da rota interna"
 fi
+chown root:root /etc/advocacia/interno.env
 chmod 600 /etc/advocacia/interno.env
+# Opcionais, postos à mão: o destino da cópia fora da máquina e o endereço do aviso do vigia.
+for opcional in /etc/advocacia/copia.env /etc/advocacia/vigia.env; do
+  if [ -f "$opcional" ]; then chown root:root "$opcional"; chmod 600 "$opcional"; fi
+done
 # O MCP só pede login se houver como entrar: cliente do Google (as duas variáveis) ou chave
 # e espaço do envio do código por e-mail (as duas também). Sem nenhum dos dois a tela de entrar não teria botão, e a
 # unidade do MCP teria de ser instalada sem as linhas do login, ou seja, ABERTA. Isso só
@@ -173,7 +215,7 @@ if [ -z "$login_pronto" ] && [ "${AA_MCP_ABERTO:-}" != "1" ]; then
     echo "          Falta uma destas duas coisas (uma linha NOME=valor para cada variável):"
     echo "            - GOOGLE_CLIENT_ID e GOOGLE_CLIENT_SECRET  (o botão do Google)"
     echo "            - CUSTOMERIO_TOKEN e CUSTOMERIO_ESPACO     (o código por e-mail)"
-    echo "          Preencha o arquivo (dono root, modo 600) e rode de novo:"
+    echo "          Preencha o arquivo (como root; o dono e o modo são acertados aqui) e rode de novo:"
     echo "            sudo bash $PASTA/montar.sh"
     echo "          Para publicar o conector aberto de propósito:"
     echo "            sudo AA_MCP_ABERTO=1 bash $PASTA/montar.sh"
@@ -181,12 +223,75 @@ if [ -z "$login_pronto" ] && [ "${AA_MCP_ABERTO:-}" != "1" ]; then
   } >&2
   exit 1
 fi
+# Quem instala as dependências é o dono do clone, como sempre (o cache do Bun fica na pasta
+# dele). O serviço de conta só lê: o código, as dependências e o próprio Bun, sem cache de
+# transpilação (BUN_RUNTIME_TRANSPILER_CACHE_PATH=0 na unidade).
 como_usuario bash -c "cd '$CONTA' && '$BUN' install --frozen-lockfile"
-install -m 644 "$PASTA/conta.service" /etc/systemd/system/conta.service
+if ! runuser -u "$USUARIO_CONTA" -- test -r "$CONTA/src/servidor.ts" || ! runuser -u "$USUARIO_CONTA" -- test -x "$BUN"; then
+  echo "    ERRO: o usuário $USUARIO_CONTA não consegue ler $CONTA ou executar $BUN. Confira os modos de $CASA e do clone (pastas 755, arquivos 644)." >&2
+  exit 1
+fi
+# Máquina montada antes de o serviço de conta ter usuário próprio: o banco, as cópias e o
+# que mais houver nessas pastas são do usuário `advocacia`. O acerto é feito com o serviço
+# parado. A pasta de cima troca de dono primeiro e segue em 700: em nenhum momento o banco
+# fica legível por outro usuário. Nada é apagado nem copiado; só mudam dono e modo.
+migrar=""
+for caminho in "$DADOS_CONTA" "$COPIAS_CONTA"; do
+  if [ -e "$caminho" ] && [ -n "$(find "$caminho" \( ! -user "$USUARIO_CONTA" -o ! -group "$USUARIO_CONTA" -o -perm /077 \) -print -quit)" ]; then
+    migrar="sim"
+  fi
+done
+if [ -n "$migrar" ]; then
+  echo "    $DADOS_CONTA ou $COPIAS_CONTA com dono ou modo antigo: parando o serviço de conta para acertar."
+  echo "    O login fica fora do ar por alguns segundos. Se a montagem parar no meio, rode de novo: ela retoma daqui."
+  # Segura a trava do atualizar.sh, para ele não reiniciar o serviço no meio do acerto.
+  como_usuario mkdir -p "$CASA/.atualizacao"
+  como_usuario touch "$CASA/.atualizacao/trava"
+  exec 8< "$CASA/.atualizacao/trava"
+  if ! flock -w 300 8; then
+    echo "    ERRO: a atualização automática não soltou a trava em 5 minutos. Veja: systemctl status atualizar.service" >&2
+    exit 1
+  fi
+  systemctl stop copia-conta.timer 2>/dev/null || true
+  systemctl stop copia-conta.service 2>/dev/null || true
+  systemctl stop conta 2>/dev/null || true
+  if systemctl is-active --quiet conta; then
+    echo "    ERRO: o serviço de conta não parou; nada foi mexido no banco. Veja: systemctl status conta" >&2
+    exit 1
+  fi
+fi
+# As unidades novas entram com o serviço já parado (quando há acerto a fazer) e antes de
+# qualquer mexida no banco: o que subir daqui em diante sobe com o usuário certo.
+mudou_conta=""
+if instalar_se_mudou "$PASTA/conta.service" /etc/systemd/system/conta.service; then mudou_conta="sim"; fi
+instalar_se_mudou "$PASTA/copia-conta.service" /etc/systemd/system/copia-conta.service || true
 systemctl daemon-reload
 systemctl enable --quiet conta
+install -d -m 700 -o "$USUARIO_CONTA" -g "$USUARIO_CONTA" "$DADOS_CONTA" "$COPIAS_CONTA"
+# Marca da última cópia boa, que o vigia lê: só a data, sem dado de conta.
+install -d -m 755 -o "$USUARIO_CONTA" -g "$USUARIO_CONTA" "$MARCA_DA_COPIA"
+if [ -n "$migrar" ]; then
+  for caminho in "$DADOS_CONTA" "$COPIAS_CONTA"; do
+    chown -R -h "$USUARIO_CONTA:$USUARIO_CONTA" "$caminho"
+    find "$caminho" -type d -exec chmod 700 {} +
+    find "$caminho" -type f -exec chmod 600 {} +
+  done
+  exec 8<&-
+  echo "    dono e modo acertados: $(find "$DADOS_CONTA" "$COPIAS_CONTA" -type f | wc -l) arquivo(s), todos de $USUARIO_CONTA, modo 600"
+fi
+
+# Reinicia só com motivo: unidade nova, acerto de dono, serviço parado, ou código ou
+# segredo no disco mais novo que o processo (conta.env editado à mão, por exemplo).
 # Reiniciar custa dois segundos e não derruba quem já entrou: sessões e tokens estão no banco.
-systemctl restart conta
+inicio_da_conta="$(inicio_de conta)"
+if [ -n "$mudou_conta" ] || [ -n "$migrar" ] || ! systemctl is-active --quiet conta; then
+  systemctl restart conta
+elif mais_novo_que "$inicio_da_conta" "$CONTA" /etc/advocacia/conta.env /etc/advocacia/interno.env; then
+  echo "    o código ou os segredos do serviço de conta são mais novos que o processo: reiniciando"
+  systemctl restart conta
+else
+  echo "    unidade, código e segredos iguais e serviço de pé: sem reinício"
+fi
 conta_no_ar=""
 for _ in $(seq 1 30); do
   if curl -fsS -m 3 -o /dev/null http://127.0.0.1:3010/saude; then conta_no_ar="sim"; break; fi
@@ -196,7 +301,12 @@ if [ -z "$conta_no_ar" ]; then
   echo "    ERRO: o serviço de conta não respondeu em 30 s. Veja: journalctl -u conta -n 50" >&2
   exit 1
 fi
-echo "    serviço de conta no ar"
+dono_do_processo="$(stat -c %U "/proc/$(systemctl show -p MainPID --value conta)" 2>/dev/null || true)"
+if [ "$dono_do_processo" != "$USUARIO_CONTA" ]; then
+  echo "    ERRO: o serviço de conta está rodando como '${dono_do_processo:-desconhecido}', e não como $USUARIO_CONTA." >&2
+  exit 1
+fi
+echo "    serviço de conta no ar, como $USUARIO_CONTA"
 # Com como entrar, a unidade do MCP vai inteira e ele pede login. Sem, só se chega aqui com
 # AA_MCP_ABERTO=1 (ver acima): a unidade vai sem as linhas do login, e o login liga na
 # próxima montagem depois de o conta.env ser preenchido.
@@ -211,12 +321,13 @@ fi
 
 passo "7/11 Serviço do MCP"
 # Reiniciar o MCP tira o endereço do ar enquanto o acervo carrega. Só reinicia quando a
-# unidade mudou ou quando o código no disco é mais novo que o processo de pé (o clone
-# avançou e ninguém reiniciou); se está tudo igual e o serviço está de pé, fica como está.
+# unidade mudou ou quando o código no disco, ou o segredo interno, é mais novo que o
+# processo de pé (o clone avançou e ninguém reiniciou, ou o segredo foi trocado); se está
+# tudo igual e o serviço está de pé, fica como está.
 # O serviço de conta já subiu no passo anterior: o conector novo o encontra pronto.
 motor_mais_novo=""
-inicio_do_mcp="$(date -d "$(systemctl show -p ActiveEnterTimestamp --value vade-mecum-mcp 2>/dev/null)" +%s 2>/dev/null || echo 0)"
-if [ "$inicio_do_mcp" -gt 0 ] && [ -n "$(find "$REPO/ferramentas/pesquisa/vade-mecum" -path '*/node_modules' -prune -o -type f -newermt "@$inicio_do_mcp" -print -quit 2>/dev/null)" ]; then
+inicio_do_mcp="$(inicio_de vade-mecum-mcp)"
+if mais_novo_que "$inicio_do_mcp" "$VADE" /etc/advocacia/interno.env; then
   motor_mais_novo="sim"
 fi
 if instalar_se_mudou "$unidade_do_mcp" /etc/systemd/system/vade-mecum-mcp.service; then
@@ -227,7 +338,7 @@ elif ! systemctl is-active --quiet vade-mecum-mcp; then
   systemctl enable --quiet vade-mecum-mcp
   systemctl restart vade-mecum-mcp
 elif [ -n "$motor_mais_novo" ]; then
-  echo "    o código do conector no disco é mais novo que o processo: reiniciando"
+  echo "    o código do conector ou o segredo interno é mais novo que o processo: reiniciando"
   systemctl restart vade-mecum-mcp
 else
   echo "    unidade igual e serviço de pé: sem reinício"
@@ -235,11 +346,22 @@ fi
 rm -f "$unidade_do_mcp"
 "$PASTA/conferir.sh" http://127.0.0.1:8080 180
 
-# A caixa de entrada relê o código a cada montagem: reiniciar custa menos de um segundo.
-install -m 644 "$PASTA/caixa-de-entrada.service" /etc/systemd/system/caixa-de-entrada.service
-systemctl daemon-reload
-systemctl enable --quiet caixa-de-entrada
-systemctl restart caixa-de-entrada
+# A caixa de entrada segue a mesma regra: reinicia com a unidade nova, parada, ou com o
+# código no disco mais novo que o processo.
+inicio_da_caixa="$(inicio_de caixa-de-entrada)"
+if instalar_se_mudou "$PASTA/caixa-de-entrada.service" /etc/systemd/system/caixa-de-entrada.service; then
+  systemctl daemon-reload
+  systemctl enable --quiet caixa-de-entrada
+  systemctl restart caixa-de-entrada
+elif ! systemctl is-active --quiet caixa-de-entrada; then
+  systemctl enable --quiet caixa-de-entrada
+  systemctl restart caixa-de-entrada
+elif mais_novo_que "$inicio_da_caixa" "$REPO/ferramentas/manutencao"; then
+  echo "    o código da caixa de entrada é mais novo que o processo: reiniciando"
+  systemctl restart caixa-de-entrada
+else
+  echo "    caixa de entrada: unidade e código iguais e serviço de pé: sem reinício"
+fi
 
 passo "8/11 Caddy"
 if ! command -v caddy >/dev/null 2>&1; then
@@ -329,17 +451,32 @@ CONFIG
 fi
 chmod 600 "$CASA/.ssh/config" "$CASA/.ssh/site_known_hosts"
 
-passo "11/11 Atualização automática do MCP e do site, e cópia diária do banco das contas"
-# A pasta das cópias é só do usuário do serviço: a cópia tem os e-mails e as sessões das
-# contas. Ela fica nesta máquina; cópia fora dela ainda não existe (implantacao/README.md).
-install -d -m 700 -o "$USUARIO" -g "$USUARIO" /var/backups/advocacia-conta
+passo "11/11 Atualização automática do MCP e do site, cópia diária do banco das contas e vigia"
+# As pastas das cópias e do banco já foram criadas (ou acertadas) junto com o serviço de
+# conta. A cópia local fica nesta máquina; com AA_COPIA_DESTINO em /etc/advocacia/copia.env
+# ela também vai para fora (implantacao/README.md).
 for unidade in atualizar.service atualizar.timer atualizar-site.service atualizar-site.timer \
-  copia-conta.service copia-conta.timer; do
-  install -m 644 "$PASTA/$unidade" "/etc/systemd/system/$unidade"
+  copia-conta.service copia-conta.timer vigia.service vigia.timer; do
+  instalar_se_mudou "$PASTA/$unidade" "/etc/systemd/system/$unidade" || true
 done
 systemctl daemon-reload
-systemctl enable --quiet --now atualizar.timer atualizar-site.timer copia-conta.timer
-systemctl list-timers atualizar.timer atualizar-site.timer copia-conta.timer --no-pager 2>/dev/null | sed -n '1,4p' || true
+systemctl enable --quiet --now atualizar.timer atualizar-site.timer copia-conta.timer vigia.timer
+systemctl list-timers atualizar.timer atualizar-site.timer copia-conta.timer vigia.timer --no-pager 2>/dev/null | sed -n '1,5p' || true
+# O vigia dá falha enquanto não houver cópia de ontem ou de hoje: numa máquina sem a marca
+# da cópia (recém-montada, ou montada antes de a marca existir), a primeira sai agora.
+if [ ! -e "$MARCA_DA_COPIA/ultima" ]; then
+  if systemctl start copia-conta.service; then
+    echo "    primeira cópia do banco das contas feita agora"
+  else
+    echo "    AVISO: a cópia do banco das contas falhou. Veja: journalctl -u copia-conta -n 30" >&2
+  fi
+fi
+if ! grep -qsE '^AA_COPIA_DESTINO=.+' /etc/advocacia/copia.env; then
+  echo "    AVISO: a cópia do banco das contas é só local. Para mandá-la para fora da máquina, veja \"Cópia fora da máquina\" em $PASTA/README.md"
+fi
+if ! grep -qsE '^AA_ALERTA_URL=.+' /etc/advocacia/vigia.env; then
+  echo "    AVISO: o vigia não tem para onde avisar (falha fica só em systemctl --failed). Veja \"Vigia de saúde\" em $PASTA/README.md"
+fi
 
 if [ "${AA_GEO:-}" = "sim" ]; then
   passo "Extra: índice geográfico do relatório de uso (DB-IP Lite, CC BY 4.0)"

@@ -44,11 +44,34 @@ IPAddressAllow=localhost
 # sudo. Assim o processo que atende a internet não altera o clone, o Caddyfile nem os
 # scripts que o usuário `advocacia` roda pelos timers. O Bun fica sem o cache de
 # transpilação, que seria a única escrita dele.
+# Nenhuma pasta aceita escrita (não há ReadWritePaths nem StateDirectory).
+#
+# Ele roda como `advocacia`; o serviço de conta roda como outro usuário
+# (`advocacia-conta`). Daqui não se lê o banco das contas, as cópias, o conta.env nem o
+# ambiente do outro processo.
 NoNewPrivileges=true
 PrivateTmp=true
+PrivateDevices=true
 ProtectSystem=strict
 ProtectHome=true
+ProtectProc=invisible
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+RestrictNamespaces=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+LockPersonality=true
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
 Environment=BUN_RUNTIME_TRANSPILER_CACHE_PATH=0
+# Ficam de fora, de propósito: MemoryDenyWriteExecute (o Bun compila em tempo de execução)
+# e SystemCallFilter (a lista de chamadas do Bun muda de versão para versão).
 
 [Install]
 WantedBy=multi-user.target

@@ -113,8 +113,20 @@ def publicar(mensagem: str) -> None:
     for _ in range(4):
         if git("push", "origin", "HEAD:main", check=False).returncode == 0:
             return
-        # Outra máquina gravou no meio: a nossa conferência é a mais nova.
-        git("pull", "--rebase", "-X", "theirs", "origin", "main")
+        # Outra máquina gravou no meio. Só o registro de conferência pode ser trocado pelo
+        # nosso, que é o mais novo. Nos demais arquivos, ficar com um lado apagaria do
+        # catálogo, das novidades ou dos dados o que a outra máquina acabou de gravar.
+        if git("pull", "--rebase", "origin", "main", check=False).returncode == 0:
+            continue
+        em_conflito = git("diff", "--name-only", "--diff-filter=U", capture_output=True).stdout.split()
+        if em_conflito != ["base-juridica/verificacoes.json"]:
+            git("rebase", "--abort", check=False)
+            raise RuntimeError(
+                "outra máquina gravou os mesmos arquivos; a próxima rodada refaz: " + ", ".join(em_conflito)
+            )
+        git("checkout", "--theirs", "--", *em_conflito)
+        git("add", "--", *em_conflito)
+        git("-c", "core.editor=true", "rebase", "--continue")
     raise RuntimeError("não consegui gravar na main depois de quatro tentativas")
 
 
@@ -263,17 +275,18 @@ def rodada_do_deposito(args: argparse.Namespace, dados: dict[str, Any], publicad
             print(f"{conjunto}: o depósito não entrou: {erro}", file=sys.stderr)
 
     print(f"promovidos: {', '.join(promovidos) or 'nenhum'}; falhas: {json.dumps(falhas, ensure_ascii=False)}")
-    if args.relato:
-        args.relato.write_text(
-            json.dumps({"promovidos": promovidos, "falhas": falhas, "sinais": sinais}, ensure_ascii=False),
-            encoding="utf-8",
-        )
     horas = {**novos, **catalogos}
     conferidos = [c for c in horas if c not in falhas]
     if args.publicar and conferidos:
         publicar(mensagem_do_commit(lotes, promovidos, falhas))
         for conjunto in conferidos:
             publicar_hora([conjunto], {}, horas[conjunto])
+    # Por último, como em main().
+    if args.relato:
+        args.relato.write_text(
+            json.dumps({"promovidos": promovidos, "falhas": falhas, "sinais": sinais}, ensure_ascii=False),
+            encoding="utf-8",
+        )
     return 0
 
 
@@ -393,14 +406,15 @@ def main() -> int:
         lotes = depois_de_promover(antes, publicados, agora) if promovidos else []
 
     print(f"promovidos: {', '.join(promovidos) or 'nenhum'}; falhas: {json.dumps(falhas, ensure_ascii=False)}")
-    if args.relato:
-        args.relato.write_text(
-            json.dumps({"promovidos": promovidos, "falhas": falhas}, ensure_ascii=False), encoding="utf-8"
-        )
     if args.publicar and vale_gravar(alvos, conferido_antes, agora):
         publicar(mensagem_do_commit(lotes, promovidos, falhas))
     if args.publicar:
         publicar_hora(ids, falhas, agora.isoformat(timespec="seconds"))
+    # Por último: se a gravação cair, a rotina vê que falta o relato e acusa.
+    if args.relato:
+        args.relato.write_text(
+            json.dumps({"promovidos": promovidos, "falhas": falhas}, ensure_ascii=False), encoding="utf-8"
+        )
     return 0
 
 

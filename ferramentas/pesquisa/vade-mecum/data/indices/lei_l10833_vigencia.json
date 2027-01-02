@@ -23,15 +23,15 @@
     "fonte": {
       "arquivo": "lei_l10833.json",
       "colecao": "artigos",
-      "sha256": "33a796501fb0db5018a4c116ffb9e40bc185c961fe1d5987910de50972176629",
+      "sha256": "bdf785eff5bae662311dd0365f74eeea84ce26dd758fb3afd91e493385addac3",
       "total_registros": 95,
-      "gerado_em": "2027-01-02T02:26:49+00:00"
+      "gerado_em": "2027-01-02T19:14:24+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
-      "artigos_com_anotacao": 41,
-      "anotacoes": 271,
+      "artigos_com_anotacao": 44,
+      "anotacoes": 280,
       "anotacoes_sem_diploma_nomeado": 44
     }
   },
@@ -1717,6 +1717,22 @@
         }
       ]
     },
+    "23": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "redacao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "214",
+            "ano": 2025
+          },
+          "trecho": "…a subposição 2711.1 da Nomenclatura Comum do Mercosul - NCM, não alcança os produtos classificados no código 2711.11.00.",
+          "literal": "(Redação dada pela Lei Complementar nº 214, de 2025)"
+        }
+      ]
+    },
     "25": {
       "situacao": null,
       "eventos": [
@@ -1793,9 +1809,36 @@
         }
       ]
     },
+    "30": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "redacao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "214",
+            "ano": 2025
+          },
+          "trecho": "…ração de serviços profissionais, estão sujeitos à retenção na fonte da Contribuição Social sobre o Lucro Líquido - CSLL.",
+          "literal": "(Redação dada pela Lei Complementar nº 214, de 2025)"
+        }
+      ]
+    },
     "31": {
       "situacao": null,
       "eventos": [
+        {
+          "tipo": "redacao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "214",
+            "ano": 2025
+          },
+          "trecho": "… trata o art. 30 será determinado mediante a aplicação, sobre o montante a ser pago, do percentual de 1% (um por cento).",
+          "literal": "(Redação dada pela Lei Complementar nº 214, de 2025)"
+        },
         {
           "tipo": "redacao",
           "unidade": "§ 3º",
@@ -1854,6 +1897,17 @@
         },
         {
           "tipo": "redacao",
+          "unidade": "parágrafo único",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "214",
+            "ano": 2025
+          },
+          "trecho": "Parágrafo único. Será exigida a retenção da CSLL nos pagamentos:",
+          "literal": "(Redação dada pela Lei Complementar nº 214, de 2025)"
+        },
+        {
+          "tipo": "redacao",
           "unidade": "inciso I",
           "diploma": {
             "especie": "Lei",
@@ -1865,9 +1919,36 @@
         }
       ]
     },
+    "33": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "redacao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "214",
+            "ano": 2025
+          },
+          "trecho": "…ções públicas às pessoas jurídicas de direito privado, pelo fornecimento de bens ou pela prestação de serviços em geral.",
+          "literal": "(Redação dada pela Lei Complementar nº 214, de 2025)"
+        }
+      ]
+    },
     "34": {
       "situacao": null,
       "eventos": [
+        {
+          "tipo": "redacao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "214",
+            "ano": 2025
+          },
+          "trecho": "…se refere o art. 64 da Lei nº 9.430, de 27 de dezembro de 1996, as seguintes entidades da administração pública federal:",
+          "literal": "(Redação dada pela Lei Complementar nº 214, de 2025)"
+        },
         {
           "tipo": "redacao",
           "unidade": "parágrafo único",
@@ -2452,12 +2533,12 @@
           "tipo": "redacao",
           "unidade": "caput",
           "diploma": {
-            "especie": "Lei",
-            "numero": "13.043",
-            "ano": 2014
+            "especie": "Lei Complementar",
+            "numero": "214",
+            "ano": 2025
           },
-          "trecho": "…para o Financiamento da Seguridade Social - COFINS e ao Adicional ao Frete para a Renovação da Marinha Mercante - AFRMM.",
-          "literal": "(Redação dada pela Lei nº 13.043, de 2014)"
+          "trecho": "…a única de 70% (setenta por cento) relativa ao Imposto de Importação e ao Imposto sobre Produtos Industrializados - IPI.",
+          "literal": "(Redação dada pela Lei Complementar nº 214, de 2025)"
         },
         {
           "tipo": "redacao",
@@ -2469,22 +2550,55 @@
           },
           "trecho": "…nal, constantes de declarações registradas no semestre anterior, incluídas as despesas de frete e seguro internacionais.",
           "literal": "(Redação dada pela Lei nº 13.043, de 2014)"
-        }
-      ]
-    },
-    "69": {
-      "situacao": null,
-      "eventos": [
+        },
         {
           "tipo": "inclusao",
           "unidade": "§ 3º",
           "diploma": {
-            "especie": "Lei",
-            "numero": "13.043",
-            "ano": 2014
+            "especie": "Lei Complementar",
+            "numero": "214",
+            "ano": 2025
           },
-          "trecho": "…evista neste artigo incidirá sobre o preço normal definido no art. 2º do Decreto-Lei nº 1.578, de 11 de outubro de 1977.",
-          "literal": "(Incluído pela Lei nº 13.043, de 2014)"
+          "trecho": "§ 3º A alíquota de que trata o caput será distribuída nos seguintes percentuais:",
+          "literal": "(Incluído pela Lei Complementar nº 214, de 2025)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "214",
+            "ano": 2025
+          },
+          "trecho": "I - 35% (trinta e cinco por cento), a título de alíquota do Imposto de Importação; e",
+          "literal": "(Incluído pela Lei Complementar nº 214, de 2025)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso II",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "214",
+            "ano": 2025
+          },
+          "trecho": "II - 35% (trinta e cinco por cento), a título de alíquota do IPI.",
+          "literal": "(Incluído pela Lei Complementar nº 214, de 2025)"
+        }
+      ]
+    },
+    "69": {
+      "situacao": "revogado",
+      "eventos": [
+        {
+          "tipo": "revogacao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "227",
+            "ano": 2026
+          },
+          "trecho": "Art. 69.",
+          "literal": "(Revogado pela Lei Complementar nº 227, de 2026)"
         }
       ]
     },

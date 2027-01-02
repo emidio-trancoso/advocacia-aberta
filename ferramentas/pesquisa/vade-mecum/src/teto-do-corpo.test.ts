@@ -59,6 +59,8 @@ function chamar(servidor: Servidor, corpo: string): Promise<Response> {
     method: "POST",
     headers: { "content-type": "application/json", accept: "application/json, text/event-stream" },
     body: corpo,
+    // O 413 fecha a conexão; sem isto o cliente do Bun às vezes a reaproveita na chamada seguinte.
+    keepalive: false,
   });
 }
 

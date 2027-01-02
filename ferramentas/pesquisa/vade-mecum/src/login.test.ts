@@ -254,7 +254,7 @@ describe("login na conexão", () => {
       const { result } = await resultado(await chamar(porConexao, ferramenta(name, { query: "7" }), EM_CONVERSA));
       expect(result.isError).toBe(true);
       expect(result.content).toHaveLength(1);
-      expect(result.content[0].text).toBe(recadoDeReconexao(RECURSO));
+      expect(result.content[0].text).toBe(recadoDeReconexao("ChatGPT", RECURSO));
     }
   });
 
@@ -263,11 +263,37 @@ describe("login na conexão", () => {
     const sessao = { "mcp-session-id": entrou.headers.get("mcp-session-id")! };
     expect(sessao["mcp-session-id"]).toBeTruthy();
     const { result } = await resultado(await chamar(porConexao, ferramenta("cobertura_da_base"), { ...EM_CONVERSA, ...sessao }));
-    expect(result.content[0].text).toBe(recadoDeReconexao(RECURSO));
+    expect(result.content[0].text).toBe(recadoDeReconexao("ChatGPT", RECURSO));
     for (const method of ["GET", "DELETE"]) {
       const r = await fetch(`${porConexao.url}/mcp`, { method, headers: { ...EM_CONVERSA, ...sessao, accept: "text/event-stream" } });
       expect(r.status).toBe(405);
     }
+  });
+
+  // Em conversa, o Gemini se apresenta como "Gemini"; ao conectar, como "mcp".
+  const GEMINI = { "user-agent": "Google", "mcp-protocol-version": "2025-11-25" };
+  const apresentar = (name: string) => ({ ...INITIALIZE, params: { ...INITIALIZE.params, protocolVersion: "2025-11-25", clientInfo: { name, version: "1.0.0" } } });
+
+  test("cadastro antigo do Gemini conecta em conversa e recebe o recado dele", async () => {
+    const inicio = await chamar(porConexao, apresentar("Gemini"), GEMINI);
+    expect(inicio.status).toBe(200);
+    expect(inicio.headers.get("mcp-session-id")).toBeNull();
+    expect((await chamar(porConexao, { jsonrpc: "2.0", method: "notifications/initialized" }, GEMINI)).status).toBe(202);
+    const lista = await resultado(await chamar(porConexao, LISTAR, GEMINI));
+    for (const { name } of lista.result.tools) {
+      const { result } = await resultado(await chamar(porConexao, ferramenta(name, { query: "7" }), GEMINI));
+      expect(result.isError).toBe(true);
+      expect(result.content).toEqual([{ type: "text", text: recadoDeReconexao("Gemini", RECURSO) }]);
+    }
+    expect((await fetch(`${porConexao.url}/mcp`, { headers: { ...GEMINI, accept: "text/event-stream" } })).status).toBe(405);
+  });
+
+  test("a primeira conexão do Gemini continua em 401", async () => {
+    expect((await fetch(`${porConexao.url}/mcp`, { method: "HEAD", headers: { "user-agent": "Google" } })).status).toBe(401);
+    for (const corpo of [apresentar("mcp"), [apresentar("Gemini")], { ...apresentar("Gemini"), params: {} }]) {
+      expect((await chamar(porConexao, corpo, GEMINI)).status).toBe(401);
+    }
+    expect((await chamar(porConexao, apresentar("Gemini"), { ...GEMINI, authorization: "Bearer lixo" })).status).toBe(401);
   });
 
   test("conectar pela primeira vez e token que não serve continuam em 401", async () => {
@@ -292,7 +318,7 @@ describe("login na conexão", () => {
       await chamar(porConexao, ferramenta("cobertura_da_base"), { ...EM_CONVERSA, authorization: `Bearer ${await token()}` }),
     );
     expect(result.isError).not.toBe(true);
-    expect(result.content[0].text).not.toBe(recadoDeReconexao(RECURSO));
+    expect(result.content[0].text).not.toBe(recadoDeReconexao("ChatGPT", RECURSO));
   });
 
   test("com token, conecta e pesquisa", async () => {

@@ -265,7 +265,7 @@ const httpServer = createServer(async (req, res) => {
         conferencia = { estado: "invalido", motivo: "conta apagada" };
       }
       const decisao = decidir(LOGIN, conferencia, corpo, ator.cliente);
-      const daRecado = decisao.acao === "recusar" && conferencia.estado === "ausente" && doCadastroAntigo(req);
+      const daRecado = decisao.acao === "recusar" && conferencia.estado === "ausente" ? doCadastroAntigo(req, corpo) : null;
       if (LOGIN.ensaio) {
         console.log(
           JSON.stringify({
@@ -292,7 +292,7 @@ const httpServer = createServer(async (req, res) => {
           res.end(JSON.stringify(erroRpc("Método não permitido.")));
           return;
         }
-        await atenderSemSessao(req, res, corpo, ator, recadoDeReconexao(LOGIN.recurso));
+        await atenderSemSessao(req, res, corpo, ator, recadoDeReconexao(daRecado, LOGIN.recurso));
         return;
       }
       if (decisao.acao === "recusar") {

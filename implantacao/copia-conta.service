@@ -1,0 +1,28 @@
+# Cópia de segurança do banco das contas. Acionada pelo copia-conta.timer.
+
+[Unit]
+Description=Cópia de segurança do banco das contas — Advocacia Aberta
+
+[Service]
+Type=oneshot
+User=advocacia
+Environment=HOME=/srv/advocacia
+WorkingDirectory=/srv/advocacia/advocacia-aberta/ferramentas/conta
+Environment=CONTA_BANCO=/var/lib/advocacia-conta/conta.sqlite
+Environment=COPIA_DESTINO=/var/backups/advocacia-conta
+Environment=COPIA_GUARDA=14
+ExecStart=/srv/advocacia/advocacia-aberta/implantacao/copia-conta.sh
+
+# Mesmo aperto do conta.service: o sistema de arquivos inteiro fica somente leitura, e só
+# duas pastas aceitam escrita. A das cópias, que o montar.sh cria (dono advocacia, modo
+# 700). E a do banco, a mesma StateDirectory do conta.service: o banco está em WAL, e ler
+# um banco em WAL pede escrita no arquivo de trava que fica ao lado dele. A cópia não
+# altera o banco.
+StateDirectory=advocacia-conta
+StateDirectoryMode=0700
+ReadWritePaths=/var/backups/advocacia-conta
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+Environment=BUN_RUNTIME_TRANSPILER_CACHE_PATH=0

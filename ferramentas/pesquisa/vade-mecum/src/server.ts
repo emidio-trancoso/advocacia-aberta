@@ -17,9 +17,9 @@ import {
 } from "@modelcontextprotocol/sdk/types.js";
 
 import { ICONES_DA_MARCA } from "./marca.js";
-import { contador, type ContextoDeUso } from "./telemetria.js";
+import { contador, contextoDaConta, type ContextoDeUso } from "./telemetria.js";
 import type { ConfigDeLogin } from "./autorizacao.js";
-import { ferramentaMinhaConta, responderMinhaConta } from "./conta.js";
+import { ferramentaMinhaConta, pessoaDe, responderMinhaConta } from "./conta.js";
 
 import {
   buscarSumulasAmpliado,
@@ -690,7 +690,8 @@ Use antes de concluir que algo "não existe": resultado vazio pode ser lacuna de
       registrarUso(
         request,
         { ms: Math.round((performance.now() - inicio) * 10) / 10, bytes, achou, falhou },
-        contexto,
+        // Com login, a chamada é somada na conta de quem entrou; sem login, na origem.
+        contextoDaConta(contexto, pessoaDe(extra.authInfo)?.sub),
       );
     }
   });

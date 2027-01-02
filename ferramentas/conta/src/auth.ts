@@ -16,6 +16,7 @@ import { emailOTP, jwt } from "better-auth/plugins";
 import { oauthProvider } from "@better-auth/oauth-provider";
 import type { Config } from "./config";
 import { enviarCodigo } from "./email";
+import { formaDaEntrada, registrarEntrada } from "./entrada";
 
 const SEM_TOKENS_DO_PROVEDOR = {
   accessToken: null,
@@ -62,7 +63,20 @@ export function criarAuth(config: Config, banco: Database) {
     databaseHooks: {
       // A foto do perfil do Google não serve para nada aqui: não é guardada.
       user: {
-        create: { before: async (pessoa) => ({ data: { ...pessoa, image: null } }) },
+        create: {
+          before: async (pessoa) => ({ data: { ...pessoa, image: null } }),
+          // Por onde a conta entrou, gravado uma vez (entrada.ts). Se o pedido não diz com
+          // segurança, ou se a gravação falha, a conta fica sem esse registro: o login segue.
+          after: async (pessoa, pedido) => {
+            const forma = formaDaEntrada(pedido);
+            if (!forma) return;
+            try {
+              registrarEntrada(banco, pessoa.id, forma);
+            } catch {
+              console.error(JSON.stringify({ evento: "entrada_nao_registrada", ts: new Date().toISOString() }));
+            }
+          },
+        },
         update: { before: async (pessoa) => ({ data: "image" in pessoa ? { ...pessoa, image: null } : pessoa }) },
       },
       // A sessão de login não guarda o endereço de rede nem o navegador de quem entrou.

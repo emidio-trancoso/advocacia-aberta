@@ -31,9 +31,12 @@
 
 set -euo pipefail
 
+# Quatro usuários. `advocacia` só implanta: é dono do clone e do Bun e roda os
+# atualizadores. O conector roda como `advocacia-mcp`, que só lê o clone: quem comprometer
+# o conector não troca o código que o login executa. O serviço de conta e a cópia do banco
+# rodam como `advocacia-conta`, e o vigia como `advocacia-vigia`.
 USUARIO="advocacia"
-# O serviço de conta e a cópia do banco rodam como outro usuário, e o vigia como um
-# terceiro: quem comprometer o conector não lê o banco das contas nem os segredos do login.
+USUARIO_MCP="advocacia-mcp"
 USUARIO_CONTA="advocacia-conta"
 USUARIO_VIGIA="advocacia-vigia"
 DADOS_CONTA="/var/lib/advocacia-conta"
@@ -74,6 +77,11 @@ inicio_de() {
   local quando
   quando="$(systemctl show -p ActiveEnterTimestamp --value "$1" 2>/dev/null || true)"
   if [ -n "$quando" ]; then date -d "$quando" +%s 2>/dev/null || echo 0; else echo 0; fi
+}
+
+# Com que usuário o processo principal da unidade está rodando. Vazio se não há processo.
+dono_do_processo() {
+  stat -c %U "/proc/$(systemctl show -p MainPID --value "$1" 2>/dev/null)" 2>/dev/null || true
 }
 
 # Há arquivo mais novo que o processo? mais_novo_que <início em segundos> <caminho>...
@@ -143,11 +151,12 @@ else
   echo "    ok (RAM ${mem_mb} MB, troca ${swap_mb} MB)"
 fi
 
-passo "3/11 Usuários: $USUARIO (clone, conector e timers; de root, só três linhas de sudo), $USUARIO_CONTA (login e cópia) e $USUARIO_VIGIA"
+passo "3/11 Usuários: $USUARIO (clone, Bun e atualizadores; de root, só três linhas de sudo), $USUARIO_MCP (conector), $USUARIO_CONTA (login e cópia) e $USUARIO_VIGIA"
 if ! id "$USUARIO" >/dev/null 2>&1; then
   useradd --system --create-home --home-dir "$CASA" --shell /bin/bash "$USUARIO"
 fi
 chmod 755 "$CASA"
+criar_usuario_sem_entrada "$USUARIO_MCP"
 criar_usuario_sem_entrada "$USUARIO_CONTA"
 criar_usuario_sem_entrada "$USUARIO_VIGIA"
 
@@ -165,7 +174,9 @@ if [ "$("$BUN" --version 2>/dev/null || true)" != "$BUN_VERSAO" ]; then
   como_usuario bash -c "curl -fsSL https://bun.sh/install | bash -s 'bun-v$BUN_VERSAO'" >/dev/null
 fi
 echo "    bun $("$BUN" --version)"
-como_usuario bash -c "cd '$VADE' && '$BUN' install --frozen-lockfile"
+# Pacote publicado com arquivo aberto à escrita de todos não fica assim aqui: quem executa
+# o Bun e as dependências são outros usuários, que só podem ler.
+como_usuario bash -c "cd '$VADE' && '$BUN' install --frozen-lockfile && chmod -R go-w node_modules '$CASA/.bun'"
 
 passo "6/11 Guarda do journal (90 dias)"
 if instalar_se_mudou "$PASTA/journald-retencao.conf" /etc/systemd/journald.conf.d/90-retencao.conf; then
@@ -226,7 +237,7 @@ fi
 # Quem instala as dependências é o dono do clone, como sempre (o cache do Bun fica na pasta
 # dele). O serviço de conta só lê: o código, as dependências e o próprio Bun, sem cache de
 # transpilação (BUN_RUNTIME_TRANSPILER_CACHE_PATH=0 na unidade).
-como_usuario bash -c "cd '$CONTA' && '$BUN' install --frozen-lockfile"
+como_usuario bash -c "cd '$CONTA' && '$BUN' install --frozen-lockfile && chmod -R go-w node_modules"
 if ! runuser -u "$USUARIO_CONTA" -- test -r "$CONTA/src/servidor.ts" || ! runuser -u "$USUARIO_CONTA" -- test -x "$BUN"; then
   echo "    ERRO: o usuário $USUARIO_CONTA não consegue ler $CONTA ou executar $BUN. Confira os modos de $CASA e do clone (pastas 755, arquivos 644)." >&2
   exit 1
@@ -286,6 +297,10 @@ fi
 inicio_da_conta="$(inicio_de conta)"
 if [ -n "$mudou_conta" ] || [ -n "$migrar" ] || ! systemctl is-active --quiet conta; then
   systemctl restart conta
+elif [ "$(dono_do_processo conta)" != "$USUARIO_CONTA" ]; then
+  # Montagem anterior interrompida depois de instalar a unidade e antes de reiniciar.
+  echo "    o serviço de conta ainda roda com o usuário antigo: reiniciando"
+  systemctl restart conta
 elif mais_novo_que "$inicio_da_conta" "$CONTA" /etc/advocacia/conta.env /etc/advocacia/interno.env; then
   echo "    o código ou os segredos do serviço de conta são mais novos que o processo: reiniciando"
   systemctl restart conta
@@ -301,9 +316,8 @@ if [ -z "$conta_no_ar" ]; then
   echo "    ERRO: o serviço de conta não respondeu em 30 s. Veja: journalctl -u conta -n 50" >&2
   exit 1
 fi
-dono_do_processo="$(stat -c %U "/proc/$(systemctl show -p MainPID --value conta)" 2>/dev/null || true)"
-if [ "$dono_do_processo" != "$USUARIO_CONTA" ]; then
-  echo "    ERRO: o serviço de conta está rodando como '${dono_do_processo:-desconhecido}', e não como $USUARIO_CONTA." >&2
+if [ "$(dono_do_processo conta)" != "$USUARIO_CONTA" ]; then
+  echo "    ERRO: o serviço de conta está rodando como '$(dono_do_processo conta)', e não como $USUARIO_CONTA." >&2
   exit 1
 fi
 echo "    serviço de conta no ar, como $USUARIO_CONTA"
@@ -330,12 +344,33 @@ inicio_do_mcp="$(inicio_de vade-mecum-mcp)"
 if mais_novo_que "$inicio_do_mcp" "$VADE" /etc/advocacia/interno.env; then
   motor_mais_novo="sim"
 fi
+# O conector roda como $USUARIO_MCP e só lê: o código, as dependências e o Bun. Antes de
+# subir, a montagem confere as duas coisas com o próprio usuário: que ele lê o que precisa
+# e que não há, no que é do usuário de implantação, nada em que ele consiga escrever (um
+# arquivo ou pasta com escrita para todos devolveria a ele o poder de trocar o código).
+if ! runuser -u "$USUARIO_MCP" -- test -r "$VADE/src/http.ts" || ! runuser -u "$USUARIO_MCP" -- test -x "$BUN"; then
+  echo "    ERRO: o usuário $USUARIO_MCP não consegue ler $VADE ou executar $BUN. Confira os modos de $CASA e do clone (pastas 755, arquivos 644)." >&2
+  exit 1
+fi
+gravavel="$(runuser -u "$USUARIO_MCP" -- find "$CASA" ! -type l -writable -print 2>/dev/null | head -n 5 || true)"
+if [ -n "$gravavel" ]; then
+  {
+    echo "    ERRO: o usuário do conector ($USUARIO_MCP) consegue escrever em arquivo do usuário de implantação:"
+    echo "$gravavel" | sed 's/^/            /'
+    echo "          Tire a escrita de grupo e de outros (chmod go-w) e rode de novo. O conector não foi tocado."
+  } >&2
+  exit 1
+fi
 if instalar_se_mudou "$unidade_do_mcp" /etc/systemd/system/vade-mecum-mcp.service; then
   systemctl daemon-reload
   systemctl enable --quiet vade-mecum-mcp
   systemctl restart vade-mecum-mcp
 elif ! systemctl is-active --quiet vade-mecum-mcp; then
   systemctl enable --quiet vade-mecum-mcp
+  systemctl restart vade-mecum-mcp
+elif [ "$(dono_do_processo vade-mecum-mcp)" != "$USUARIO_MCP" ]; then
+  # Montagem anterior interrompida depois de instalar a unidade e antes de reiniciar.
+  echo "    o conector ainda roda com o usuário antigo: reiniciando"
   systemctl restart vade-mecum-mcp
 elif [ -n "$motor_mais_novo" ]; then
   echo "    o código do conector ou o segredo interno é mais novo que o processo: reiniciando"
@@ -345,6 +380,10 @@ else
 fi
 rm -f "$unidade_do_mcp"
 "$PASTA/conferir.sh" http://127.0.0.1:8080 180
+if [ "$(dono_do_processo vade-mecum-mcp)" != "$USUARIO_MCP" ]; then
+  echo "    ERRO: o conector está rodando como '$(dono_do_processo vade-mecum-mcp)', e não como $USUARIO_MCP." >&2
+  exit 1
+fi
 
 # A caixa de entrada segue a mesma regra: reinicia com a unidade nova, parada, ou com o
 # código no disco mais novo que o processo.

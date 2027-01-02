@@ -48,7 +48,9 @@ log() { echo "[atualizar] $*"; }
 instalar_dependencias() {
   # --frozen-lockfile instala o que o bun.lock diz e falha se ele estiver desatualizado,
   # sem reescrevê-lo. O clone continua limpo, e o próximo avanço não esbarra nele.
-  ( cd "$REPO/$VADE_PATH" && "$BUN" install --frozen-lockfile )
+  # Pacote publicado com arquivo aberto à escrita de todos não fica assim aqui: o conector
+  # e o serviço de conta rodam como outros usuários, que só podem ler o que executam.
+  ( cd "$REPO/$VADE_PATH" && "$BUN" install --frozen-lockfile && chmod -R go-w node_modules )
 }
 
 reiniciar_e_conferir() {
@@ -66,7 +68,7 @@ reiniciar_conta() {
   # depende disto. Se o serviço foi reiniciado e não responde, o login está fora do ar: a
   # função devolve 2 e deixa uma anotação, para as rodadas seguintes também terminarem com
   # erro enquanto ele não voltar (ver conta_sem_resposta). Não há volta atrás automática.
-  if ( cd "$REPO/ferramentas/conta" && "$BUN" install --frozen-lockfile ) >/dev/null 2>&1 \
+  if ( cd "$REPO/ferramentas/conta" && "$BUN" install --frozen-lockfile && chmod -R go-w node_modules ) >/dev/null 2>&1 \
     && sudo -n systemctl restart conta 2>/dev/null; then
     for _ in $(seq 1 30); do
       if curl -fsS -m 3 -o /dev/null http://127.0.0.1:3010/saude; then

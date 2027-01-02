@@ -7,7 +7,12 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-User=advocacia
+# Usuário exclusivo do conector, sem shell e sem sudo. Não é o dono do clone nem do Bun
+# (esse é o `advocacia`, que só implanta) e não é o do serviço de conta. O conector é quem
+# processa o que chega da internet: comprometido, ele não altera o código que o login
+# executa, não lê o banco das contas e não alcança os processos dos outros usuários.
+User=advocacia-mcp
+Group=advocacia-mcp
 WorkingDirectory=/srv/advocacia/advocacia-aberta/ferramentas/pesquisa/vade-mecum
 Environment=PORT=8080
 Environment=MCP_PATH=/mcp
@@ -46,9 +51,9 @@ IPAddressAllow=localhost
 # transpilação, que seria a única escrita dele.
 # Nenhuma pasta aceita escrita (não há ReadWritePaths nem StateDirectory).
 #
-# Ele roda como `advocacia`; o serviço de conta roda como outro usuário
-# (`advocacia-conta`). Daqui não se lê o banco das contas, as cópias, o conta.env nem o
-# ambiente do outro processo.
+# O clone e o Bun são do usuário `advocacia` e o conector só os lê: mesmo sem este aperto,
+# o usuário dele não teria como escrever neles. Daqui também não se lê o banco das contas,
+# as cópias, o conta.env nem o ambiente dos outros processos.
 NoNewPrivileges=true
 PrivateTmp=true
 PrivateDevices=true

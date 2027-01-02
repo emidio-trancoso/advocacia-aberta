@@ -1,0 +1,65 @@
+import { Database } from "bun:sqlite";
+import { describe, expect, test } from "bun:test";
+import { prepararAceites, registrarAceites } from "./aceites";
+import { apagarConta } from "./apagar";
+import { prepararUso, registrarUso, resumoDoUso } from "./uso";
+
+function banco(): Database {
+  const b = new Database(":memory:");
+  b.run("PRAGMA foreign_keys = ON");
+  b.run("CREATE TABLE user (id TEXT PRIMARY KEY, email TEXT)");
+  b.run("CREATE TABLE session (id TEXT PRIMARY KEY, userId TEXT REFERENCES user(id))");
+  b.run("CREATE TABLE account (id TEXT PRIMARY KEY, userId TEXT REFERENCES user(id), providerId TEXT)");
+  b.run("CREATE TABLE oauthRefreshToken (id TEXT PRIMARY KEY, userId TEXT, clientId TEXT)");
+  b.run("CREATE TABLE oauthConsent (id TEXT PRIMARY KEY, userId TEXT, clientId TEXT)");
+  b.run("CREATE TABLE oauthClient (id TEXT PRIMARY KEY, clientId TEXT, userId TEXT, name TEXT)");
+  b.run("CREATE TABLE verification (id TEXT PRIMARY KEY, identifier TEXT)");
+  b.run("CREATE TABLE tabela_futura (id TEXT PRIMARY KEY, user_id TEXT, coisa TEXT)");
+  prepararAceites(b);
+  prepararUso(b);
+  for (const [id, email] of [["ana", "ana@exemplo.test"], ["bia", "bia@exemplo.test"]] as const) {
+    b.run("INSERT INTO user VALUES (?, ?)", [id, email]);
+    b.run("INSERT INTO session VALUES (?, ?)", [`s-${id}`, id]);
+    b.run("INSERT INTO account VALUES (?, ?, 'google')", [`a-${id}`, id]);
+    b.run("INSERT INTO oauthRefreshToken VALUES (?, ?, 'claude')", [`r-${id}`, id]);
+    b.run("INSERT INTO oauthConsent VALUES (?, ?, 'claude')", [`c-${id}`, id]);
+    b.run("INSERT INTO verification VALUES (?, ?)", [`v-${id}`, `sign-in-otp-${email}`]);
+    b.run("INSERT INTO tabela_futura VALUES (?, ?, 'x')", [`t-${id}`, id]);
+    registrarAceites(b, id, { boletim: true, contato_apolus: true });
+    registrarUso(b, [{ conta: id, dia: "2027-01-02", ferramenta: "buscar_sumula", programa: "Claude", chamadas: 7 }]);
+  }
+  b.run("INSERT INTO oauthClient VALUES ('k', 'claude', NULL, 'Claude')");
+  return b;
+}
+const conta = (b: Database, tabela: string, coluna: string, id: string) =>
+  (b.query(`SELECT COUNT(*) AS n FROM ${tabela} WHERE ${coluna} = ?`).get(id) as { n: number }).n;
+
+describe("apagar a conta", () => {
+  test("sai tudo o que é da pessoa, e só dela", () => {
+    const b = banco();
+    const { apagou, tabelas } = apagarConta(b, "ana");
+    expect(apagou).toBe(true);
+    expect(tabelas.sort()).toEqual(["account", "aceite", "oauthConsent", "oauthRefreshToken", "session", "tabela_futura", "user", "uso", "verification"]);
+    for (const [tabela, coluna] of [["session", "userId"], ["account", "userId"], ["oauthRefreshToken", "userId"], ["oauthConsent", "userId"], ["aceite", "user_id"], ["uso", "user_id"], ["tabela_futura", "user_id"], ["user", "id"]] as const) {
+      expect(conta(b, tabela, coluna, "ana")).toBe(0);
+      expect(conta(b, tabela, coluna, "bia")).toBeGreaterThan(0);
+    }
+    expect((b.query("SELECT COUNT(*) AS n FROM verification").get() as { n: number }).n).toBe(1);
+    // O programa registrado não é da pessoa: fica.
+    expect((b.query("SELECT COUNT(*) AS n FROM oauthClient").get() as { n: number }).n).toBe(1);
+    expect(resumoDoUso(b, "bia").total).toBe(7);
+  });
+
+  test("uso que chega depois de apagar não é guardado", () => {
+    const b = banco();
+    apagarConta(b, "ana");
+    expect(registrarUso(b, [{ conta: "ana", dia: "2027-01-02", ferramenta: "buscar_sumula", programa: "Claude", chamadas: 3 }])).toBe(0);
+    expect(resumoDoUso(b, "ana").total).toBe(0);
+  });
+
+  test("conta que não existe: nada acontece", () => {
+    const b = banco();
+    expect(apagarConta(b, "ninguem")).toEqual({ apagou: false, tabelas: [] });
+    expect((b.query("SELECT COUNT(*) AS n FROM user").get() as { n: number }).n).toBe(2);
+  });
+});

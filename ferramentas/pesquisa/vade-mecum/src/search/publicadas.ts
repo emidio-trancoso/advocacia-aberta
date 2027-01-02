@@ -60,6 +60,16 @@ export function mudancasPublicadas(codigo: string, artigo: string): readonly Mud
   return indice().get(`${codigo} ${artigo}`) ?? [];
 }
 
+/** O dia, em Brasília, de um instante gravado em UTC. */
+export function diaEmBrasilia(instante: string): string {
+  return new Date(instante).toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" });
+}
+
+/** Todas as mudanças por artigo que têm data certa para começar a valer. */
+export function mudancasComData(): MudancaPublicada[] {
+  return [...indice().values()].flat().filter((m) => m.vale_desde);
+}
+
 /** Artigos que só existem na lei já publicada e respondem às palavras da consulta. */
 export function artigosSoPublicados(
   query: string,

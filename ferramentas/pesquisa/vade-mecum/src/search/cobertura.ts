@@ -25,6 +25,7 @@ import {
   TOTAL_INFORMATIVOS_STF,
 } from "./informativo_stf.js";
 import { SNAPSHOT_JT_STJ, TOTAL_EDICOES_JT, TOTAL_TESES_STJ } from "./jt.js";
+import { conferidoEm } from "./conferencia.js";
 import {
   type CodigoCodigo,
   dataDoDiploma,
@@ -189,6 +190,12 @@ export function listarFamilias(): FamiliaCobertura[] {
 const AVISO_RODAPE =
   "Cobertura e limitações: ferramenta `cobertura_da_base`. A data da captura não confirma vigência hoje — conferir na fonte oficial.";
 
+/** O texto pode ser antigo e estar em dia: a conferência é que diz. */
+function conferida(chave: string): string {
+  const data = conferidoEm(chave);
+  return data ? `, conferido na fonte em ${data}` : "";
+}
+
 /**
  * Linha que acompanha cada resposta de busca: de quando é o snapshot que
  * sustentou aquele resultado e por onde ver a cobertura inteira. Uma busca de
@@ -199,7 +206,7 @@ export function rodapeSnapshot(chaves: string | readonly string[]): string {
   const trechos = pedidas
     .map((chave) => FAMILIAS_JURISPRUDENCIA.find((item) => item.chave === chave))
     .filter((item): item is FamiliaCobertura => item !== undefined)
-    .map((item) => `${item.rotulo} em ${item.geradoEm}`);
+    .map((item) => `${item.rotulo} em ${item.geradoEm}${conferida(item.chave)}`);
   const origem =
     trechos.length > 0
       ? `Captura local: ${trechos.join("; ")}`
@@ -214,7 +221,7 @@ export function rodapeSnapshotLegislacao(codigos: readonly CodigoCodigo[]): stri
   );
   const origem =
     trechos.length > 0
-      ? `Compilação capturada do Planalto: ${trechos.join("; ")}`
+      ? `Compilação capturada do Planalto: ${trechos.join("; ")}${conferida("legislacao")}`
       : "Captura local da legislação";
   return `---\n_${origem}. ${AVISO_RODAPE}_`;
 }
@@ -226,7 +233,7 @@ export function formatCobertura(): string {
   const linhas = familias
     .map(
       (familia) =>
-        `| ${familia.rotulo} | \`${familia.ferramenta}\` | ${formatarNumero(familia.registros)} | ${familia.detalhe} | ${familia.geradoEm} |`,
+        `| ${familia.rotulo} | \`${familia.ferramenta}\` | ${formatarNumero(familia.registros)} | ${familia.detalhe} | ${familia.geradoEm} | ${conferidoEm(familia.chave) ?? "não declarada"} |`,
     )
     .join("\n");
 
@@ -236,11 +243,11 @@ export function formatCobertura(): string {
 
   return `## 📋 COBERTURA DECLARADA DA BASE
 
-Captura local de fontes oficiais. As datas abaixo dizem **quando o dado foi capturado**,
-não que ele continue vigente hoje.
+Captura local de fontes oficiais. **Conferido na fonte em** diz até quando a base está em dia.
+**Texto de** é a última vez que o conteúdo mudou: data antiga ali, com conferência recente, quer dizer que a fonte não mudou.
 
-| Acervo | Ferramenta | Registros | Detalhe | Capturado em |
-|---|---|---:|---|---|
+| Acervo | Ferramenta | Registros | Detalhe | Texto de | Conferido na fonte em |
+|---|---|---:|---|---|---|
 ${linhas}
 
 **Limitações conhecidas** (backlog em \`${limitacoes._meta.fonte}\`, revisto em ${LIMITACOES_ATUALIZADAS_EM}):

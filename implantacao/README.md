@@ -191,6 +191,60 @@ O passo 3 importa: um `-wal` antigo deixado ao lado de um banco restaurado seria
 por cima dele. Depois de conferir que o login funciona (entrar pelo endereço público, e
 não só o `/saude`), apague a pasta `antes-da-restauracao`.
 
+## Relatório das contas e listas
+
+Dois programas do serviço de conta, para rodar na própria máquina, como o usuário do
+serviço. Os dois leem o banco em uso, com o serviço no ar.
+
+```bash
+cd /srv/advocacia/advocacia-aberta/ferramentas/conta
+COMO="sudo -u advocacia env BUN_RUNTIME_TRANSPILER_CACHE_PATH=0 CONTA_BANCO=/var/lib/advocacia-conta/conta.sqlite /srv/advocacia/.bun/bin/bun run"
+
+# Relatório das contas: só números, sem e-mail nem nome. Abre o banco só para leitura.
+$COMO src/relatorio.ts                 # últimos 30 dias, em texto
+$COMO src/relatorio.ts --dias 7 --json # outra janela, em JSON com as mesmas chaves
+
+# Listas de quem aceitou, em CSV. Saem numa pasta só do usuário do serviço, fora do clone.
+sudo -u advocacia mkdir -p -m 700 /srv/advocacia/listas
+$COMO src/exportar.ts boletim --saida /srv/advocacia/listas/boletim.csv
+$COMO src/exportar.ts contato --saida /srv/advocacia/listas/contato.csv
+
+# Quem saiu desde a última vez que a lista foi tirada: sai em contato.retirados.csv.
+$COMO src/exportar.ts contato --saida /srv/advocacia/listas/contato.csv \
+  --retirados-desde AAAA-MM-DD --anterior /caminho/da/lista-tirada-antes.csv
+```
+
+O relatório diz, no fim, o que o banco não permite saber (conta apagada fica só cerca de
+65 minutos na guarda; assistente desconectado não deixa registro).
+
+Cada lista traz só quem está com aquele aceite ligado na hora: `boletim` é quem pediu as
+notícias por e-mail, `contato` é quem autorizou o contato da Apolus, e uma não alimenta a
+outra. O arquivo sai com modo 600. Sem `--saida` a lista só aparece na tela: com a saída
+redirecionada (`> arquivo`) o programa recusa, e recusa também `--saida` dentro de um
+repositório git. Opção com o nome errado é erro, não é ignorada.
+
+Cada lista tirada deixa uma linha na tabela `exportacao` do banco (quando, qual lista,
+quantas linhas), sem e-mail: é a única coisa que estes programas gravam. A lista é lida
+sem travar o serviço e o registro entra depois; se o programa disser **A LISTA SAIU E NÃO
+FICOU REGISTRADA**, apague o arquivo e tire a lista de novo.
+
+O e-mail sai como está no cadastro. Se o programa avisar que alguém ficou **fora da
+lista**, é porque o e-mail começa com `=` ou `@` ou não tem formato de endereço, e uma
+planilha o leria como fórmula; o aviso diz quantos, não quais.
+
+Cuidados, porque a lista tem e-mail de pessoas:
+
+- **Não vai para o repositório**, nem para issue, PR ou conversa. Por isso sai fora do clone.
+- **Não fica na máquina.** Depois de copiada para onde vai ser usada, apague:
+  `sudo -u advocacia rm /srv/advocacia/listas/*.csv`.
+- **Quem recebe a lista precisa respeitar a retirada.** A lista não se atualiza sozinha:
+  quem desliga o aceite ou apaga a conta continua no arquivo que já saiu. Antes de cada
+  uso, tire a lista de novo com `--retirados-desde` e `--anterior` e retire de onde a
+  lista foi posta todos os e-mails do arquivo `.retirados.csv`. O `--retirados-desde`
+  sozinho só alcança quem desligou o aceite; quem apagou a conta só aparece com
+  `--anterior`, porque o banco não guarda o e-mail de conta apagada. O mais simples é
+  trocar a lista inteira pela nova a cada vez, em vez de somar.
+
 ## Quem pode o quê na máquina
 
 O usuário `advocacia` é dono do clone e roda os três timers. De root ele tem três

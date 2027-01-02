@@ -113,8 +113,20 @@ def publicar(mensagem: str) -> None:
     for _ in range(4):
         if git("push", "origin", "HEAD:main", check=False).returncode == 0:
             return
-        # Outra máquina gravou no meio: a nossa conferência é a mais nova.
-        git("pull", "--rebase", "-X", "theirs", "origin", "main")
+        # Outra máquina gravou no meio. Só o registro de conferência pode ser trocado pelo
+        # nosso, que é o mais novo. Nos demais arquivos, ficar com um lado apagaria do
+        # catálogo, das novidades ou dos dados o que a outra máquina acabou de gravar.
+        if git("pull", "--rebase", "origin", "main", check=False).returncode == 0:
+            continue
+        em_conflito = git("diff", "--name-only", "--diff-filter=U", capture_output=True).stdout.split()
+        if em_conflito != ["base-juridica/verificacoes.json"]:
+            git("rebase", "--abort", check=False)
+            raise RuntimeError(
+                "outra máquina gravou os mesmos arquivos; a próxima rodada refaz: " + ", ".join(em_conflito)
+            )
+        git("checkout", "--theirs", "--", *em_conflito)
+        git("add", "--", *em_conflito)
+        git("-c", "core.editor=true", "rebase", "--continue")
     raise RuntimeError("não consegui gravar na main depois de quatro tentativas")
 
 

@@ -31,8 +31,10 @@ export async function enviarCodigo(config: Config, email: string, codigo: string
         "content-type": "application/json",
       },
       body: JSON.stringify({
-        // Sem `identifiers`: com ele, o Customer.io cria um perfil para a pessoa no mesmo
-        // espaço de onde saem as campanhas, e quem só pediu um código não aceitou isso.
+        // Um perfil genérico só, para todos os códigos. Sem isto, o Customer.io cria um perfil
+        // com o e-mail da pessoa no mesmo espaço de onde saem as campanhas, e quem só pediu
+        // um código não aceitou isso (medido em 02/01/2027).
+        identifiers: { id: "advocacia-aberta-codigo-de-entrada" },
         transactional_message_id: "advocacia-aberta-codigo-de-entrada",
         auto_create: true,
         from: config.remetente,

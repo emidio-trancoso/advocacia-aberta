@@ -1,0 +1,122 @@
+import { describe, expect, test } from "bun:test";
+import { corpoDosAceites, resultadoDaGravacao, resultadoDeApagar, sairDaConta, UmPorVez } from "./cliente-passos";
+
+const caixa = (finalidade: string, marcado: boolean, daPagina: boolean, tocado: boolean) => ({ finalidade, marcado, daPagina, tocado });
+
+describe("o que a tela envia em POST /aceites", () => {
+  test("vai a versão do texto e só o aceite em que a pessoa clicou", () => {
+    expect(corpoDosAceites("2027-01-02", [caixa("boletim", true, true, false), caixa("contato_apolus", true, false, true)])).toEqual({ versao: "2027-01-02", contato_apolus: true });
+  });
+
+  test("aba antiga não reenvia a tela inteira: o aceite que ela mostra ligado e ninguém clicou não vai", () => {
+    // A página abriu com o boletim ligado; em outra aba ele foi desligado. Aqui a pessoa só desliga o contato.
+    const corpo = corpoDosAceites("2027-01-02", [caixa("boletim", true, true, false), caixa("contato_apolus", false, true, true)]);
+    expect(corpo).toEqual({ versao: "2027-01-02", contato_apolus: false });
+    expect("boletim" in corpo).toBe(false);
+  });
+
+  test("caixa marcada que a pessoa não tocou (reposta pelo navegador ao restaurar a aba) não vai", () => {
+    expect(corpoDosAceites("2027-01-02", [caixa("boletim", true, false, false), caixa("contato_apolus", false, false, false)])).toEqual({ versao: "2027-01-02" });
+  });
+
+  test("clicar e voltar atrás não envia nada daquele aceite", () => {
+    expect(corpoDosAceites("2027-01-02", [caixa("boletim", false, false, true), caixa("contato_apolus", true, true, true)])).toEqual({ versao: "2027-01-02" });
+  });
+
+  test("página sem versão: o pedido vai sem ela, e o servidor decide", () => {
+    expect(corpoDosAceites(undefined, [caixa("boletim", false, true, true)])).toEqual({ boletim: false });
+    expect(corpoDosAceites("", [caixa("boletim", true, false, true)])).toEqual({ boletim: true });
+  });
+});
+
+describe("o que a resposta de /aceites quer dizer", () => {
+  test("409 é texto que mudou: a tela recarrega", () => {
+    expect(resultadoDaGravacao(409)).toBe("texto-mudou");
+  });
+
+  test("os outros casos", () => {
+    expect(resultadoDaGravacao(200)).toBe("ok");
+    expect(resultadoDaGravacao(401)).toBe("sem-sessao");
+    for (const status of [0, 400, 403, 413, 500, 503]) expect(resultadoDaGravacao(status)).toBe("falha");
+  });
+});
+
+describe("o que a resposta de /conta/apagar quer dizer", () => {
+  test("403 de login antigo leva a entrar de novo; outro 403 é falha", () => {
+    expect(resultadoDeApagar(403, "login antigo")).toBe("login-antigo");
+    expect(resultadoDeApagar(403, "origem recusada")).toBe("falha");
+    expect(resultadoDeApagar(403)).toBe("falha");
+  });
+
+  test("os outros casos", () => {
+    expect(resultadoDeApagar(200)).toBe("apagada");
+    expect(resultadoDeApagar(404, "conta não encontrada")).toBe("apagada");
+    expect(resultadoDeApagar(400, "e-mail não confere")).toBe("email");
+    expect(resultadoDeApagar(401)).toBe("sem-sessao");
+    for (const status of [0, 413, 500, 503]) expect(resultadoDeApagar(status)).toBe("falha");
+  });
+});
+
+describe("um pedido por vez", () => {
+  test("enquanto o pedido está em curso o botão fica desligado e outro clique não dispara o segundo", async () => {
+    const estados: boolean[] = [];
+    const vez = new UmPorVez((emCurso) => estados.push(emCurso));
+    let soltar!: () => void;
+    let pedidos = 0;
+    const acao = () => {
+      pedidos += 1;
+      return new Promise<void>((resolve) => (soltar = resolve));
+    };
+    const primeiro = vez.rodar(acao);
+    expect(vez.emCurso).toBe(true);
+    expect(await vez.rodar(acao)).toBe(false);
+    expect(pedidos).toBe(1);
+    expect(estados).toEqual([true]);
+    soltar();
+    expect(await primeiro).toBe(true);
+    expect(vez.emCurso).toBe(false);
+    expect(estados).toEqual([true, false]);
+  });
+
+  test("pedido que falha devolve o botão", async () => {
+    const estados: boolean[] = [];
+    const vez = new UmPorVez((emCurso) => estados.push(emCurso));
+    await expect(vez.rodar(async () => { throw new Error("rede"); })).rejects.toThrow("rede");
+    expect(vez.emCurso).toBe(false);
+    expect(estados).toEqual([true, false]);
+    expect(await vez.rodar(async () => {})).toBe(true);
+  });
+});
+
+describe("sair", () => {
+  const destinos = () => {
+    const idas: string[] = [];
+    return { idas, ir: (para: string) => void idas.push(para) };
+  };
+
+  test("saída que deu certo leva para a tela de entrar, depois de terminar", async () => {
+    const { idas, ir } = destinos();
+    let saiu = false;
+    await sairDaConta(async () => { saiu = true; }, (para) => { expect(saiu).toBe(true); ir(para); });
+    expect(idas).toEqual(["/entrar"]);
+  });
+
+  test("falha de rede (erro lançado na hora ou promessa rejeitada) leva para a tela de entrar assim mesmo", async () => {
+    const { idas, ir } = destinos();
+    await sairDaConta(() => Promise.reject(new TypeError("Failed to fetch")), ir);
+    await sairDaConta(() => { throw new Error("sem rede"); }, ir);
+    expect(idas).toEqual(["/entrar", "/entrar"]);
+  });
+
+  test("resposta de erro sem exceção também leva para a tela de entrar", async () => {
+    const { idas, ir } = destinos();
+    await sairDaConta(async () => ({ data: null, error: { status: 500 } }), ir);
+    expect(idas).toEqual(["/entrar"]);
+  });
+
+  test("saída que não responde não prende a pessoa: passado o prazo, vai para a tela de entrar", async () => {
+    const { idas, ir } = destinos();
+    await sairDaConta(() => new Promise(() => {}), ir, 20);
+    expect(idas).toEqual(["/entrar"]);
+  });
+});

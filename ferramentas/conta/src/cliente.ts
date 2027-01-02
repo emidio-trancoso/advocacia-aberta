@@ -4,6 +4,7 @@
 import { createAuthClient } from "better-auth/client";
 import { emailOTPClient } from "better-auth/client/plugins";
 import { oauthProviderClient } from "@better-auth/oauth-provider/client";
+import { corpoDosAceites, resultadoDaGravacao, resultadoDeApagar, sairDaConta, UmPorVez, type Gravacao } from "./cliente-passos";
 
 const auth = createAuthClient({ plugins: [emailOTPClient(), oauthProviderClient()] });
 
@@ -128,22 +129,46 @@ formCodigo?.addEventListener("submit", async (evento) => {
 
 const formAceites = $<HTMLFormElement>("form-aceites");
 
-async function gravarAceites(): Promise<"ok" | "sem-sessao" | "falha"> {
+// As caixas dos aceites. Vai ao servidor só aquela em que a pessoa mexeu nesta aba (ver
+// corpoDosAceites): "como a página trouxe" é o atributo `checked` do HTML, não o que o
+// navegador tenha reposto na caixa ao restaurar a aba.
+const caixasDeAceite = ["boletim", "contato_apolus"].flatMap((finalidade) => {
+  const caixa = $<HTMLInputElement>(finalidade);
+  return caixa ? [{ finalidade, caixa }] : [];
+});
+const aceitesTocados = new Set<string>();
+for (const { finalidade, caixa } of caixasDeAceite) caixa.addEventListener("change", () => aceitesTocados.add(finalidade));
+// Aba restaurada pelo navegador pode voltar com a marcação antiga na caixa. Caixa em que a
+// pessoa não mexeu mostra o que o servidor mandou, para a tela não dizer uma coisa e o
+// cadastro outra.
+window.addEventListener("pageshow", () => {
+  for (const { finalidade, caixa } of caixasDeAceite) if (!aceitesTocados.has(finalidade)) caixa.checked = caixa.defaultChecked;
+});
+
+async function gravarAceites(): Promise<Gravacao> {
+  const corpo = corpoDosAceites(
+    formAceites?.dataset.versao,
+    caixasDeAceite.map(({ finalidade, caixa }) => ({ finalidade, marcado: caixa.checked, daPagina: caixa.defaultChecked, tocado: aceitesTocados.has(finalidade) })),
+  );
+  let status = 0;
   try {
     const resposta = await fetch("/aceites", {
       method: "POST",
       headers: { "content-type": "application/json" },
       credentials: "same-origin",
-      body: JSON.stringify({
-        boletim: $<HTMLInputElement>("boletim")?.checked === true,
-        contato_apolus: $<HTMLInputElement>("contato_apolus")?.checked === true,
-      }),
+      body: JSON.stringify(corpo),
     });
-    if (resposta.status === 401) return "sem-sessao";
-    return resposta.ok ? "ok" : "falha";
+    status = resposta.status;
   } catch {
-    return "falha";
+    status = 0;
   }
+  const resultado = resultadoDaGravacao(status);
+  if (resultado === "ok") {
+    // O que foi salvo passa a ser o ponto de partida: o próximo envio leva só o que mudar daqui em diante.
+    for (const { caixa } of caixasDeAceite) caixa.defaultChecked = caixa.checked;
+    aceitesTocados.clear();
+  }
+  return resultado;
 }
 
 /** Leva a pessoa de volta ao programa. Aplicativo que não devolve o navegador ganha a tela de "conectado". */
@@ -165,6 +190,9 @@ formAceites?.addEventListener("submit", async (evento) => {
   if (!naConta && venceu()) return aviso(VENCEU);
   ocupado(botao, true);
   const gravou = await gravarAceites();
+  // O texto dos aceites mudou desde que esta página abriu: recarrega, para a pessoa ler o
+  // texto atual antes de aceitar. O botão fica desligado até a página nova chegar.
+  if (gravou === "texto-mudou") return window.location.reload();
   if (gravou !== "ok") {
     ocupado(botao, false);
     return aviso(gravou === "sem-sessao" ? "A sessão acabou. Entre de novo para continuar." : "As escolhas não foram salvas. Tente de novo.");
@@ -211,9 +239,11 @@ function emailConfere(): boolean {
   const esperado = normal(confirmacao?.dataset.email);
   return esperado !== "" && normal(confirmarEmail?.value) === esperado;
 }
+// Com o pedido de apagar em curso o botão fica desligado, mesmo que a pessoa mexa no campo.
+const apagando = new UmPorVez(() => ajustarConfirmar());
 function ajustarConfirmar(): void {
   const botao = $<HTMLButtonElement>("confirmar-apagar");
-  if (botao) botao.disabled = !emailConfere();
+  if (botao) botao.disabled = apagando.emCurso || !emailConfere();
 }
 confirmarEmail?.addEventListener("input", ajustarConfirmar);
 
@@ -226,29 +256,46 @@ $("apagar")?.addEventListener("click", () => {
 
 $("cancelar-apagar")?.addEventListener("click", () => confirmacao?.close());
 
+// Tempo para a pessoa ler por que vai ser levada à tela de entrar.
+const LEITURA_ANTES_DE_ENTRAR_MS = 4000;
+
 const confirmarApagar = $<HTMLButtonElement>("confirmar-apagar");
-confirmarApagar?.addEventListener("click", async () => {
+confirmarApagar?.addEventListener("click", () => {
   if (!emailConfere()) return ajustarConfirmar();
-  avisoDeApagar("");
-  ocupado(confirmarApagar, true);
-  let status = 0;
-  try {
-    const resposta = await fetch("/conta/apagar", {
-      method: "POST",
-      credentials: "same-origin",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ email: confirmarEmail?.value ?? "" }),
-    });
-    status = resposta.status;
-  } catch {
-    status = 0;
-  }
-  // 404: a conta já tinha sido apagada em outra aba. O resultado para a pessoa é o mesmo.
-  if (status === 200 || status === 404) return window.location.assign("/conta-apagada");
-  ocupado(confirmarApagar, false);
-  ajustarConfirmar();
-  if (status === 400) return avisoDeApagar("O e-mail digitado não é o da conta. Confira e tente de novo.");
-  avisoDeApagar(status === 401 ? "A sessão acabou. Entre de novo para apagar a conta." : "A conta não foi apagada. Tente de novo em instantes.");
+  void apagando.rodar(async () => {
+    avisoDeApagar("");
+    let status = 0;
+    let erro: unknown;
+    try {
+      const resposta = await fetch("/conta/apagar", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email: confirmarEmail?.value ?? "" }),
+      });
+      status = resposta.status;
+      erro = ((await resposta.json().catch(() => null)) as { erro?: unknown } | null)?.erro;
+    } catch {
+      status = 0;
+    }
+    const resultado = resultadoDeApagar(status, erro);
+    // A página está de saída nestes dois casos: o pedido segue "em curso" até ela trocar,
+    // e o botão não volta a ligar.
+    if (resultado === "apagada") {
+      window.location.assign("/conta-apagada");
+      return new Promise<void>(() => {});
+    }
+    if (resultado === "login-antigo") {
+      // O login é antigo demais para apagar: a frase vem da página, e a pessoa vai entrar
+      // de novo. A tela de entrar não guarda para onde voltar; depois de entrar ela cai na conta.
+      const frase = $("aviso-apagar")?.dataset.loginAntigo ?? "";
+      avisoDeApagar(frase);
+      setTimeout(() => window.location.assign("/entrar"), frase === "" ? 0 : LEITURA_ANTES_DE_ENTRAR_MS);
+      return new Promise<void>(() => {});
+    }
+    if (resultado === "email") return avisoDeApagar("O e-mail digitado não é o da conta. Confira e tente de novo.");
+    avisoDeApagar(resultado === "sem-sessao" ? "A sessão acabou. Entre de novo para apagar a conta." : "A conta não foi apagada. Tente de novo em instantes.");
+  });
 });
 
 // ── Desconectar um assistente ────────────────────────────────────────────────
@@ -350,7 +397,9 @@ document.addEventListener("click", (evento) => {
   for (const botao of [...armados.keys()]) if (botao !== alvo) desarmar(botao);
 });
 
-$("sair")?.addEventListener("click", async () => {
-  await auth.signOut();
-  window.location.assign("/entrar");
+// Sair leva para a tela de entrar mesmo que o pedido de saída falhe (ver sairDaConta).
+const sair = $<HTMLButtonElement>("sair");
+sair?.addEventListener("click", () => {
+  ocupado(sair, true);
+  void sairDaConta(() => auth.signOut(), (para) => window.location.assign(para));
 });

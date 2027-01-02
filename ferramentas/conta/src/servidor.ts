@@ -117,7 +117,7 @@ const servidor = Bun.serve({
     }
 
     if (req.method === "GET" && caminho === "/entrar") {
-      return pagina(paginaEntrar({ google: config.google !== null, conectando: url.searchParams.has("sig") }));
+      return pagina(paginaEntrar({ google: config.google !== null, codigo: config.resend !== null || config.codigoNoRegistro, conectando: url.searchParams.has("sig") }));
     }
 
     if (req.method === "GET" && (caminho === "/autorizar" || caminho === "/conta" || caminho === "/")) {

@@ -7,8 +7,9 @@ export async function enviarCodigo(config: Config, email: string, codigo: string
     console.log(JSON.stringify({ evento: "codigo_de_entrada", email, codigo }));
   }
   if (!config.resend) {
-    if (!config.codigoNoRegistro) console.error("Sem RESEND_API_KEY: o código de entrada não foi enviado.");
-    return;
+    if (config.codigoNoRegistro) return;
+    // A tela não oferece o código sem provedor; pedido direto ao endereço é recusado.
+    throw new Error("O envio do código por e-mail não está configurado.");
   }
   const texto = `Seu código para entrar na Advocacia Aberta é ${codigo}. Ele vale por 10 minutos. Se você não pediu, ignore este e-mail.`;
   const resposta = await fetch("https://api.resend.com/emails", {

@@ -136,6 +136,36 @@ if instalar_se_mudou "$PASTA/journald-retencao.conf" /etc/systemd/journald.conf.
   systemctl restart systemd-journald
 fi
 
+passo "Serviço de conta (login do MCP)"
+# O MCP pede login na conexão e confere o token neste serviço, que roda na mesma máquina.
+# Ele sobe antes do MCP. O segredo dele nasce aqui e fica aqui; o cliente do Google
+# (GOOGLE_CLIENT_ID e GOOGLE_CLIENT_SECRET) e a chave do envio de e-mail (RESEND_API_KEY)
+# são postos à mão em /etc/advocacia/conta.env. Sem o cliente do Google a tela de entrar
+# não tem botão do Google; sem a chave de envio, não oferece o código por e-mail.
+CONTA="$REPO/ferramentas/conta"
+install -d -m 700 /etc/advocacia
+if [ ! -f /etc/advocacia/conta.env ]; then
+  ( umask 077 && echo "CONTA_SEGREDO=$(head -c 48 /dev/urandom | base64 | tr -d '\n')" > /etc/advocacia/conta.env )
+  echo "    /etc/advocacia/conta.env criado com o segredo do serviço; falta o cliente do Google"
+fi
+chmod 600 /etc/advocacia/conta.env
+como_usuario bash -c "cd '$CONTA' && '$BUN' install --frozen-lockfile"
+install -m 644 "$PASTA/conta.service" /etc/systemd/system/conta.service
+systemctl daemon-reload
+systemctl enable --quiet conta
+# Reiniciar custa dois segundos e não derruba quem já entrou: sessões e tokens estão no banco.
+systemctl restart conta
+conta_no_ar=""
+for _ in $(seq 1 30); do
+  if curl -fsS -m 3 -o /dev/null http://127.0.0.1:3010/saude; then conta_no_ar="sim"; break; fi
+  sleep 1
+done
+if [ -z "$conta_no_ar" ]; then
+  echo "    ERRO: o serviço de conta não respondeu em 30 s. Veja: journalctl -u conta -n 50" >&2
+  exit 1
+fi
+echo "    serviço de conta no ar"
+
 passo "7/11 Serviço do MCP"
 # Reiniciar o MCP tira o endereço do ar enquanto o acervo carrega. Só reinicia quando a
 # unidade mudou; se está igual e o serviço está de pé, fica como está.

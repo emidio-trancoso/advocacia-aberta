@@ -11,8 +11,8 @@ Environment=PORT=3010
 Environment=HOST=127.0.0.1
 Environment=CONTA_URL=https://conta.advocaciaaberta.org
 Environment=CONTA_BANCO=/var/lib/advocacia-conta/conta.sqlite
-# Os MCPs que aceitam este login. O de ensaio sai da lista quando o ensaio acabar.
-Environment=CONTA_RECURSOS=https://mcp.advocaciaaberta.org/mcp,https://ensaio.advocaciaaberta.org/mcp
+# O MCP que aceita este login.
+Environment=CONTA_RECURSOS=https://mcp.advocaciaaberta.org/mcp
 # Segredos, fora do repositório (dono root, modo 600):
 #   CONTA_SEGREDO, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, RESEND_API_KEY
 EnvironmentFile=/etc/advocacia/conta.env

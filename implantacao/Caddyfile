@@ -137,10 +137,3 @@
 		}
 	}
 }
-
-# Conector de ensaio, com login na conexão (ensaio-mcp.service). Sai quando o ensaio acabar.
-{$AA_NOME_ENSAIO:ensaio.advocaciaaberta.org} {
-	encode zstd gzip
-	reverse_proxy 127.0.0.1:8081
-	import registro ensaio
-}

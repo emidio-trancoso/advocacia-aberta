@@ -139,20 +139,15 @@ ${corpo}
 </html>`;
 }
 
-export function paginaEntrar(opcoes: { google: boolean; conectando: boolean }): string {
+export function paginaEntrar(opcoes: { google: boolean; codigo: boolean; conectando: boolean }): string {
   // O azul é só do botão que conecta; quem veio ver a própria conta recebe o botão escuro.
   const principal = opcoes.conectando ? "conectar" : "forte";
   const botaoGoogle = opcoes.google
-    ? `<button id="google" class="${principal}" type="button">${G_DO_GOOGLE}<span>Entrar com Google</span></button>
-<div class="ou">ou</div>`
+    ? `<button id="google" class="${principal}" type="button">${G_DO_GOOGLE}<span>Entrar com Google</span></button>${opcoes.codigo ? `\n<div class="ou">ou</div>` : ""}`
     : "";
-  return moldura(
-    "Entrar",
-    `<h1>${opcoes.conectando ? "Entre para conectar" : "Entrar"}</h1>
-<p class="apoio">${opcoes.conectando ? "A Advocacia Aberta pede que você se identifique para usar a pesquisa no seu assistente. É gratuito." : "Entre para ver a sua conta."}</p>
-<div id="aviso" role="alert" hidden></div>
-${botaoGoogle}
-<form id="form-email">
+  // Sem como enviar o código, a tela não oferece o que não consegue cumprir.
+  const formularios = opcoes.codigo
+    ? `<form id="form-email">
   <label for="email">${opcoes.google ? "Receber um código por e-mail" : "Seu e-mail"}</label>
   <input id="email" type="email" autocomplete="email" inputmode="email" required placeholder="voce@exemplo.com.br">
   <button type="submit"${opcoes.google ? "" : ` class="${principal}"`}>Enviar código</button>
@@ -164,7 +159,15 @@ ${botaoGoogle}
   <button type="submit" class="${principal}">Entrar</button>
   <button id="reenviar" type="button" class="discreto">Enviar outro código</button>
   <button id="trocar-email" type="button" class="discreto">Usar outro e-mail</button>
-</form>
+</form>`
+    : "";
+  return moldura(
+    "Entrar",
+    `<h1>${opcoes.conectando ? "Entre para conectar" : "Entrar"}</h1>
+<p class="apoio">${opcoes.conectando ? "A Advocacia Aberta pede que você se identifique para usar a pesquisa no seu assistente. É gratuito." : "Entre para ver a sua conta."}</p>
+<div id="aviso" role="alert" hidden></div>
+${botaoGoogle}
+${formularios}
 <p class="miudo">Ao entrar, você concorda com a <a href="https://advocaciaaberta.org/privacidade/" target="_blank" rel="noopener">política de privacidade</a>. Guardamos o seu e-mail e a contagem de quanto você usa cada ferramenta. Não guardamos o que você pesquisa.</p>`,
   );
 }

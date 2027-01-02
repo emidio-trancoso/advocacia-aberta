@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
-import type { Ator } from "./identidade.js";
-import { JANELA_MS, LimiteDeTaxa } from "./limite.js";
+import { atorDaConta, type Ator } from "./identidade.js";
+import { JANELA_MS, LimiteDeTaxa, TetoGlobal } from "./limite.js";
 
 const comIdentificador = (subject: string): Ator => ({
   chave: `openai:${subject}`,
@@ -213,4 +213,92 @@ test("a limpeza tira a chave parada e deixa a que teve requisição na última j
   avancar(30_000);
   l.limpar();
   expect(l.chaves).toBe(0);
+});
+
+// ── Quem entrou com a conta ──────────────────────────────────────────────────
+
+const daConta = (sub: string, cliente = "claude.ai") => atorDaConta(sub, cliente);
+
+test("a conta é a chave: trocar de IP ou de assistente não abre cota nova", () => {
+  const { l } = limite(3, 10);
+  const vereditos = [
+    l.conferir(daConta("pessoa-1", "claude.ai"), "203.0.113.7"),
+    l.conferir(daConta("pessoa-1", "ChatGPT"), "198.51.100.9"),
+    l.conferir(daConta("pessoa-1", "Claude Code"), "192.0.2.44"),
+    l.conferir(daConta("pessoa-1", "Codex"), "2001:db8::1"),
+    l.conferir(daConta("pessoa-1", "claude.ai"), "203.0.113.8"),
+  ];
+  expect(vereditos.map((v) => v.excedeu)).toEqual([false, false, false, true, true]);
+  expect(vereditos[3]!.motivo).toBe("ator");
+  // Uma chave só, a da conta: nenhuma por IP.
+  expect(l.chaves).toBe(1);
+});
+
+test("contas diferentes no mesmo IP não dividem cota, nem esbarram no teto do IP", () => {
+  // O teto do IP é 4: com ele valendo para a conta, a quinta requisição já pararia.
+  const { l } = limite(3, 4);
+  const vereditos = ["a", "b", "c", "d"].flatMap((sub) => [1, 2, 3].map(() => l.conferir(daConta(sub), "203.0.113.7")));
+  expect(vereditos.every((v) => !v.excedeu)).toBe(true);
+  expect(l.conferir(daConta("a"), "203.0.113.7").excedeu).toBe(true);
+  expect(l.conferir(daConta("e"), "203.0.113.7").excedeu).toBe(false);
+});
+
+test("a cota da conta não se mistura com a do IP de quem não entrou", () => {
+  const { l } = limite(2, 10);
+  for (let i = 0; i < 3; i++) l.conferir(semIdentificador("203.0.113.7"), "203.0.113.7");
+  expect(l.conferir(daConta("pessoa-1"), "203.0.113.7").excedeu).toBe(false);
+});
+
+test("tabela cheia de IPs sem login não barra a conta: ela não disputa o teto de chaves", () => {
+  const { l } = limite(5, 50, 4);
+  for (let i = 0; i < 4; i++) l.conferir(semIdentificador(`192.0.2.${i}`), `192.0.2.${i}`);
+  expect(l.conferir(semIdentificador("192.0.2.99"), "192.0.2.99")).toEqual({ excedeu: true, motivo: "lotado" });
+  expect(l.conferir(daConta("pessoa-1"), "192.0.2.99").excedeu).toBe(false);
+  expect(l.conferir(daConta("pessoa-2"), "203.0.113.7").excedeu).toBe(false);
+});
+
+test("as contas têm teto de chaves próprio, que volta quando as paradas saem", () => {
+  let agora = 1_000_000;
+  const l = new LimiteDeTaxa(5, 50, () => agora, 4, 2);
+  expect(l.conferir(daConta("a"), "192.0.2.1").excedeu).toBe(false);
+  expect(l.conferir(daConta("b"), "192.0.2.1").excedeu).toBe(false);
+  expect(l.conferir(daConta("c"), "192.0.2.1")).toEqual({ excedeu: true, motivo: "lotado" });
+  // Quem já está sendo contado segue atendido, e conta cheia não tira lugar de quem não entrou.
+  expect(l.conferir(daConta("a"), "192.0.2.1").excedeu).toBe(false);
+  expect(l.conferir(semIdentificador("192.0.2.1"), "192.0.2.1").excedeu).toBe(false);
+  agora += JANELA_MS;
+  expect(l.conferir(daConta("c"), "192.0.2.1").excedeu).toBe(false);
+  expect(() => new LimiteDeTaxa(5, 50, Date.now, 4, 0)).toThrow(RangeError);
+});
+
+test("dá para saber se a janela está cheia sem contar a requisição", () => {
+  const { l, avancar } = limite(2, 10);
+  const ator = semIdentificador("192.0.2.1");
+  expect(l.cheia(ator, "192.0.2.1")).toBe(false);
+  expect(l.chaves).toBe(0);
+  l.conferir(ator, "192.0.2.1");
+  expect(l.cheia(ator, "192.0.2.1")).toBe(false);
+  l.conferir(ator, "192.0.2.1");
+  for (let i = 0; i < 5; i++) expect(l.cheia(ator, "192.0.2.1")).toBe(true);
+  // Perguntar não ocupou a janela: um minuto depois das duas contadas, ela está vazia.
+  avancar(JANELA_MS);
+  expect(l.cheia(ator, "192.0.2.1")).toBe(false);
+  // Com identificador, o teto do IP cheio também conta como cheia.
+  const { l: outro } = limite(5, 2);
+  outro.conferir(comIdentificador("a"), "203.0.113.7");
+  outro.conferir(comIdentificador("b"), "203.0.113.7");
+  expect(outro.cheia(comIdentificador("c"), "203.0.113.7")).toBe(true);
+});
+
+test("teto global: passa até o teto, recusa dizendo quanto esperar, e volta na janela seguinte", () => {
+  let agora = 0;
+  const teto = new TetoGlobal(3, () => agora);
+  expect([1, 2, 3].map(() => teto.conferir().passa)).toEqual([true, true, true]);
+  agora += 20_000;
+  expect(teto.conferir()).toEqual({ passa: false, esperaS: 40, primeira: true });
+  agora += 500;
+  expect(teto.conferir()).toEqual({ passa: false, esperaS: 40, primeira: false });
+  agora += 39_500;
+  expect(teto.conferir().passa).toBe(true);
+  expect(() => new TetoGlobal(0)).toThrow(RangeError);
 });

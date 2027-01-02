@@ -114,9 +114,15 @@ describe("teto padrão, de 256 KiB", () => {
   });
 
   test("o servidor segue atendendo depois de recusar", async () => {
-    const resposta = await chamar(padrao, pedidoDe(300));
-    expect(resposta.status).toBe(200);
-    await resposta.text();
+    // O servidor fecha a conexão depois do 413. O cliente do teste pode ainda ter esse
+    // soquete guardado e tentar reaproveitá-lo: a primeira tentativa cai com "conexão
+    // fechada" sem que o servidor tenha parado. O que se confere é que ele atende.
+    let resposta: Response | null = null;
+    for (let tentativa = 0; tentativa < 3 && !resposta; tentativa += 1) {
+      resposta = await chamar(padrao, pedidoDe(300)).catch(() => null);
+    }
+    expect(resposta?.status).toBe(200);
+    await resposta?.text();
   });
 });
 

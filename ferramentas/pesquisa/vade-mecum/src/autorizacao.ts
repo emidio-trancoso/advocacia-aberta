@@ -9,7 +9,11 @@
  *     o servidor de autorização;
  *   - conferir o token de quem manda um (assinatura pelo JWKS do emissor, emissor,
  *     destinatário e validade);
- *   - responder 401 com WWW-Authenticate quando a chamada pede login e não traz token.
+ *   - responder 401 com WWW-Authenticate quando a chamada pede login e não traz token,
+ *     ou traz um que não serve;
+ *   - responder 503 com Retry-After quando o token não pôde ser conferido porque o emissor
+ *     não respondeu. O 401 faz o programa jogar o login fora e pedir à pessoa que autorize
+ *     de novo; emissor fora do ar não é motivo para isso.
  *
  * O servidor de autorização é outro serviço. Este módulo nunca emite token, nunca vê
  * senha e não guarda nada: só confere o que chega.
@@ -30,7 +34,7 @@
 
 import type { IncomingMessage } from "node:http";
 import { createHash } from "node:crypto";
-import { createRemoteJWKSet, jwtVerify, type JWTVerifyGetKey } from "jose";
+import { createRemoteJWKSet, decodeJwt, decodeProtectedHeader, jwtVerify, type JWTVerifyGetKey } from "jose";
 
 export type ModoDeLogin = "ferramenta" | "conexao";
 export type SinalDeLogin = "auto" | "401" | "resultado";
@@ -138,6 +142,8 @@ export interface Pessoa {
 export type Conferencia =
   | { readonly estado: "ausente" }
   | { readonly estado: "invalido"; readonly motivo: string }
+  /** O emissor não respondeu, e sem ele não dá para dizer se o token vale. */
+  | { readonly estado: "indisponivel"; readonly via: "chaves" | "userinfo"; readonly motivo: string }
   | { readonly estado: "valido"; readonly pessoa: Pessoa; readonly token: string; readonly formato: "jwt" | "opaco" };
 
 function tokenDoCabecalho(req: IncomingMessage): string | undefined {
@@ -148,6 +154,60 @@ function tokenDoCabecalho(req: IncomingMessage): string | undefined {
 }
 
 const texto = (valor: unknown): string | undefined => (typeof valor === "string" && valor !== "" ? valor : undefined);
+
+/** A conferência do token, e a pergunta que o limite de frequência faz antes dela. */
+export interface ConferirToken {
+  (req: IncomingMessage): Promise<Conferencia>;
+  /**
+   * Diz se conferir este token vai custar uma chamada ao emissor: token opaco, com cara de
+   * token, que ainda não está guardado. JWT é conferido aqui mesmo, com a chave guardada.
+   */
+  consultaOEmissor(req: IncomingMessage): boolean;
+  /**
+   * Diz se conferir este token vai custar a conferência de uma assinatura: JWT que passou
+   * pelo que dá para recusar só lendo. É a conta que se faz antes de gastar processador.
+   */
+  confereAssinatura(req: IncomingMessage): boolean;
+}
+
+/** Erros da busca de chave que falam do token, não do emissor. */
+const ERROS_DO_TOKEN: ReadonlySet<string> = new Set([
+  "ERR_JWKS_NO_MATCHING_KEY",
+  "ERR_JWKS_MULTIPLE_MATCHING_KEYS",
+  "ERR_JOSE_NOT_SUPPORTED",
+]);
+
+class EmissorFora extends Error {
+  constructor(readonly motivo: string) {
+    super(motivo);
+  }
+}
+
+const codigoDe = (erro: unknown): string | undefined => {
+  const codigo = (erro as { code?: unknown } | null)?.code;
+  return typeof codigo === "string" ? codigo : undefined;
+};
+
+/**
+ * O que dá para recusar lendo o token, antes de buscar chave: formato, algoritmo, emissor,
+ * destinatário e validade. Nada aqui é prova (a assinatura ainda não foi conferida); serve
+ * para token que não tem como valer ser recusado com 401 sem o emissor entrar na história.
+ * Sem isso, com o emissor fora do ar, qualquer texto com dois pontos viraria 503.
+ */
+function recusaSemChave(token: string, config: ConfigDeLogin): string | undefined {
+  try {
+    const { alg } = decodeProtectedHeader(token);
+    if (typeof alg !== "string" || !ALGORITMOS.includes(alg)) return "algoritmo não aceito";
+    const dados = decodeJwt(token);
+    if (dados.iss !== config.emissor) return "token de outro emissor";
+    const destinos = Array.isArray(dados.aud) ? dados.aud : [dados.aud];
+    if (!destinos.includes(config.recurso)) return "token de outro recurso";
+    if (typeof dados.exp !== "number" || dados.exp <= Date.now() / 1000) return "token vencido";
+    return undefined;
+  } catch {
+    return "token fora do formato";
+  }
+}
 
 /**
  * Devolve a função que confere o token de uma requisição.
@@ -162,18 +222,36 @@ export function criarConferencia(
   // cópia não conhece, continua fazendo a biblioteca buscar de novo na hora.
   chaves: JWTVerifyGetKey = createRemoteJWKSet(new URL(config.jwks), { cacheMaxAge: 24 * 60 * 60 * 1000 }),
   buscar: typeof fetch = fetch,
-): (req: IncomingMessage) => Promise<Conferencia> {
-  const opacos = criarConferenciaDeOpaco(config, buscar);
-  return async (req) => {
+  tetoDeOpacos: number = TETO_DE_OPACOS,
+): ConferirToken {
+  const opacos = criarConferenciaDeOpaco(config, buscar, tetoDeOpacos);
+  // Falha ao buscar a chave é do emissor, salvo as que dizem que o token pede uma chave que
+  // o emissor não tem. A separação é feita aqui, onde a chave é buscada: depois, dentro da
+  // conferência, já não dá para saber de onde o erro veio.
+  const chavesDoEmissor: JWTVerifyGetKey = async (cabecalho, token) => {
+    try {
+      return await chaves(cabecalho, token);
+    } catch (erro) {
+      const codigo = codigoDe(erro);
+      if (codigo && ERROS_DO_TOKEN.has(codigo)) throw erro;
+      if (codigo === "ERR_JWKS_TIMEOUT") throw new EmissorFora("tempo esgotado");
+      // Resposta que veio e não é um conjunto de chaves (erro 5xx, página de erro).
+      if (codigo === "ERR_JOSE_GENERIC" || codigo === "ERR_JWKS_INVALID") throw new EmissorFora("resposta inesperada");
+      throw new EmissorFora("sem resposta");
+    }
+  };
+  const conferir = async (req: IncomingMessage): Promise<Conferencia> => {
     const token = tokenDoCabecalho(req);
     if (!token) {
       // Cabeçalho presente e fora do formato é token que não serve, não ausência de token.
       return req.headers.authorization ? { estado: "invalido", motivo: "cabeçalho Authorization fora do formato Bearer" } : { estado: "ausente" };
     }
     // JWT tem três partes separadas por ponto. O que não tem é token opaco.
-    if (token.split(".").length !== 3) return opacos(token);
+    if (token.split(".").length !== 3) return opacos.conferir(token);
+    const recusa = recusaSemChave(token, config);
+    if (recusa) return { estado: "invalido", motivo: recusa };
     try {
-      const { payload } = await jwtVerify(token, chaves, {
+      const { payload } = await jwtVerify(token, chavesDoEmissor, {
         issuer: config.emissor,
         // O token vale só para este MCP: token emitido para outro recurso é recusado.
         audience: config.recurso,
@@ -198,12 +276,22 @@ export function criarConferencia(
         },
       };
     } catch (erro) {
+      if (erro instanceof EmissorFora) return { estado: "indisponivel", via: "chaves", motivo: erro.motivo };
       // O código da biblioteca (ERR_JWT_EXPIRED, ERR_JWKS_NO_MATCHING_KEY…) basta para o
       // registro; a mensagem pode citar pedaços do token.
-      const codigo = (erro as { code?: unknown } | null)?.code;
-      return { estado: "invalido", motivo: typeof codigo === "string" ? codigo : "token recusado" };
+      return { estado: "invalido", motivo: codigoDe(erro) ?? "token recusado" };
     }
   };
+  return Object.assign(conferir, {
+    consultaOEmissor: (req: IncomingMessage): boolean => {
+      const token = tokenDoCabecalho(req);
+      return !!token && token.split(".").length !== 3 && opacos.consultaOEmissor(token);
+    },
+    confereAssinatura: (req: IncomingMessage): boolean => {
+      const token = tokenDoCabecalho(req);
+      return !!token && token.split(".").length === 3 && !recusaSemChave(token, config);
+    },
+  });
 }
 
 /**
@@ -211,34 +299,78 @@ export function criarConferencia(
  * MCP é (sem o parâmetro `resource`). Não há assinatura para conferir aqui, então quem
  * diz se ele vale é o próprio emissor, pelo endereço de dados da pessoa.
  *
+ * Destinatário do token opaco. O JWT traz `aud` e é recusado quando é de outro recurso. O
+ * opaco não traz, e não precisa: no emissor (@better-auth/oauth-provider, token.ts), todo
+ * token pedido com `resource` sai como JWT, e opaco é só o token pedido sem recurso
+ * nenhum. Logo não existe token opaco emitido para outro recurso. O caminho contrário
+ * também está fechado aqui: token de três partes nunca vai ao endereço de dados da pessoa,
+ * que aceitaria um JWT de outro recurso; vai sempre à conferência de `aud`. O que sobra é
+ * token sem destinatário, de programa registrado neste emissor, que só serve os MCPs de
+ * `CONTA_RECURSOS` (hoje, um). A introspecção (RFC 7662) não acrescenta nada: o emissor
+ * só responde por token sem recurso ao programa que o pediu. A premissa está travada em
+ * `premissa-do-opaco.test.ts`.
+ *
  * A resposta fica guardada por um minuto, pela impressão do token e nunca por ele: sem
  * isso cada consulta viraria uma chamada ao emissor. O preço é o token revogado valer
  * por até um minuto a mais.
+ *
+ * O "vale" e o "não vale" ficam guardados em lugares separados, cada um com o seu teto.
+ * Token inventado não custa nada a quem inventa, e numa guarda só uma enchente deles
+ * encheria o teto e levaria embora as respostas de quem tem token bom: cada pessoa voltaria
+ * a custar uma chamada ao emissor e uma contagem na origem de rede, que pode ser de muitos.
+ * Separadas, o lixo só desaloja lixo. Os válidos só saem ao vencer; com o teto deles cheio
+ * de tokens ainda em prazo, o válido novo não é guardado e é conferido de novo a cada vez.
  */
 const VALIDADE_DO_OPACO_MS = 60_000;
 const TETO_DE_OPACOS = 5_000;
 
-function criarConferenciaDeOpaco(config: ConfigDeLogin, buscar: typeof fetch): (token: string) => Promise<Conferencia> {
-  const guardados = new Map<string, { ate: number; conferencia: Conferencia }>();
-  return async (token) => {
-    const chave = createHash("sha256").update(token).digest("base64url");
-    const agora = Date.now();
-    const guardado = guardados.get(chave);
-    if (guardado && guardado.ate > agora) return guardado.conferencia;
+/**
+ * Cara de token opaco: letras, números, `-` e `_`, de 20 a 512 caracteres (o emissor gera
+ * 32 letras). O que não tem essa cara é recusado sem chamar o emissor.
+ */
+const CARA_DE_OPACO = /^[A-Za-z0-9_-]{20,512}$/;
 
+/** Respostas do emissor que falam do token. As outras falam do emissor. */
+const RECUSAS_DO_EMISSOR: ReadonlySet<number> = new Set([400, 401, 403]);
+
+function criarConferenciaDeOpaco(config: ConfigDeLogin, buscar: typeof fetch, teto: number) {
+  type Guarda = Map<string, { ate: number; conferencia: Conferencia }>;
+  const validos: Guarda = new Map();
+  const invalidos: Guarda = new Map();
+  const impressao = (token: string): string => createHash("sha256").update(token).digest("base64url");
+  const guardado = (token: string, agora: number): Conferencia | undefined => {
+    const chave = impressao(token);
+    const achado = validos.get(chave) ?? invalidos.get(chave);
+    return achado && achado.ate > agora ? achado.conferencia : undefined;
+  };
+  /** Abre lugar tirando os vencidos. Diz se sobrou lugar. */
+  const temLugar = (guarda: Guarda, agora: number): boolean => {
+    if (guarda.size < teto) return true;
+    for (const [k, v] of guarda) if (v.ate <= agora) guarda.delete(k);
+    return guarda.size < teto;
+  };
+  const conferir = async (token: string): Promise<Conferencia> => {
+    if (!CARA_DE_OPACO.test(token)) return { estado: "invalido", motivo: "token fora do formato" };
+    const agora = Date.now();
+    const antes = guardado(token, agora);
+    if (antes) return antes;
+
+    // Emissor que não respondeu não é token inválido: não guarda, para tentar de novo.
+    const fora = (motivo: string): Conferencia => ({ estado: "indisponivel", via: "userinfo", motivo });
     let conferencia: Conferencia;
     try {
       const resposta = await buscar(config.userinfo, {
         headers: { authorization: `Bearer ${token}`, accept: "application/json" },
         signal: AbortSignal.timeout(5_000),
       });
-      if (resposta.status === 401 || resposta.status === 403) {
+      if (RECUSAS_DO_EMISSOR.has(resposta.status)) {
         conferencia = { estado: "invalido", motivo: "token opaco recusado pelo emissor" };
       } else if (!resposta.ok) {
-        // Emissor fora do ar não é token inválido: não guarda, para tentar de novo.
-        return { estado: "invalido", motivo: `emissor respondeu ${resposta.status}` };
+        // 5xx, 429 (o emissor também tem limite de pedidos), endereço errado.
+        return fora(`emissor respondeu ${resposta.status}`);
       } else {
-        const dados = (await resposta.json()) as Record<string, unknown>;
+        const dados = (await resposta.json()) as Record<string, unknown> | null;
+        if (typeof dados !== "object" || dados === null) return fora("resposta inesperada");
         const sub = texto(dados.sub);
         conferencia = sub
           ? {
@@ -256,16 +388,50 @@ function criarConferenciaDeOpaco(config: ConfigDeLogin, buscar: typeof fetch): (
             }
           : { estado: "invalido", motivo: "emissor não disse quem é a pessoa" };
       }
-    } catch {
-      return { estado: "invalido", motivo: "emissor não respondeu" };
+    } catch (erro) {
+      const nome = (erro as { name?: unknown } | null)?.name;
+      if (nome === "TimeoutError") return fora("tempo esgotado");
+      // Corpo de um 200 que não é JSON: o que respondeu não foi o emissor.
+      if (erro instanceof SyntaxError) return fora("resposta inesperada");
+      return fora("sem resposta");
     }
 
-    if (guardados.size >= TETO_DE_OPACOS) {
-      for (const [k, v] of guardados) if (v.ate <= agora) guardados.delete(k);
-      if (guardados.size >= TETO_DE_OPACOS) guardados.clear();
+    const item = { ate: agora + VALIDADE_DO_OPACO_MS, conferencia };
+    if (conferencia.estado === "valido") {
+      if (temLugar(validos, agora)) validos.set(impressao(token), item);
+    } else {
+      // Sem lugar nem depois de tirar os vencidos: saem os inválidos, e só eles.
+      if (!temLugar(invalidos, agora)) invalidos.clear();
+      invalidos.set(impressao(token), item);
     }
-    guardados.set(chave, { ate: agora + VALIDADE_DO_OPACO_MS, conferencia });
     return conferencia;
+  };
+  return {
+    conferir,
+    consultaOEmissor: (token: string): boolean => CARA_DE_OPACO.test(token) && !guardado(token, Date.now()),
+  };
+}
+
+/**
+ * Registro do emissor fora do ar: uma linha JSON, no máximo uma a cada `intervaloMs`, com
+ * quantas conferências ficaram sem resposta desde a linha anterior. Sem o intervalo, uma
+ * parada do serviço de conta escreveria uma linha por requisição. A linha leva só por onde
+ * a conferência passava e o que houve: nunca o token, nem quem era a pessoa.
+ */
+export function criarAvisoDeEmissorFora(
+  escrever: (linha: string) => void = (linha) => console.log(linha),
+  relogio: () => number = Date.now,
+  intervaloMs = 10_000,
+): (via: "chaves" | "userinfo", motivo: string) => void {
+  let ultimo = Number.NEGATIVE_INFINITY;
+  let ocorrencias = 0;
+  return (via, motivo) => {
+    ocorrencias += 1;
+    const agora = relogio();
+    if (agora - ultimo < intervaloMs) return;
+    ultimo = agora;
+    escrever(JSON.stringify({ evento: "emissor_fora", ts: new Date(agora).toISOString(), via, motivo, ocorrencias }));
+    ocorrencias = 0;
   };
 }
 
@@ -321,13 +487,19 @@ export type Decisao =
   /** Segue para o MCP. `pessoa` vem quando o token foi conferido. */
   | { readonly acao: "seguir"; readonly pessoa?: Pessoa; readonly token?: string }
   /** Responde 401 com este WWW-Authenticate. */
-  | { readonly acao: "recusar"; readonly desafio: string; readonly motivo: string };
+  | { readonly acao: "recusar"; readonly desafio: string; readonly motivo: string }
+  /** Responde 503 com Retry-After, sem WWW-Authenticate: o login da pessoa continua valendo. */
+  | { readonly acao: "aguardar"; readonly via: "chaves" | "userinfo"; readonly motivo: string };
 
 /**
  * Decide o que fazer com a requisição, já com o token conferido.
  *
  * Token que não serve é 401 sempre, mesmo em ferramenta aberta: é o sinal que faz o
  * cliente renovar o token. Sem token, só há recusa quando a chamada pede login.
+ *
+ * Token que não pôde ser conferido, porque o emissor não respondeu, não é recusado: a
+ * resposta é "tente de novo". No modo por ferramenta, a chamada que não pede login segue,
+ * sem pessoa, como seguiria sem token.
  */
 export function decidir(
   config: ConfigDeLogin,
@@ -345,10 +517,14 @@ export function decidir(
       desafio: desafio(config, { codigo: "invalid_token", descricao: "O token nao serve ou venceu." }),
     };
   }
+  const pedeConta = ferramentasChamadas(corpo).some((nome) => FERRAMENTAS_DE_CONTA.has(nome));
+  if (conferencia.estado === "indisponivel") {
+    if (config.modo === "ferramenta" && !pedeConta) return { acao: "seguir" };
+    return { acao: "aguardar", via: conferencia.via, motivo: conferencia.motivo };
+  }
   if (config.modo === "conexao") {
     return { acao: "recusar", motivo: "sem token", desafio: desafio(config) };
   }
-  const pedeConta = ferramentasChamadas(corpo).some((nome) => FERRAMENTAS_DE_CONTA.has(nome));
   if (!pedeConta) return { acao: "seguir" };
   // O ChatGPT abre o login pelo resultado da ferramenta, não pelo 401: a chamada segue e
   // a própria ferramenta responde que falta entrar.

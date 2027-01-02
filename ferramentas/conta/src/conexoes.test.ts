@@ -2,7 +2,10 @@ import { Database } from "bun:sqlite";
 import { describe, expect, test } from "bun:test";
 import { getMigrations } from "better-auth/db/migration";
 import { criarAuth } from "./auth";
-import { conexoesDaPessoa, desconectar, MAX_NOME, nomeLimpo, prepararConexoes, PROGRAMA_SEM_NOME } from "./conexoes";
+import { apagarConta } from "./apagar";
+import { conexoesDaPessoa, desconectar, MAX_NOME, nomeLimpo, prepararConexoes, recategorizarDesconexoes } from "./conexoes";
+import { CATEGORIAS_DE_PROGRAMA, categoriaDoPrograma } from "./programa";
+import { montarRelatorio } from "./relatorio";
 import { paginaConta } from "./paginas";
 import { prepararUso, registrarUso, resumoDoUso } from "./uso";
 
@@ -176,7 +179,7 @@ describe("conexões da pessoa", () => {
     expect(html).not.toContain('id="lista-conexoes"');
   });
 
-  test("cada desconexão sobe o contador do dia de Brasília para o nome do programa, sem a pessoa", async () => {
+  test("cada desconexão sobe o contador do dia de Brasília para a categoria do programa, sem a pessoa e sem o nome declarado", async () => {
     const { b, pessoa, programa, conectar, codigoPendente } = await banco();
     const ana = await pessoa("ana");
     const bia = await pessoa("bia");
@@ -206,14 +209,11 @@ describe("conexões da pessoa", () => {
     expect(desconectar(b, ana, "estranho", new Date("2027-01-06T15:00:00Z"))).toBe(true);
 
     const linhas = contador() as { dia: string; programa: string; quantas: number }[];
-    const limpo = nomeLimpo(`Assis\u202Etente\n  de   teste ${"x".repeat(200)}`);
     expect(linhas).toEqual([
-      { dia: "2027-01-05", programa: "Claude", quantas: 2 },
-      { dia: "2027-01-06", programa: PROGRAMA_SEM_NOME, quantas: 2 },
-      { dia: "2027-01-06", programa: limpo, quantas: 1 },
+      { dia: "2027-01-05", programa: "claude.ai", quantas: 2 },
+      { dia: "2027-01-06", programa: "(sem identificação)", quantas: 2 },
+      { dia: "2027-01-06", programa: "outros", quantas: 1 },
     ]);
-    expect([...limpo].length).toBe(MAX_NOME);
-    expect(limpo).not.toMatch(/[\n\u202E]/);
     expect((b.query("PRAGMA table_info(desconexoes_por_dia)").all() as { name: string }[]).map((c) => c.name)).toEqual(["dia", "programa", "quantas"]);
     const tudo = JSON.stringify(linhas);
     for (const trecho of [ana, bia, "claude-1", "claude-2", "exemplo.test"]) expect(tudo).not.toContain(trecho);
@@ -227,5 +227,81 @@ describe("conexões da pessoa", () => {
     await conectar(ana, "claude", new Date("2026-12-20T12:00:00Z"));
     expect(desconectar(b, ana, "claude")).toBe(true);
     expect(conexoesDaPessoa(b, ana)).toEqual([]);
+  });
+
+  test("a categoria é de um vocabulário fechado: só o nome inteiro de um assistente conhecido; o resto é outros", () => {
+    const casos: [unknown, string][] = [
+      ["Claude", "claude.ai"],
+      ["claude.ai", "claude.ai"],
+      ["  CLAUDE  ", "claude.ai"],
+      ["Claude Code", "Claude Code"],
+      ["claude   code", "Claude Code"],
+      ["ChatGPT", "ChatGPT"],
+      ["Codex", "Codex"],
+      ["Gemini", "Gemini"],
+      ["Google", "Gemini"],
+      ["(sem identificação)", "(sem identificação)"],
+      ["", "(sem identificação)"],
+      ["   ", "(sem identificação)"],
+      [null, "(sem identificação)"],
+      [42, "(sem identificação)"],
+      // Nome que só contém o de um assistente não é o assistente.
+      ["Claude de ana@exemplo.test", "outros"],
+      ["Assistente de ana@exemplo.test", "outros"],
+      ["ChatGPT (Ana Souza)", "outros"],
+      ["claude.ai.exemplo.test", "outros"],
+      ["outro", "outros"],
+      ["outros", "outros"],
+      ["Ana Souza", "outros"],
+    ];
+    for (const [nome, esperado] of casos) expect([nome, categoriaDoPrograma(nome)]).toEqual([nome, esperado]);
+    for (const [nome] of casos) expect(CATEGORIAS_DE_PROGRAMA).toContain(categoriaDoPrograma(nome));
+  });
+
+  test("programa registrado com um e-mail no nome: depois de desconectar e apagar a conta, o e-mail não fica em lugar nenhum", async () => {
+    const { b, pessoa, programa, conectar } = await banco();
+    const ana = await pessoa("ana");
+    await programa("com-email", "Assistente de ana@exemplo.test");
+    await conectar(ana, "com-email", new Date("2026-12-20T12:00:00Z"));
+    expect(desconectar(b, ana, "com-email", new Date("2027-01-05T15:00:00Z"))).toBe(true);
+    expect(b.query("SELECT dia, programa, quantas FROM desconexoes_por_dia").all()).toEqual([{ dia: "2027-01-05", programa: "outros", quantas: 1 }]);
+    expect(apagarConta(b, ana, Date.parse("2027-01-05T16:00:00Z")).apagou).toBe(true);
+    expect((b.query("SELECT COUNT(*) AS n FROM user").get() as { n: number }).n).toBe(0);
+
+    // Nenhum contador, rastro ou tabela sem pessoa guarda o e-mail. O registro do programa
+    // é do assistente, não da conta, e sai pela limpeza: é o único lugar em que o nome está.
+    for (const { name } of b.query<{ name: string }, []>("SELECT name FROM sqlite_master WHERE type = 'table' AND name <> 'oauthClient'").all()) {
+      expect([name, JSON.stringify(b.query(`SELECT * FROM "${name}"`).all()).includes("ana@exemplo.test")]).toEqual([name, false]);
+    }
+    const relatorio = montarRelatorio(b, { agora: new Date("2027-01-06T15:00:00Z") });
+    expect(JSON.stringify(relatorio)).not.toContain("ana@exemplo.test");
+    expect(relatorio.saidas.desconectados_por_programa).toEqual([{ programa: "outros", desconexoes: 1, na_janela: 1 }]);
+  });
+
+  test("na subida, o que já estava gravado com o nome declarado soma na categoria e o texto antigo sai", async () => {
+    const { b } = await banco();
+    const gravar = (dia: string, programa: string, quantas: number) => b.run("INSERT INTO desconexoes_por_dia VALUES (?, ?, ?)", [dia, programa, quantas]);
+    // Como a primeira versão do contador gravava: o nome declarado, limpo.
+    gravar("2027-01-05", "Assistente de ana@exemplo.test", 1);
+    gravar("2027-01-05", "Bia Souza", 2);
+    gravar("2027-01-05", "outros", 4);
+    gravar("2027-01-05", "Claude", 3);
+    gravar("2027-01-05", "(sem nome)", 1);
+    gravar("2027-01-06", "Assistente de ana@exemplo.test", 5);
+    gravar("2027-01-06", "ChatGPT", 2);
+    prepararConexoes(b); // o que o serviço chama ao subir
+    const linhas = b.query("SELECT dia, programa, quantas FROM desconexoes_por_dia ORDER BY dia, programa").all();
+    expect(linhas).toEqual([
+      { dia: "2027-01-05", programa: "claude.ai", quantas: 3 },
+      // 1 + 2 + 4 + 1: os dois nomes livres, o que já era outros e o rótulo antigo de sem nome.
+      { dia: "2027-01-05", programa: "outros", quantas: 8 },
+      { dia: "2027-01-06", programa: "ChatGPT", quantas: 2 },
+      { dia: "2027-01-06", programa: "outros", quantas: 5 },
+    ]);
+    expect(JSON.stringify(linhas)).not.toContain("exemplo.test");
+    expect(JSON.stringify(linhas)).not.toContain("Souza");
+    // A segunda subida não muda nada.
+    expect(recategorizarDesconexoes(b)).toBe(0);
+    expect(b.query("SELECT SUM(quantas) AS n FROM desconexoes_por_dia").get()).toEqual({ n: 18 });
   });
 });

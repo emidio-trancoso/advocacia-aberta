@@ -307,7 +307,8 @@ describe("o serviço de pé", () => {
     noBanco((b) => b.run("INSERT INTO oauthConsent (id, clientId, userId, scopes, createdAt, updatedAt) VALUES ('c-rastros', ?, ?, '[\"openid\"]', ?, ?)", [cliente, id, agora, agora]));
     expect((await postar(servico, "/conta/desconectar", cookie, { cliente })).status).toBe(200);
     expect((await postar(servico, "/conta/desconectar", cookie, { cliente })).status).toBe(404);
-    expect(noBanco((b) => b.query("SELECT programa, quantas FROM desconexoes_por_dia").all())).toEqual([{ programa: "Assistente de Teste", quantas: 1 }]);
+    // O contador guarda a categoria, não o nome que o assistente declarou.
+    expect(noBanco((b) => b.query("SELECT programa, quantas FROM desconexoes_por_dia").all())).toEqual([{ programa: "outros", quantas: 1 }]);
 
     // Ela pede o boletim, a lista é tirada, e depois ela apaga a conta.
     expect((await postar(servico, "/aceites", cookie, { versao: VERSAO_DO_TEXTO, boletim: true })).status).toBe(200);
@@ -329,7 +330,7 @@ describe("o serviço de pé", () => {
     expect(retirados.slice(1).map((l) => [l[0], l[1]])).toEqual([[email, MOTIVO_APAGOU]]);
     const relatorio = noBanco((b) => montarRelatorio(b));
     expect(relatorio.saidas).toMatchObject({ contas_apagadas_total: apagadasAntes + 1, assistentes_desconectados_total: 1 });
-    expect(relatorio.saidas.desconectados_por_programa).toEqual([{ programa: "Assistente de Teste", desconexoes: 1, na_janela: 1 }]);
+    expect(relatorio.saidas.desconectados_por_programa).toEqual([{ programa: "outros", desconexoes: 1, na_janela: 1 }]);
     expect(JSON.stringify(relatorio)).not.toContain(email);
     // O registro do assistente deste teste sai, para não entrar na conta dos testes seguintes.
     noBanco((b) => {

@@ -16,14 +16,18 @@
  *   prazo, mas ela é por pessoa, não por programa, e não serve para este caso.
  * - A contagem de uso fica: ela é da conta, não da conexão.
  *
- * Cada desconexão sobe um contador por dia de Brasília e por nome do programa
+ * Cada desconexão sobe um contador por dia de Brasília e por categoria do programa
  * (`desconexoes_por_dia`), sem a pessoa e sem o `client_id`: é o que o relatório das contas
- * lê. Conta apagada não entra aqui; ela tem o contador dela (apagar.ts).
+ * lê. A categoria é de um vocabulário fechado (programa.ts), nunca o nome com que o
+ * programa se registrou: esse nome é texto livre, pode trazer um e-mail, e o contador não
+ * sai quando a conta é apagada. Conta apagada não entra aqui; ela tem o contador dela
+ * (apagar.ts).
  */
 
 import type { Database } from "bun:sqlite";
 import { marcarInicioDosRastros, temTabela } from "./interno";
 import { marcarProgramasUsados } from "./limpeza";
+import { CATEGORIAS_DE_PROGRAMA, categoriaDoPrograma } from "./programa";
 import { diaDeBrasilia } from "./uso";
 
 export interface Conexao {
@@ -65,9 +69,6 @@ export function nomeLimpo(nome: unknown): string {
   return `${letras.slice(0, MAX_NOME - 1).join("").trim()}…`;
 }
 
-/** O que entra no contador quando o programa não declarou nome nenhum. */
-export const PROGRAMA_SEM_NOME = "(sem nome)";
-
 export function prepararConexoes(banco: Database): void {
   banco.run(`CREATE TABLE IF NOT EXISTS desconexoes_por_dia (
     dia TEXT NOT NULL,
@@ -76,6 +77,33 @@ export function prepararConexoes(banco: Database): void {
     PRIMARY KEY (dia, programa)
   )`);
   marcarInicioDosRastros(banco, diaDeBrasilia(new Date()));
+  recategorizarDesconexoes(banco);
+}
+
+/**
+ * Acerta o que já estava gravado com rótulo fora do vocabulário (a primeira versão deste
+ * contador guardava o nome declarado pelo programa): cada linha assim soma na categoria
+ * do rótulo — `outros`, quando ele não é de um assistente conhecido — e sai. O texto
+ * antigo não fica em lugar nenhum. Roda na subida; sem linha a acertar, não grava nada.
+ * Devolve quantas linhas acertou.
+ */
+export function recategorizarDesconexoes(banco: Database): number {
+  const marcas = CATEGORIAS_DE_PROGRAMA.map(() => "?").join(", ");
+  const fora = banco
+    .query<{ dia: string; programa: string; quantas: number }, string[]>(`SELECT dia, programa, quantas FROM desconexoes_por_dia WHERE programa NOT IN (${marcas})`)
+    .all(...CATEGORIAS_DE_PROGRAMA);
+  if (fora.length === 0) return 0;
+  banco.transaction(() => {
+    for (const linha of fora) {
+      banco.run(
+        `INSERT INTO desconexoes_por_dia (dia, programa, quantas) VALUES (?, ?, ?)
+         ON CONFLICT (dia, programa) DO UPDATE SET quantas = quantas + excluded.quantas`,
+        [linha.dia, categoriaDoPrograma(linha.programa), linha.quantas],
+      );
+      banco.run("DELETE FROM desconexoes_por_dia WHERE dia = ? AND programa = ?", [linha.dia, linha.programa]);
+    }
+  })();
+  return fora.length;
 }
 
 /** A biblioteca grava data como texto ISO; por garantia, aceita também o número em milissegundos. */
@@ -156,7 +184,7 @@ export function desconectar(banco: Database, userId: string, clientId: string, a
       banco.run(
         `INSERT INTO desconexoes_por_dia (dia, programa, quantas) VALUES (?, ?, 1)
          ON CONFLICT (dia, programa) DO UPDATE SET quantas = quantas + 1`,
-        [diaDeBrasilia(agora), nomeLimpo(registro?.name) || PROGRAMA_SEM_NOME],
+        [diaDeBrasilia(agora), categoriaDoPrograma(nomeLimpo(registro?.name))],
       );
     }
   })();

@@ -50,7 +50,7 @@ nenhuma, qual registro já foi usado e quando foi visto em uso pela última vez.
 Para o relatório das contas (`bun run relatorio`), ficam também: a forma de entrada da
 conta (Google ou código) e o instante do primeiro e do último lote de uso dela, que saem
 junto com a conta; e dois contadores por dia, sem nada da pessoa — contas apagadas, e
-assistentes desconectados por nome do programa.
+assistentes desconectados por categoria do programa (vocabulário fechado; o nome declarado pelo programa não é guardado).
 
 ### Retirada de quem apagou a conta
 

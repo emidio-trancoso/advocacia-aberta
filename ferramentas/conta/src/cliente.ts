@@ -244,7 +244,16 @@ const apagando = new UmPorVez(() => ajustarConfirmar());
 function ajustarConfirmar(): void {
   const botao = $<HTMLButtonElement>("confirmar-apagar");
   if (botao) botao.disabled = apagando.emCurso || !emailConfere();
+  // Com o pedido em curso a janela não fecha: fechada, a resposta de falha apareceria onde
+  // a pessoa não vê, e ela ficaria sem saber se a conta foi apagada.
+  const cancelar = $<HTMLButtonElement>("cancelar-apagar");
+  if (cancelar) cancelar.disabled = apagando.emCurso;
+  if (confirmarEmail) confirmarEmail.readOnly = apagando.emCurso;
 }
+// Esc também fecha a janela; com o pedido em curso, não.
+confirmacao?.addEventListener("cancel", (evento) => {
+  if (apagando.emCurso) evento.preventDefault();
+});
 confirmarEmail?.addEventListener("input", ajustarConfirmar);
 
 $("apagar")?.addEventListener("click", () => {

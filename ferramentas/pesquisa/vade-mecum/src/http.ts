@@ -33,8 +33,11 @@ import type { AuthInfo } from "@modelcontextprotocol/sdk/server/auth/types.js";
 import { caminhosDoDocumento, criarConferencia, decidir, documentoDoRecurso, ferramentasChamadas, lerConfigDeLogin, metodosDoCorpo } from "./autorizacao.js";
 import { JANELA_MS, LimiteDeTaxa } from "./limite.js";
 import { contador, instalarDescarga } from "./telemetria.js";
+import { ligarRemessa, remessa } from "./remessa-de-uso.js";
 
-instalarDescarga();
+const remessaDeUso = remessa;
+instalarDescarga(remessaDeUso ? () => remessaDeUso.enviar() : undefined);
+ligarRemessa();
 
 const PORT = Number(process.env.PORT ?? 8080);
 const MCP_PATH = process.env.MCP_PATH ?? "/mcp";

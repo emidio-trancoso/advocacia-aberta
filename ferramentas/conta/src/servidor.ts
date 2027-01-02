@@ -19,8 +19,10 @@ import { getMigrations } from "better-auth/db/migration";
 import { oauthProviderAuthServerMetadata, oauthProviderOpenIdConfigMetadata } from "@better-auth/oauth-provider";
 import { criarAuth } from "./auth";
 import { estadoDosAceites, prepararAceites, registrarAceites } from "./aceites";
+import { apagarConta } from "./apagar";
+import { prepararUso, registrarUso, resumoDoUso } from "./uso";
 import { lerConfig } from "./config";
-import { paginaAutorizar, paginaConectado, paginaConta, paginaEntrar, paginaNaoEntrou } from "./paginas";
+import { paginaAutorizar, paginaConectado, paginaConta, paginaContaApagada, paginaEntrar, paginaNaoEntrou } from "./paginas";
 
 const config = lerConfig();
 const banco = new Database(config.banco, { create: true });
@@ -33,6 +35,7 @@ const auth = criarAuth(config, banco);
 const { runMigrations } = await getMigrations(auth.options);
 await runMigrations();
 prepararAceites(banco);
+prepararUso(banco);
 
 // O código das telas é empacotado uma vez, na subida.
 const pacote = await Bun.build({ entrypoints: [new URL("./cliente.ts", import.meta.url).pathname], target: "browser", minify: true });
@@ -154,7 +157,7 @@ const servidor = Bun.serve({
         return pagina(paginaAutorizar({ email: sessao.user.email, programa: nomeDoPrograma(url.searchParams.get("client_id")), destino: destinoDaConexao(url.searchParams.get("redirect_uri")), aceites }));
       }
       if (caminho === "/") return ir("/conta");
-      return pagina(paginaConta({ email: sessao.user.email, aceites }));
+      return pagina(paginaConta({ email: sessao.user.email, aceites, uso: resumoDoUso(banco, sessao.user.id) }));
     }
 
     if (req.method === "POST" && caminho === "/aceites") {
@@ -168,6 +171,34 @@ const servidor = Bun.serve({
       }
       registrarAceites(banco, sessao.user.id, { boletim: corpo.boletim, contato_apolus: corpo.contato_apolus });
       return Response.json({ ok: true });
+    }
+
+    if (req.method === "GET" && caminho === "/conta-apagada") return pagina(paginaContaApagada());
+
+    if (req.method === "POST" && caminho === "/conta/apagar") {
+      if (req.headers.get("origin") !== config.url) return Response.json({ erro: "origem recusada" }, { status: 403 });
+      const sessao = await auth.api.getSession({ headers: req.headers });
+      if (!sessao) return Response.json({ erro: "sem sessão" }, { status: 401 });
+      // A saída vem antes: é ela que devolve os cabeçalhos que limpam o cookie do navegador.
+      const saida = await auth.api.signOut({ headers: req.headers, asResponse: true }).catch(() => null);
+      const { apagou } = apagarConta(banco, sessao.user.id);
+      if (!apagou) return Response.json({ erro: "conta não encontrada" }, { status: 404 });
+      const cabecalhos = new Headers({ "content-type": "application/json", "cache-control": "no-store" });
+      for (const cookie of saida?.headers.getSetCookie() ?? []) cabecalhos.append("set-cookie", cookie);
+      return new Response(JSON.stringify({ ok: true }), { headers: cabecalhos });
+    }
+
+    // O conector entrega aqui as somas de uso por conta. Só vale de dentro da máquina: o
+    // pedido que passa pelo Caddy chega com o nome público e com X-Forwarded-For, e é recusado
+    // como se a rota não existisse.
+    if (req.method === "POST" && caminho === "/interno/uso") {
+      const local = ["127.0.0.1", "localhost", "[::1]"].includes(url.hostname);
+      if (!local || req.headers.has("x-forwarded-for") || req.headers.has("x-forwarded-host")) {
+        return new Response("Não encontrado", { status: 404 });
+      }
+      const corpo = (await req.json().catch(() => null)) as { linhas?: unknown } | null;
+      if (!corpo || !Array.isArray(corpo.linhas)) return Response.json({ erro: "corpo inválido" }, { status: 400 });
+      return Response.json({ ok: true, linhas: registrarUso(banco, corpo.linhas) });
     }
 
     return new Response("Não encontrado", { status: 404 });

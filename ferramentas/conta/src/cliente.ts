@@ -191,6 +191,42 @@ $("recusar")?.addEventListener("click", async () => {
   window.location.assign(destino);
 });
 
+// ── Apagar a conta ───────────────────────────────────────────────────────────
+
+const confirmacao = $<HTMLDialogElement>("confirmacao-apagar");
+
+function avisoDeApagar(texto: string): void {
+  const caixa = $("aviso-apagar");
+  if (!caixa) return;
+  caixa.textContent = texto;
+  caixa.hidden = texto === "";
+  if (texto === "") delete caixa.dataset.tom;
+  else caixa.dataset.tom = "erro";
+}
+
+$("apagar")?.addEventListener("click", () => {
+  avisoDeApagar("");
+  confirmacao?.showModal();
+});
+
+$("cancelar-apagar")?.addEventListener("click", () => confirmacao?.close());
+
+const confirmarApagar = $<HTMLButtonElement>("confirmar-apagar");
+confirmarApagar?.addEventListener("click", async () => {
+  avisoDeApagar("");
+  ocupado(confirmarApagar, true);
+  let status = 0;
+  try {
+    const resposta = await fetch("/conta/apagar", { method: "POST", credentials: "same-origin" });
+    status = resposta.status;
+  } catch {
+    status = 0;
+  }
+  if (status === 200) return window.location.assign("/conta-apagada");
+  ocupado(confirmarApagar, false);
+  avisoDeApagar(status === 401 ? "A sua sessão acabou. Entre de novo para apagar a conta." : "Não foi possível apagar a conta agora. Confira a conexão e tente de novo.");
+});
+
 $("sair")?.addEventListener("click", async () => {
   await auth.signOut();
   window.location.assign("/entrar");

@@ -1,6 +1,7 @@
 /** As três telas do serviço: entrar, aceites (ao conectar) e conta. HTML simples, sem framework. */
 
 import type { Finalidade } from "./aceites";
+import type { ResumoDoUso } from "./uso";
 
 const escapar = (texto: string): string =>
   texto.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -198,17 +199,45 @@ ${camposDosAceites(opcoes.aceites)}
   );
 }
 
-export function paginaConta(opcoes: { email: string; aceites: Record<Finalidade, boolean> }): string {
+export function paginaConta(opcoes: { email: string; aceites: Record<Finalidade, boolean>; uso: ResumoDoUso }): string {
+  const uso = opcoes.uso;
+  const blocoDoUso =
+    uso.total === 0
+      ? `<p>Ainda não há pesquisa feita com esta conta.</p>`
+      : `<p><strong>${uso.total}</strong> pesquisas em ${uso.dias} dia(s), desde ${escapar(uso.desde ?? "")}. Nos últimos 30 dias: ${uso.ultimos30}. Último dia com uso: ${escapar(uso.ultimoDia ?? "")}.</p>
+<details><summary>Por ferramenta</summary><ul>${uso.porFerramenta.map((f) => `<li>${escapar(f.nome)}: ${f.chamadas}</li>`).join("")}</ul></details>`;
   return moldura(
     "Sua conta",
     `<h1>Sua conta</h1>
 <p class="apoio">Você entrou como <strong>${escapar(opcoes.email)}</strong>.</p>
+<h2>Quanto você usou</h2>
+${blocoDoUso}
+<p class="miudo">Contamos quantas pesquisas você fez, por dia e por ferramenta. Não guardamos o que você pesquisou.</p>
+<h2>Notícias</h2>
 <form id="form-aceites" data-modo="conta">
 ${camposDosAceites(opcoes.aceites)}
   <button type="submit" class="forte">Salvar</button>
   <div id="aviso" role="status" hidden></div>
-  <button id="sair" type="button" class="discreto">Sair</button>
-</form>`,
+</form>
+<h2>Conta</h2>
+<button id="sair" type="button" class="discreto">Sair</button>
+<button id="apagar" type="button" class="discreto">Apagar a conta</button>
+<dialog id="confirmacao-apagar">
+  <h2>Apagar a conta?</h2>
+  <p>Apagamos o seu e-mail, os aceites, a contagem de uso e as conexões dos seus programas. Não dá para desfazer.</p>
+  <div id="aviso-apagar" role="alert" hidden></div>
+  <button id="confirmar-apagar" type="button" class="forte">Apagar a conta</button>
+  <button id="cancelar-apagar" type="button" class="discreto">Cancelar</button>
+</dialog>`,
+  );
+}
+
+/** Depois de apagar: não há mais sessão nem conta. */
+export function paginaContaApagada(): string {
+  return moldura(
+    "Conta apagada",
+    `<h1>Conta apagada</h1>
+<p class="apoio">Apagamos a sua conta. Os programas que você conectou deixam de ter acesso em até uma hora.</p>`,
   );
 }
 

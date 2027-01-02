@@ -22,7 +22,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
@@ -181,6 +181,21 @@ def depositos_novos(
     return novos
 
 
+SEM_DEPOSITO = timedelta(days=3)
+
+
+def depositos_parados(ids: list[str], registro: dict[str, Any], agora: datetime) -> dict[str, str]:
+    """Conjuntos que a outra máquina deixou de mandar. Ela manda todo dia; sem isto, a parada
+    dela não apareceria: o último pacote segue na caixa e a rodada sai sem falha."""
+    parados: dict[str, str] = {}
+    for conjunto in ids:
+        visto = base.instante_utc((registro.get(conjunto) or {}).get("conferido_em") or "")
+        if visto is None or agora - visto > SEM_DEPOSITO:
+            desde = visto.isoformat(timespec="minutes") if visto else "nunca"
+            parados[conjunto] = f"sem arquivo novo na caixa há mais de {SEM_DEPOSITO.days} dias; o último é de: {desde}"
+    return parados
+
+
 def atualizar_do_deposito(
     conjunto: str, execucao: str, dados: dict[str, Any], publicados: Path, pasta: Path, baixado_em: str
 ) -> bool:
@@ -266,6 +281,7 @@ def rodada_do_deposito(args: argparse.Namespace, dados: dict[str, Any], publicad
                 print(f"{conjunto}: o depósito não entrou: {erro}", file=sys.stderr)
         if promovidos:
             lotes = depois_de_promover(antes, publicados, agora)
+    falhas |= depositos_parados([c for c in ids if c not in novos and c not in catalogos], registro, agora)
     for conjunto in catalogos:
         try:
             sinais[conjunto] = sinal_do_deposito(conjunto, dados, publicados, args.deposito)

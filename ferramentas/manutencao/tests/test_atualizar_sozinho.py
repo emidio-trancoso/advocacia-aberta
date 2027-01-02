@@ -136,6 +136,13 @@ class DepositosNovos(unittest.TestCase):
         (self.pasta / "informativo_stf" / "manifesto.json").write_text('{"baixado_em": "ontem"}', encoding="utf-8")
         self.assertEqual(auto.depositos_novos(self.pasta, ["informativo_stf"], {}), {})
 
+    def test_parada_de_quem_deposita_vira_falha_depois_de_tres_dias(self) -> None:
+        registro = {"informativo_stf": {"conferido_em": "2026-12-31T09:00:00+00:00"}, "temas_rg_stf": {"conferido_em": "2026-12-28T08:00:00+00:00"}}
+        agora = auto.datetime.fromisoformat("2026-12-31T12:00:00+00:00")
+        parados = auto.depositos_parados(["informativo_stf", "temas_rg_stf", "sumulas_stf"], registro, agora)
+        self.assertEqual(set(parados), {"temas_rg_stf", "sumulas_stf"})
+        self.assertIn("2026-12-28", parados["temas_rg_stf"])
+
     def test_catalogo_compara_com_a_ultima_conferencia_e_nao_com_a_recoleta(self) -> None:
         registro = {"informativo_stf": {"recoletado_em": "2026-11-23T00:00:00+00:00", "conferido_em": "2026-12-31T09:00:00+00:00"}}
         self.assertEqual(auto.depositos_novos(self.pasta, ["informativo_stf"], registro, campo="conferido_em"), {})

@@ -7,7 +7,7 @@ import { getMigrations } from "better-auth/db/migration";
 import { prepararAceites, registrarAceites, VERSAO_DO_TEXTO } from "./aceites";
 import { apagarConta, prepararApagadas } from "./apagar";
 import { criarAuth } from "./auth";
-import { campo, colunasDaLista, emailsDaLista, exportar, lerCsv, linhasDaLista, MOTIVO_DESLIGOU, MOTIVO_FORA_DA_LISTA, principal, retirados } from "./exportar";
+import { campo, colunasDaLista, emailsDaLista, exportar, lerCsv, linhasDaLista, MOTIVO_DESLIGOU, MOTIVO_FORA_DA_LISTA, principal, retirados, USO_NA_LISTA_DE_CONTATO_DESDE } from "./exportar";
 import { prepararUso, registrarUso } from "./uso";
 
 const AGORA = new Date("2027-01-15T15:00:00Z");
@@ -103,7 +103,7 @@ describe("listas de quem aceitou", () => {
     expect(() => linhasDaLista(b, "boletim", { desde: "2027-02-30" })).toThrow("AAAA-MM-DD");
   });
 
-  test("a lista do boletim não leva uso nenhum; a de contato leva os totais", async () => {
+  test("a lista do boletim não leva uso nenhum; a de contato leva os totais de quem aceitou o texto que diz isso", async () => {
     const { b, pessoa } = await banco();
     const ana = await pessoa("Ana");
     registrarAceites(b, ana, { boletim: true, contato_apolus: true }, em("2027-01-05"));
@@ -118,7 +118,7 @@ describe("listas de quem aceitou", () => {
     expect(boletim.csv).not.toContain("buscar");
     expect(boletim.csv).not.toContain("Claude");
 
-    const contato = exportar(b, { lista: "contato", agora: AGORA });
+    const contato = exportar(b, { lista: "contato", agora: AGORA, usoDesdeVersao: VERSAO_DO_TEXTO });
     expect(lerCsv(contato.csv)).toEqual([
       ["email", "nome", "aceito_em", "versao_do_texto", "consultas_30_dias", "dias_com_uso", "ferramenta_mais_usada", "programa_mais_usado", "primeira_consulta", "ultima_consulta"],
       ["ana@exemplo.test", "Ana", "2027-01-05T15:00:00.000Z", VERSAO_DO_TEXTO, "9", "3", "buscar_sumula", "Claude", "2026-11-20", "2027-01-14"],
@@ -128,7 +128,29 @@ describe("listas de quem aceitou", () => {
   test("quem autorizou o contato e nunca consultou sai com o uso zerado", async () => {
     const { b, pessoa } = await banco();
     registrarAceites(b, await pessoa("Ana"), { boletim: false, contato_apolus: true }, em("2027-01-05"));
-    expect(linhasDaLista(b, "contato", { agora: AGORA })[0]!.slice(4)).toEqual([0, 0, "", "", "", ""]);
+    expect(linhasDaLista(b, "contato", { agora: AGORA, usoDesdeVersao: VERSAO_DO_TEXTO })[0]!.slice(4)).toEqual([0, 0, "", "", "", ""]);
+  });
+
+  test("com o texto em vigor, a lista de contato sai sem uso: a pessoa autorizou o contato, não a entrega do quanto usa", async () => {
+    const { b, pessoa } = await banco();
+    const ana = await pessoa("Ana");
+    registrarAceites(b, ana, { boletim: false, contato_apolus: true }, em("2027-01-05"));
+    registrarUso(b, [{ conta: ana, dia: "2027-01-10", ferramenta: "buscar_sumula", programa: "Claude", chamadas: 7 }]);
+    expect(USO_NA_LISTA_DE_CONTATO_DESDE).toBeNull();
+    const { csv } = exportar(b, { lista: "contato", agora: AGORA });
+    expect(lerCsv(csv)[1]).toEqual(["ana@exemplo.test", "Ana", "2027-01-05T15:00:00.000Z", VERSAO_DO_TEXTO, "", "", "", "", "", ""]);
+    expect(csv).not.toContain("buscar");
+    expect(csv).not.toContain("Claude");
+  });
+
+  test("quem aceitou um texto anterior ao que fala do uso continua saindo sem uso", async () => {
+    const { b, pessoa } = await banco();
+    const ana = await pessoa("Ana");
+    registrarAceites(b, ana, { boletim: false, contato_apolus: true }, em("2027-01-05"));
+    registrarUso(b, [{ conta: ana, dia: "2027-01-10", ferramenta: "buscar_sumula", programa: "Claude", chamadas: 7 }]);
+    const depois = "9999-12-31";
+    expect(linhasDaLista(b, "contato", { agora: AGORA, usoDesdeVersao: depois })[0]!.slice(4)).toEqual(["", "", "", "", "", ""]);
+    expect(linhasDaLista(b, "contato", { agora: AGORA, usoDesdeVersao: VERSAO_DO_TEXTO })[0]!.slice(4, 6)).toEqual([7, 1]);
   });
 
   test("campo que a planilha leria como fórmula ganha apóstrofo", async () => {

@@ -19,9 +19,11 @@
  *   seja o --desde. Conta apagada não entra: os aceites saem do banco junto com ela.
  * - Os dois aceites são independentes. Pedir o boletim não põe ninguém na lista de
  *   contato, e autorizar o contato não põe ninguém na lista do boletim.
- * - A lista do boletim leva e-mail, nome, data e versão do texto aceito, e mais nada. Só
- *   a lista de contato leva os totais de uso da conta — nunca o que foi pesquisado, que
- *   este serviço não recebe.
+ * - A lista do boletim leva e-mail, nome, data e versão do texto aceito, e mais nada.
+ * - A lista de contato só leva os totais de uso de quem aceitou um texto que diz isso
+ *   (ver USO_NA_LISTA_DE_CONTATO_DESDE). Para os demais as colunas de uso saem vazias: a
+ *   pessoa autorizou o contato, não a entrega do quanto usa. Em nenhum caso vai o que
+ *   foi pesquisado, que este serviço não recebe.
  * - Cada lista tirada deixa uma linha na tabela `exportacao` (quando, qual lista, quantas
  *   linhas), sem e-mail nenhum. É a única coisa que este programa grava no banco.
  *
@@ -142,15 +144,29 @@ function aceitesEmVigor(banco: Database, finalidade: Finalidade): AceiteEmVigor[
     .all(finalidade);
 }
 
+/**
+ * A versão do texto do aceite de contato a partir da qual o texto avisa que os totais de
+ * uso da conta acompanham o contato. O texto em vigor fala só em ser procurada por
+ * e-mail; por isso fica `null`, e a lista de contato sai sem uso para todo mundo.
+ *
+ * Só muda junto com três coisas, nesta ordem: o texto da escolha na tela (com versão nova
+ * em aceites.ts), a política de privacidade, e então esta constante, com a mesma versão.
+ * Quem aceitou um texto anterior continua saindo sem uso até aceitar o novo.
+ */
+export const USO_NA_LISTA_DE_CONTATO_DESDE: string | null = null;
+
 export interface OpcoesDaLista {
   readonly desde?: string;
   readonly agora?: Date;
+  /** Só para teste e conferência: troca a versão de USO_NA_LISTA_DE_CONTATO_DESDE. */
+  readonly usoDesdeVersao?: string | null;
 }
 
 /** As linhas da lista, já na ordem das colunas de `colunasDaLista`. */
 export function linhasDaLista(banco: Database, lista: Lista, opcoes: OpcoesDaLista = {}): (string | number)[][] {
   const desde = opcoes.desde === undefined ? undefined : diaValido(opcoes.desde, "--desde");
   const agora = opcoes.agora ?? new Date();
+  const usoDesde = opcoes.usoDesdeVersao === undefined ? USO_NA_LISTA_DE_CONTATO_DESDE : opcoes.usoDesdeVersao;
   const ligados = aceitesEmVigor(banco, LISTAS[lista]).filter((a) => a.aceito === 1 && (!desde || diaDoInstante(a.em) >= desde));
   const programa = banco.prepare<{ nome: string }, [string]>(
     "SELECT programa AS nome FROM uso WHERE user_id = ? GROUP BY programa ORDER BY SUM(chamadas) DESC, programa LIMIT 1",
@@ -158,6 +174,8 @@ export function linhasDaLista(banco: Database, lista: Lista, opcoes: OpcoesDaLis
   return ligados.map((a) => {
     const aceite: (string | number)[] = [a.email, a.nome ?? "", a.em, a.versao];
     if (lista !== "contato") return aceite;
+    // As versões são datas (AAAA-MM-DD): a ordem do texto é a ordem do tempo.
+    if (usoDesde === null || a.versao < usoDesde) return [...aceite, "", "", "", "", "", ""];
     const uso = resumoDoUso(banco, a.id, agora);
     return [...aceite, uso.ultimos30, uso.dias, uso.porFerramenta[0]?.nome ?? "", programa.get(a.id)?.nome ?? "", uso.desde ?? "", uso.ultimoDia ?? ""];
   });
@@ -230,7 +248,7 @@ export function exportar(banco: Database, pedido: Pedido, entregar: (saida: Expo
   const agora = pedido.agora ?? new Date();
   prepararExportacao(banco);
   return banco.transaction((): Exportacao => {
-    const linhas = linhasDaLista(banco, pedido.lista, { desde: pedido.desde, agora });
+    const linhas = linhasDaLista(banco, pedido.lista, { desde: pedido.desde, agora, usoDesdeVersao: pedido.usoDesdeVersao });
     const querRetirados = pedido.retiradosDesde !== undefined || pedido.anterior !== undefined;
     const fora = querRetirados ? retirados(banco, pedido.lista, { desde: pedido.retiradosDesde, anterior: pedido.anterior }) : null;
     const saida: Exportacao = {

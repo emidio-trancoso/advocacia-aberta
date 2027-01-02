@@ -7,11 +7,12 @@
 
 import { readFileSync, statSync } from "node:fs";
 import {
-  diaDaLei, falaDe, formatLei, leisNovas, lerPergunta, periodoNaPergunta,
+  chaveDaNorma, diaDaLei, diasDaLei, falaDe, formatLei, inicioDeVigencia, leisNovas, lerPergunta, periodoNaPergunta,
   type PedidoDeLeis, type RegistroDeLeis, type ResumoDeLei,
 } from "./novas_leis.js";
 import { informativoPorId, SNAPSHOT_INFORMATIVO_STF } from "./informativo_stf.js";
-import { hojeEmBrasilia } from "./publicadas.js";
+import { conferidoEm } from "./conferencia.js";
+import { diaEmBrasilia, hojeEmBrasilia, mudancasComData } from "./publicadas.js";
 import { descreverEfeitoTema, descreverEfeitoTemaRG } from "./taxonomia.js";
 import { buscarTemas, ehTemaDeRelevancia, SNAPSHOT_TEMAS_STJ } from "./temas.js";
 import { buscarTemasRG, SNAPSHOT_TEMAS_RG_STF } from "./temas_rg_stf.js";
@@ -129,15 +130,23 @@ function doTribunal(id: string, { data, fonte }: Classificado): { nome: string; 
   };
 }
 
-export function novidades(leis: RegistroDeLeis, classificados: RegistroDeAreas, pedido: Pedido): Novidade[] {
+/** Sem data final, conta o que já aconteceu: vigência futura não é a novidade mais recente. */
+const fimDoPeriodo = ({ ate }: Pedido, hoje: string) => ate ?? hoje;
+
+export function novidades(leis: RegistroDeLeis, classificados: RegistroDeAreas, pedido: Pedido, hoje = hojeEmBrasilia()): Novidade[] {
   const { de = "", ate = "9999", area, fonte } = pedido;
+  const fim = fimDoPeriodo(pedido, hoje);
   const areasDe = (id: string) => AREAS.filter((a) => classificados.registros[id]?.areas[a]);
   const daArea = (n: Novidade) => !area || n.areas.includes(area);
   const saida: Novidade[] = [];
   if (!fonte || fonte === "lei") {
     for (const lei of leisNovas(leis, pedido)) {
       const id = idDaLei(lei.norma);
-      saida.push({ id, data: diaDaLei(lei), fonte: "lei", areas: areasDe(id), nome: lei.norma, url: lei.url, lei });
+      const publicada = diaDaLei(lei);
+      // A data da novidade é a última coisa que aconteceu com a lei no período: sair ou começar a valer.
+      const data = diasDaLei(lei).filter((d) => d >= de && (d <= fim || (d === publicada && d <= ate))).sort().at(-1);
+      if (!data) continue;
+      saida.push({ id, data, fonte: "lei", areas: areasDe(id), nome: lei.norma, url: lei.url, lei });
     }
   }
   // Quem nomeia a lei nova ou o diploma mudado pergunta por lei; tribunal não entra na resposta.
@@ -149,12 +158,69 @@ export function novidades(leis: RegistroDeLeis, classificados: RegistroDeAreas, 
       if (achado && falaDe(pergunta.palavras, achado.procurar)) saida.push({ id, data: c.data, fonte: c.fonte, areas: areasDe(id), ...achado });
     }
   }
-  return saida.filter(daArea).toSorted((a, b) => b.data.localeCompare(a.data));
+  return saida.filter(daArea).toSorted((a, b) => b.data.localeCompare(a.data) || (b.lei?.promovido_em ?? "").localeCompare(a.lei?.promovido_em ?? ""));
 }
 
-function formatar(n: Novidade, hoje: string, detalhe: boolean): string {
+interface Lote {
+  readonly promovido_em: string;
+  readonly conjunto: string;
+  readonly nome: string;
+  readonly itens: ReadonlyArray<{ tipo: string; rotulo: string }>;
+}
+const LOTES = new URL("../../../../../base-juridica/novidades.json", import.meta.url).pathname;
+let lotesGuardados: { quando: number; lotes: readonly Lote[] } | undefined;
+
+/** O histórico do que entrou na base; vazio quando a instalação não o traz. */
+function lerLotes(): readonly Lote[] {
+  try {
+    const quando = statSync(LOTES).mtimeMs;
+    if (lotesGuardados?.quando !== quando) lotesGuardados = { quando, lotes: JSON.parse(readFileSync(LOTES, "utf8")).lotes };
+  } catch {
+    // Arquivo no meio da troca: segue valendo o último lido.
+  }
+  return lotesGuardados?.lotes ?? [];
+}
+
+const MAXIMO_POR_LISTA = 15;
+const listar = (itens: readonly string[]) =>
+  itens.slice(0, MAXIMO_POR_LISTA).join("; ") + (itens.length > MAXIMO_POR_LISTA ? `; e mais ${itens.length - MAXIMO_POR_LISTA}` : "");
+
+/** O que entrou na base no período, pelo dia da inclusão: as leis e, sem outro filtro, os tribunais. */
+function entrouNaBase(leis: RegistroDeLeis, classificados: RegistroDeAreas, pedido: Pedido, soLei: boolean, hoje: string): string {
+  const { de = "", ate = hoje, area, fonte } = pedido;
+  const dentro = (instante: string) => { const dia = diaEmBrasilia(instante); return dia >= de && dia <= ate; };
+  const linhas: string[] = [];
+  if (!fonte || fonte === "lei") {
+    const novas = leisNovas(leis, { ...pedido, de: undefined, ate: undefined })
+      .filter((l) => dentro(l.promovido_em) && (!area || classificados.registros[idDaLei(l.norma)]?.areas[area]))
+      .map((l) => `[${l.norma}](${l.url})`);
+    if (novas.length > 0) linhas.push(`- Leis: ${listar(novas)}`);
+  }
+  if (!soLei && !area && !lerPergunta(leis, pedido).palavras.length) {
+    for (const lote of lerLotes()) {
+      const de_ = /^legislacao/.test(lote.conjunto) ? "lei" : /stf|vinculante/.test(lote.conjunto) ? "stf" : "stj";
+      if (de_ === "lei" || (fonte && fonte !== de_) || !dentro(lote.promovido_em)) continue;
+      const incluidos = lote.itens.filter((i) => i.tipo === "incluido").map((i) => i.rotulo);
+      if (incluidos.length > 0) linhas.push(`- ${lote.nome}: ${listar(incluidos)}`);
+    }
+  }
+  return linhas.length > 0 ? `**Entrou na base neste período:**\n${linhas.join("\n")}` : "";
+}
+
+/** Artigo que começa a valer no período por lei anterior ao registro, como a LC 214/2025. */
+function outrasVigencias(leis: RegistroDeLeis, pedido: Pedido, hoje: string): string {
+  const { de = "", ate = hoje, codigo = "todos" } = pedido;
+  const comResumo = new Set(leis.resumos.map((l) => chaveDaNorma(l.norma)));
+  const achadas = mudancasComData().filter((m) => m.vale_desde >= de && m.vale_desde <= ate
+    && (codigo === "todos" || m.codigo === codigo) && !comResumo.has(chaveDaNorma(m.norma)));
+  const linhas = [...Map.groupBy(achadas, (m) => `${m.norma}|${m.vale_desde}`).values()].map((ms) =>
+    `- [${ms[0].norma}](${ms[0].url}), em ${dataDoSnapshot(ms[0].vale_desde)}: ${listar([...new Set(ms.map((m) => `${m.codigo} art. ${m.artigo}`))])}`);
+  return linhas.length > 0 ? `**Também começa a valer neste período, por lei mais antiga:**\n${linhas.join("\n")}` : "";
+}
+
+function formatar(n: Novidade, hoje: string, detalhe: boolean, inicio: string): string {
   const areas = n.areas.length > 0 ? n.areas.join(", ") : "sem área definida";
-  if (n.lei) return `${formatLei(n.lei, hoje, detalhe).trimEnd()}\n\n**Área:** ${areas}\n`;
+  if (n.lei) return `${formatLei(n.lei, hoje, detalhe, inicio).trimEnd()}\n\n**Área:** ${areas}\n`;
   return `### [${n.nome}](${n.url})\n${n.texto}\n**Área:** ${areas}\n`;
 }
 
@@ -172,7 +238,7 @@ export function responderNovidades(
   const { de, ate, area, fonte } = pedido;
   const pergunta = lerPergunta(leis, pedido);
   const soLei = fonte === "lei" || pergunta.normas.size > 0 || pergunta.codigo !== "todos";
-  const achadas = novidades(leis, classificados, pedido);
+  const achadas = novidades(leis, classificados, pedido, hoje);
   const mostradas = achadas.slice(0, limite);
   const periodo = de && ate
     ? de === ate ? `em ${dataDoSnapshot(de)}` : `de ${dataDoSnapshot(de)} a ${dataDoSnapshot(ate)}`
@@ -189,10 +255,14 @@ export function responderNovidades(
     ? Object.values(classificados.registros).filter((c) =>
       dentro(c.data) && Object.keys(c.areas).length === 0 && (soLei ? c.fonte === "lei" : !fonte || c.fonte === fonte)).length
     : 0;
+  const quando = (chave: string, snapshot: string) => {
+    const conferido = conferidoEm(chave);
+    return conferido ? `conferido no tribunal em ${conferido}` : `base de ${snapshot}`;
+  };
   const cobertura = [
     soLei || !fonte ? "leis federais que mudaram os diplomas deste acervo" : "",
-    !soLei && fonte !== "stf" ? `temas repetitivos e de relevância do STJ (base de ${SNAPSHOT_TEMAS_STJ})` : "",
-    !soLei && fonte !== "stj" ? `Informativo e teses de repercussão geral do STF (bases de ${SNAPSHOT_INFORMATIVO_STF} e ${SNAPSHOT_TEMAS_RG_STF})` : "",
+    !soLei && fonte !== "stf" ? `temas repetitivos e de relevância do STJ (${quando("temas_repetitivos_stj", SNAPSHOT_TEMAS_STJ)})` : "",
+    !soLei && fonte !== "stj" ? `Informativo e teses de repercussão geral do STF (${[...new Set([quando("informativo_stf", SNAPSHOT_INFORMATIVO_STF), quando("temas_rg_stf", SNAPSHOT_TEMAS_RG_STF)])].join("; ")})` : "",
   ].filter(Boolean).join("; ");
   const rodape = [
     esperando.length > 0
@@ -204,16 +274,30 @@ export function responderNovidades(
       ? ` ${semArea === 1 ? "Um registro do período está sem área e ficou" : `${semArea} registros do período estão sem área e ficaram`} fora deste filtro.` : ""}` : "",
   ].filter(Boolean).join("\n\n");
 
+  const comPeriodo = Boolean(de || ate);
+  const semAssunto = !area && !pergunta.palavras.length && pergunta.normas.size === 0;
+  const extras = comPeriodo ? [
+    (!fonte || fonte === "lei") && semAssunto ? outrasVigencias(leis, pedido, hoje) : "",
+    entrouNaBase(leis, classificados, pedido, soLei, hoje),
+  ].filter(Boolean).join("\n\n") : "";
+  const fecho = [extras, rodape].filter(Boolean).join("\n\n");
+
   if (achadas.length === 0) {
-    const anterior = de ? novidades(leis, classificados, { ...pedido, de: undefined, ate: de }).find((n) => n.data < de) : undefined;
+    const anterior = de ? novidades(leis, classificados, { ...pedido, de: undefined, ate: de }, hoje).find((n) => n.data < de) : undefined;
     const antes = anterior ? `A mais recente antes disso: [${anterior.nome}](${anterior.url})${anterior.lei ? `, de ${dataDoSnapshot(anterior.data)}: ${anterior.lei.titulo}` : ""}.\n\n` : "";
-    return `Nenhuma novidade registrada${recorte}.\n\n${antes}${rodape}`;
+    return `Nenhuma ${extras ? "lei ou decisão com data" : "novidade registrada"}${recorte}.\n\n${antes}${fecho}`;
   }
   const quantasLeis = mostradas.filter((n) => n.lei).length;
   const detalhe = quantasLeis <= COM_DETALHE && mostradas.length <= COM_DETALHE * 2;
   const total = `${achadas.length} ${achadas.length === 1 ? "novidade" : "novidades"}${recorte}${achadas.length > 1 ? ", da mais nova para a mais antiga" : ""}.`;
+  const noPeriodo = (dia: string) => dia >= (de ?? "") && dia <= fimDoPeriodo(pedido, hoje);
+  const dasLeis = achadas.flatMap((n) => n.lei ? [n.lei] : []);
+  const publicadas = dasLeis.filter((l) => noPeriodo(diaDaLei(l))).length;
+  const valendo = dasLeis.filter((l) => diasDaLei(l).slice(1).some(noPeriodo)).length;
+  const separadas = comPeriodo && dasLeis.length > 0
+    ? ` Leis publicadas no período: ${publicadas}. Leis com mudança que começa a valer no período: ${valendo}.` : "";
   const resto = achadas.length > mostradas.length
     ? ` Aqui estão ${mostradas.length}; para ver as demais, aumente \`limit\` ou use \`ate\` com ${dataDoSnapshot(mostradas.at(-1)!.data)}.` : "";
   const como = detalhe || quantasLeis === 0 ? "" : " Para ver como era e como ficou uma lei, pergunte pelo número dela.";
-  return `${total}${resto}${como}\n\n${mostradas.map((n) => formatar(n, hoje, detalhe)).join("\n---\n\n")}\n---\n\n${rodape}`;
+  return `${total}${separadas}${resto}${como}\n\n${mostradas.map((n) => formatar(n, hoje, detalhe, n.lei ? inicioDeVigencia(n.lei, comPeriodo ? de ?? "" : n.data, fimDoPeriodo(pedido, hoje), hoje) : "")).join("\n---\n\n")}\n---\n\n${fecho}`;
 }

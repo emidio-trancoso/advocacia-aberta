@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 
-import { aindaNaoVale, leisNovas, lerData, lerRegistro, periodoNaPergunta, type PedidoDeLeis } from "./novas_leis.js";
+import { diasDaLei, aindaNaoVale, leisNovas, lerData, lerRegistro, periodoNaPergunta, type PedidoDeLeis } from "./novas_leis.js";
 import { lerAreas, responderNovidades } from "./novidades.js";
 
 const registro = lerRegistro()!;
@@ -30,7 +30,7 @@ describe("leis novas por data", () => {
     const datas = todas.map((l) => l.publicada_em);
     expect(datas).toEqual(datas.toSorted().reverse());
     const dezembro = leisNovas(registro, { de: "2026-12-01", ate: "2026-12-31" });
-    expect(dezembro.length).toBe(registro.resumos.filter((l) => l.publicada_em.startsWith("2026-12")).length);
+    expect(dezembro.length).toBe(registro.resumos.filter((l) => diasDaLei(l).some((d) => d.startsWith("2026-12"))).length);
   });
 
   test("acha pelo diploma, pelo número e pelo assunto", () => {

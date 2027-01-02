@@ -9,6 +9,7 @@
 import { readFileSync, statSync } from "node:fs";
 import { buscarArtigo, codigoDoArquivo, type CodigoCodigo } from "./legislacao.js";
 import { diplomaNaPergunta } from "./pergunta.js";
+import { mudancasComData, type MudancaPublicada } from "./publicadas.js";
 import { dataDoSnapshot, normalizeText, tokenize } from "./utils.js";
 
 export interface ResumoDeLei {
@@ -63,11 +64,40 @@ export function lerData(valor: string, fimDoMes = false): string | null {
 
 export const diaDaLei = (lei: { publicada_em?: string; promovido_em: string }) => lei.publicada_em || lei.promovido_em.slice(0, 10);
 
+/** As datas em que a lei mudou alguma coisa: a publicação e, se for depois, cada início de vigência. */
+export function diasDaLei(lei: ResumoDeLei): string[] {
+  const publicada = diaDaLei(lei);
+  if (ENCERRADA.test(lei.vigencia)) return [publicada];
+  const porArtigo = artigosComData(lei).map((m) => m.vale_desde);
+  return [publicada, ...new Set([...lei.comparacao.map((c) => c.vale_desde), ...porArtigo].filter((d) => d > publicada))];
+}
+
+const ENCERRADA = /encerrada|sem vigência|perdeu a (?:eficácia|vigência)/i;
+
+/** "Lei Complementar 227/2026" e "Lei Complementar nº 227, de 2026" são a mesma lei. */
+export const chaveDaNorma = (norma: string) => norma.toLowerCase().replace(/nº |\./g, "").replace(/,? de (?=\d{4}$)/, "/");
+
+let datadas: Map<string, MudancaPublicada[]> | undefined;
+function artigosComData(lei: ResumoDeLei): readonly MudancaPublicada[] {
+  datadas ??= Map.groupBy(mudancasComData(), (m) => chaveDaNorma(m.norma));
+  return datadas.get(chaveDaNorma(lei.norma)) ?? [];
+}
+
+/** O que começa a valer dentro do período, com o assunto de cada mudança. */
+export function inicioDeVigencia(lei: ResumoDeLei, de: string, ate: string, hoje: string): string {
+  const publicada = diaDaLei(lei);
+  return diasDaLei(lei).filter((d) => d > publicada && d >= de && d <= ate).sort().map((dia) => {
+    const temas = lei.comparacao.filter((c) => c.vale_desde === dia).map((c) => c.tema);
+    const artigos = artigosComData(lei).filter((m) => m.vale_desde === dia).map((m) => `${m.codigo} art. ${m.artigo}`);
+    return `**${dia > hoje ? "Passa" : "Passou"} a valer em ${dataDoSnapshot(dia)}:** ${(temas.length > 0 ? temas : [...new Set(artigos)]).join("; ")}.`;
+  }).join("\n");
+}
+
 /** Palavras de quem pergunta por novidade, que não dizem o assunto. */
 const DA_PERGUNTA = new Set(
   ("lei leis nova novas novo novos novidade novidades mudou mudaram mudanca mudancas muda alterou alteracao alteracoes "
     + "saiu sairam decidiu decidiram julgou julgaram direito area stj stf tribunal tribunais supremo publicada publicadas ultima ultimas ultimo ultimos recente recentes hoje ontem semana mes ano dia "
-    + "sao quero saber ver mostre liste tudo algo alguma coisa coisas esta este nesta neste passada passado foi foram houve tem teve quando desde ate atualizada atualizadas atualizacao medida provisoria complementar emenda "
+    + "sao quero saber ver mostre liste tudo algo alguma coisa coisas esta este nesta neste passada passado foi foram houve tem teve quando desde ate atualizada atualizadas atualizacao entrou entraram vigor vigencia valer valendo vale valem passou passaram comecou comecaram medida provisoria complementar emenda "
     + "janeiro fevereiro marco abril maio junho julho agosto setembro outubro novembro dezembro").split(" "),
 );
 
@@ -75,7 +105,13 @@ const MESES = ["janeiro", "fevereiro", "marco", "abril", "maio", "junho", "julho
 
 /** "30 de julho", "dezembro", "março de 2026": sem o ano, é a data mais recente que já passou. */
 export function periodoNaPergunta(query: string, hoje: string): { de: string; ate: string } | null {
-  const achado = new RegExp(`(?:\\b(\\d{1,2})o? de )?\\b(${MESES.join("|")})\\b(?: (?:de )?(\\d{4}))?`).exec(normalizeText(query));
+  const q = normalizeText(query);
+  const dias = (n: number) => new Date(Date.parse(`${hoje}T12:00:00Z`) - n * 86_400_000).toISOString().slice(0, 10);
+  if (/\bhoje\b/.test(q)) return { de: hoje, ate: hoje };
+  if (/\bontem\b/.test(q)) return { de: dias(1), ate: dias(1) };
+  if (/\b[nd]?es[st]a semana\b/.test(q)) return { de: dias(6), ate: hoje };
+  if (/\b[nd]?es[st]e mes\b/.test(q)) return { de: `${hoje.slice(0, 7)}-01`, ate: hoje };
+  const achado = new RegExp(`(?:\\b(\\d{1,2})o? de )?\\b(${MESES.join("|")})\\b(?: (?:de )?(\\d{4}))?`).exec(q);
   if (!achado) return null;
   const mes = String(MESES.indexOf(achado[2]) + 1).padStart(2, "0");
   const doMes = `${achado[1] ? `-${achado[1]}` : ""}`;
@@ -107,7 +143,8 @@ export function lerPergunta(registro: RegistroDeLeis, { query = "", codigo = "to
   return {
     normas,
     codigo: nomeado?.codigo ?? codigo,
-    palavras: tokenize(nomeado?.resto ?? query).filter((p) => !DA_PERGUNTA.has(p) && !/^\d+$/.test(p)),
+    // "Entrou na base" é pergunta por novidade; "base de cálculo" é assunto.
+    palavras: tokenize((nomeado?.resto ?? query).replace(/\b[nd]a base\b(?! de)/gi, " ")).filter((p) => !DA_PERGUNTA.has(p) && !/^\d+$/.test(p)),
   };
 }
 
@@ -122,7 +159,7 @@ export function leisNovas(registro: RegistroDeLeis, pedido: PedidoDeLeis): Resum
   const { de = "", ate = "9999" } = pedido;
   const { normas, codigo, palavras } = lerPergunta(registro, pedido);
   return (normas.size > 0 ? [...normas] : registro.resumos)
-    .filter((lei) => diaDaLei(lei) >= de && diaDaLei(lei) <= ate)
+    .filter((lei) => diasDaLei(lei).some((dia) => dia >= de && dia <= ate))
     .filter((lei) => codigo === "todos" || Object.keys(lei.artigos).some((a) => codigoDoArquivo(a) === codigo))
     .filter((lei) => falaDe(palavras, [lei.norma, lei.titulo, lei.resumo, lei.atencao, ...lei.areas,
       ...lei.comparacao.flatMap((c) => [c.tema, c.onde, c.era, c.ficou])]))
@@ -131,7 +168,7 @@ export function leisNovas(registro: RegistroDeLeis, pedido: PedidoDeLeis): Resum
 
 /** O que ainda não começou a valer, pela data de cada mudança comparada com o dia da consulta. */
 export function aindaNaoVale(lei: ResumoDeLei, hoje: string): string {
-  if (/encerrada|sem vigência|perdeu a (?:eficácia|vigência)/i.test(lei.vigencia)) return "";
+  if (ENCERRADA.test(lei.vigencia)) return "";
   const datas = lei.comparacao.map((c) => c.vale_desde);
   const futuras = [...new Set(datas.filter((d) => d > hoje))].sort();
   if (futuras.length === 0) return "";
@@ -153,10 +190,10 @@ function artigosMudados(lei: ResumoDeLei): string {
   return linhas.length > 0 ? `**Artigos do acervo que ela muda:** ${linhas.join("; ")}\n` : "";
 }
 
-export function formatLei(lei: ResumoDeLei, hoje: string, detalhe: boolean): string {
+export function formatLei(lei: ResumoDeLei, hoje: string, detalhe: boolean, inicio = ""): string {
   const publicada = lei.publicada_em ? `publicada em ${dataDoSnapshot(lei.publicada_em)}` : "data de publicação não informada";
   const partes = [
-    `### [${lei.norma}](${lei.url}), ${publicada}\n**${lei.titulo}**\n`,
+    `### [${lei.norma}](${lei.url}), ${publicada}\n**${lei.titulo}**\n${inicio ? `\n${inicio}\n` : ""}`,
     `${lei.resumo}\n`,
     `**Vigência:** ${aindaNaoVale(lei, hoje)}${lei.vigencia}${lei.vacatio_legis ? ` Vacatio legis: ${lei.vacatio_legis}.` : ""}\n`,
   ];

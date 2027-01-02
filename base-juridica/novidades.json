@@ -2,6 +2,99 @@
  "significado": "O que mudou na base a cada atualização, comparando o texto publicado antes com o que a fonte oficial traz agora. promovido_em é quando a mudança entrou na base, e não a data de publicação da norma ou da decisão. natureza: norma = a página oficial passou a citar a norma que alterou o dispositivo (em normas); pagina = o texto da página ou a leitura dela mudou sem norma nova citada; tribunal = súmula, tema, tese, informativo ou acórdão.",
  "lotes": [
   {
+   "promovido_em": "2027-01-02T00:26:28+00:00",
+   "conjunto": "legislacao_estatutos",
+   "arquivo": "lei_lc123.json",
+   "nome": "Estatuto Nacional da Microempresa e da Empresa de Pequeno Porte",
+   "incluidos": 0,
+   "alterados": 5,
+   "retirados": 0,
+   "so_registro": 0,
+   "itens": [
+    {
+     "id": "18",
+     "tipo": "alterado",
+     "rotulo": "art. 18",
+     "natureza": "norma",
+     "normas": [
+      "Lei Complementar nº 227, de 2026"
+     ],
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm#:~:text=Art.%2018.%20O%20valor%20devido%20mensalmente%20pela%20microempresa%20e%20empresa%20de%20pequeno%20porte%20comercial%2C%20optante%20pelo%20Simples%20Nacional%2C%20ser%C3%A1%20determinado%20mediante%20aplica%C3%A7%C3%A3o",
+     "antes": {
+      "texto": "…todo o ano-calendário. (Redação dada pela Lei Complementar nº 155, de 2016) Produção de efeito § 4º O contribuinte deverá considerar, destacadamente, para fim de pagamento, as receitas decorrentes da: (Redação dada pela Lei Complementar nº 147, de 2014) I - revenda de mercadorias, que serão tributadas na forma do Anexo I desta Lei Complementar; (Redação dada pela Lei Complementar nº 147, de 2014) II - venda de mercadorias industrializadas pelo contribuinte, que serão tributadas na forma do Anexo II desta Lei Complementar; (Redação dada pela Lei Complementar nº 147, de 2014) III - prestação de serviços de que trata o § 5o-B deste artigo e dos serviços vinculados à locação de bens imóveis e corretagem de imóveis desde que observado o disposto no inciso XV do art. 17, que serão tributados na forma do Anexo III desta Lei Complementar; (Redação dada pela Lei Complementar nº 147, de 2014) IV - prestação de serviços de que tratam os §§ 5o-C a 5o-F e 5o-I deste artigo, que serão tributadas na forma prevista naqueles parágrafos; (Redação dada pela Lei Complementar nº 147, de 2014) V - locação de bens móveis, que serão tributadas na forma do Anexo III desta Lei Complementar, deduzida a parcela correspondente ao ISS; (Redação dada pela Lei Complementar nº 147, de 2014) VI - atividade com incidência simultânea de IPI e de ISS, que serão tributadas na forma do Anexo II desta Lei Complementar, deduzida a parcela correspondente ao ICMS e acrescida a parcela correspondente ao ISS prevista n…"
+     },
+     "depois": {
+      "texto": "…todo o ano-calendário. (Redação dada pela Lei Complementar nº 155, de 2016) Produção de efeito § 4º O contribuinte deverá considerar, destacadamente, para fim de pagamento, as receitas decorrentes de: (Redação dada pela Lei Complementar nº 227, de 2026) Produção de efeitos I - revenda de mercadorias, que serão tributadas na forma do Anexo I desta Lei Complementar; (Redação dada pela Lei Complementar nº 147, de 2014) II - venda de mercadorias industrializadas pelo contribuinte, que serão tributadas na forma do Anexo II desta Lei Complementar; (Redação dada pela Lei Complementar nº 147, de 2014) III - prestação de serviços de que trata o § 5o-B deste artigo e dos serviços vinculados à locação de bens imóveis e corretagem de imóveis desde que observado o disposto no inciso XV do art. 17, que serão tributados na forma do Anexo III desta Lei Complementar; (Redação dada pela Lei Complementar nº 147, de 2014) IV - prestação de serviços de que tratam os §§ 5o-C a 5o-F e 5o-I deste artigo, que serão tributadas na forma prevista naqueles parágrafos; (Redação dada pela Lei Complementar nº 147, de 2014) V - locação de bens móveis, que serão tributadas na forma do Anexo III desta Lei Complementar, deduzida a parcela correspondente ao ISS; (Redação dada pela Lei Complementar nº 147, de 2014) VI - atividade com incidência simultânea de IPI e de ISS, que serão tributadas na forma do Anexo II desta Lei Complementar, deduzida a parcela correspondente ao ICMS e acrescida a parcela corresponden…"
+     }
+    },
+    {
+     "id": "18-A",
+     "tipo": "alterado",
+     "rotulo": "art. 18-A",
+     "natureza": "norma",
+     "normas": [
+      "Lei Complementar nº 227, de 2026"
+     ],
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm#:~:text=Art.%2018%2DA.%20O%20Microempreendedor%20Individual%20%2D%20MEI%20poder%C3%A1%20optar%20pelo%20recolhimento%20dos%20impostos%20e%20contribui%C3%A7%C3%B5es%20abrangidos%20pelo%20Simples%20Nacional%20em%20valores%20fixos",
+     "antes": {
+      "texto": "…de ofício ou mediante comunicação do MEI. § 7º O desenquadramento mediante comunicação do MEI à Secretaria da Receita Federal do Brasil - RFB dar-se-á: I - por opção, que deverá ser efetuada no início do ano-calendário, na forma disciplinada pelo Comitê Gestor, produzindo efeitos a partir de 1º de janeiro do ano-calendário da comunicação; II - obrigatoriamente, quando o MEI incorrer em alguma das situações previstas no § 4º deste artigo, devendo a comunicação ser efetuada até o último dia útil do mês subseqüente àquele em que ocorrida a situação de vedação, produzindo efeitos a partir do mês subseqüente ao da ocorrência da situação impeditiva; III - obrigatoriamente, quando o MEI exceder, no ano-calendário, o limite de receita bruta previsto no § 1º deste artigo, devendo a comunicação ser efetuada até o último dia útil do mês subseqüente àquele em que ocorrido o excesso, produzindo efeitos: a) a partir de 1º de janeiro do ano-calendário subseqüente ao da ocorrência do excesso, na hipótese de não ter ultrapassado o referido limite em mais de 20% (vinte por cento); b) retroativamente a 1º de janeiro do ano-calendário da ocorrência do excesso, na hipótese de ter ultrapassado o referido limite em mais de 20% (vinte por cento); IV - obrigatoriamente, quando o MEI exceder o limite de receita bruta previsto no § 2º deste artigo, devendo a comunicação ser efetuada até o último dia útil do mês subseqüente àquele em que ocorrido o excesso, produzindo efeitos: a) a partir de 1º de jane…"
+     },
+     "depois": {
+      "texto": "…de ofício ou mediante comunicação do MEI. § 7º O desenquadramento mediante comunicação do MEI à Secretaria da Receita Federal do Brasil - RFB dar-se-á: I - por opção, que deverá ser efetuada até 31 de dezembro do ano-calendário, na forma disciplinada pelo Comitê Gestor, produzindo efeitos a partir de 1º de janeiro do ano-calendário subsequente ao da comunicação; (Redação dada pela Lei Complementar nº 227, de 2026) Produção de efeitos II - obrigatoriamente, quando o MEI incorrer em alguma das situações previstas no § 4º deste artigo, devendo a comunicação ser efetuada até o último dia útil do mês subseqüente àquele em que ocorrida a situação de vedação, produzindo efeitos a partir do mês subseqüente ao da ocorrência da situação impeditiva; III - obrigatoriamente, quando o MEI exceder, no ano-calendário, o limite de receita bruta previsto no § 1º deste artigo, devendo a comunicação ser efetuada até o último dia útil do mês subseqüente àquele em que ocorrido o excesso, produzindo efeitos: a) a partir de 1º de janeiro do ano-calendário subseqüente ao da ocorrência do excesso, na hipótese de não ter ultrapassado o referido limite em mais de 20% (vinte por cento); b) retroativamente a 1º de janeiro do ano-calendário da ocorrência do excesso, na hipótese de ter ultrapassado o referido limite em mais de 20% (vinte por cento); IV - obrigatoriamente, quando o MEI exceder o limite de receita bruta previsto no § 2º deste artigo, devendo a comunicação ser efetuada até o último dia útil d…"
+     }
+    },
+    {
+     "id": "21",
+     "tipo": "alterado",
+     "rotulo": "art. 21",
+     "natureza": "norma",
+     "normas": [
+      "Lei Complementar nº 227, de 2026"
+     ],
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm#:~:text=Art.%2021.%20Os%20tributos%20devidos%2C%20apurados%20na%20forma%20dos%20arts.%2018%20a%2020%20desta%20Lei%20Complementar%2C%20dever%C3%A3o%20ser%20pagos%3A",
+     "antes": {
+      "texto": "…a alíquota aplicável na retenção na fonte deverá ser informada no documento fiscal e corresponderá à alíquota efetiva de ISS a que a microempresa ou a empresa de pequeno porte estiver sujeita no mês anterior ao da prestação; (Redação dada pela Lei Complementar nº 155, de 2016) Produção de efeito II - na hipótese de o serviço sujeito à retenção ser prestado no mês de início de atividades da microempresa ou da empresa de pequeno porte, deverá ser aplicada pelo tomador a alíquota efetiva de 2% (dois por cento); (Redação dada pela Lei Complementar nº 155, de 2016) Produção de efeito III - na hipótese do inciso II deste parágrafo, constatando-se que houve diferença entre a alíquota utilizada e a efetivamente apurada, caberá à microempresa ou empresa de pequeno porte prestadora dos serviços efetuar o recolhimento dessa diferença no mês subseqüente ao do início de atividade em guia própria do Município; IV - na hipótese de a microempresa ou empresa de pequeno porte estar sujeita à tributação do ISS no Simples Nacional por valores fixos mensais, não caberá a retenção a que se refere o caput deste parágrafo; V - na hipótese de a microempresa ou a empresa de pequeno porte não informar a alíquota de que tratam os incisos I e II deste parágrafo no documento fiscal, aplicar-se-á a alíquota efetiva de 5% (cinco por cento); (Redação dada pela Lei Complementar nº 155, de 2016) Produção de efeito VI - não será eximida a responsabilidade do prestador de serviços quando a alíquota do ISS infor…"
+     },
+     "depois": {
+      "texto": "…a alíquota aplicável na retenção na fonte deverá ser informada no documento fiscal e corresponderá à alíquota efetiva de ISS a que a microempresa ou a empresa de pequeno porte estiver sujeita no mês da prestação; (Redação dada pela Lei Complementar nº 227, de 2026) Produção de efeitos II - na hipótese de o serviço sujeito à retenção ser prestado no mês de início de atividades da microempresa ou da empresa de pequeno porte, deverá ser aplicada pelo tomador a alíquota efetiva de 2% (dois por cento); (Redação dada pela Lei Complementar nº 155, de 2016) Produção de efeito III - na hipótese do inciso II deste parágrafo, constatando-se que houve diferença entre a alíquota utilizada e a efetivamente apurada, caberá à microempresa ou empresa de pequeno porte prestadora dos serviços efetuar o recolhimento dessa diferença no mês subseqüente ao do início de atividade em guia própria do Município; IV - na hipótese de a microempresa ou empresa de pequeno porte estar sujeita à tributação do ISS no Simples Nacional por valores fixos mensais, não caberá a retenção a que se refere o caput deste parágrafo; V - na hipótese de a microempresa ou a empresa de pequeno porte não informar a alíquota de que tratam os incisos I e II deste parágrafo no documento fiscal, aplicar-se-á a alíquota efetiva de 5% (cinco por cento); (Redação dada pela Lei Complementar nº 155, de 2016) Produção de efeito VI - não será eximida a responsabilidade do prestador de serviços quando a alíquota do ISS informada no doc…"
+     }
+    },
+    {
+     "id": "33",
+     "tipo": "alterado",
+     "rotulo": "art. 33",
+     "natureza": "norma",
+     "normas": [
+      "Lei Complementar nº 227, de 2026"
+     ],
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm#:~:text=Art.%2033.%20A%20compet%C3%AAncia%20para%20fiscalizar%20o%20cumprimento%20das%20obriga%C3%A7%C3%B5es%20principais%20e%20acess%C3%B3rias%20relativas%20ao%20Simples%20Nacional%20e%20para%20verificar%20a%20ocorr%C3%AAncia",
+     "antes": {
+      "texto": "…da empresa de pequeno porte, independentemente da atividade por eles exercida ou de sua localização, na forma e condições estabelecidas pelo CGSN. § 1º-C. As autoridades fiscais de que trata o caput têm competência para efetuar o lançamento de todos os tributos previstos nos incisos I a VIII do art. 13, apurados na forma do Simples Nacional, relativamente a todos os estabelecimentos da empresa, independentemente do ente federado instituidor. § 1º-D. A competência para autuação por descumprimento de obrigação acessória é privativa da administração tributária perante a qual a obrigação deveria ter sido cumprida. § 2º Na hipótese de a microempresa ou empresa de pequeno porte exercer alguma das atividades de prestação de serviços previstas no § 5º-C do art. 18 desta Lei Complementar, caberá à Secretaria da Receita Federal do Brasil a fiscalização da Contribuição para a Seguridade Social, a cargo da empresa, de que trata o art. 22 da Lei no 8.212, de 24 de julho de 1991. § 3º O valor não pago, apurado em procedimento de fiscalização, será exigido em lançamento de ofício pela autoridade competente que realizou a fiscalização. § 4º O Comitê Gestor disciplinará o disposto neste artigo."
+     },
+     "depois": {
+      "texto": "…da empresa de pequeno porte, independentemente da atividade por eles exercida ou de sua localização, na forma e condições estabelecidas pelo CGSN. § 1º-C. As autoridades fiscais de que trata o caput deste artigo têm competência para efetuar o lançamento de todos os tributos previstos nos incisos I a X do caput do art. 13 desta Lei Complementar, apurados na forma do Simples Nacional, relativamente a todos os estabelecimentos da empresa, independentemente do ente federativo instituidor do tributo. (Redação dada pela Lei Complementar nº 227, de 2026) Produção de efeitos § 1º-D. A competência para autuação por descumprimento de obrigação acessória é privativa da administração tributária perante a qual a obrigação deveria ter sido cumprida. § 2º Na hipótese de a microempresa ou empresa de pequeno porte exercer alguma das atividades de prestação de serviços previstas no § 5º-C do art. 18 desta Lei Complementar, caberá à Secretaria da Receita Federal do Brasil a fiscalização da Contribuição para a Seguridade Social, a cargo da empresa, de que trata o art. 22 da Lei no 8.212, de 24 de julho de 1991. § 3º O valor não pago, apurado em procedimento de fiscalização, será exigido em lançamento de ofício pela autoridade competente que realizou a fiscalização. § 4º O Comitê Gestor disciplinará o disposto neste artigo."
+     }
+    },
+    {
+     "id": "38-B",
+     "tipo": "alterado",
+     "rotulo": "art. 38-B",
+     "natureza": "norma",
+     "normas": [
+      "Lei Complementar nº 227, de 2026"
+     ],
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm#:~:text=Art.%2038%2DB.%20As%20multas%20relativas%20%C3%A0%20falta%20de%20presta%C3%A7%C3%A3o%20ou%20%C3%A0%20incorre%C3%A7%C3%A3o%20no%20cumprimento%20de%20obriga%C3%A7%C3%B5es%20acess%C3%B3rias%20para%20com%20os%20%C3%B3rg%C3%A3os%20e",
+     "antes": {
+      "texto": "Art. 38-B. As multas relativas à falta de prestação ou à incorreção no cumprimento de obrigações acessórias para com os órgãos e entidades federais, estaduais, distritais e municipais, quando em valor fixo ou mínimo, e na ausência de previsão legal de valores específicos e mais favoráveis para MEI, microempresa ou empresa de pequeno porte, terão redução de: (Incluído pela Lei Complementar nº 147, de 2014) (Produção de efeito) I - 90% (noventa por cento) para os MEI; (Incluído pela Lei Complementar nº 147, de 2014) (Produção de efeito) II - 50% (cinquenta por cento) para as microempresas ou empresas de pequeno porte optantes pelo Simples Nacional. (Incluído pela Lei Complementar nº 147, de 2014) (Produção de efeito) Parágrafo único. As reduções de que tratam os incisos I e II do caput não se aplicam na: (Incluído pela Lei Complementar nº 147, de 2014) (Produção de efeito) I - hipótese de fraude, resistência ou embaraço à fiscalização; (Incluído pela Lei Complementar nº 147, de 2014) (Produção de efeito) II - ausência de pagamento da multa no prazo de 30 (trinta) dias após a notificação. (Incluído pela Lei Complementar nº 147, de 2014) (Produção de efeito)"
+     },
+     "depois": {
+      "texto": "Art. 38-B. As multas relativas à falta de prestação ou à incorreção no cumprimento de obrigações acessórias para com os órgãos e entidades federais, estaduais, distritais e municipais, quando em valor fixo ou mínimo, e na ausência de previsão legal de valores específicos e mais favoráveis para MEI, microempresa ou empresa de pequeno porte, terão redução de: (Incluído pela Lei Complementar nº 147, de 2014) (Produção de efeito) I - 90% (noventa por cento) para os MEI; (Incluído pela Lei Complementar nº 147, de 2014) (Produção de efeito) II - 60% (sessenta por cento) para as microempresas ou empresas de pequeno porte optantes pelo Simples Nacional. (Redação dada pela Lei Complementar nº 227, de 2026) Produção de efeitos Parágrafo único. As reduções de que tratam os incisos I e II do caput não se aplicam na: (Incluído pela Lei Complementar nº 147, de 2014) (Produção de efeito) I - hipótese de sonegação, fraude, simulação, conluio, resistência ou embaraço à fiscalização; (Redação dada pela Lei Complementar nº 227, de 2026) Produção de efeitos II - ausência de pagamento da multa no prazo de 30 (trinta) dias após a notificação. (Incluído pela Lei Complementar nº 147, de 2014) (Produção de efeito)"
+     }
+    }
+   ],
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm"
+  },
+  {
    "promovido_em": "2027-01-01T21:28:29+00:00",
    "conjunto": "legislacao_esparsas_processual_constitucional",
    "arquivo": "lei_l9289.json",

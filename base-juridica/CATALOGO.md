@@ -4,7 +4,7 @@
 | Campo | Valor |
 |---|---|
 | Contagens | geradas dos arquivos publicados por `gerar_catalogo.py`; não são escritas à mão |
-| Arquivo mais recente da base | 2027-01-01 |
+| Arquivo mais recente da base | 2027-01-02 |
 | Local atual dos dados | `ferramentas/pesquisa/vade-mecum/data/` |
 | Escopo | inventário, metadados, cobertura do motor e rastreabilidade interna |
 <!-- /gerado:cabecalho -->
@@ -40,7 +40,7 @@ python3 ferramentas/manutencao/auditar_base_juridica.py --json
 | Índices auxiliares | 554 em `indices/` + 2 de súmulas + índices embutidos | derivados | palavras-chave, termos de busca e anotações de vigência |
 | Declarações de método | 2 | 18 limitações + 3 equivalências | `limitacoes.json` e `lexico_juridico.json`, curados |
 | Leis publicadas | 1 | 79 mudanças de artigo | o que já foi publicado e ainda não vale ou não foi consolidado |
-| Total em JSON | 290 | — | 107.538.409 bytes, cerca de 108 MB |
+| Total em JSON | 290 | — | 107.539.416 bytes, cerca de 108 MB |
 <!-- /gerado:visao-geral -->
 
 Os números acima são contados diretamente nos JSONs a cada atualização da base. `gerado_em` e `generatedAt`

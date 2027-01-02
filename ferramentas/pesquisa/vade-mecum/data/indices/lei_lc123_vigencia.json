@@ -23,15 +23,15 @@
     "fonte": {
       "arquivo": "lei_lc123.json",
       "colecao": "artigos",
-      "sha256": "0480b77b93dd7223a0ca85b517933b391eb1900219d82bca2dcf8805c0a910d7",
+      "sha256": "b77d99ef45a72392254b5d545b5aa79c925b621b6141f6ba9881d3f74caee1ce",
       "total_registros": 134,
-      "gerado_em": "2026-12-30T21:33:25+00:00"
+      "gerado_em": "2027-01-02T00:26:54+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
       "artigos_com_anotacao": 90,
-      "anotacoes": 531,
+      "anotacoes": 535,
       "anotacoes_sem_diploma_nomeado": 132
     }
   },
@@ -1668,11 +1668,11 @@
           "unidade": "§ 4º",
           "diploma": {
             "especie": "Lei Complementar",
-            "numero": "147",
-            "ano": 2014
+            "numero": "227",
+            "ano": 2026
           },
-          "trecho": "§ 4º O contribuinte deverá considerar, destacadamente, para fim de pagamento, as receitas decorrentes da:",
-          "literal": "(Redação dada pela Lei Complementar nº 147, de 2014)"
+          "trecho": "§ 4º O contribuinte deverá considerar, destacadamente, para fim de pagamento, as receitas decorrentes de:",
+          "literal": "(Redação dada pela Lei Complementar nº 227, de 2026)"
         },
         {
           "tipo": "redacao",
@@ -1772,6 +1772,28 @@
           },
           "trecho": "b) nos demais casos, quando serão tributadas na forma do Anexo I desta Lei Complementar.",
           "literal": "(Incluído pela Lei Complementar nº 147, de 2014)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso VIII",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "227",
+            "ano": 2026
+          },
+          "trecho": "…as na forma do Anexo III desta Lei Complementar, e sobre as quais deverá ser deduzida a parcela correspondente ao ISS; e",
+          "literal": "(Incluído pela Lei Complementar nº 227, de 2026)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso IX",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "227",
+            "ano": 2026
+          },
+          "trecho": "… Complementar, observado o disposto no inciso II, e sobre as quais deverá ser deduzida a parcela correspondente ao ICMS.",
+          "literal": "(Incluído pela Lei Complementar nº 227, de 2026)"
         },
         {
           "tipo": "inclusao",
@@ -2696,6 +2718,17 @@
           "literal": "(Incluído pela Lei Complementar nº 167, de 2019)"
         },
         {
+          "tipo": "redacao",
+          "unidade": "inciso I",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "227",
+            "ano": 2026
+          },
+          "trecho": "…linada pelo Comitê Gestor, produzindo efeitos a partir de 1º de janeiro do ano-calendário subsequente ao da comunicação;",
+          "literal": "(Redação dada pela Lei Complementar nº 227, de 2026)"
+        },
+        {
           "tipo": "inclusao",
           "unidade": "§ 15º",
           "diploma": {
@@ -3182,11 +3215,11 @@
           "unidade": "inciso I",
           "diploma": {
             "especie": "Lei Complementar",
-            "numero": "155",
-            "ano": 2016
+            "numero": "227",
+            "ano": 2026
           },
-          "trecho": "…quota efetiva de ISS a que a microempresa ou a empresa de pequeno porte estiver sujeita no mês anterior ao da prestação;",
-          "literal": "(Redação dada pela Lei Complementar nº 155, de 2016)"
+          "trecho": "…onderá à alíquota efetiva de ISS a que a microempresa ou a empresa de pequeno porte estiver sujeita no mês da prestação;",
+          "literal": "(Redação dada pela Lei Complementar nº 227, de 2026)"
         },
         {
           "tipo": "redacao",
@@ -3674,6 +3707,17 @@
           },
           "trecho": "…sil do Ministério da Fazenda e das secretarias de fazenda ou de finanças do Estado, do Distrito Federal ou do Município.",
           "literal": "(Redação dada pela Lei Complementar nº 227, de 2026)"
+        },
+        {
+          "tipo": "redacao",
+          "unidade": "§ 1º",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "227",
+            "ano": 2026
+          },
+          "trecho": "…onal, relativamente a todos os estabelecimentos da empresa, independentemente do ente federativo instituidor do tributo.",
+          "literal": "(Redação dada pela Lei Complementar nº 227, de 2026)"
         }
       ]
     },
@@ -3848,15 +3892,15 @@
           "literal": "(Incluído pela Lei Complementar nº 147, de 2014)"
         },
         {
-          "tipo": "inclusao",
+          "tipo": "redacao",
           "unidade": "inciso II",
           "diploma": {
             "especie": "Lei Complementar",
-            "numero": "147",
-            "ano": 2014
+            "numero": "227",
+            "ano": 2026
           },
-          "trecho": "II - 50% (cinquenta por cento) para as microempresas ou empresas de pequeno porte optantes pelo Simples Nacional.",
-          "literal": "(Incluído pela Lei Complementar nº 147, de 2014)"
+          "trecho": "II - 60% (sessenta por cento) para as microempresas ou empresas de pequeno porte optantes pelo Simples Nacional.",
+          "literal": "(Redação dada pela Lei Complementar nº 227, de 2026)"
         },
         {
           "tipo": "inclusao",
@@ -3870,15 +3914,15 @@
           "literal": "(Incluído pela Lei Complementar nº 147, de 2014)"
         },
         {
-          "tipo": "inclusao",
+          "tipo": "redacao",
           "unidade": "inciso I",
           "diploma": {
             "especie": "Lei Complementar",
-            "numero": "147",
-            "ano": 2014
+            "numero": "227",
+            "ano": 2026
           },
-          "trecho": "I - hipótese de fraude, resistência ou embaraço à fiscalização;",
-          "literal": "(Incluído pela Lei Complementar nº 147, de 2014)"
+          "trecho": "I - hipótese de sonegação, fraude, simulação, conluio, resistência ou embaraço à fiscalização;",
+          "literal": "(Redação dada pela Lei Complementar nº 227, de 2026)"
         },
         {
           "tipo": "inclusao",

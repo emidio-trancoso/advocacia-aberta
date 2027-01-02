@@ -91,11 +91,17 @@ export function retiradasPendentes(banco: Database, lista: string): Map<string, 
   return new Map(linhas.map((l) => [l.resumo, l.quando]));
 }
 
-/** Tira o que passou do prazo. Banco que ainda não tem as tabelas: nada a tirar. */
+/**
+ * Tira o que passou do prazo. Banco que ainda não tem as tabelas: nada a tirar. As linhas
+ * são contadas antes de sair, como no resto da limpeza (limpeza.ts).
+ */
 export function limparRetiradas(banco: Database, agora: number): { resumos: number; retiradas: number } {
   const limite = agora - GUARDA_DA_RETIRADA_MS;
-  return {
-    resumos: temTabela(banco, "exportacao_resumo") ? banco.run("DELETE FROM exportacao_resumo WHERE quando < ?", [limite]).changes : 0,
-    retiradas: temTabela(banco, "retirada_pendente") ? banco.run("DELETE FROM retirada_pendente WHERE quando < ?", [limite]).changes : 0,
+  const tirar = (tabela: "exportacao_resumo" | "retirada_pendente"): number => {
+    if (!temTabela(banco, tabela)) return 0;
+    const n = banco.query<{ n: number }, [number]>(`SELECT COUNT(*) AS n FROM ${tabela} WHERE quando < ?`).get(limite)?.n ?? 0;
+    if (n > 0) banco.run(`DELETE FROM ${tabela} WHERE quando < ?`, [limite]);
+    return n;
   };
+  return { resumos: tirar("exportacao_resumo"), retiradas: tirar("retirada_pendente") };
 }

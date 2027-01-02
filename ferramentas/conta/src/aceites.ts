@@ -57,14 +57,18 @@ export type PedidoDeAceites =
 
 /**
  * Lê o corpo de POST /aceites: as finalidades que a pessoa mudou e a versão do texto que
- * estava na tela dela (`versao`).
+ * estava na tela dela (`versao`). `atual` é o que está gravado.
  *
  * Ligar um aceite só vale com a versão atual: o que fica gravado é a versão que a pessoa
  * leu, e uma aba aberta antes de o texto mudar mostra o texto antigo. Sem versão, 400;
  * com outra versão, 409, e a tela recarrega para mostrar o texto atual. Desligar vale
  * sempre, com qualquer versão ou sem: voltar atrás não depende do texto.
+ *
+ * "Ligar" é passar de desligado para ligado. Pedido que repete como ligado o que já está
+ * ligado não liga nada e passa sem versão: é o caso da aba aberta antes de a tela
+ * aprender a mandar a versão, que reenvia os dois aceites como estão.
  */
-export function lerPedidoDeAceites(corpo: unknown): PedidoDeAceites {
+export function lerPedidoDeAceites(corpo: unknown, atual: Record<Finalidade, boolean> = { boletim: false, contato_apolus: false }): PedidoDeAceites {
   const invalido = { erro: "corpo inválido", status: 400 } as const;
   if (typeof corpo !== "object" || corpo === null || Array.isArray(corpo)) return invalido;
   const campos = corpo as Record<string, unknown>;
@@ -77,7 +81,7 @@ export function lerPedidoDeAceites(corpo: unknown): PedidoDeAceites {
   }
   const versao = campos.versao;
   if (versao !== undefined && typeof versao !== "string") return invalido;
-  if (Object.values(mudancas).some((ligado) => ligado)) {
+  if (FINALIDADES.some((finalidade) => mudancas[finalidade] === true && !atual[finalidade])) {
     if (versao === undefined || versao === "") return { erro: "versão ausente", status: 400 };
     if (versao !== VERSAO_DO_TEXTO) return { erro: "texto mudou", status: 409 };
   }

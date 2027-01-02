@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { corpoDosAceites, resultadoDaGravacao, resultadoDeApagar, sairDaConta, UmPorVez } from "./cliente-passos";
+import { acertarPeloServidor, corpoDosAceites, ENTRAR_DE_NOVO, lerEstadoDosAceites, pedidoAoGoogle, resultadoDaGravacao, resultadoDeApagar, sairDaConta, temMudanca, UmPorVez } from "./cliente-passos";
 
 const caixa = (finalidade: string, marcado: boolean, daPagina: boolean, tocado: boolean) => ({ finalidade, marcado, daPagina, tocado });
 
@@ -118,5 +118,64 @@ describe("sair", () => {
     const { idas, ir } = destinos();
     await sairDaConta(() => new Promise(() => {}), ir, 20);
     expect(idas).toEqual(["/entrar"]);
+  });
+});
+
+describe("a tela se acerta pelo que está gravado", () => {
+  const VERSAO = "2027-01-02";
+
+  test("aba desatualizada não confirma o que não está gravado: o clique da pessoa vira envio", () => {
+    // A aba abriu com o boletim ligado; outra aba o desligou. Aqui a pessoa desmarca e marca de novo.
+    const tela = [caixa("boletim", true, true, true), caixa("contato_apolus", false, false, false)];
+    expect(temMudanca(corpoDosAceites(VERSAO, tela))).toBe(false);
+    // Sem nada para enviar, a tela consulta o servidor antes de confirmar.
+    const acertada = acertarPeloServidor(tela, { boletim: false, contato_apolus: false });
+    const corpo = corpoDosAceites(VERSAO, acertada);
+    expect(temMudanca(corpo)).toBe(true);
+    expect(corpo).toEqual({ versao: VERSAO, boletim: true });
+  });
+
+  test("caixa em que a pessoa não mexeu passa a mostrar o gravado, e nada é enviado: nunca liga sem clique", () => {
+    // A aba mostra o boletim ligado, outra aba o desligou, e aqui ninguém clicou em nada.
+    const tela = [caixa("boletim", true, true, false), caixa("contato_apolus", false, false, false)];
+    const acertada = acertarPeloServidor(tela, { boletim: false, contato_apolus: true });
+    expect(acertada).toEqual([caixa("boletim", false, false, false), caixa("contato_apolus", true, true, false)]);
+    expect(temMudanca(corpoDosAceites(VERSAO, acertada))).toBe(false);
+  });
+
+  test("tela igual ao gravado: nada muda e nada é enviado", () => {
+    const tela = [caixa("boletim", true, true, true), caixa("contato_apolus", false, false, false)];
+    const acertada = acertarPeloServidor(tela, { boletim: true, contato_apolus: false });
+    expect(acertada).toEqual(tela);
+    expect(temMudanca(corpoDosAceites(VERSAO, acertada))).toBe(false);
+  });
+
+  test("finalidade que o servidor não devolveu fica como está", () => {
+    const tela = [caixa("boletim", true, false, true)];
+    expect(acertarPeloServidor(tela, {})).toEqual(tela);
+  });
+
+  test("só a versão no corpo não é mudança", () => {
+    expect(temMudanca({ versao: VERSAO })).toBe(false);
+    expect(temMudanca({})).toBe(false);
+    expect(temMudanca({ versao: VERSAO, contato_apolus: false })).toBe(true);
+  });
+
+  test("o estado só vale se vier como o servidor o devolve", () => {
+    expect(lerEstadoDosAceites({ ok: true, aceites: { boletim: true, contato_apolus: false } })).toEqual({ boletim: true, contato_apolus: false });
+    for (const resposta of [null, undefined, "x", {}, { ok: true }, { aceites: null }, { aceites: [true] }, { aceites: { boletim: "sim" } }]) expect(lerEstadoDosAceites(resposta)).toBeNull();
+  });
+});
+
+describe("entrar de novo para apagar a conta", () => {
+  test("a recusa por login antigo leva à tela de entrar com um parâmetro só, e ela pede a reautenticação ao Google", () => {
+    expect(ENTRAR_DE_NOVO).toBe("/entrar?confirmar=1");
+    expect(pedidoAoGoogle(new URL(ENTRAR_DE_NOVO, "http://localhost").searchParams)).toEqual({ prompt: "login" });
+  });
+
+  test("sem o parâmetro, ou com outro valor, o pedido ao Google é o de sempre", () => {
+    for (const consulta of ["", "confirmar=", "confirmar=0", "confirmar=sim", "confirmar=1&confirmar=1", "confirmar=1&confirmar=0", "prompt=login", "sig=abc"]) {
+      expect(pedidoAoGoogle(new URLSearchParams(consulta))).toBeUndefined();
+    }
   });
 });

@@ -34,6 +34,28 @@ describe("o pedido de POST /aceites", () => {
     expect(lerPedidoDeAceites({ contato_apolus: false })).toEqual({ mudancas: { contato_apolus: false } });
   });
 
+  test("sem versão, repetir como ligado o que já está ligado passa: não liga nada novo", () => {
+    // A aba aberta antes de a tela aprender a mandar a versão reenvia os dois aceites.
+    const gravado = { boletim: true, contato_apolus: false };
+    expect(lerPedidoDeAceites({ boletim: true, contato_apolus: false }, gravado)).toEqual({ mudancas: { boletim: true, contato_apolus: false } });
+    expect(lerPedidoDeAceites({ boletim: false, contato_apolus: false }, gravado)).toEqual({ mudancas: { boletim: false, contato_apolus: false } });
+    expect(lerPedidoDeAceites({ boletim: true, contato_apolus: true }, { boletim: true, contato_apolus: true })).toEqual({ mudancas: { boletim: true, contato_apolus: true } });
+  });
+
+  test("sem versão, ligar de fato continua 400, mesmo junto de um aceite que já estava ligado", () => {
+    const gravado = { boletim: true, contato_apolus: false };
+    expect(lerPedidoDeAceites({ boletim: true, contato_apolus: true }, gravado)).toEqual({ erro: "versão ausente", status: 400 });
+    expect(lerPedidoDeAceites({ contato_apolus: true }, gravado)).toEqual({ erro: "versão ausente", status: 400 });
+    // A aba velha que ainda mostra ligado o que outra aba desligou não religa.
+    expect(lerPedidoDeAceites({ boletim: true, contato_apolus: false }, { boletim: false, contato_apolus: false })).toEqual({ erro: "versão ausente", status: 400 });
+  });
+
+  test("com a versão de uma aba antiga, ligar de fato é 409; repetir o que já está ligado passa", () => {
+    const gravado = { boletim: true, contato_apolus: false };
+    expect(lerPedidoDeAceites({ versao: "2020-01-01", contato_apolus: true }, gravado)).toEqual({ erro: "texto mudou", status: 409 });
+    expect(lerPedidoDeAceites({ versao: "2020-01-01", boletim: true }, gravado)).toEqual({ mudancas: { boletim: true } });
+  });
+
   test("pedido sem aceite nenhum não muda nada e não pede versão", () => {
     expect(lerPedidoDeAceites({})).toEqual({ mudancas: {} });
     expect(lerPedidoDeAceites({ versao: "2020-01-01" })).toEqual({ mudancas: {} });

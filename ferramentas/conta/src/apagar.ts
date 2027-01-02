@@ -25,6 +25,7 @@ import type { Database } from "bun:sqlite";
 import { marcarInicioDosRastros, temTabela } from "./interno";
 import { anotarRetiradaDeQuemApagou } from "./retirada";
 import { diaDeBrasilia } from "./uso";
+import { marcarProgramasUsados } from "./limpeza";
 
 const COLUNAS_DA_PESSOA = new Set(["userId", "user_id"]);
 
@@ -69,6 +70,9 @@ export function apagarConta(banco: Database, userId: string, agora: number = Dat
   banco.transaction(() => {
     // Antes de o e-mail sair: se ele estava numa lista já exportada, fica a retirada pendente.
     anotarRetiradaDeQuemApagou(banco, pessoa.email, agora);
+    // Os assistentes que a pessoa conectou ficam anotados como já usados, sem ela: cada
+    // um guarda o próprio registro e o reusa se ela voltar (ver limpeza.ts).
+    marcarProgramasUsados(banco, agora);
     const tabelas = banco.query<{ name: string }, []>("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'").all();
     for (const { name } of tabelas) {
       if (name === "user") continue;

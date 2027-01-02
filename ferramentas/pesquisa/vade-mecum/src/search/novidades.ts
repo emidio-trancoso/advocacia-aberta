@@ -279,7 +279,7 @@ export function responderNovidades(
   const rodape = [
     esperando.length > 0
       ? `**Já no acervo, ainda sem resumo:** ${esperando.map((f) => `[${f.norma}](${f.url})`).join("; ")}.` : "",
-    `> Hoje é ${dataDoSnapshot(hoje)}. O registro começa em ${dataDoSnapshot(classificados.desde)} e cobre: ${cobertura}. O que está fora disso pode ter mudado sem aparecer aqui.`,
+    `> Hoje é ${dataDoSnapshot(hoje)}. O registro começa em ${dataDoSnapshot(classificados.desde)} e cobre: ${cobertura}.`,
     mostradas.some((n) => n.lei)
       ? "> Resumo, comparação e vigência das leis foram escritos por IA a partir do texto do Planalto; confira na lei, pelo link, antes de citar." : "",
     area ? `> A área é classificação deste projeto, salvo o ramo que o Informativo do STF publica.${semArea > 0

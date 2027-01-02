@@ -140,7 +140,7 @@ fi
 passo "Serviço de conta (login do MCP)"
 # O MCP pede login na conexão e confere o token neste serviço, que roda na mesma máquina.
 # Ele sobe antes do MCP. O segredo dele nasce aqui e fica aqui; o cliente do Google
-# (GOOGLE_CLIENT_ID e GOOGLE_CLIENT_SECRET) e a chave do envio de e-mail (RESEND_API_KEY)
+# (GOOGLE_CLIENT_ID e GOOGLE_CLIENT_SECRET) e a chave do envio de e-mail (CUSTOMERIO_TOKEN e CUSTOMERIO_ESPACO)
 # são postos à mão em /etc/advocacia/conta.env. Sem o cliente do Google a tela de entrar
 # não tem botão do Google; sem a chave de envio, não oferece o código por e-mail.
 CONTA="$REPO/ferramentas/conta"
@@ -178,7 +178,7 @@ echo "    serviço de conta no ar"
 # ele sobe aberto, e o login liga na próxima montagem depois de o conta.env ser preenchido.
 login_pronto=""
 if grep -qE '^GOOGLE_CLIENT_ID=.+' /etc/advocacia/conta.env && grep -qE '^GOOGLE_CLIENT_SECRET=.+' /etc/advocacia/conta.env; then login_pronto="sim"; fi
-if grep -qE '^RESEND_API_KEY=.+' /etc/advocacia/conta.env; then login_pronto="sim"; fi
+if grep -qE '^CUSTOMERIO_TOKEN=.+' /etc/advocacia/conta.env && grep -qE '^CUSTOMERIO_ESPACO=.+' /etc/advocacia/conta.env; then login_pronto="sim"; fi
 unidade_do_mcp="$(mktemp)"
 if [ -n "$login_pronto" ]; then
   cp "$PASTA/vade-mecum-mcp.service" "$unidade_do_mcp"

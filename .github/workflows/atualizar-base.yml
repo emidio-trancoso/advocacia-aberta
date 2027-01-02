@@ -102,6 +102,20 @@ jobs:
             gh workflow run compatibilidade.yml --ref main
           fi
 
+      # O site mora em outro repositório, que o token do Actions não alcança. SITE_TOKEN é uma
+      # chave restrita a ele, só com a permissão de chamar rotinas. Sem ela, ou se a chamada
+      # falhar, o site se atualiza pelo agendador dele, que atrasa horas.
+      - name: Avisar o site de que a base mudou
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.SITE_TOKEN }}
+        run: |
+          [ -n "$GH_TOKEN" ] || { echo "sem SITE_TOKEN: o site espera o agendador dele"; exit 0; }
+          if [ "$(jq '.promovidos | length' "$RUNNER_TEMP/relato.json")" != "0" ]; then
+            gh workflow run atualizar-acervo.yml -R emidio-trancoso/advocacia-aberta-site --ref main
+          fi
+
       # Uma issue só, reescrita a cada rodada e fechada quando tudo volta a responder.
       - name: Relatar as fontes que não responderam
         if: ${{ !cancelled() }}

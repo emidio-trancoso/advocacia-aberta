@@ -8,8 +8,9 @@
  *   PORT                  porta (padrão: 3010)
  *   GOOGLE_CLIENT_ID      cliente OAuth do Google; sem os dois, o botão do Google não aparece
  *   GOOGLE_CLIENT_SECRET
- *   RESEND_API_KEY        envio do código por e-mail; sem ela, o código só sai no registro
- *   EMAIL_REMETENTE       remetente do código (ex.: "Advocacia Aberta <conta@advocaciaaberta.org>")
+ *   CUSTOMERIO_TOKEN      envio do código por e-mail, pelo Customer.io; sem ele, a tela não oferece o código
+ *   CUSTOMERIO_ESPACO     número do espaço de trabalho (workspace) de onde o código sai
+ *   EMAIL_REMETENTE       remetente do código (endereço de domínio autenticado no Customer.io)
  *   CONTA_CODIGO_NO_REGISTRO  "1" escreve o código no registro. Só para desenvolvimento.
  */
 
@@ -20,7 +21,7 @@ export interface Config {
   readonly banco: string;
   readonly porta: number;
   readonly google: { readonly id: string; readonly segredo: string } | null;
-  readonly resend: string | null;
+  readonly customerio: { readonly token: string; readonly espaco: string } | null;
   readonly remetente: string;
   readonly codigoNoRegistro: boolean;
 }
@@ -39,6 +40,8 @@ export function lerConfig(env: Record<string, string | undefined> = process.env)
   for (const endereco of [url, ...recursos]) {
     if (!URL.canParse(endereco)) throw new Error(`Endereço inválido na configuração: ${endereco}`);
   }
+  const customerioToken = env.CUSTOMERIO_TOKEN?.trim();
+  const customerioEspaco = env.CUSTOMERIO_ESPACO?.trim();
   const googleId = env.GOOGLE_CLIENT_ID?.trim();
   const googleSegredo = env.GOOGLE_CLIENT_SECRET?.trim();
   return {
@@ -48,8 +51,8 @@ export function lerConfig(env: Record<string, string | undefined> = process.env)
     banco: env.CONTA_BANCO?.trim() || "./conta.sqlite",
     porta: Number(env.PORT ?? 3010),
     google: googleId && googleSegredo ? { id: googleId, segredo: googleSegredo } : null,
-    resend: env.RESEND_API_KEY?.trim() || null,
-    remetente: env.EMAIL_REMETENTE?.trim() || "Advocacia Aberta <conta@advocaciaaberta.org>",
+    customerio: customerioToken && customerioEspaco ? { token: customerioToken, espaco: customerioEspaco } : null,
+    remetente: env.EMAIL_REMETENTE?.trim() || '"Advocacia Aberta" <conta@ola.apolus.ai>',
     codigoNoRegistro: env.CONTA_CODIGO_NO_REGISTRO === "1",
   };
 }

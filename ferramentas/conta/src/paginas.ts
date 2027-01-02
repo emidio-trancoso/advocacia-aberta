@@ -1,6 +1,7 @@
 /** As três telas do serviço: entrar, aceites (ao conectar) e conta. HTML simples, sem framework. */
 
 import type { Finalidade } from "./aceites";
+import type { Conexao } from "./conexoes";
 import type { ResumoDoUso } from "./uso";
 
 const escapar = (texto: string): string =>
@@ -97,7 +98,7 @@ const ESTILO = `
   label.aceite small { display: block; margin-top: 4px; font-size: 1em; font-weight: 400; color: var(--texto-2); }
 
   .miudo { margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--borda); color: var(--texto-2); }
-  #aviso, #aviso-apagar { margin-bottom: 20px; padding: 12px 14px; border-left: 3px solid var(--alerta); border-radius: 0 6px 6px 0; background: var(--superficie); }
+  #aviso, #aviso-apagar, #aviso-conexoes { margin-bottom: 20px; padding: 12px 14px; border-left: 3px solid var(--alerta); border-radius: 0 6px 6px 0; background: var(--superficie); }
   #aviso[role=status], #aviso[data-tom=certo] { border-left-color: var(--certo); }
   #aviso[data-tom=erro] { border-left-color: var(--alerta); }
   form #aviso { margin: 12px 0 0; }
@@ -150,6 +151,17 @@ const ESTILO = `
   .ferramentas progress::-webkit-progress-value { background: var(--cor); border-radius: 1px; }
   .ferramentas progress::-moz-progress-bar { background: var(--cor); border-radius: 1px; }
   .pe { margin: 0; padding: 13px 20px; border-top: 1px solid var(--borda); color: var(--texto-2); }
+  #lista-conexoes { margin: 0; padding: 0 20px; list-style: none; }
+  #lista-conexoes li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 16px; padding: 14px 0; }
+  #lista-conexoes li + li { border-top: 1px solid var(--borda); }
+  #lista-conexoes strong { font-weight: 500; overflow-wrap: anywhere; }
+  #lista-conexoes small { grid-column: 1 / -1; font-size: 1em; color: var(--texto-2); text-wrap: balance; }
+  #lista-conexoes button { grid-column: 2; grid-row: 1; min-width: 124px; min-height: 44px; padding: 8px 14px; background: var(--branco); }
+  #lista-conexoes button[data-confirmar] { border-color: var(--alerta); color: var(--alerta); font-weight: 600; }
+  #aviso-conexoes { margin: 0 20px 20px; color: var(--texto); }
+  #titulo-conexoes:focus { outline: none; }
+  #conexoes-vazio { padding: 20px; color: var(--texto-2); }
+  #conexoes-vazio p { margin: 0; }
   .vazio { padding: 28px 20px 24px; }
   .vazio b { display: block; margin-bottom: 12px; font: 600 var(--t-numero)/1 var(--serifa); font-variant-numeric: lining-nums; color: var(--texto-2); }
   .vazio p { max-width: 48ch; margin: 8px 0 0; color: var(--texto-2); }
@@ -197,7 +209,8 @@ const ESTILO = `
     .conta main { padding-top: 40px; padding-bottom: 72px; }
     .cabeca { flex-direction: row; align-items: baseline; justify-content: space-between; margin-bottom: 28px; }
     .grade { grid-template-columns: minmax(0, 1.38fr) minmax(300px, .92fr); gap: 28px; }
-    .cartao > header, .sigilo, .periodo, .por-ferramenta, .pe, .vazio { padding-inline: 24px; }
+    .cartao > header, .sigilo, .periodo, .por-ferramenta, .pe, .vazio, #lista-conexoes, #conexoes-vazio { padding-inline: 24px; }
+    #aviso-conexoes { margin-inline: 24px; }
     .metricas div { padding: 22px 24px; }
     .conta #form-aceites { padding: 0 24px 24px; }
     .conta #form-aceites .forte { width: auto; min-width: 132px; }
@@ -416,7 +429,40 @@ ${porFerramenta}
 </section>`;
 }
 
-export function paginaConta(opcoes: { email: string; aceites: Record<Finalidade, boolean>; uso: ResumoDoUso }): string {
+/**
+ * Os assistentes conectados, um item por `client_id` (dois com o mesmo nome são duas linhas).
+ * MARCAÇÃO PROVISÓRIA: só o que o cliente.ts precisa para funcionar, com as classes que já
+ * existem. O contrato com o cliente.ts: `#conexoes` (a seção), `#lista-conexoes` (a lista,
+ * ausente quando não há conexão), `li[data-conexao]`, `button[data-desconectar]` com
+ * `data-rotulo-confirmar`, `#conexoes-vazio` (nasce `hidden` quando há conexão) e
+ * `#aviso-conexoes`, que leva em `data-erro` e `data-sem-sessao` as frases de falha.
+ * O nome é autodeclarado pelo assistente: sai sempre escapado.
+ */
+function blocoDasConexoes(conexoes: readonly Conexao[]): string {
+  const SEM_NOME = "Assistente sem nome"; // TEXTO PROVISÓRIO
+  // O último acesso (dia em que o assistente renovou o acesso) não aparece: confunde com a última consulta.
+  const itens = conexoes
+    .map((c, i) => {
+      const id = escapar(c.id);
+      // TEXTO PROVISÓRIO: "Conectado desde", "Desconectar" e "Confirmar".
+      return `<li data-conexao="${id}"><strong id="conexao-${i}">${escapar(c.nome || SEM_NOME)}</strong><button type="button" data-desconectar="${id}" data-rotulo-confirmar="Confirmar" aria-describedby="conexao-${i}">Desconectar</button><small>Conectado desde ${porExtenso(c.desde)}</small></li>`;
+    })
+    .join("\n");
+  const lista = conexoes.length ? `<ul id="lista-conexoes">\n${itens}\n</ul>\n` : "";
+  // TEXTO PROVISÓRIO: o título, o apoio, o estado vazio e as duas frases de falha.
+  return `<section id="conexoes" class="cartao" aria-labelledby="titulo-conexoes">
+<header>
+<h2 id="titulo-conexoes">Assistentes conectados</h2>${conexoes.length ? `
+<p>O assistente desconectado perde o acesso em até uma hora. A contagem de uso continua na conta.</p>` : ""}
+</header>
+${lista}<p id="aviso-conexoes" role="alert" hidden data-erro="O assistente não foi desconectado. Tente de novo em instantes." data-sem-sessao="A sessão acabou. Entre de novo para desconectar o assistente."></p>
+<div id="conexoes-vazio" class="vazio"${conexoes.length ? " hidden" : ""}>
+<p>Nenhum assistente conectado</p>
+</div>
+</section>`;
+}
+
+export function paginaConta(opcoes: { email: string; aceites: Record<Finalidade, boolean>; uso: ResumoDoUso; conexoes: readonly Conexao[] }): string {
   // O texto vem de login/texto_login_v5.md (cérebro de marketing); não se ajusta frase à mão.
   // Apagar pede três gestos: abrir a dobra, apertar o botão e digitar o próprio e-mail. O botão final nasce
   // desligado, e quem o liga é o cliente.ts, quando o texto de #confirmar-email bate com data-email.
@@ -441,6 +487,7 @@ ${camposDosAceites(opcoes.aceites)}
   <div id="aviso" role="status" hidden></div>
 </form>
 </section>
+${blocoDasConexoes(opcoes.conexoes)}
 <details>
 <summary><span>Apagar a conta</span>${ICONE_SETA}</summary>
 <div class="encerrar">

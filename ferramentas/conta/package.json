@@ -7,6 +7,8 @@
   "type": "module",
   "scripts": {
     "start": "bun run src/servidor.ts",
+    "relatorio": "bun run src/relatorio.ts",
+    "exportar": "bun run src/exportar.ts",
     "typecheck": "tsc --noEmit",
     "test": "bun test"
   },

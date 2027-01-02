@@ -39,12 +39,47 @@ export function estadoDosAceites(banco: Database, userId: string): Record<Finali
   return estado;
 }
 
-/** Grava só o que mudou. */
-export function registrarAceites(banco: Database, userId: string, novo: Record<Finalidade, boolean>, agora = new Date()): void {
+/** Grava só o que mudou, e só das finalidades que vieram: a que não veio fica como está. */
+export function registrarAceites(banco: Database, userId: string, novo: Partial<Record<Finalidade, boolean>>, agora = new Date()): void {
   const atual = estadoDosAceites(banco, userId);
   const inserir = banco.prepare("INSERT INTO aceite (user_id, finalidade, aceito, versao_do_texto, em) VALUES (?, ?, ?, ?, ?)");
   for (const finalidade of FINALIDADES) {
-    if (novo[finalidade] === atual[finalidade]) continue;
-    inserir.run(userId, finalidade, novo[finalidade] ? 1 : 0, VERSAO_DO_TEXTO, agora.toISOString());
+    const valor = novo[finalidade];
+    if (valor === undefined || valor === atual[finalidade]) continue;
+    inserir.run(userId, finalidade, valor ? 1 : 0, VERSAO_DO_TEXTO, agora.toISOString());
   }
+}
+
+export type PedidoDeAceites =
+  | { readonly mudancas: Partial<Record<Finalidade, boolean>> }
+  | { readonly erro: "corpo inválido" | "versão ausente"; readonly status: 400 }
+  | { readonly erro: "texto mudou"; readonly status: 409 };
+
+/**
+ * Lê o corpo de POST /aceites: as finalidades que a pessoa mudou e a versão do texto que
+ * estava na tela dela (`versao`).
+ *
+ * Ligar um aceite só vale com a versão atual: o que fica gravado é a versão que a pessoa
+ * leu, e uma aba aberta antes de o texto mudar mostra o texto antigo. Sem versão, 400;
+ * com outra versão, 409, e a tela recarrega para mostrar o texto atual. Desligar vale
+ * sempre, com qualquer versão ou sem: voltar atrás não depende do texto.
+ */
+export function lerPedidoDeAceites(corpo: unknown): PedidoDeAceites {
+  const invalido = { erro: "corpo inválido", status: 400 } as const;
+  if (typeof corpo !== "object" || corpo === null || Array.isArray(corpo)) return invalido;
+  const campos = corpo as Record<string, unknown>;
+  const mudancas: Partial<Record<Finalidade, boolean>> = {};
+  for (const finalidade of FINALIDADES) {
+    const valor = campos[finalidade];
+    if (valor === undefined) continue;
+    if (typeof valor !== "boolean") return invalido;
+    mudancas[finalidade] = valor;
+  }
+  const versao = campos.versao;
+  if (versao !== undefined && typeof versao !== "string") return invalido;
+  if (Object.values(mudancas).some((ligado) => ligado)) {
+    if (versao === undefined || versao === "") return { erro: "versão ausente", status: 400 };
+    if (versao !== VERSAO_DO_TEXTO) return { erro: "texto mudou", status: 409 };
+  }
+  return { mudancas };
 }

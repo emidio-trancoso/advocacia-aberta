@@ -40,4 +40,23 @@ Estão descritas em `src/config.ts`. Na máquina de produção, os segredos fica
 - o que o login precisa para funcionar: sessões, programas registrados e tokens (estes,
   só a impressão).
 
+Na subida e depois uma vez por dia o serviço limpa o que ninguém mais usa: sessões e
+tokens vencidos, códigos vencidos e o registro de assistente com mais de 30 dias que não
+tem autorização nem token de ninguém (ver `src/limpeza.ts`).
+
+Para o relatório das contas (`bun run relatorio`), ficam também: a forma de entrada da
+conta (Google ou código) e o instante do primeiro e do último lote de uso dela, que saem
+junto com a conta; e dois contadores por dia, sem nada da pessoa — contas apagadas, e
+assistentes desconectados por nome do programa.
+
+### Retirada de quem apagou a conta
+
+Quando uma lista de quem aceitou é exportada (`bun run exportar`), fica guardado, para cada e-mail que saiu nela, um resumo com chave do e-mail (HMAC-SHA-256, que não se desfaz em e-mail), o nome da lista e a data; se a pessoa apaga a conta, fica só esse resumo, a lista e a data em que ela apagou, para que quem recebeu a lista possa retirá-la de lá. Os dois registros saem na limpeza diária 180 dias depois da data de cada um (a exportação mais recente, ou o dia em que a conta foi apagada), e a chave do resumo nunca sai do banco.
+
 Nada do que a pessoa pesquisa passa por este serviço.
+
+## Conferir se está de pé
+
+`/saude` responde `{"status":"ok","service":"conta"}` quando o banco responde a uma leitura
+e as chaves que assinam os tokens existem. Fora disso responde 503 com
+`{"status":"falha","motivo":"banco"}` ou `"chaves"`.

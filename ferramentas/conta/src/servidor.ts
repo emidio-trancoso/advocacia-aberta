@@ -10,7 +10,9 @@
  *   /conta        a conta: ver e mudar os aceites, sair
  *   /aceites      grava os aceites da pessoa que está na sessão
  *   /conta/desconectar  desfaz a conexão da pessoa com um assistente
- *   /saude        para o monitoramento
+ *   /saude        para o monitoramento: confere o banco e as chaves de assinatura
+ *
+ * Na subida e uma vez por dia roda a limpeza do que ninguém mais usa (ver limpeza.ts).
  */
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -19,12 +21,16 @@ import { Database } from "bun:sqlite";
 import { getMigrations } from "better-auth/db/migration";
 import { oauthProviderAuthServerMetadata, oauthProviderOpenIdConfigMetadata } from "@better-auth/oauth-provider";
 import { criarAuth } from "./auth";
-import { estadoDosAceites, prepararAceites, registrarAceites } from "./aceites";
+import { estadoDosAceites, lerPedidoDeAceites, prepararAceites, registrarAceites } from "./aceites";
 import { timingSafeEqual } from "node:crypto";
-import { apagadasRecentes, apagarConta, prepararApagadas } from "./apagar";
+import { apagadasRecentes, apagarConta, loginRecente, prepararApagadas } from "./apagar";
 import { prepararUso, somarUso, resumoDoUso } from "./uso";
-import { conexoesDaPessoa, desconectar } from "./conexoes";
+import { conexoesDaPessoa, desconectar, prepararConexoes } from "./conexoes";
+import { prepararEntrada } from "./entrada";
+import { prepararRetirada } from "./retirada";
 import { Vez } from "./vez";
+import { agendarLimpeza } from "./limpeza";
+import { respostaDeSaude } from "./saude";
 import { corpoGrande, lerInteiro, lerJson, TETO_DA_PAGINA, TETO_DO_OAUTH, TETO_DO_USO } from "./corpo";
 import { atenderPedidoDeCodigo, CAMINHO_DO_CODIGO } from "./pedido-de-codigo";
 import { lerConfig } from "./config";
@@ -48,6 +54,16 @@ await runMigrations();
 prepararAceites(banco);
 prepararUso(banco);
 prepararApagadas(banco);
+// Os rastros que o relatório das contas e as listas leem: contadores de saída, forma de
+// entrada e o que a retirada de quem apagou a conta precisa. Banco que já existia ganha
+// as tabelas aqui, sem mudança no que já estava guardado.
+prepararConexoes(banco);
+prepararEntrada(banco);
+prepararRetirada(banco);
+
+// As chaves que assinam os tokens são criadas no primeiro uso. Pedir as públicas aqui as
+// cria já na subida: /saude pode então cobrar que elas existam, mesmo num serviço novo.
+await auth.api.getJwks().catch(() => console.error(JSON.stringify({ evento: "chaves_de_assinatura_ausentes" })));
 
 // O código das telas é empacotado uma vez, na subida.
 const pacote = await Bun.build({ entrypoints: [new URL("./cliente.ts", import.meta.url).pathname], target: "browser", minify: true });
@@ -130,7 +146,7 @@ const servidor = Bun.serve({
     const url = new URL(req.url);
     const caminho = url.pathname;
 
-    if (caminho === "/saude") return Response.json({ status: "ok", service: "conta" });
+    if (caminho === "/saude") return respostaDeSaude(banco);
     // Emissão de código e de token espera a vez com o desconectar e o apagar (ver vez.ts).
     if (caminho.startsWith("/api/auth/oauth2/")) {
       const inteiro = await lerInteiro(req, TETO_DO_OAUTH);
@@ -189,13 +205,12 @@ const servidor = Bun.serve({
       if (!sessao) return Response.json({ erro: "sem sessão" }, { status: 401 });
       const lido = await lerJson(req, TETO_DA_PAGINA);
       if (lido.grande) return corpoGrande();
-      const corpo = lido.valor as { boletim?: unknown; contato_apolus?: unknown } | null;
-      if (!corpo || typeof corpo.boletim !== "boolean" || typeof corpo.contato_apolus !== "boolean") {
-        return Response.json({ erro: "corpo inválido" }, { status: 400 });
-      }
+      // Vêm só os aceites em que a pessoa mexeu, com a versão do texto que estava na tela.
+      const pedido = lerPedidoDeAceites(lido.valor);
+      if ("erro" in pedido) return Response.json({ erro: pedido.erro }, { status: pedido.status, headers: { "cache-control": "no-store" } });
       // A conta pode ter sido apagada em outra aba enquanto o corpo chegava.
       if (!banco.query("SELECT 1 FROM user WHERE id = ?").get(sessao.user.id)) return Response.json({ erro: "sem sessão" }, { status: 401 });
-      registrarAceites(banco, sessao.user.id, { boletim: corpo.boletim, contato_apolus: corpo.contato_apolus });
+      registrarAceites(banco, sessao.user.id, pedido.mudancas);
       return Response.json({ ok: true });
     }
 
@@ -205,7 +220,10 @@ const servidor = Bun.serve({
       if (req.headers.get("origin") !== config.url) return Response.json({ erro: "origem recusada" }, { status: 403 });
       const sessao = await auth.api.getSession({ headers: req.headers });
       if (!sessao) return Response.json({ erro: "sem sessão" }, { status: 401 });
-      // Apagar pede o e-mail da conta digitado: a tela só libera o botão quando ele bate,
+      // Apagar pede login recente: sessão aberta há mais tempo num computador que ficou
+      // ligado não basta. A tela leva a pessoa a entrar de novo.
+      if (!loginRecente(sessao.session.createdAt)) return Response.json({ erro: "login antigo" }, { status: 403, headers: { "cache-control": "no-store" } });
+      // Apagar pede também o e-mail da conta digitado: a tela só libera o botão quando ele bate,
       // e o servidor confere de novo, para a trava não depender do navegador.
       const lido = await lerJson(req, TETO_DA_PAGINA);
       if (lido.grande) return corpoGrande();
@@ -278,5 +296,8 @@ const servidor = Bun.serve({
     return new Response("Não encontrado", { status: 404 });
   },
 });
+
+// Com a porta aberta, a primeira limpeza; as seguintes, uma por dia.
+agendarLimpeza(vez, banco);
 
 console.log(`Conta ouvindo em ${servidor.hostname}:${servidor.port} — emissor ${config.url}/api/auth, recursos ${config.recursos.join(", ")}`);

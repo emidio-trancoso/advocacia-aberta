@@ -11,9 +11,20 @@
  * apagadas (a cada dois minutos e ao subir); e a soma
  * diária antiga no registro do conector fica com o identificador da conta, sem e-mail,
  * até o prazo de guarda do registro.
+ *
+ * O que fica depois de apagar, sem nada que identifique a pessoa:
+ *
+ * - `apagadas_por_dia`: um contador por dia de Brasília (dia → quantas contas foram
+ *   apagadas). Não tem identificador, e-mail nem hora: é o que permite ao relatório das
+ *   contas dizer quantas saíram.
+ * - se o e-mail constava de uma lista já exportada, uma retirada pendente com o resumo do
+ *   e-mail, por 180 dias (ver retirada.ts).
  */
 
 import type { Database } from "bun:sqlite";
+import { marcarInicioDosRastros, temTabela } from "./interno";
+import { anotarRetiradaDeQuemApagou } from "./retirada";
+import { diaDeBrasilia } from "./uso";
 
 const COLUNAS_DA_PESSOA = new Set(["userId", "user_id"]);
 
@@ -27,6 +38,8 @@ const GUARDA_DA_APAGADA_MS = 65 * 60 * 1000;
  */
 export function prepararApagadas(banco: Database): void {
   banco.run("CREATE TABLE IF NOT EXISTS conta_apagada (id TEXT PRIMARY KEY, quando INTEGER NOT NULL)");
+  banco.run("CREATE TABLE IF NOT EXISTS apagadas_por_dia (dia TEXT PRIMARY KEY, quantas INTEGER NOT NULL)");
+  marcarInicioDosRastros(banco, diaDeBrasilia(new Date()));
 }
 
 export function apagadasRecentes(banco: Database, agora: number = Date.now()): string[] {
@@ -34,11 +47,28 @@ export function apagadasRecentes(banco: Database, agora: number = Date.now()): s
   return banco.query<{ id: string }, []>("SELECT id FROM conta_apagada").all().map((l) => l.id);
 }
 
+/** Apagar a conta pede login feito há menos que isto. */
+export const LOGIN_RECENTE_MS = 15 * 60 * 1000;
+
+/**
+ * Se a sessão nasceu de um login recente. O instante é o da criação da sessão: a
+ * biblioteca cria uma sessão nova a cada login e, ao renovar a validade de uma que já
+ * existe, muda só o vencimento e a data de atualização. É o mesmo campo que ela própria
+ * usa para decidir se uma sessão é recente. Sem data legível, não é recente.
+ */
+export function loginRecente(criadaEm: unknown, agora: number = Date.now()): boolean {
+  if (criadaEm === null || criadaEm === undefined || criadaEm === "") return false;
+  const quando = criadaEm instanceof Date ? criadaEm.getTime() : new Date(typeof criadaEm === "number" || typeof criadaEm === "string" ? criadaEm : Number.NaN).getTime();
+  return Number.isFinite(quando) && agora - quando < LOGIN_RECENTE_MS;
+}
+
 export function apagarConta(banco: Database, userId: string, agora: number = Date.now()): { apagou: boolean; tabelas: string[] } {
   const pessoa = banco.query<{ email: string }, [string]>("SELECT email FROM user WHERE id = ?").get(userId);
   if (!pessoa) return { apagou: false, tabelas: [] };
   const mexidas: string[] = [];
   banco.transaction(() => {
+    // Antes de o e-mail sair: se ele estava numa lista já exportada, fica a retirada pendente.
+    anotarRetiradaDeQuemApagou(banco, pessoa.email, agora);
     const tabelas = banco.query<{ name: string }, []>("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'").all();
     for (const { name } of tabelas) {
       if (name === "user") continue;
@@ -69,6 +99,13 @@ export function apagarConta(banco: Database, userId: string, agora: number = Dat
     mexidas.push("user");
     if (tabelas.some((t) => t.name === "conta_apagada")) {
       banco.run("INSERT OR REPLACE INTO conta_apagada (id, quando) VALUES (?, ?)", [userId, agora]);
+    }
+    // O contador do dia sobe na mesma transação: ou a conta sai e conta, ou nenhum dos dois.
+    if (temTabela(banco, "apagadas_por_dia")) {
+      banco.run(
+        "INSERT INTO apagadas_por_dia (dia, quantas) VALUES (?, 1) ON CONFLICT (dia) DO UPDATE SET quantas = quantas + 1",
+        [diaDeBrasilia(new Date(agora))],
+      );
     }
   })();
   return { apagou: true, tabelas: mexidas };

@@ -91,6 +91,19 @@ function nomeDoPrograma(clientId: string | null): string {
   }
 }
 
+/**
+ * Para onde a conexão volta, dito de um jeito que a pessoa confere: o nome do programa é
+ * autodeclarado no registro, o endereço de retorno não. Programa instalado volta para o
+ * próprio computador.
+ */
+function destinoDaConexao(retorno: string | null): string {
+  if (!retorno || !URL.canParse(retorno)) return "um endereço não informado";
+  const endereco = new URL(retorno);
+  if (endereco.protocol !== "https:" && endereco.protocol !== "http:") return `o aplicativo ${endereco.protocol.replace(/:$/, "")} neste computador`;
+  if (["localhost", "127.0.0.1", "[::1]"].includes(endereco.hostname)) return "um programa neste computador";
+  return endereco.hostname;
+}
+
 const servidor = Bun.serve({
   port: config.porta,
   hostname: process.env.HOST ?? "127.0.0.1",
@@ -138,7 +151,7 @@ const servidor = Bun.serve({
       if (!sessao) return ir(caminho === "/autorizar" ? `/entrar${url.search}` : "/entrar");
       const aceites = estadoDosAceites(banco, sessao.user.id);
       if (caminho === "/autorizar") {
-        return pagina(paginaAutorizar({ email: sessao.user.email, programa: nomeDoPrograma(url.searchParams.get("client_id")), aceites }));
+        return pagina(paginaAutorizar({ email: sessao.user.email, programa: nomeDoPrograma(url.searchParams.get("client_id")), destino: destinoDaConexao(url.searchParams.get("redirect_uri")), aceites }));
       }
       if (caminho === "/") return ir("/conta");
       return pagina(paginaConta({ email: sessao.user.email, aceites }));

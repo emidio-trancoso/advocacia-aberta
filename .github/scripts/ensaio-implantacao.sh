@@ -41,13 +41,13 @@ git clone -q --bare --single-branch --branch ensaio "$RAIZ" "$ORIGEM"
 git --git-dir="$ORIGEM" symbolic-ref HEAD refs/heads/ensaio
 git clone -q "$ORIGEM" "$AUTOR"
 chmod -R a+rwX /tmp/ensaio
-for nome in mcp.localhost site.localhost www.localhost; do
+for nome in mcp.localhost site.localhost www.localhost conta.localhost; do
   grep -q " $nome\$" /etc/hosts || echo "127.0.0.1 $nome" >> /etc/hosts
 done
 
 titulo "1. montar.sh numa máquina limpa"
 AA_ORIGEM="$ORIGEM" AA_BRANCH=ensaio \
-  AA_NOME_MCP=http://mcp.localhost AA_NOME_SITE=http://site.localhost AA_NOME_WWW=http://www.localhost \
+  AA_NOME_MCP=http://mcp.localhost AA_NOME_SITE=http://site.localhost AA_NOME_WWW=http://www.localhost AA_NOME_CONTA=http://conta.localhost \
   bash "$RAIZ/implantacao/montar.sh"
 
 titulo "2. o que a máquina montada tem"
@@ -72,7 +72,7 @@ titulo "3. rodar o montar.sh de novo não reinicia o que não mudou"
 antes="$(systemctl show vade-mecum-mcp -p ActiveEnterTimestampMonotonic --value)"
 printf 'Host posto-a-mao\n  HostName exemplo.invalid\n' >> /srv/advocacia/.ssh/config
 AA_ORIGEM="$ORIGEM" AA_BRANCH=ensaio \
-  AA_NOME_MCP=http://mcp.localhost AA_NOME_SITE=http://site.localhost AA_NOME_WWW=http://www.localhost \
+  AA_NOME_MCP=http://mcp.localhost AA_NOME_SITE=http://site.localhost AA_NOME_WWW=http://www.localhost AA_NOME_CONTA=http://conta.localhost \
   bash "$RAIZ/implantacao/montar.sh" > /tmp/ensaio/segunda-montagem.txt 2>&1
 confere "o processo do MCP é o mesmo depois da segunda montagem" test "$antes" = "$(systemctl show vade-mecum-mcp -p ActiveEnterTimestampMonotonic --value)"
 

@@ -8,6 +8,7 @@ Type=simple
 User=advocacia
 WorkingDirectory=/srv/advocacia/advocacia-aberta/ferramentas/conta
 Environment=PORT=3010
+Environment=NODE_ENV=production
 Environment=HOST=127.0.0.1
 Environment=CONTA_URL=https://conta.advocaciaaberta.org
 Environment=CONTA_BANCO=/var/lib/advocacia-conta/conta.sqlite

@@ -183,11 +183,12 @@ function camposDosAceites(estado: Record<Finalidade, boolean>): string {
 </label>`;
 }
 
-export function paginaAutorizar(opcoes: { email: string; programa: string; aceites: Record<Finalidade, boolean> }): string {
+export function paginaAutorizar(opcoes: { email: string; programa: string; destino: string; aceites: Record<Finalidade, boolean> }): string {
   return moldura(
     "Conectar",
     `<h1>Conectar ${escapar(opcoes.programa)}</h1>
 <p class="apoio">Você entrou como <strong>${escapar(opcoes.email)}</strong>. Os dois itens abaixo são opcionais.</p>
+<p class="miudo">O nome acima é o que o programa informou. Ao continuar, a conexão é entregue a <strong>${escapar(opcoes.destino)}</strong>.</p>
 <form id="form-aceites">
 ${camposDosAceites(opcoes.aceites)}
   <button type="submit" class="conectar">Continuar</button>

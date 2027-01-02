@@ -51,6 +51,13 @@
 
 	# Prova de posse do domínio pedida pela OpenAI. O arquivo fica fora do repositório:
 	#   /var/www/mcp/.well-known/openai-apps-challenge
+	# O documento que diz onde entrar (RFC 9728) é servido pelo próprio MCP, e fica no
+	# mesmo prefixo: vai para o Bun antes de a pasta de arquivos responder 404 por ele.
+	@descoberta path /.well-known/oauth-protected-resource /.well-known/oauth-protected-resource/*
+	handle @descoberta {
+		reverse_proxy 127.0.0.1:8080
+	}
+
 	@wellknown path /.well-known/*
 	handle @wellknown {
 		root * /var/www/mcp

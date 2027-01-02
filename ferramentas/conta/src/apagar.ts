@@ -14,6 +14,7 @@
  */
 
 import type { Database } from "bun:sqlite";
+import { marcarProgramasUsados } from "./limpeza";
 
 const COLUNAS_DA_PESSOA = new Set(["userId", "user_id"]);
 
@@ -54,6 +55,9 @@ export function apagarConta(banco: Database, userId: string, agora: number = Dat
   if (!pessoa) return { apagou: false, tabelas: [] };
   const mexidas: string[] = [];
   banco.transaction(() => {
+    // Os assistentes que a pessoa conectou ficam anotados como já usados, sem ela: cada
+    // um guarda o próprio registro e o reusa se ela voltar (ver limpeza.ts).
+    marcarProgramasUsados(banco, agora);
     const tabelas = banco.query<{ name: string }, []>("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'").all();
     for (const { name } of tabelas) {
       if (name === "user") continue;

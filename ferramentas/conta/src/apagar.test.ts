@@ -119,3 +119,12 @@ describe("apagar só com login recente", () => {
     expect(frase.trim()).not.toBe("");
   });
 });
+
+describe("apagar a conta e o registro dos assistentes", () => {
+  test("os assistentes que a pessoa conectou ficam anotados como já usados, sem nada dela", () => {
+    const b = banco();
+    apagarConta(b, "ana", 1_000);
+    expect(b.query("SELECT clientId, quando FROM programa_usado").all()).toEqual([{ clientId: "claude", quando: 1_000 }]);
+    expect((b.query("PRAGMA table_info(programa_usado)").all() as Array<{ name: string }>).map((c) => c.name)).toEqual(["clientId", "quando"]);
+  });
+});

@@ -2,7 +2,8 @@ import { Database } from "bun:sqlite";
 import { describe, expect, test } from "bun:test";
 import { getMigrations } from "better-auth/db/migration";
 import { criarAuth } from "./auth";
-import { agendarLimpeza, limpar } from "./limpeza";
+import { conexoesDaPessoa, desconectar } from "./conexoes";
+import { agendarLimpeza, limpar, marcarProgramasUsados } from "./limpeza";
 import { Vez } from "./vez";
 
 const DIA = 86_400_000;
@@ -77,15 +78,85 @@ describe("limpeza dos registros de assistentes", () => {
     expect(lista(b, "SELECT clientId FROM oauthAccessToken")).toEqual(["com-acesso"]);
   });
 
-  test("registro velho que só tem tokens e código vencidos sai, junto com eles", async () => {
+  test("registro velho que só tem tokens e código vencidos: eles saem, o registro fica, porque já foi usado", async () => {
     const { b, pessoa, programa, renovacao, acesso, codigoPendente } = await banco();
     const ana = await pessoa("ana");
     await programa("abandonado", ha(100 * DIA));
     const r = await renovacao(ana, "abandonado", ha(DIA));
     await acesso(ana, "abandonado", ha(2 * DIA), r.id);
     await codigoPendente(ana, "abandonado", ha(60_000));
-    expect(limpar(b, AGORA)).toEqual({ registros: 1, sessoes: 0, pendencias: 1, acessos: 1, renovacoes: 1 });
+    expect(limpar(b, AGORA)).toEqual({ registros: 0, sessoes: 0, pendencias: 1, acessos: 1, renovacoes: 1 });
+    expect(programas(b)).toEqual(["abandonado"]);
+  });
+
+  test("quem desconecta e reconecta depois acha o registro: registro que já teve autorização não sai aos 30 dias", async () => {
+    const { b, pessoa, programa, autorizacao, renovacao } = await banco();
+    const ana = await pessoa("ana");
+    await programa("claude", ha(60 * DIA));
+    await programa("nunca-usado", ha(60 * DIA));
+    await autorizacao(ana, "claude");
+    await renovacao(ana, "claude", daqui(20 * DIA));
+    // A pessoa desconecta na página da conta: não sobra autorização nem token.
+    expect(desconectar(b, ana, "claude")).toBe(true);
+    expect(conexoesDaPessoa(b, ana)).toEqual([]);
+    // A limpeza do dia seguinte, e as de cada reinício.
+    expect(limpar(b, AGORA + DIA).registros).toBe(1);
+    expect(limpar(b, AGORA + 2 * DIA).registros).toBe(0);
+    expect(programas(b)).toEqual(["claude"]);
+  });
+
+  test("autorização que sumiu por outro caminho depois de uma limpeza: a limpeza anterior já tinha anotado o registro", async () => {
+    const { b, pessoa, programa, autorizacao } = await banco();
+    const ana = await pessoa("ana");
+    await programa("claude", ha(60 * DIA));
+    await autorizacao(ana, "claude");
+    limpar(b, AGORA);
+    b.run("DELETE FROM oauthConsent");
+    expect(limpar(b, AGORA + DIA).registros).toBe(0);
+    expect(programas(b)).toEqual(["claude"]);
+  });
+
+  test("registro já usado e sem uso nenhum há mais de 180 dias sai, e a linha do rastro sai junto", async () => {
+    const { b, pessoa, programa, autorizacao } = await banco();
+    const ana = await pessoa("ana");
+    await programa("claude", ha(400 * DIA));
+    await autorizacao(ana, "claude");
+    desconectar(b, ana, "claude");
+    const desconectou = (b.query("SELECT quando FROM programa_usado WHERE clientId = 'claude'").get() as { quando: number }).quando;
+    expect(limpar(b, desconectou + 179 * DIA).registros).toBe(0);
+    expect(programas(b)).toEqual(["claude"]);
+    expect(limpar(b, desconectou + 181 * DIA).registros).toBe(1);
     expect(programas(b)).toEqual([]);
+    expect(lista(b, "SELECT clientId FROM programa_usado")).toEqual([]);
+  });
+
+  test("registro em uso conta o tempo sem uso a partir de quando parou, não de quando foi autorizado", async () => {
+    const { b, pessoa, programa, autorizacao } = await banco();
+    const ana = await pessoa("ana");
+    await programa("claude", ha(400 * DIA));
+    await autorizacao(ana, "claude");
+    // Um ano em uso, com a limpeza passando.
+    limpar(b, AGORA);
+    limpar(b, AGORA + 365 * DIA);
+    b.run("DELETE FROM oauthConsent");
+    expect(limpar(b, AGORA + 365 * DIA + 170 * DIA).registros).toBe(0);
+    expect(limpar(b, AGORA + 365 * DIA + 181 * DIA).registros).toBe(1);
+  });
+
+  test("a primeira limpeza depois da mudança semeia o rastro com quem tem autorização ou token; o rastro não guarda pessoa", async () => {
+    const { b, pessoa, programa, autorizacao, renovacao, acesso } = await banco();
+    const ana = await pessoa("ana");
+    for (const nome of ["com-autorizacao", "com-renovacao", "com-acesso", "sem-nada"]) await programa(nome, ha(10 * DIA));
+    await autorizacao(ana, "com-autorizacao");
+    await renovacao(ana, "com-renovacao", daqui(DIA));
+    await acesso(ana, "com-acesso", daqui(60_000));
+    expect(b.query("SELECT name FROM sqlite_master WHERE name = 'programa_usado'").get()).toBeNull();
+    limpar(b, AGORA);
+    expect(lista(b, "SELECT clientId FROM programa_usado")).toEqual(["com-acesso", "com-autorizacao", "com-renovacao"]);
+    expect((b.query("PRAGMA table_info(programa_usado)").all() as Array<{ name: string }>).map((c) => c.name)).toEqual(["clientId", "quando"]);
+    // Anotar de novo não duplica nem faz o instante andar para trás.
+    marcarProgramasUsados(b, AGORA - DIA);
+    expect(b.query("SELECT COUNT(*) AS n, MIN(quando) AS quando FROM programa_usado").get()).toEqual({ n: 3, quando: AGORA });
   });
 
   test("o vínculo do registro com o endereço do MCP sai junto", async () => {
@@ -108,6 +179,26 @@ describe("limpeza de sessões e pendências vencidas", () => {
     await sessao(ana, "valendo", daqui(DIA));
     expect(limpar(b, AGORA).sessoes).toBe(1);
     expect(lista(b, "SELECT token FROM session")).toEqual(["valendo", "vencida-ha-uma-hora"]);
+  });
+
+  test("a contagem é das linhas da própria tabela, mesmo quando a chave estrangeira mexe em outras", async () => {
+    const { b, pessoa, programa, sessao, renovacao, acesso } = await banco();
+    const ana = await pessoa("ana");
+    await programa("claude", ha(10 * DIA));
+    const velha = await sessao(ana, "vencida", ha(2 * DIA));
+    // Três tokens que valem, presos à sessão que vai sair: a chave estrangeira solta os três.
+    const r = await renovacao(ana, "claude", daqui(20 * DIA));
+    await acesso(ana, "claude", daqui(60_000), r.id);
+    await acesso(ana, "claude", daqui(120_000), r.id);
+    b.run("UPDATE oauthRefreshToken SET sessionId = ?", [velha.id]);
+    b.run("UPDATE oauthAccessToken SET sessionId = ?", [velha.id]);
+    // E um token de renovação vencido, com dois de acesso que saem com ele.
+    const vencida = await renovacao(ana, "claude", ha(DIA));
+    await acesso(ana, "claude", daqui(180_000), vencida.id);
+    await acesso(ana, "claude", daqui(240_000), vencida.id);
+    expect(limpar(b, AGORA)).toEqual({ registros: 0, sessoes: 1, pendencias: 0, acessos: 0, renovacoes: 1 });
+    expect(lista(b, "SELECT id FROM oauthRefreshToken")).toEqual([r.id]);
+    expect((b.query("SELECT COUNT(*) AS n FROM oauthAccessToken WHERE sessionId IS NULL").get() as { n: number }).n).toBe(2);
   });
 
   test("pendência vencida sai; a que ainda vale fica", async () => {

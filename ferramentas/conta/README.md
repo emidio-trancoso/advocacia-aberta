@@ -41,8 +41,11 @@ Estão descritas em `src/config.ts`. Na máquina de produção, os segredos fica
   só a impressão).
 
 Na subida e depois uma vez por dia o serviço limpa o que ninguém mais usa: sessões e
-tokens vencidos, códigos vencidos e o registro de assistente com mais de 30 dias que não
-tem autorização nem token de ninguém (ver `src/limpeza.ts`).
+tokens vencidos, códigos vencidos e o registro de assistente com mais de 30 dias que nunca
+teve autorização de ninguém (ver `src/limpeza.ts`). O registro que já foi usado fica,
+mesmo depois de a pessoa desconectar, porque o assistente o guarda e o reusa ao
+reconectar; só sai depois de 180 dias sem uso nenhum. Para isso fica anotado, sem pessoa
+nenhuma, qual registro já foi usado e quando foi visto em uso pela última vez.
 
 Nada do que a pessoa pesquisa passa por este serviço.
 

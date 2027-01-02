@@ -23,6 +23,14 @@ test("limite total segura o disparo em massa", () => {
   expect(limite.permite("mais-uma@exemplo.test", 1000)).toBe(false);
 });
 
+test("envio que falhou não gasta a cota da pessoa", () => {
+  const limite = new LimiteDeEnvio();
+  for (let i = 0; i < MAX_POR_PESSOA * 2; i++) {
+    expect(limite.permite("pessoa@exemplo.test", 1000)).toBe(true);
+    limite.devolver("pessoa+x@exemplo.test");
+  }
+});
+
 async function pedirCodigo(resposta: () => Promise<Response>) {
   const config = lerConfig({
     CONTA_URL: "https://conta.exemplo.test", CONTA_SEGREDO: "x".repeat(32), CONTA_RECURSOS: "https://mcp.exemplo.test/mcp",

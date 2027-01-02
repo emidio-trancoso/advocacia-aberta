@@ -114,7 +114,7 @@ class AvisarSiteTest(ComRepositorio):
     def test_cada_tipo_de_conteudo_avisa_mesmo_gravado_por_outra_maquina(self):
         for arquivo in (
             "base-juridica/resumos.json", "base-juridica/novidades.json", "base-juridica/areas.json",
-            f"{DADOS}/leis_publicadas.json", f"{DADOS}/temas_rg_stf.json", f"{DADOS}/informativo_stf.json",
+            f"{DADOS}/temas_rg_stf.json", f"{DADOS}/informativo_stf.json",
             f"{DADOS}/sumulas_stj.json", f"{DADOS}/sumulas_stf.json", f"{DADOS}/lei_cc.json",
         ):
             with self.subTest(arquivo):
@@ -125,6 +125,13 @@ class AvisarSiteTest(ComRepositorio):
     def test_so_conferencia_ou_nada_novo_nao_avisa(self):
         self.entra_na_main("base-juridica/resumos.json", "2027-01-02T09:00:00Z")
         self.entra_na_main("base-juridica/verificacoes.json", self.DEPOIS)
+        self.entra_na_main(f"{DADOS}/leis_publicadas.json", self.DEPOIS)
+        self.assertEqual(self.avisar(), (0, False))
+
+    def test_copia_rasa_nao_toma_o_commit_da_borda_por_novidade(self):
+        self.entra_na_main("base-juridica/verificacoes.json", self.DEPOIS)
+        git(self.raiz, "clone", "-q", "--depth", "1", f"file://{self.raiz}/origem.git", "rasa")
+        self.aqui = self.raiz / "rasa"
         self.assertEqual(self.avisar(), (0, False))
 
     def test_sem_atualizacao_anterior_avisa(self):

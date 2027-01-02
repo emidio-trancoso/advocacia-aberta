@@ -15,6 +15,9 @@ const HORA_MS = 3_600_000;
 export const MAX_POR_PESSOA = 6;
 export const MAX_NO_TOTAL = 300;
 
+/** "fulano+1@" e "fulano+2@" caem na mesma caixa. */
+const caixa = (email: string): string => email.trim().toLowerCase().replace(/\+[^@]*(?=@)/, "");
+
 /** Conta os envios da última hora, na memória: o serviço é um processo só. */
 export class LimiteDeEnvio {
   private porPessoa = new Map<string, number[]>();
@@ -25,13 +28,17 @@ export class LimiteDeEnvio {
     const recente = (quando: number) => agora - quando < HORA_MS;
     this.todos = this.todos.filter(recente);
     for (const [quem, envios] of this.porPessoa) if (!envios.some(recente)) this.porPessoa.delete(quem);
-    // "fulano+1@" e "fulano+2@" caem na mesma caixa.
-    const pessoa = email.trim().toLowerCase().replace(/\+[^@]*(?=@)/, "");
+    const pessoa = caixa(email);
     const dela = (this.porPessoa.get(pessoa) ?? []).filter(recente);
     if (dela.length >= MAX_POR_PESSOA || this.todos.length >= MAX_NO_TOTAL) return false;
     this.porPessoa.set(pessoa, [...dela, agora]);
     this.todos.push(agora);
     return true;
+  }
+
+  /** O envio falhou: a pessoa não recebeu nada, e a tentativa não conta contra ela. */
+  devolver(email: string): void {
+    this.porPessoa.get(caixa(email))?.pop();
   }
 }
 
@@ -51,6 +58,7 @@ export async function enviarComLimite(limite: LimiteDeEnvio, email: string, envi
     resultado.situacao = "enviado";
   } catch {
     // enviarCodigo já registrou o motivo, sem e-mail nem código.
+    limite.devolver(email);
     resultado.situacao = "falhou";
   }
 }

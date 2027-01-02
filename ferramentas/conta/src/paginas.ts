@@ -159,6 +159,7 @@ const ESTILO = `
   #lista-conexoes button { grid-column: 2; grid-row: 1; min-width: 124px; min-height: 44px; padding: 8px 14px; background: var(--branco); }
   #lista-conexoes button[data-confirmar] { border-color: var(--alerta); color: var(--alerta); font-weight: 600; }
   #aviso-conexoes { margin: 0 20px 20px; color: var(--texto); }
+  #titulo-conexoes:focus { outline: none; }
   #conexoes-vazio { padding: 20px; color: var(--texto-2); }
   #conexoes-vazio p { margin: 0; }
   .vazio { padding: 28px 20px 24px; }

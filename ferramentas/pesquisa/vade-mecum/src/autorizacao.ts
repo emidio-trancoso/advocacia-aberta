@@ -25,7 +25,7 @@
  *   AUTH_JWKS      endereço das chaves públicas (padrão: AUTH_EMISSOR + "/jwks")
  *   AUTH_USERINFO  onde conferir token que não é JWT (padrão: AUTH_EMISSOR + "/oauth2/userinfo")
  *   AUTH_ENSAIO    "1" registra, por requisição, o método, a ferramenta, o cliente e se
- *                  veio token. Nunca o token nem a consulta.
+ *                  veio token, mais os nomes dos campos do pedido. Nunca o token nem a consulta.
  */
 
 import type { IncomingMessage } from "node:http";
@@ -289,6 +289,36 @@ export function metodosDoCorpo(corpo: unknown): string[] {
   return mensagens.flatMap((m) => {
     const metodo = (m as { method?: unknown } | null)?.method;
     return typeof metodo === "string" ? [metodo] : [];
+  });
+}
+
+/**
+ * A forma do pedido, para o registro do ensaio: quem o programa diz ser, a versão do
+ * protocolo e só os NOMES dos campos que vieram. Nunca o valor de um campo, que pode
+ * trazer a consulta ou identificar a pessoa.
+ */
+export function formaDoPedido(corpo: unknown): Record<string, unknown>[] {
+  const nomes = (o: unknown): string[] =>
+    typeof o === "object" && o !== null && !Array.isArray(o) ? Object.keys(o).slice(0, 30).map((n) => n.slice(0, 80)) : [];
+  const mensagens = (Array.isArray(corpo) ? corpo : [corpo]).slice(0, 10);
+  return mensagens.flatMap((m) => {
+    const params = (m as { params?: unknown } | null)?.params as Record<string, unknown> | undefined;
+    if (typeof params !== "object" || params === null) return [];
+    const meta = params._meta as Record<string, unknown> | undefined;
+    const programa = (params.clientInfo ?? meta?.["io.modelcontextprotocol/clientInfo"]) as
+      | { name?: unknown; version?: unknown }
+      | undefined;
+    const curto = (v: unknown) => (typeof v === "string" ? v.slice(0, 60) : undefined);
+    return [
+      {
+        programa: curto(programa?.name),
+        versao: curto(programa?.version),
+        protocolo: curto(params.protocolVersion),
+        campos: nomes(params),
+        meta: nomes(meta),
+        capacidades: nomes(params.capabilities),
+      },
+    ];
   });
 }
 

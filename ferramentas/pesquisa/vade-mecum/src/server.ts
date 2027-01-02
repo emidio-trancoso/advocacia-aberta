@@ -21,6 +21,7 @@ import { contador, contextoDaConta, diaDe, type ContextoDeUso } from "./telemetr
 import { remessa } from "./remessa-de-uso.js";
 import type { ConfigDeLogin } from "./autorizacao.js";
 import { ferramentaMinhaConta, pessoaDe, responderMinhaConta } from "./conta.js";
+import { respostaDoRecado } from "./cadastro-antigo.js";
 
 import {
   buscarSumulasAmpliado,
@@ -157,10 +158,13 @@ function facetaDoCatalogo(
 /** O que muda de uma implantação para outra. Sem `login`, as ferramentas de conta não existem. */
 export interface OpcoesDoServidor {
   readonly login?: ConfigDeLogin | null;
+  /** Com ele, nenhuma ferramenta pesquisa: todas respondem este texto (cadastro-antigo.ts). */
+  readonly recado?: string;
 }
 
 export function buildServer(contexto?: ContextoDeUso, opcoes?: OpcoesDoServidor): Server {
   const login = opcoes?.login ?? null;
+  const recado = opcoes?.recado;
   const server = new Server(
     {
       // `name` é o identificador programático e não muda: clientes já conectados
@@ -173,7 +177,7 @@ export function buildServer(contexto?: ContextoDeUso, opcoes?: OpcoesDoServidor)
       websiteUrl: "https://advocaciaaberta.org",
       icons: ICONES_DA_MARCA,
     },
-    { capabilities: { tools: {} }, instructions: INSTRUCOES }
+    { capabilities: { tools: {} }, instructions: recado ?? INSTRUCOES }
   );
 
   server.setRequestHandler(ListToolsRequestSchema, async () => {
@@ -666,6 +670,8 @@ Use antes de concluir que algo "não existe": resultado vazio pode ser lacuna de
   };
 
   server.setRequestHandler(CallToolRequestSchema, async (request, extra) => {
+    // Cadastro anterior ao login: nada é pesquisado, e por isso nada entra na contagem.
+    if (recado) return respostaDoRecado(recado);
     // Ferramenta de conta não é pesquisa: responde antes da contagem de uso, que só
     // conhece as ferramentas do catálogo.
     if (login && request.params.name === "minha_conta") {

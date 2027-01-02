@@ -60,8 +60,7 @@ reiniciar_conta() {
   # antigo) ou o serviço não voltar, fica o aviso: nada do que já funcionava depende disto.
   if ( cd "$REPO/ferramentas/conta" && "$BUN" install --frozen-lockfile ) >/dev/null 2>&1 \
     && sudo -n systemctl restart conta 2>/dev/null; then
-    local i
-    for i in $(seq 1 30); do
+    for _ in $(seq 1 30); do
       if curl -fsS -m 3 -o /dev/null http://127.0.0.1:3010/saude; then
         log "serviço de conta reiniciado com o código novo."
         return 0

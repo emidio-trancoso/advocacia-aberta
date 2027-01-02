@@ -34,6 +34,21 @@ export function apagadasRecentes(banco: Database, agora: number = Date.now()): s
   return banco.query<{ id: string }, []>("SELECT id FROM conta_apagada").all().map((l) => l.id);
 }
 
+/** Apagar a conta pede login feito há menos que isto. */
+export const LOGIN_RECENTE_MS = 15 * 60 * 1000;
+
+/**
+ * Se a sessão nasceu de um login recente. O instante é o da criação da sessão: a
+ * biblioteca cria uma sessão nova a cada login e, ao renovar a validade de uma que já
+ * existe, muda só o vencimento e a data de atualização. É o mesmo campo que ela própria
+ * usa para decidir se uma sessão é recente. Sem data legível, não é recente.
+ */
+export function loginRecente(criadaEm: unknown, agora: number = Date.now()): boolean {
+  if (criadaEm === null || criadaEm === undefined || criadaEm === "") return false;
+  const quando = criadaEm instanceof Date ? criadaEm.getTime() : new Date(typeof criadaEm === "number" || typeof criadaEm === "string" ? criadaEm : Number.NaN).getTime();
+  return Number.isFinite(quando) && agora - quando < LOGIN_RECENTE_MS;
+}
+
 export function apagarConta(banco: Database, userId: string, agora: number = Date.now()): { apagou: boolean; tabelas: string[] } {
   const pessoa = banco.query<{ email: string }, [string]>("SELECT email FROM user WHERE id = ?").get(userId);
   if (!pessoa) return { apagou: false, tabelas: [] };

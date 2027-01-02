@@ -1,7 +1,8 @@
 import { Database } from "bun:sqlite";
 import { describe, expect, test } from "bun:test";
 import { prepararAceites, registrarAceites } from "./aceites";
-import { apagadasRecentes, apagarConta, prepararApagadas } from "./apagar";
+import { apagadasRecentes, apagarConta, LOGIN_RECENTE_MS, loginRecente, prepararApagadas } from "./apagar";
+import { paginaConta } from "./paginas";
 import { prepararUso, registrarUso, resumoDoUso } from "./uso";
 
 function banco(): Database {
@@ -83,5 +84,38 @@ describe("apagar a conta", () => {
     expect((b.query("PRAGMA table_info(conta_apagada)").all() as { name: string }[]).map((c) => c.name)).toEqual(["id", "quando"]);
     expect(apagadasRecentes(b, t0 + 66 * 60 * 1000)).toEqual([]);
     expect((b.query("SELECT COUNT(*) AS n FROM conta_apagada").get() as { n: number }).n).toBe(0);
+  });
+});
+
+describe("apagar só com login recente", () => {
+  const AGORA = Date.parse("2027-03-01T12:00:00Z");
+  const ha = (ms: number) => new Date(AGORA - ms);
+
+  test("sessão criada há menos de 15 minutos vale; a mais velha, não", () => {
+    expect(LOGIN_RECENTE_MS).toBe(15 * 60 * 1000);
+    expect(loginRecente(ha(0), AGORA)).toBe(true);
+    expect(loginRecente(ha(14 * 60 * 1000 + 59_000), AGORA)).toBe(true);
+    expect(loginRecente(ha(15 * 60 * 1000), AGORA)).toBe(false);
+    expect(loginRecente(ha(7 * 86_400_000), AGORA)).toBe(false);
+  });
+
+  test("a data vale como a biblioteca a entrega (objeto) e como fica no banco (texto ISO ou número)", () => {
+    const recente = ha(60_000);
+    const velha = ha(3_600_000);
+    expect(loginRecente(recente.toISOString(), AGORA)).toBe(true);
+    expect(loginRecente(recente.getTime(), AGORA)).toBe(true);
+    expect(loginRecente(velha.toISOString(), AGORA)).toBe(false);
+    expect(loginRecente(velha.getTime(), AGORA)).toBe(false);
+  });
+
+  test("sem data legível não é login recente", () => {
+    for (const valor of [null, undefined, "", "ontem", Number.NaN, {}, new Date("x")]) expect(loginRecente(valor, AGORA)).toBe(false);
+  });
+
+  test("a página da conta leva a frase do login antigo no aviso do diálogo de apagar", () => {
+    const b = banco();
+    const html = paginaConta({ email: "ana@exemplo.test", aceites: { boletim: false, contato_apolus: false }, uso: resumoDoUso(b, "ana"), conexoes: [] });
+    const frase = /<div id="aviso-apagar"[^>]*\sdata-login-antigo="([^"]*)"/.exec(html)?.[1] ?? "";
+    expect(frase.trim()).not.toBe("");
   });
 });

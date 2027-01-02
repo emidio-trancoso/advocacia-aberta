@@ -40,4 +40,14 @@ Estão descritas em `src/config.ts`. Na máquina de produção, os segredos fica
 - o que o login precisa para funcionar: sessões, programas registrados e tokens (estes,
   só a impressão).
 
+Na subida e depois uma vez por dia o serviço limpa o que ninguém mais usa: sessões e
+tokens vencidos, códigos vencidos e o registro de assistente com mais de 30 dias que não
+tem autorização nem token de ninguém (ver `src/limpeza.ts`).
+
 Nada do que a pessoa pesquisa passa por este serviço.
+
+## Conferir se está de pé
+
+`/saude` responde `{"status":"ok","service":"conta"}` quando o banco responde a uma leitura
+e as chaves que assinam os tokens existem. Fora disso responde 503 com
+`{"status":"falha","motivo":"banco"}` ou `"chaves"`.

@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import type { Ator } from "./identidade.js";
+import { atorDaConta, type Ator } from "./identidade.js";
 import { JANELA_MS, LimiteDeTaxa } from "./limite.js";
 
 const comIdentificador = (subject: string): Ator => ({
@@ -213,4 +213,38 @@ test("a limpeza tira a chave parada e deixa a que teve requisição na última j
   avancar(30_000);
   l.limpar();
   expect(l.chaves).toBe(0);
+});
+
+// ── Quem entrou com a conta ──────────────────────────────────────────────────
+
+const daConta = (sub: string, cliente = "claude.ai") => atorDaConta(sub, cliente);
+
+test("a conta é a chave: trocar de IP ou de assistente não abre cota nova", () => {
+  const { l } = limite(3, 10);
+  const vereditos = [
+    l.conferir(daConta("pessoa-1", "claude.ai"), "203.0.113.7"),
+    l.conferir(daConta("pessoa-1", "ChatGPT"), "198.51.100.9"),
+    l.conferir(daConta("pessoa-1", "Claude Code"), "192.0.2.44"),
+    l.conferir(daConta("pessoa-1", "Codex"), "2001:db8::1"),
+    l.conferir(daConta("pessoa-1", "claude.ai"), "203.0.113.8"),
+  ];
+  expect(vereditos.map((v) => v.excedeu)).toEqual([false, false, false, true, true]);
+  expect(vereditos[3]!.motivo).toBe("ator");
+  // Uma chave só, a da conta: nenhuma por IP.
+  expect(l.chaves).toBe(1);
+});
+
+test("contas diferentes no mesmo IP não dividem cota, nem esbarram no teto do IP", () => {
+  // O teto do IP é 4: com ele valendo para a conta, a quinta requisição já pararia.
+  const { l } = limite(3, 4);
+  const vereditos = ["a", "b", "c", "d"].flatMap((sub) => [1, 2, 3].map(() => l.conferir(daConta(sub), "203.0.113.7")));
+  expect(vereditos.every((v) => !v.excedeu)).toBe(true);
+  expect(l.conferir(daConta("a"), "203.0.113.7").excedeu).toBe(true);
+  expect(l.conferir(daConta("e"), "203.0.113.7").excedeu).toBe(false);
+});
+
+test("a cota da conta não se mistura com a do IP de quem não entrou", () => {
+  const { l } = limite(2, 10);
+  for (let i = 0; i < 3; i++) l.conferir(semIdentificador("203.0.113.7"), "203.0.113.7");
+  expect(l.conferir(daConta("pessoa-1"), "203.0.113.7").excedeu).toBe(false);
 });

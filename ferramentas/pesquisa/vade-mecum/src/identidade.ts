@@ -14,6 +14,9 @@
  * Consequência prática, que não dá para contornar do lado do servidor: um consumo
  * excessivo vindo do claude.ai é atribuível a uma sessão, nunca a uma pessoa.
  *
+ * Com login, quem entrou é a conta (`atorDaConta`): o token foi conferido, e a conta é a
+ * mesma pessoa em qualquer programa e de qualquer rede.
+ *
  * A chave completa (IP ou identificador da OpenAI) só existe em memória, para o limite
  * de taxa. Nada a grava como veio: a telemetria (telemetria.ts) guarda a faixa do IP e
  * um resumo do identificador, e o log de acesso do Caddy mascara os dois.
@@ -25,7 +28,7 @@ export interface Ator {
   /** Chave de agrupamento e de rate limit. Ex.: "openai:v1/FGIA…" ou "ip:203.0.113.7". */
   readonly chave: string;
   /** De onde veio a identidade, para o relatório saber o que a chave vale. */
-  readonly origem: "openai-subject" | "ip";
+  readonly origem: "openai-subject" | "ip" | "conta";
   /** Família do cliente, para leitura humana. */
   readonly cliente: string;
   /** true quando a chave identifica uma pessoa; false quando identifica só uma origem de rede. */
@@ -45,6 +48,14 @@ export function familiaDoCliente(userAgent: string): string {
   if (ua.includes("claude-code")) return "Claude Code";
   if (ua === "") return "(sem identificação)";
   return "outro";
+}
+
+/**
+ * O ator de quem entrou com a conta. Só depois de o token ser conferido: o identificador
+ * vem do emissor, não de um cabeçalho que quem chama escreve.
+ */
+export function atorDaConta(sub: string, cliente: string): Ator {
+  return { chave: `conta:${sub}`, origem: "conta", cliente, identificaPessoa: true };
 }
 
 /**

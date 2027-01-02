@@ -3,13 +3,18 @@
  *
  * A primeira é por ATOR. Por IP, todos os usuários do claude.ai cairiam no mesmo balde,
  * porque chegam pelo mesmo endereço da Anthropic: um usuário pesado consumiria a cota de
- * todos. Quando o cliente identifica o usuário (hoje só o ChatGPT/Codex, pelo
- * X-Openai-Subject), a cota vale por pessoa; nos demais casos a chave é o IP.
+ * todos. Quem entrou com a conta é contado pela conta, de qualquer rede e em qualquer
+ * programa: trocar de IP ou de assistente não abre cota nova, e duas contas que chegam
+ * pelo mesmo endereço não dividem uma cota só. Sem login, quando o cliente identifica o
+ * usuário (hoje só o ChatGPT/Codex, pelo X-Openai-Subject), a cota vale por pessoa; nos
+ * demais casos a chave é o IP.
  *
- * A segunda é por ORIGEM DE REDE, e só conta quem chega com identificador. O cabeçalho é
- * escrito por quem chama: sem ela, trocar o identificador a cada requisição abriria uma
- * cota nova a cada vez, e o limite por ator não limitaria nada. O teto dela é mais alto
- * que o do ator, porque um mesmo endereço da OpenAI pode trazer várias pessoas.
+ * A segunda é por ORIGEM DE REDE, e só conta quem chega com identificador escrito por quem
+ * chama (o cabeçalho da OpenAI): sem ela, trocar o identificador a cada requisição abriria
+ * uma cota nova a cada vez, e o limite por ator não limitaria nada. O teto dela é mais
+ * alto que o do ator, porque um mesmo endereço da OpenAI pode trazer várias pessoas. A
+ * conta não entra nessa contagem: o identificador dela vem de um token conferido, e não
+ * dá para inventar um a cada requisição.
  *
  * Um mesmo IP ainda soma as duas cotas se alternar entre mandar e não mandar o
  * identificador: o teto de origem mais a cota do IP sem identificador.
@@ -74,8 +79,9 @@ export class LimiteDeTaxa {
   conferir(ator: Ator, ip: string): Veredito {
     const agora = this.relogio();
     // Quem não manda identificador já tem o IP como chave do ator: contar de novo seria
-    // a mesma janela com outro nome.
-    const origem = ator.origem !== "ip" ? chaveCurta(`origem:${ip}`) : undefined;
+    // a mesma janela com outro nome. E a conta não se forja: o teto do IP é para o
+    // identificador que quem chama escreve.
+    const origem = ator.origem === "openai-subject" ? chaveCurta(`origem:${ip}`) : undefined;
 
     // Teto do IP já cheio: recusa antes de criar a chave do ator. Com o teto a partir de
     // 1, janela cheia quer dizer que a chave do IP já existe, e a recusa não cria chave.

@@ -33,10 +33,12 @@ describe("remessa do uso por conta", () => {
     remessa.anotar("a", "2027-01-02", "buscar_sumula", "Claude");
     expect(await remessa.enviar()).toBe(false);
     remessa.anotar("a", "2027-01-02", "buscar_sumula", "Claude");
-    expect(remessa.quantas).toBe(1);
+    // O lote que falhou espera intacto; a chamada nova vai num lote seguinte.
+    expect(remessa.quantas).toBe(2);
     no_ar = true;
     expect(await remessa.enviar()).toBe(true);
-    expect(recebidas).toEqual([expect.objectContaining({ chamadas: 2 })]);
+    expect(recebidas).toEqual([expect.objectContaining({ chamadas: 1 }), expect.objectContaining({ chamadas: 1 })]);
+    expect(remessa.quantas).toBe(0);
   });
 
   test("resposta de erro também devolve o lote para a fila", async () => {
@@ -75,6 +77,50 @@ describe("remessa do uso por conta", () => {
     await fim;
     expect(lotes).toEqual([1, 1]);
     expect(remessa.quantas).toBe(0);
+  });
+
+  test("pergunta pelas apagadas mesmo sem uso, manda o segredo, e esquece a conta depois de 65 minutos", async () => {
+    let relogio = 1_000_000;
+    const pedidos: { linhas: number; segredo: string | undefined }[] = [];
+    const remessa = new RemessaDeUso(
+      "http://127.0.0.1:1/interno/uso",
+      async (_e, init) => {
+        pedidos.push({ linhas: (JSON.parse(String(init.body)).linhas as unknown[]).length, segredo: (init.headers as Record<string, string>)["x-aa-interno"] });
+        return { ok: true, json: async () => ({ ok: true, linhas: 0, desconhecidas: [], apagadas: ["foi"] }) };
+      },
+      undefined,
+      "segredo-de-teste",
+      () => relogio,
+    );
+    expect(await remessa.enviar()).toBe(true);
+    expect(pedidos).toEqual([]);
+    expect(await remessa.enviar(true)).toBe(true);
+    expect(pedidos).toEqual([{ linhas: 0, segredo: "segredo-de-teste" }]);
+    expect(remessa.apagada("foi")).toBe(true);
+    relogio += 64 * 60 * 1000;
+    expect(remessa.apagada("foi")).toBe(true);
+    relogio += 2 * 60 * 1000;
+    expect(remessa.apagada("foi")).toBe(false);
+  });
+
+  test("o lote que não foi confirmado é repetido igual, com o mesmo identificador", async () => {
+    const vistos: { lote: string; linhas: number }[] = [];
+    let falhar = true;
+    const remessa = new RemessaDeUso("http://127.0.0.1:1/interno/uso", async (_e, init) => {
+      const corpo = JSON.parse(String(init.body)) as { lote: string; linhas: unknown[] };
+      vistos.push({ lote: corpo.lote, linhas: corpo.linhas.length });
+      // O serviço gravou, mas a resposta se perdeu.
+      if (falhar) throw new Error("resposta perdida");
+      return { ok: true };
+    });
+    remessa.anotar("a", "2027-01-02", "buscar_sumula", "Claude");
+    expect(await remessa.enviar()).toBe(false);
+    remessa.anotar("a", "2027-01-02", "buscar_tese", "Claude");
+    falhar = false;
+    expect(await remessa.enviar()).toBe(true);
+    expect(vistos.map((v) => v.linhas)).toEqual([1, 1, 1]);
+    expect(vistos[1]!.lote).toBe(vistos[0]!.lote);
+    expect(vistos[2]!.lote).not.toBe(vistos[0]!.lote);
   });
 
   test("teto de linhas pendentes", () => {

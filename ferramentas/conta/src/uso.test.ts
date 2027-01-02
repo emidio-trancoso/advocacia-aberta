@@ -63,6 +63,31 @@ describe("uso por conta", () => {
     prepararUso(b);
     const linha = (conta: string, ferramenta: string) => ({ conta, dia: "2027-01-02", ferramenta, programa: "Claude", chamadas: 1 });
     const resultado = somarUso(b, [linha("ana", "buscar_sumula"), linha("foi", "buscar_sumula"), linha("foi", "buscar_tese")]);
-    expect(resultado).toEqual({ entraram: 1, desconhecidas: ["foi"] });
+    expect(resultado).toMatchObject({ entraram: 1, desconhecidas: ["foi"], recusadas: 0, repetido: false });
+  });
+
+  test("dia que não existe e linha com chamadas demais não entram; nome de programa comprido é cortado", () => {
+    const b = new Database(":memory:");
+    b.run("CREATE TABLE user (id TEXT PRIMARY KEY, email TEXT)");
+    b.run("INSERT INTO user VALUES ('ana', 'ana@exemplo.test')");
+    prepararUso(b);
+    const linha = (dia: string, chamadas: number, programa = "Claude") => ({ conta: "ana", dia, ferramenta: "buscar_sumula", programa, chamadas });
+    expect(somarUso(b, [linha("2027-99-99", 1), linha("2027-02-30", 1), linha("2027-01-02", 20_001)]).entraram).toBe(0);
+    expect(somarUso(b, [linha("2027-01-02", 2, "p".repeat(200))]).entraram).toBe(1);
+    expect((b.query("SELECT length(programa) AS n FROM uso").get() as { n: number }).n).toBe(60);
+  });
+
+  test("lote repetido não soma de novo; lote vazio não deixa marca", () => {
+    const b = new Database(":memory:");
+    b.run("CREATE TABLE user (id TEXT PRIMARY KEY, email TEXT)");
+    b.run("INSERT INTO user VALUES ('ana', 'ana@exemplo.test')");
+    prepararUso(b);
+    const linhas = [{ conta: "ana", dia: "2027-01-02", ferramenta: "buscar_sumula", programa: "Claude", chamadas: 3 }, { conta: "foi", dia: "2027-01-02", ferramenta: "buscar_sumula", programa: "Claude", chamadas: 1 }];
+    expect(somarUso(b, linhas, "lote-0001")).toMatchObject({ entraram: 1, repetido: false, desconhecidas: ["foi"] });
+    expect(somarUso(b, linhas, "lote-0001")).toMatchObject({ entraram: 0, repetido: true, desconhecidas: ["foi"] });
+    expect(somarUso(b, linhas, "lote-0002")).toMatchObject({ entraram: 1, repetido: false });
+    expect(resumoDoUso(b, "ana").total).toBe(6);
+    somarUso(b, [], "lote-vazio");
+    expect((b.query("SELECT COUNT(*) AS n FROM uso_lote").get() as { n: number }).n).toBe(2);
   });
 });

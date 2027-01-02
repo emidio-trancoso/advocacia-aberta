@@ -53,6 +53,27 @@ reiniciar_e_conferir() {
   "$REPO/$PASTA/conferir.sh" "$BASE" "$ESPERA" || return 1
 }
 
+reiniciar_conta() {
+  # O conector e o serviço de conta andam juntos: o conector novo entrega a contagem de uso
+  # a uma rota que o serviço de conta antigo não tem. Por isso o serviço de conta reinicia
+  # aqui, logo depois do conector. Se a máquina ainda não dá essa permissão (montar.sh
+  # antigo) ou o serviço não voltar, fica o aviso: nada do que já funcionava depende disto.
+  if ( cd "$REPO/ferramentas/conta" && "$BUN" install --frozen-lockfile ) >/dev/null 2>&1 \
+    && sudo -n systemctl restart conta 2>/dev/null; then
+    local i
+    for i in $(seq 1 30); do
+      if curl -fsS -m 3 -o /dev/null http://127.0.0.1:3010/saude; then
+        log "serviço de conta reiniciado com o código novo."
+        return 0
+      fi
+      sleep 1
+    done
+    log "ERRO: o serviço de conta foi reiniciado e não respondeu em 30 s. Veja: journalctl -u conta -n 50" >&2
+    return 0
+  fi
+  log "ATENÇÃO: o serviço de conta (ferramentas/conta) mudou e não pôde ser reiniciado daqui. Só vale depois de: sudo bash $REPO/$PASTA/montar.sh"
+}
+
 # O que mudou entre o commit no ar e o da main. Preenchidas em principal().
 local_sha="" remoto_sha=""
 mudou_motor="" mudou_deps="" mudou_caddy="" mudou_unidades="" mudou_conta=""
@@ -179,7 +200,7 @@ principal() {
   # Os curingas vão entre aspas: quem os resolve é o git, nos dois commits, e não o shell.
   git diff --quiet "$local_sha" "$remoto_sha" -- "$PASTA/*.service" "$PASTA/*.timer" \
     "$PASTA/journald-retencao.conf" "$PASTA/versoes.env" "$PASTA/montar.sh" || mudou_unidades="sim"
-  # O serviço de conta (login) não é reiniciado por esta rotina: quem o põe no ar é o montar.sh.
+  # O serviço de conta (login) é reiniciado no fim, se o código dele mudou (ver reiniciar_conta).
   git diff --quiet "$local_sha" "$remoto_sha" -- "ferramentas/conta" || mudou_conta="sim"
 
   if ! git merge --ff-only FETCH_HEAD >/dev/null 2>&1; then
@@ -190,14 +211,12 @@ principal() {
   # A ponta da branch já não é o commit recusado: a anotação perde o sentido.
   rm -f "$ESTADO/recusado"
 
-  if [ -n "$mudou_conta" ]; then
-    log "ATENÇÃO: o serviço de conta (ferramentas/conta) mudou. Só vale depois de: sudo bash $REPO/$PASTA/montar.sh"
-  fi
   if [ -n "$mudou_unidades" ]; then
     log "ATENÇÃO: unidades, versões ou o montar.sh mudaram. Só valem depois de: sudo bash $REPO/$PASTA/montar.sh"
   fi
 
   if aplicar; then
+    if [ -n "$mudou_conta" ]; then reiniciar_conta; fi
     if [ -n "$mudou_motor" ]; then
       log "OK: $SERVICE atende em ${remoto_sha:0:8}"
     else

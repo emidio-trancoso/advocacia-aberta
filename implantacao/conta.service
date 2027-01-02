@@ -17,6 +17,8 @@ Environment=CONTA_RECURSOS=https://mcp.advocaciaaberta.org/mcp
 # Segredos, fora do repositório (dono root, modo 600):
 #   CONTA_SEGREDO, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, RESEND_API_KEY
 EnvironmentFile=/etc/advocacia/conta.env
+# Segredo da rota interna por onde o conector entrega a contagem de uso (gerado pelo montar.sh).
+EnvironmentFile=-/etc/advocacia/interno.env
 ExecStart=/srv/advocacia/.bun/bin/bun run src/servidor.ts
 Restart=on-failure
 RestartSec=3

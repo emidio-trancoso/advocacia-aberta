@@ -1,7 +1,7 @@
 import { Database } from "bun:sqlite";
 import { describe, expect, test } from "bun:test";
 import { prepararAceites, registrarAceites } from "./aceites";
-import { apagarConta } from "./apagar";
+import { apagadasRecentes, apagarConta, prepararApagadas } from "./apagar";
 import { prepararUso, registrarUso, resumoDoUso } from "./uso";
 
 function banco(): Database {
@@ -17,6 +17,7 @@ function banco(): Database {
   b.run("CREATE TABLE tabela_futura (id TEXT PRIMARY KEY, user_id TEXT, coisa TEXT)");
   prepararAceites(b);
   prepararUso(b);
+  prepararApagadas(b);
   for (const [id, email] of [["ana", "ana@exemplo.test"], ["bia", "bia@exemplo.test"]] as const) {
     b.run("INSERT INTO user VALUES (?, ?)", [id, email]);
     b.run("INSERT INTO session VALUES (?, ?)", [`s-${id}`, id]);
@@ -72,5 +73,15 @@ describe("apagar a conta", () => {
     apagarConta(b, "ana");
     const sobrou = (b.query("SELECT id FROM verification ORDER BY id").all() as { id: string }[]).map((l) => l.id);
     expect(sobrou).toEqual(["cod-bia", "v-bia", "v-joana"]);
+  });
+
+  test("a conta apagada fica na lista curta por pouco mais de uma hora, só com o identificador", () => {
+    const b = banco();
+    const t0 = Date.UTC(2027, 0, 2, 12, 0, 0);
+    apagarConta(b, "ana", t0);
+    expect(apagadasRecentes(b, t0 + 64 * 60 * 1000)).toEqual(["ana"]);
+    expect((b.query("PRAGMA table_info(conta_apagada)").all() as { name: string }[]).map((c) => c.name)).toEqual(["id", "quando"]);
+    expect(apagadasRecentes(b, t0 + 66 * 60 * 1000)).toEqual([]);
+    expect((b.query("SELECT COUNT(*) AS n FROM conta_apagada").get() as { n: number }).n).toBe(0);
   });
 });

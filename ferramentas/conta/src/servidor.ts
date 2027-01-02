@@ -19,7 +19,8 @@ import { getMigrations } from "better-auth/db/migration";
 import { oauthProviderAuthServerMetadata, oauthProviderOpenIdConfigMetadata } from "@better-auth/oauth-provider";
 import { criarAuth } from "./auth";
 import { estadoDosAceites, prepararAceites, registrarAceites } from "./aceites";
-import { apagarConta } from "./apagar";
+import { timingSafeEqual } from "node:crypto";
+import { apagadasRecentes, apagarConta, prepararApagadas } from "./apagar";
 import { prepararUso, somarUso, resumoDoUso } from "./uso";
 import { lerConfig } from "./config";
 import { paginaAutorizar, paginaConectado, paginaConta, paginaContaApagada, paginaEntrar, paginaNaoEntrou } from "./paginas";
@@ -36,6 +37,7 @@ const { runMigrations } = await getMigrations(auth.options);
 await runMigrations();
 prepararAceites(banco);
 prepararUso(banco);
+prepararApagadas(banco);
 
 // O código das telas é empacotado uma vez, na subida.
 const pacote = await Bun.build({ entrypoints: [new URL("./cliente.ts", import.meta.url).pathname], target: "browser", minify: true });
@@ -205,10 +207,22 @@ const servidor = Bun.serve({
       if (!local || req.headers.has("x-forwarded-for") || req.headers.has("x-forwarded-host")) {
         return new Response("Não encontrado", { status: 404 });
       }
-      const corpo = (await req.json().catch(() => null)) as { linhas?: unknown } | null;
+      // Segredo que só o conector e este serviço conhecem (montar.sh o gera): sem ele, outro
+      // processo da máquina poderia gravar uso em nome de qualquer conta. Em produção é
+      // obrigatório; fora dela, sem segredo configurado, vale só a origem local.
+      const segredo = process.env.AA_SEGREDO_INTERNO?.trim() ?? "";
+      const recebido = req.headers.get("x-aa-interno") ?? "";
+      // O tamanho comparado é o dos bytes: timingSafeEqual lança com tamanhos diferentes.
+      const [a, b] = [Buffer.from(recebido), Buffer.from(segredo)];
+      const confere = segredo !== "" && a.length === b.length && timingSafeEqual(a, b);
+      if (segredo === "" ? process.env.NODE_ENV === "production" : !confere) {
+        return new Response("Não encontrado", { status: 404 });
+      }
+      const corpo = (await req.json().catch(() => null)) as { linhas?: unknown; lote?: unknown } | null;
       if (!corpo || !Array.isArray(corpo.linhas)) return Response.json({ erro: "corpo inválido" }, { status: 400 });
-      const { entraram, desconhecidas } = somarUso(banco, corpo.linhas);
-      return Response.json({ ok: true, linhas: entraram, desconhecidas });
+      const { entraram, desconhecidas, recusadas, repetido } = somarUso(banco, corpo.linhas, typeof corpo.lote === "string" ? corpo.lote : undefined);
+      if (recusadas > 0) console.log(JSON.stringify({ evento: "uso_recusado", ts: new Date().toISOString(), linhas: recusadas }));
+      return Response.json({ ok: true, linhas: entraram, desconhecidas, recusadas, repetido, apagadas: apagadasRecentes(banco) });
     }
 
     return new Response("Não encontrado", { status: 404 });

@@ -35,9 +35,24 @@ export function prepararUso(banco: Database): void {
     chamadas INTEGER NOT NULL,
     PRIMARY KEY (user_id, dia, ferramenta, programa)
   )`);
+  // Lotes já somados, pelo identificador que o conector manda. Um lote repetido (a resposta
+  // se perdeu e o conector tentou de novo) é reconhecido aqui e não soma outra vez.
+  banco.run("CREATE TABLE IF NOT EXISTS uso_lote (id TEXT PRIMARY KEY, quando INTEGER NOT NULL)");
 }
 
+/** Por quanto tempo o identificador de um lote é lembrado. O conector repete em minutos. */
+const GUARDA_DO_LOTE_MS = 7 * 24 * 60 * 60 * 1000;
+
 const DIA = /^\d{4}-\d{2}-\d{2}$/;
+/** Dia que existe no calendário: "2027-02-30" tem o formato e não é um dia. */
+const diaExiste = (dia: string): boolean => {
+  if (!DIA.test(dia)) return false;
+  const data = new Date(`${dia}T00:00:00Z`);
+  return !Number.isNaN(data.getTime()) && data.toISOString().slice(0, 10) === dia;
+};
+/** Teto de chamadas numa linha. Uma conta não faz mais que isto num dia, numa ferramenta. */
+const MAX_CHAMADAS_POR_LINHA = 20_000;
+const MAX_PROGRAMA = 60;
 // Nome de ferramenta do catálogo do conector: minúsculas e sublinhado.
 const FERRAMENTA = /^[a-z][a-z_]{1,39}$/;
 const MAX_LINHAS_POR_LOTE = 50_000;
@@ -47,10 +62,10 @@ function linhaValida(linha: unknown): linha is LinhaDeUso {
   const l = linha as Record<string, unknown>;
   return (
     typeof l.conta === "string" && l.conta.length > 0 && l.conta.length <= 64 &&
-    typeof l.dia === "string" && DIA.test(l.dia) &&
+    typeof l.dia === "string" && diaExiste(l.dia) &&
     typeof l.ferramenta === "string" && FERRAMENTA.test(l.ferramenta) &&
-    typeof l.programa === "string" && l.programa.length <= 60 &&
-    typeof l.chamadas === "number" && Number.isInteger(l.chamadas) && l.chamadas > 0 && l.chamadas <= 1_000_000
+    typeof l.programa === "string" &&
+    typeof l.chamadas === "number" && Number.isInteger(l.chamadas) && l.chamadas > 0 && l.chamadas <= MAX_CHAMADAS_POR_LINHA
   );
 }
 
@@ -64,9 +79,19 @@ export function registrarUso(banco: Database, linhas: unknown): number {
 }
 
 /** O mesmo, dizendo também quais contas do lote não existem: o conector para de aceitar o token delas. */
-export function somarUso(banco: Database, linhas: unknown): { entraram: number; desconhecidas: string[] } {
+export function somarUso(
+  banco: Database,
+  linhas: unknown,
+  lote?: string,
+  agora: number = Date.now(),
+): { entraram: number; desconhecidas: string[]; recusadas: number; repetido: boolean } {
   const desconhecidas = new Set<string>();
-  if (!Array.isArray(linhas) || linhas.length > MAX_LINHAS_POR_LOTE) return { entraram: 0, desconhecidas: [] };
+  if (!Array.isArray(linhas) || linhas.length > MAX_LINHAS_POR_LOTE) {
+    return { entraram: 0, desconhecidas: [], recusadas: Array.isArray(linhas) ? linhas.length : 0, repetido: false };
+  }
+  const idDoLote = typeof lote === "string" && /^[A-Za-z0-9-]{8,64}$/.test(lote) ? lote : null;
+  let recusadas = 0;
+  let repetido = false;
   const existe = banco.prepare<{ n: number }, [string]>("SELECT 1 AS n FROM user WHERE id = ?");
   const somar = banco.prepare(
     `INSERT INTO uso (user_id, dia, ferramenta, programa, chamadas) VALUES (?, ?, ?, ?, ?)
@@ -74,17 +99,29 @@ export function somarUso(banco: Database, linhas: unknown): { entraram: number; 
   );
   let entraram = 0;
   banco.transaction(() => {
+    // Lote sem linhas é só a pergunta do conector pelas contas apagadas: não deixa marca.
+    if (idDoLote && linhas.length > 0) {
+      banco.run("DELETE FROM uso_lote WHERE quando < ?", [agora - GUARDA_DO_LOTE_MS]);
+      // A marca do lote e a soma entram na mesma transação: ou as duas, ou nenhuma.
+      const novo = banco.run("INSERT OR IGNORE INTO uso_lote (id, quando) VALUES (?, ?)", [idDoLote, agora]);
+      if (novo.changes === 0) repetido = true;
+    }
     for (const linha of linhas) {
-      if (!linhaValida(linha)) continue;
+      if (!linhaValida(linha)) {
+        recusadas += 1;
+        continue;
+      }
       if (!existe.get(linha.conta)) {
         desconhecidas.add(linha.conta);
         continue;
       }
-      somar.run(linha.conta, linha.dia, linha.ferramenta, linha.programa.trim() || "(sem identificação)", linha.chamadas);
+      // Lote repetido: as contas que não existem ainda são devolvidas, mas nada é somado.
+      if (repetido) continue;
+      somar.run(linha.conta, linha.dia, linha.ferramenta, linha.programa.trim().slice(0, MAX_PROGRAMA) || "(sem identificação)", linha.chamadas);
       entraram += 1;
     }
   })();
-  return { entraram, desconhecidas: [...desconhecidas] };
+  return { entraram, desconhecidas: [...desconhecidas], recusadas, repetido };
 }
 
 const diaDeBrasilia = (agora: Date): string =>

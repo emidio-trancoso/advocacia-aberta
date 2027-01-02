@@ -12,7 +12,7 @@ export const FINALIDADES = ["boletim", "contato_apolus"] as const;
 export type Finalidade = (typeof FINALIDADES)[number];
 
 /** Muda junto com o texto dos aceites em paginas.ts. */
-export const VERSAO_DO_TEXTO = "2027-01-01";
+export const VERSAO_DO_TEXTO = "2027-01-02";
 
 export function prepararAceites(banco: Database): void {
   banco.run(`CREATE TABLE IF NOT EXISTS aceite (

@@ -93,6 +93,7 @@ const ESTILO = `
   label.aceite input:checked { border-color: var(--azul); background: var(--azul); }
   label.aceite input:checked::before { transform: scale(1); }
   @media (hover: hover) { label.aceite:hover input { border-color: var(--texto-2); } label.aceite:hover input:checked { border-color: var(--azul); } }
+  .junto { white-space: nowrap; }
   label.aceite small { display: block; margin-top: 4px; font-size: 1em; font-weight: 400; color: var(--texto-2); }
 
   .miudo { margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--borda); color: var(--texto-2); }
@@ -274,12 +275,12 @@ export function paginaEntrar(opcoes: { google: boolean; codigo: boolean; conecta
   // Sem como enviar o código, a tela não oferece o que não consegue cumprir.
   const formularios = opcoes.codigo
     ? `<form id="form-email">
-  <label for="email">${opcoes.google ? "Receber um código por e-mail" : "Seu e-mail"}</label>
+  <label for="email">${opcoes.google ? "Receba um código por e-mail" : "Seu e-mail"}</label>
   <input id="email" type="email" autocomplete="email" inputmode="email" required placeholder="voce@exemplo.com.br">
   <button type="submit"${opcoes.google ? "" : ` class="${principal}"`}>Enviar código</button>
 </form>
 <form id="form-codigo" hidden>
-  <p>Enviamos um código de 6 dígitos para <strong id="destino"></strong>. Ele vale por 10 minutos.</p>
+  <p>Um código de 6 dígitos foi enviado para <strong id="destino"></strong> e vale por 10 minutos.</p>
   <label for="codigo">Código</label>
   <input id="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]*" maxlength="7" required>
   <button type="submit" class="${principal}">Entrar</button>
@@ -289,23 +290,23 @@ export function paginaEntrar(opcoes: { google: boolean; codigo: boolean; conecta
     : "";
   return moldura(
     "Entrar",
-    `<h1>${opcoes.conectando ? "Entre para conectar" : "Entrar"}</h1>
-<p class="apoio">${opcoes.conectando ? "A Advocacia Aberta pede que você se identifique para usar a pesquisa no seu assistente. É gratuito." : "Entre para ver a sua conta."}</p>
+    `<h1>${opcoes.conectando ? "Entrar para conectar o acervo" : "Entrar"}</h1>
+<p class="apoio">${opcoes.conectando ? "Entre com sua conta do Google para usar o acervo no seu assistente, sem custo." : "Entre para ver sua conta e mudar suas escolhas."}</p>
 <div id="aviso" role="alert" hidden></div>
 ${botaoGoogle}
 ${formularios}
-<p class="miudo">Ao entrar, você concorda com a <a href="https://advocaciaaberta.org/privacidade/" target="_blank" rel="noopener">política de privacidade</a>. Guardamos o seu e-mail e a contagem de quanto você usa cada ferramenta. Não guardamos o que você pesquisa.</p>`,
+<p class="miudo">Ficam guardados o seu e-mail, o seu nome e quanto você usa cada ferramenta. O que você pesquisa não é registrado, e o resto está na <a href="https://advocaciaaberta.org/privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.</p>`,
   );
 }
 
 function camposDosAceites(estado: Record<Finalidade, boolean>): string {
   return `<label class="aceite">
   <input id="boletim" type="checkbox"${estado.boletim ? " checked" : ""}>
-  <span>Quero receber o boletim por e-mail<small>As mudanças de lei e de jurisprudência da semana. Dá para sair a qualquer momento.</small></span>
+  <span>Quero receber por <span class="junto">e-mail</span> as mudanças na lei, no STJ e no STF.<small>O e-mail chega nas semanas em que houver mudança, no máximo uma vez por semana, e você cancela com um clique.</small></span>
 </label>
 <label class="aceite">
   <input id="contato_apolus" type="checkbox"${estado.contato_apolus ? " checked" : ""}>
-  <span>A Apolus pode entrar em contato comigo<small>A Apolus patrocina a Advocacia Aberta e implementa IA em escritórios. Sem este aceite, ela não recebe o seu contato.</small></span>
+  <span>A Apolus pode me procurar por <span class="junto">e-mail</span> para falar de inteligência artificial no meu escritório ou departamento jurídico.<small>A Apolus hospeda a Advocacia Aberta e implementa inteligência artificial em escritório de advocacia ou departamento jurídico. Se você marcar, a Apolus recebe o seu nome e o seu e-mail. Você desmarca quando quiser na sua conta.</small></span>
 </label>`;
 }
 
@@ -313,8 +314,8 @@ export function paginaAutorizar(opcoes: { email: string; programa: string; desti
   return moldura(
     "Conectar",
     `<h1>Conectar ${escapar(opcoes.programa)}</h1>
-<p class="apoio">Você entrou como <strong>${escapar(opcoes.email)}</strong>. Os dois itens abaixo são opcionais.</p>
-<p class="miudo">O nome acima é o que o programa informou. Ao continuar, a conexão é entregue a <strong>${escapar(opcoes.destino)}</strong>.</p>
+<p class="apoio">Você entrou como <strong>${escapar(opcoes.email)}</strong>. As duas escolhas abaixo são opcionais e a conexão funciona sem elas.</p>
+<p class="miudo">O nome ${escapar(opcoes.programa)} foi informado pelo próprio assistente. Ao continuar, a conexão vai para <strong>${escapar(opcoes.destino)}</strong>.</p>
 <form id="form-aceites">
 ${camposDosAceites(opcoes.aceites)}
   <button type="submit" class="conectar">Continuar</button>
@@ -328,13 +329,13 @@ ${camposDosAceites(opcoes.aceites)}
 const NOME_DA_FERRAMENTA: Record<string, string> = {
   buscar_legislacao: "Legislação",
   buscar_sumula: "Súmulas",
-  buscar_tema: "Temas repetitivos do STJ",
-  buscar_tema_rg: "Repercussão geral do STF",
+  buscar_tema: "Temas repetitivos e de relevância do STJ",
+  buscar_tema_rg: "Temas de repercussão geral do STF",
   buscar_tese: "Jurisprudência em Teses do STJ",
   buscar_informativo: "Informativos",
   buscar_espelho: "Acórdãos do STJ",
   buscar_novidades: "Novidades",
-  cobertura_da_base: "Cobertura da base",
+  cobertura_da_base: "Cobertura do acervo",
 };
 
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
@@ -355,11 +356,11 @@ const FONTE_DA_FERRAMENTA: Record<string, string> = {
   buscar_tema_rg: "stf",
 };
 
-// As frases deste bloco são PROVISÓRIAS, à espera do sim do Emidio.
+// O texto vem de login/texto_login_v5.md (cérebro de marketing); não se ajusta frase à mão.
 function blocoDoUso(uso: ResumoDoUso): string {
   const topo = `<header>
 <h2 id="titulo-uso">Uso do acervo</h2>
-<p>Consultas feitas pelos programas que você conectou.</p>
+<p>Consultas feitas pelos assistentes que você conectou.</p>
 </header>
 <div class="sigilo">${ICONE_CADEADO}<p>A contagem guarda quantas consultas você fez. O que você pesquisa não é registrado.</p></div>`;
   if (uso.total <= 0) {
@@ -368,7 +369,7 @@ ${topo}
 <div class="vazio">
 <b aria-hidden="true">0</b>
 <h3>Nenhuma consulta até agora</h3>
-<p>Uma consulta pode levar alguns minutos para aparecer aqui.</p>
+<p>Veja os passos de conectar em <a href="https://advocaciaaberta.org/#conectar">advocaciaaberta.org/#conectar</a>.</p>
 </div>
 </section>`;
   }
@@ -411,12 +412,12 @@ ${topo}
 </div>
 ${periodo}
 ${porFerramenta}
-<p class="pe">Uma consulta pode levar alguns minutos para aparecer aqui.</p>
+<p class="pe">Uma consulta pode levar alguns minutos para aparecer na contagem.</p>
 </section>`;
 }
 
 export function paginaConta(opcoes: { email: string; aceites: Record<Finalidade, boolean>; uso: ResumoDoUso }): string {
-  // Títulos, a dobra de apagar, a confirmação e os rótulos dos botões são frases PROVISÓRIAS, à espera do sim do Emidio.
+  // O texto vem de login/texto_login_v5.md (cérebro de marketing); não se ajusta frase à mão.
   // Apagar pede três gestos: abrir a dobra, apertar o botão e digitar o próprio e-mail. O botão final nasce
   // desligado, e quem o liga é o cliente.ts, quando o texto de #confirmar-email bate com data-email.
   const email = escapar(opcoes.email);
@@ -432,7 +433,7 @@ ${blocoDoUso(opcoes.uso)}
 <section class="cartao" aria-labelledby="titulo-noticias">
 <header>
 <h2 id="titulo-noticias">Notícias e contato</h2>
-<p>Os dois itens são opcionais.</p>
+<p>As duas escolhas são opcionais.</p>
 </header>
 <form id="form-aceites" data-modo="conta">
 ${camposDosAceites(opcoes.aceites)}
@@ -443,13 +444,7 @@ ${camposDosAceites(opcoes.aceites)}
 <details>
 <summary><span>Apagar a conta</span>${ICONE_SETA}</summary>
 <div class="encerrar">
-<p>Apagar a conta remove:</p>
-<ul>
-<li>o seu e-mail e os dois aceites;</li>
-<li>a contagem de uso;</li>
-<li>as conexões dos seus programas.</li>
-</ul>
-<p>Os programas já conectados perdem o acesso em até uma hora. <strong>Não dá para desfazer.</strong></p>
+<p>Os assistentes conectados perdem o acesso em até uma hora. Depois de apagar, não dá para desfazer.</p>
 <button id="apagar" type="button">Apagar a minha conta</button>
 </div>
 </details>
@@ -458,13 +453,13 @@ ${camposDosAceites(opcoes.aceites)}
 <dialog id="confirmacao-apagar" aria-labelledby="titulo-apagar" data-email="${email}">
 <div>
   <h2 id="titulo-apagar">Apagar a conta?</h2>
-  <p>São apagados, sem volta:</p>
+  <p>Apagar a conta remove:</p>
   <ul>
-  <li>o seu e-mail e os dois aceites;</li>
-  <li>a contagem de uso;</li>
-  <li>as conexões dos seus programas, que perdem o acesso em até uma hora.</li>
+  <li>o seu e-mail, o seu nome e as duas escolhas</li>
+  <li>a contagem de uso ligada à sua conta</li>
+  <li>as conexões dos seus assistentes</li>
   </ul>
-  <label for="confirmar-email">Para confirmar, digite o e-mail da conta: <strong>${email}</strong></label>
+  <label for="confirmar-email">Digite o e-mail da conta para confirmar.</label>
   <input id="confirmar-email" type="email" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="email">
   <div id="aviso-apagar" role="alert" hidden></div>
 </div>
@@ -476,24 +471,22 @@ ${camposDosAceites(opcoes.aceites)}
   );
 }
 
-/** Depois de apagar a conta: sem sessão e sem dados da pessoa. Frases PROVISÓRIAS. */
+/** Depois de apagar a conta: sem sessão e sem dados da pessoa. */
 export function paginaContaApagada(): string {
   return moldura(
     "Conta apagada",
     `<h1>Conta apagada</h1>
-<p class="apoio">A conta, os dois aceites e a contagem de uso foram apagados. Os programas que você conectou perdem o acesso em até uma hora.</p>
+<p class="apoio">Sua conta, as duas escolhas e a contagem de uso ligada à conta foram apagadas. Por até 90 dias, sobra no registro da máquina uma soma de uso sem nome nem e-mail. Os assistentes que você conectou perdem o acesso em até uma hora.</p>
 <a class="botao" href="https://advocaciaaberta.org/">Ir para o site</a>`,
   );
 }
-
-// As duas telas abaixo têm frase PROVISÓRIA, curta e factual, à espera do sim do Emidio.
 
 /** Quando o login com o Google não se conclui (a pessoa desistiu ou o Google recusou). `voltar` é o endereço para tentar de novo. */
 export function paginaNaoEntrou(opcoes: { voltar: string; conectando: boolean }): string {
   return moldura(
     "Entrar",
-    `<h1>O login não foi concluído</h1>
-<p class="apoio">A entrada com o Google foi interrompida antes do fim.</p>
+    `<h1>A entrada não foi concluída</h1>
+<p class="apoio">A entrada com o Google parou antes do fim.</p>
 <a class="botao ${opcoes.conectando ? "conectar" : "forte"}" href="${escapar(opcoes.voltar)}">Tentar de novo</a>`,
   );
 }
@@ -503,6 +496,6 @@ export function paginaConectado(opcoes: { programa: string }): string {
   return moldura(
     "Conectado",
     `<h1>Conexão feita</h1>
-<p class="apoio">A conexão com ${escapar(opcoes.programa)} está ativa. Você pode fechar esta janela.</p>`,
+<p class="apoio">A conexão com ${escapar(opcoes.programa)} está ativa. Você já pode fechar esta janela.</p>`,
   );
 }

@@ -216,7 +216,10 @@ $COMO src/exportar.ts contato --saida /srv/advocacia/listas/contato.csv \
 
 O relatório diz, no fim, o que o banco não permite saber: os contadores de contas
 apagadas e de assistentes desconectados valem da instalação em diante, e a hora da
-primeira consulta só existe para conta que começou a consultar depois dela.
+primeira consulta só existe para conta que começou a consultar depois dela. O programa
+aparece por categoria (os assistentes conhecidos e `outros`), nunca pelo nome que ele
+declarou. Para mostrar o relatório a outras pessoas, use `--para-circular`: as tabelas
+por dia saem por semana e toda contagem menor que 5 sai como `<5`.
 
 Cada lista traz só quem está com aquele aceite ligado na hora: `boletim` é quem pediu as
 notícias por e-mail, `contato` é quem autorizou o contato da Apolus, e uma não alimenta a

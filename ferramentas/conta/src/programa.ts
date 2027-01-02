@@ -41,6 +41,10 @@ export function categoriaDoPrograma(nome: unknown): CategoriaDePrograma {
   if (typeof nome !== "string") return "(sem identificação)";
   const chave = nome.trim().replace(/\s+/g, " ").toLowerCase();
   if (chave === "") return "(sem identificação)";
+  // Medido em produção: esse assistente se registra com o nome da pasta de trabalho entre
+  // parênteses ("Claude Code (nome-do-projeto)"). O que está entre parênteses é texto de
+  // quem registrou e não é guardado: só a categoria.
+  if (/^claude code \([^()]{1,80}\)$/.test(chave)) return "Claude Code";
   return CONHECIDOS.get(chave) ?? "outros";
 }
 

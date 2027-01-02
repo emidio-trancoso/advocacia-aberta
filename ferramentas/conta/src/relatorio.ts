@@ -461,31 +461,76 @@ export function emTexto(relatorio: Relatorio): string {
   return saida.join("\n");
 }
 
-/** O valor de uma opção `--nome valor` ou `--nome=valor`. */
-export function opcao(argumentos: readonly string[], nome: string): string | undefined {
-  const junto = argumentos.find((a) => a.startsWith(`${nome}=`));
-  if (junto) return junto.slice(nome.length + 1);
-  const i = argumentos.indexOf(nome);
-  if (i < 0) return undefined;
-  const valor = argumentos[i + 1];
-  if (valor === undefined || valor.startsWith("--")) throw new Error(`falta o valor de ${nome}`);
-  return valor;
+export interface OpcoesDaLinha {
+  readonly valores: ReadonlyMap<string, string>;
+  readonly ligadas: ReadonlySet<string>;
+  readonly posicionais: readonly string[];
+}
+
+/**
+ * Lê a linha de comando. `comValor` são as opções `--nome valor` (ou `--nome=valor`);
+ * `semValor`, as que só ligam algo. Opção que não está em nenhuma das duas é erro: um
+ * nome digitado errado (`--dede`) não pode ser ignorado em silêncio e mudar o resultado.
+ */
+export function lerOpcoes(argumentos: readonly string[], comValor: readonly string[], semValor: readonly string[], uso: string): OpcoesDaLinha {
+  const valores = new Map<string, string>();
+  const ligadas = new Set<string>();
+  const posicionais: string[] = [];
+  for (let i = 0; i < argumentos.length; i++) {
+    const argumento = argumentos[i]!;
+    if (!argumento.startsWith("--")) {
+      posicionais.push(argumento);
+      continue;
+    }
+    const igual = argumento.indexOf("=");
+    const nome = igual < 0 ? argumento : argumento.slice(0, igual);
+    if (valores.has(nome) || ligadas.has(nome)) throw new Error(`opção repetida: ${nome}\n${uso}`);
+    if (semValor.includes(nome)) {
+      if (igual >= 0) throw new Error(`${nome} não leva valor\n${uso}`);
+      ligadas.add(nome);
+    } else if (comValor.includes(nome)) {
+      const valor = igual >= 0 ? argumento.slice(igual + 1) : argumentos[++i];
+      if (valor === undefined || valor === "" || (igual < 0 && valor.startsWith("--"))) throw new Error(`falta o valor de ${nome}\n${uso}`);
+      valores.set(nome, valor);
+    } else {
+      throw new Error(`opção desconhecida: ${nome}\n${uso}`);
+    }
+  }
+  return { valores, ligadas, posicionais };
+}
+
+/** Quanto uma conexão espera pela vez quando o serviço está escrevendo no banco. */
+export const ESPERA_DO_BANCO_MS = 5000;
+
+/** Abre o banco só para leitura, esperando a vez em vez de falhar na primeira tentativa. */
+export function abrirParaLeitura(caminho: string): Database {
+  if (!existsSync(caminho)) throw new Error(`o banco não existe: ${caminho}`);
+  const banco = new Database(caminho, { readonly: true });
+  banco.run(`PRAGMA busy_timeout = ${ESPERA_DO_BANCO_MS}`);
+  return banco;
+}
+
+const USO = "uso: bun run src/relatorio.ts [--dias N] [--json] [--banco arquivo]";
+
+/** A linha de comando: devolve o relatório já no formato pedido. Lança erro com a explicação. */
+export function principal(argumentos: readonly string[], ambiente: { readonly env?: Record<string, string | undefined>; readonly agora?: Date } = {}): string {
+  const { valores, ligadas, posicionais } = lerOpcoes(argumentos, ["--dias", "--banco"], ["--json"], USO);
+  if (posicionais.length > 0) throw new Error(`argumento a mais: ${posicionais[0]}\n${USO}`);
+  const caminho = valores.get("--banco") ?? ((ambiente.env ?? process.env).CONTA_BANCO?.trim() || "./conta.sqlite");
+  const dias = Number(valores.get("--dias") ?? 30);
+  const banco = abrirParaLeitura(caminho);
+  try {
+    // Uma transação só: todos os números saem do mesmo instante do banco.
+    const relatorio = banco.transaction(() => montarRelatorio(banco, { dias, agora: ambiente.agora }))();
+    return ligadas.has("--json") ? JSON.stringify(relatorio, null, 2) : emTexto(relatorio);
+  } finally {
+    banco.close();
+  }
 }
 
 if (import.meta.main) {
   try {
-    const argumentos = process.argv.slice(2);
-    const caminho = opcao(argumentos, "--banco") ?? (process.env.CONTA_BANCO?.trim() || "./conta.sqlite");
-    if (!existsSync(caminho)) throw new Error(`o banco não existe: ${caminho}`);
-    const dias = Number(opcao(argumentos, "--dias") ?? 30);
-    const banco = new Database(caminho, { readonly: true });
-    try {
-      // Uma transação só: todos os números saem do mesmo instante do banco.
-      const relatorio = banco.transaction(() => montarRelatorio(banco, { dias }))();
-      console.log(argumentos.includes("--json") ? JSON.stringify(relatorio, null, 2) : emTexto(relatorio));
-    } finally {
-      banco.close();
-    }
+    console.log(principal(process.argv.slice(2)));
   } catch (erro) {
     console.error(`[relatorio] ERRO: ${erro instanceof Error ? erro.message : String(erro)}`);
     process.exit(1);

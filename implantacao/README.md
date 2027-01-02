@@ -219,9 +219,18 @@ O relatório diz, no fim, o que o banco não permite saber (conta apagada fica s
 
 Cada lista traz só quem está com aquele aceite ligado na hora: `boletim` é quem pediu as
 notícias por e-mail, `contato` é quem autorizou o contato da Apolus, e uma não alimenta a
-outra. O arquivo sai com modo 600 (sem `--saida`, vai para a saída padrão). Cada lista
-tirada deixa uma linha na tabela `exportacao` do banco (quando, qual lista, quantas
-linhas), sem e-mail: é a única coisa que estes programas gravam.
+outra. O arquivo sai com modo 600. Sem `--saida` a lista só aparece na tela: com a saída
+redirecionada (`> arquivo`) o programa recusa, e recusa também `--saida` dentro de um
+repositório git. Opção com o nome errado é erro, não é ignorada.
+
+Cada lista tirada deixa uma linha na tabela `exportacao` do banco (quando, qual lista,
+quantas linhas), sem e-mail: é a única coisa que estes programas gravam. A lista é lida
+sem travar o serviço e o registro entra depois; se o programa disser **A LISTA SAIU E NÃO
+FICOU REGISTRADA**, apague o arquivo e tire a lista de novo.
+
+O e-mail sai como está no cadastro. Se o programa avisar que alguém ficou **fora da
+lista**, é porque o e-mail começa com `=` ou `@` ou não tem formato de endereço, e uma
+planilha o leria como fórmula; o aviso diz quantos, não quais.
 
 Cuidados, porque a lista tem e-mail de pessoas:
 

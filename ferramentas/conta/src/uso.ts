@@ -55,7 +55,7 @@ const MAX_CHAMADAS_POR_LINHA = 20_000;
 const MAX_PROGRAMA = 60;
 // Nome de ferramenta do catálogo do conector: minúsculas e sublinhado.
 const FERRAMENTA = /^[a-z][a-z_]{1,39}$/;
-const MAX_LINHAS_POR_LOTE = 50_000;
+export const MAX_LINHAS_POR_LOTE = 50_000;
 
 function linhaValida(linha: unknown): linha is LinhaDeUso {
   if (!linha || typeof linha !== "object") return false;
@@ -124,7 +124,7 @@ export function somarUso(
   return { entraram, desconhecidas: [...desconhecidas], recusadas, repetido };
 }
 
-const diaDeBrasilia = (agora: Date): string =>
+export const diaDeBrasilia = (agora: Date): string =>
   new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).format(agora);
 
 /** Trinta dias contando hoje: o dia de hoje e os 29 anteriores. */

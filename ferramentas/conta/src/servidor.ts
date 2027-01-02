@@ -25,7 +25,9 @@ import { estadoDosAceites, lerPedidoDeAceites, prepararAceites, registrarAceites
 import { timingSafeEqual } from "node:crypto";
 import { apagadasRecentes, apagarConta, loginRecente, prepararApagadas } from "./apagar";
 import { prepararUso, somarUso, resumoDoUso } from "./uso";
-import { conexoesDaPessoa, desconectar } from "./conexoes";
+import { conexoesDaPessoa, desconectar, prepararConexoes } from "./conexoes";
+import { prepararEntrada } from "./entrada";
+import { prepararRetirada } from "./retirada";
 import { Vez } from "./vez";
 import { agendarLimpeza } from "./limpeza";
 import { respostaDeSaude } from "./saude";
@@ -51,6 +53,12 @@ await runMigrations();
 prepararAceites(banco);
 prepararUso(banco);
 prepararApagadas(banco);
+// Os rastros que o relatório das contas e as listas leem: contadores de saída, forma de
+// entrada e o que a retirada de quem apagou a conta precisa. Banco que já existia ganha
+// as tabelas aqui, sem mudança no que já estava guardado.
+prepararConexoes(banco);
+prepararEntrada(banco);
+prepararRetirada(banco);
 
 // As chaves que assinam os tokens são criadas no primeiro uso. Pedir as públicas aqui as
 // cria já na subida: /saude pode então cobrar que elas existam, mesmo num serviço novo.

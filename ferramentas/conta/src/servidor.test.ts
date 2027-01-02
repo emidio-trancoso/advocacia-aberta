@@ -7,6 +7,8 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { VERSAO_DO_TEXTO } from "./aceites";
+import { lerCsv, MOTIVO_APAGOU, principal } from "./exportar";
+import { montarRelatorio } from "./relatorio";
 
 const PRAZO = 60_000;
 const pasta = mkdtempSync(join(tmpdir(), "conta-teste-"));
@@ -202,6 +204,67 @@ describe("o serviço de pé", () => {
     const apagou = await postar(servico, "/conta/apagar", novo, { email });
     expect(apagou.status).toBe(200);
     expect(existe()).toBe(false);
+  }, PRAZO);
+
+  test("os rastros pelas rotas de verdade: forma de entrada, hora da primeira consulta, desconexão, conta apagada e a retirada dela", async () => {
+    const email = "davi@exemplo.test";
+    const cookie = await entrar(servico, email);
+    const id = noBanco((b) => b.query<{ id: string }, [string]>("SELECT id FROM user WHERE email = ?").get(email)!.id);
+    // A conta nasceu pelo código por e-mail, e a biblioteca rodou o gancho da criação.
+    expect(noBanco((b) => b.query("SELECT forma FROM entrada_original WHERE user_id = ?").get(id))).toEqual({ forma: "codigo_por_email" });
+
+    // O conector entrega o primeiro lote com uso da conta.
+    const hoje = new Date().toISOString().slice(0, 10);
+    const lote = await fetch(`${servico.url}/interno/uso`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ lote: "lote-rastros-0001", linhas: [{ conta: id, dia: hoje, ferramenta: "buscar_sumula", programa: "Claude", chamadas: 2 }] }),
+    });
+    expect(await lote.json()).toMatchObject({ ok: true, linhas: 1 });
+    const instante = noBanco((b) => b.query<{ primeiro: number; ultimo: number }, [string]>("SELECT primeiro, ultimo FROM uso_instante WHERE user_id = ?").get(id)!);
+    expect(instante.primeiro).toBe(instante.ultimo);
+    expect(Math.abs(instante.primeiro - Date.now())).toBeLessThan(PRAZO);
+
+    // Um assistente conectado, que a pessoa desconecta na tela da conta.
+    const registro = await fetch(`${servico.url}/api/auth/oauth2/register`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ client_name: "Assistente de Teste", redirect_uris: ["http://localhost:9999/volta"], token_endpoint_auth_method: "none", grant_types: ["authorization_code", "refresh_token"], response_types: ["code"] }),
+    });
+    const cliente = ((await registro.json()) as { client_id: string }).client_id;
+    const agora = new Date().toISOString();
+    noBanco((b) => b.run("INSERT INTO oauthConsent (id, clientId, userId, scopes, createdAt, updatedAt) VALUES ('c-rastros', ?, ?, '[\"openid\"]', ?, ?)", [cliente, id, agora, agora]));
+    expect((await postar(servico, "/conta/desconectar", cookie, { cliente })).status).toBe(200);
+    expect((await postar(servico, "/conta/desconectar", cookie, { cliente })).status).toBe(404);
+    expect(noBanco((b) => b.query("SELECT programa, quantas FROM desconexoes_por_dia").all())).toEqual([{ programa: "Assistente de Teste", quantas: 1 }]);
+
+    // Ela pede o boletim, a lista é tirada, e depois ela apaga a conta.
+    expect((await postar(servico, "/aceites", cookie, { versao: VERSAO_DO_TEXTO, boletim: true })).status).toBe(200);
+    const lista = join(pasta, "boletim.csv");
+    principal(["boletim", "--banco", arquivo, "--saida", lista], { aviso: () => {} });
+    const apagadasAntes = noBanco((b) => (b.query("SELECT COALESCE(SUM(quantas), 0) AS n FROM apagadas_por_dia").get() as { n: number }).n);
+    expect((await postar(servico, "/conta/apagar", cookie, { email })).status).toBe(200);
+    noBanco((b) => {
+      expect((b.query("SELECT COALESCE(SUM(quantas), 0) AS n FROM apagadas_por_dia").get() as { n: number }).n).toBe(apagadasAntes + 1);
+      for (const tabela of ["entrada_original", "uso_instante", "uso", "aceite"]) {
+        expect(b.query(`SELECT 1 FROM ${tabela} WHERE user_id = ?`).get(id)).toBeNull();
+      }
+      expect(b.query("SELECT lista FROM retirada_pendente").all()).toEqual([{ lista: "boletim" }]);
+    });
+
+    // Quem recebeu a lista a devolve: a Davi sai com o motivo certo, e o relatório conta a saída.
+    principal(["boletim", "--banco", arquivo, "--saida", join(pasta, "boletim-2.csv"), "--anterior", lista], { aviso: () => {} });
+    const retirados = lerCsv(await Bun.file(join(pasta, "boletim-2.retirados.csv")).text());
+    expect(retirados.slice(1).map((l) => [l[0], l[1]])).toEqual([[email, MOTIVO_APAGOU]]);
+    const relatorio = noBanco((b) => montarRelatorio(b));
+    expect(relatorio.saidas).toMatchObject({ contas_apagadas_total: apagadasAntes + 1, assistentes_desconectados_total: 1 });
+    expect(relatorio.saidas.desconectados_por_programa).toEqual([{ programa: "Assistente de Teste", desconexoes: 1, na_janela: 1 }]);
+    expect(JSON.stringify(relatorio)).not.toContain(email);
+    // O registro do assistente deste teste sai, para não entrar na conta dos testes seguintes.
+    noBanco((b) => {
+      b.run("DELETE FROM oauthClientResource WHERE clientId = ?", [cliente]);
+      b.run("DELETE FROM oauthClient WHERE clientId = ?", [cliente]);
+    });
   }, PRAZO);
 
   test("na subida seguinte, o registro de assistente velho e sem uso sai; o novo e o que está em uso ficam", async () => {

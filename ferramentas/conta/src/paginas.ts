@@ -306,7 +306,7 @@ function camposDosAceites(estado: Record<Finalidade, boolean>): string {
 </label>
 <label class="aceite">
   <input id="contato_apolus" type="checkbox"${estado.contato_apolus ? " checked" : ""}>
-  <span>A Apolus pode me procurar por <span class="junto">e-mail</span> para falar de inteligência artificial no meu escritório ou departamento jurídico.<small>A Apolus hospeda a Advocacia Aberta e implementa inteligência artificial em escritório de advocacia ou departamento jurídico. Se você marcar, a Apolus recebe o seu nome e o seu e-mail. Você desmarca quando quiser na sua conta.</small></span>
+  <span>A Apolus pode me procurar por <span class="junto">e-mail</span> para falar de inteligência artificial no meu escritório ou departamento jurídico.<small>A Apolus hospeda a Advocacia Aberta e implementa inteligência artificial em escritórios de advocacia e departamentos jurídicos. Se você marcar, a Apolus recebe o seu nome e o seu e-mail. Você desmarca quando quiser na sua conta.</small></span>
 </label>`;
 }
 

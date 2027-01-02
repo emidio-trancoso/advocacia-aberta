@@ -15,9 +15,14 @@
  *   A lista de contas apagadas (`conta_apagada`, em apagar.ts) corta o token antes do
  *   prazo, mas ela é por pessoa, não por programa, e não serve para este caso.
  * - A contagem de uso fica: ela é da conta, não da conexão.
+ *
+ * Cada desconexão sobe um contador por dia de Brasília e por nome do programa
+ * (`desconexoes_por_dia`), sem a pessoa e sem o `client_id`: é o que o relatório das contas
+ * lê. Conta apagada não entra aqui; ela tem o contador dela (apagar.ts).
  */
 
 import type { Database } from "bun:sqlite";
+import { marcarInicioDosRastros, temTabela } from "./interno";
 import { diaDeBrasilia } from "./uso";
 
 export interface Conexao {
@@ -57,6 +62,19 @@ export function nomeLimpo(nome: unknown): string {
   // Cortado, o nome termina em reticências, para não parecer que foi escrito assim. O
   // sinal conta no limite: o resultado nunca passa de MAX_NOME.
   return `${letras.slice(0, MAX_NOME - 1).join("").trim()}…`;
+}
+
+/** O que entra no contador quando o programa não declarou nome nenhum. */
+export const PROGRAMA_SEM_NOME = "(sem nome)";
+
+export function prepararConexoes(banco: Database): void {
+  banco.run(`CREATE TABLE IF NOT EXISTS desconexoes_por_dia (
+    dia TEXT NOT NULL,
+    programa TEXT NOT NULL,
+    quantas INTEGER NOT NULL,
+    PRIMARY KEY (dia, programa)
+  )`);
+  marcarInicioDosRastros(banco, diaDeBrasilia(new Date()));
 }
 
 /** A biblioteca grava data como texto ISO; por garantia, aceita também o número em milissegundos. */
@@ -103,9 +121,10 @@ export function conexoesDaPessoa(banco: Database, userId: string): Conexao[] {
  * Desfaz a conexão de uma pessoa com um programa: sai a autorização, saem os tokens de
  * renovação e de acesso guardados e sai o código de autorização ainda não trocado. Só o
  * que é daquela pessoa naquele programa: outra pessoa que usa o mesmo programa não é
- * afetada, e o registro do programa fica. Devolve se havia o que remover.
+ * afetada, e o registro do programa fica. Devolve se havia o que remover; se havia, o
+ * contador do dia para aquele programa sobe um, na mesma transação.
  */
-export function desconectar(banco: Database, userId: string, clientId: string): boolean {
+export function desconectar(banco: Database, userId: string, clientId: string, agora: Date = new Date()): boolean {
   let removidas = 0;
   banco.transaction(() => {
     // O token de acesso sai antes do de renovação, de que ele depende.
@@ -127,6 +146,14 @@ export function desconectar(banco: Database, userId: string, clientId: string): 
       }
       if (valor?.type !== "authorization_code" || valor.userId !== userId || valor.query?.client_id !== clientId) continue;
       removidas += banco.run("DELETE FROM verification WHERE id = ?", [pendente.id]).changes;
+    }
+    if (removidas > 0 && temTabela(banco, "desconexoes_por_dia")) {
+      const registro = banco.query<{ name: string | null }, [string]>("SELECT name FROM oauthClient WHERE clientId = ?").get(clientId);
+      banco.run(
+        `INSERT INTO desconexoes_por_dia (dia, programa, quantas) VALUES (?, ?, 1)
+         ON CONFLICT (dia, programa) DO UPDATE SET quantas = quantas + 1`,
+        [diaDeBrasilia(agora), nomeLimpo(registro?.name) || PROGRAMA_SEM_NOME],
+      );
     }
   })();
   return removidas > 0;

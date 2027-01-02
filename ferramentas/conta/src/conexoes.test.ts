@@ -2,7 +2,7 @@ import { Database } from "bun:sqlite";
 import { describe, expect, test } from "bun:test";
 import { getMigrations } from "better-auth/db/migration";
 import { criarAuth } from "./auth";
-import { conexoesDaPessoa, desconectar, MAX_NOME, nomeLimpo } from "./conexoes";
+import { conexoesDaPessoa, desconectar, MAX_NOME, nomeLimpo, prepararConexoes, PROGRAMA_SEM_NOME } from "./conexoes";
 import { paginaConta } from "./paginas";
 import { prepararUso, registrarUso, resumoDoUso } from "./uso";
 
@@ -19,6 +19,7 @@ async function banco() {
   const { runMigrations } = await getMigrations(auth.options);
   await runMigrations();
   prepararUso(b);
+  prepararConexoes(b);
   const { adapter } = await auth.$context;
   const criar = (model: string, data: Record<string, unknown>) => adapter.create<Record<string, unknown>, { id: string }>({ model, data });
 
@@ -173,5 +174,58 @@ describe("conexões da pessoa", () => {
     const html = paginaConta({ email: "ana@exemplo.test", aceites: { boletim: false, contato_apolus: false }, uso: resumoDoUso(b, ana), conexoes: [] });
     expect(html).toContain('id="conexoes-vazio" class="vazio">');
     expect(html).not.toContain('id="lista-conexoes"');
+  });
+
+  test("cada desconexão sobe o contador do dia de Brasília para o nome do programa, sem a pessoa", async () => {
+    const { b, pessoa, programa, conectar, codigoPendente } = await banco();
+    const ana = await pessoa("ana");
+    const bia = await pessoa("bia");
+    await programa("claude-1", "Claude");
+    await programa("claude-2", "Claude");
+    await programa("sem-nome", null);
+    await programa("estranho", `Assis\u202Etente\n  de   teste ${"x".repeat(200)}`);
+    const dia = new Date("2026-12-20T12:00:00Z");
+    for (const id of ["claude-1", "sem-nome", "estranho"]) await conectar(ana, id, dia);
+    await conectar(bia, "claude-2", dia);
+    await codigoPendente(bia, "sem-nome");
+    const contador = () => b.query("SELECT dia, programa, quantas FROM desconexoes_por_dia ORDER BY dia, programa").all();
+
+    // Nada a remover: não conta.
+    expect(desconectar(b, bia, "claude-1", new Date("2027-01-05T15:00:00Z"))).toBe(false);
+    expect(desconectar(b, ana, "nao-existe", new Date("2027-01-05T15:00:00Z"))).toBe(false);
+    expect(contador()).toEqual([]);
+
+    expect(desconectar(b, ana, "claude-1", new Date("2027-01-05T15:00:00Z"))).toBe(true);
+    // Dois registros com o mesmo nome somam na mesma linha; 01:30 UTC do dia 6 ainda é dia 5 em Brasília.
+    expect(desconectar(b, bia, "claude-2", new Date("2027-01-06T01:30:00Z"))).toBe(true);
+    // Desconectar de novo o que já saiu não conta outra vez.
+    expect(desconectar(b, ana, "claude-1", new Date("2027-01-05T16:00:00Z"))).toBe(false);
+    expect(desconectar(b, ana, "sem-nome", new Date("2027-01-06T15:00:00Z"))).toBe(true);
+    // Só um código pendente também é uma conexão que se desfaz.
+    expect(desconectar(b, bia, "sem-nome", new Date("2027-01-06T15:00:00Z"))).toBe(true);
+    expect(desconectar(b, ana, "estranho", new Date("2027-01-06T15:00:00Z"))).toBe(true);
+
+    const linhas = contador() as { dia: string; programa: string; quantas: number }[];
+    const limpo = nomeLimpo(`Assis\u202Etente\n  de   teste ${"x".repeat(200)}`);
+    expect(linhas).toEqual([
+      { dia: "2027-01-05", programa: "Claude", quantas: 2 },
+      { dia: "2027-01-06", programa: PROGRAMA_SEM_NOME, quantas: 2 },
+      { dia: "2027-01-06", programa: limpo, quantas: 1 },
+    ]);
+    expect([...limpo].length).toBe(MAX_NOME);
+    expect(limpo).not.toMatch(/[\n\u202E]/);
+    expect((b.query("PRAGMA table_info(desconexoes_por_dia)").all() as { name: string }[]).map((c) => c.name)).toEqual(["dia", "programa", "quantas"]);
+    const tudo = JSON.stringify(linhas);
+    for (const trecho of [ana, bia, "claude-1", "claude-2", "exemplo.test"]) expect(tudo).not.toContain(trecho);
+  });
+
+  test("banco sem o contador: desconectar funciona como antes", async () => {
+    const { b, pessoa, programa, conectar } = await banco();
+    b.run("DROP TABLE desconexoes_por_dia");
+    const ana = await pessoa("ana");
+    await programa("claude", "Claude");
+    await conectar(ana, "claude", new Date("2026-12-20T12:00:00Z"));
+    expect(desconectar(b, ana, "claude")).toBe(true);
+    expect(conexoesDaPessoa(b, ana)).toEqual([]);
   });
 });

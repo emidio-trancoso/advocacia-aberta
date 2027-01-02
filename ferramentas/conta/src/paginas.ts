@@ -1,6 +1,6 @@
 /** As três telas do serviço: entrar, aceites (ao conectar) e conta. HTML simples, sem framework. */
 
-import type { Finalidade } from "./aceites";
+import { VERSAO_DO_TEXTO, type Finalidade } from "./aceites";
 import type { Conexao } from "./conexoes";
 import type { ResumoDoUso } from "./uso";
 
@@ -329,7 +329,7 @@ export function paginaAutorizar(opcoes: { email: string; programa: string; desti
     `<h1>Conectar ${escapar(opcoes.programa)}</h1>
 <p class="apoio">Você entrou como <strong>${escapar(opcoes.email)}</strong>. As duas escolhas abaixo são opcionais e a conexão funciona sem elas.</p>
 <p class="miudo">O nome ${escapar(opcoes.programa)} foi informado pelo próprio assistente. Ao continuar, a conexão vai para <strong>${escapar(opcoes.destino)}</strong>.</p>
-<form id="form-aceites">
+<form id="form-aceites" data-versao="${VERSAO_DO_TEXTO}">
 ${camposDosAceites(opcoes.aceites)}
   <button type="submit" class="conectar">Continuar</button>
   <div id="aviso" role="alert" hidden></div>
@@ -467,6 +467,8 @@ export function paginaConta(opcoes: { email: string; aceites: Record<Finalidade,
   // Apagar pede três gestos: abrir a dobra, apertar o botão e digitar o próprio e-mail. O botão final nasce
   // desligado, e quem o liga é o cliente.ts, quando o texto de #confirmar-email bate com data-email.
   const email = escapar(opcoes.email);
+  // Mostrada pelo cliente.ts quando o servidor recusa apagar porque o login é antigo.
+  const LOGIN_ANTIGO = "Para apagar a conta, entre de novo."; // TEXTO PROVISÓRIO
   return molduraDaConta(
     "Sua conta",
     `<div class="cabeca">
@@ -481,7 +483,7 @@ ${blocoDoUso(opcoes.uso)}
 <h2 id="titulo-noticias">Notícias e contato</h2>
 <p>As duas escolhas são opcionais.</p>
 </header>
-<form id="form-aceites" data-modo="conta">
+<form id="form-aceites" data-modo="conta" data-versao="${VERSAO_DO_TEXTO}">
 ${camposDosAceites(opcoes.aceites)}
   <button type="submit" class="forte">Salvar</button>
   <div id="aviso" role="status" hidden></div>
@@ -508,7 +510,7 @@ ${blocoDasConexoes(opcoes.conexoes)}
   </ul>
   <label for="confirmar-email">Digite o e-mail da conta para confirmar.</label>
   <input id="confirmar-email" type="email" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="email">
-  <div id="aviso-apagar" role="alert" hidden></div>
+  <div id="aviso-apagar" role="alert" hidden data-login-antigo="${LOGIN_ANTIGO}"></div>
 </div>
 <div class="acoes">
   <button id="cancelar-apagar" type="button" autofocus>Cancelar</button>

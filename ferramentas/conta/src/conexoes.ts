@@ -18,6 +18,7 @@
  */
 
 import type { Database } from "bun:sqlite";
+import { marcarProgramasUsados } from "./limpeza";
 import { diaDeBrasilia } from "./uso";
 
 export interface Conexao {
@@ -108,6 +109,9 @@ export function conexoesDaPessoa(banco: Database, userId: string): Conexao[] {
 export function desconectar(banco: Database, userId: string, clientId: string): boolean {
   let removidas = 0;
   banco.transaction(() => {
+    // O registro do programa fica anotado como já usado, sem a pessoa: o assistente o
+    // guarda e o reusa ao reconectar, e a limpeza não pode tirá-lo (ver limpeza.ts).
+    marcarProgramasUsados(banco);
     // O token de acesso sai antes do de renovação, de que ele depende.
     for (const tabela of ["oauthAccessToken", "oauthRefreshToken", "oauthConsent"]) {
       removidas += banco.run(`DELETE FROM ${tabela} WHERE userId = ? AND clientId = ?`, [userId, clientId]).changes;

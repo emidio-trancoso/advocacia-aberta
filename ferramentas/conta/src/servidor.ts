@@ -8,32 +8,34 @@
  *   /entrar       tela de login
  *   /autorizar    tela dos dois aceites, mostrada ao conectar um programa
  *   /conta        a conta: ver e mudar os aceites, sair
- *   /aceites      grava os aceites da pessoa que está na sessão
+ *   /aceites      grava (POST) e devolve (GET) os aceites da pessoa que está na sessão
  *   /conta/desconectar  desfaz a conexão da pessoa com um assistente
- *   /saude        para o monitoramento
+ *   /saude        para o monitoramento: confere o banco e as chaves de assinatura
+ *
+ * Na subida e uma vez por dia roda a limpeza do que ninguém mais usa (ver limpeza.ts).
  */
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { extname, join } from "node:path";
-import { Database } from "bun:sqlite";
 import { getMigrations } from "better-auth/db/migration";
 import { oauthProviderAuthServerMetadata, oauthProviderOpenIdConfigMetadata } from "@better-auth/oauth-provider";
 import { criarAuth } from "./auth";
-import { estadoDosAceites, prepararAceites, registrarAceites } from "./aceites";
+import { estadoDosAceites, lerPedidoDeAceites, prepararAceites, registrarAceites } from "./aceites";
 import { timingSafeEqual } from "node:crypto";
-import { apagadasRecentes, apagarConta, prepararApagadas } from "./apagar";
+import { apagadasRecentes, apagarConta, loginRecente, prepararApagadas } from "./apagar";
 import { prepararUso, somarUso, resumoDoUso } from "./uso";
 import { conexoesDaPessoa, desconectar } from "./conexoes";
 import { Vez } from "./vez";
+import { agendarLimpeza, marcarProgramasUsados } from "./limpeza";
+import { abrirBanco } from "./banco";
+import { respostaDeSaude } from "./saude";
 import { corpoGrande, lerInteiro, lerJson, TETO_DA_PAGINA, TETO_DO_OAUTH, TETO_DO_USO } from "./corpo";
 import { atenderPedidoDeCodigo, CAMINHO_DO_CODIGO } from "./pedido-de-codigo";
 import { lerConfig } from "./config";
 import { paginaAutorizar, paginaConectado, paginaConta, paginaContaApagada, paginaEntrar, paginaNaoEntrou } from "./paginas";
 
 const config = lerConfig();
-const banco = new Database(config.banco, { create: true });
-banco.run("PRAGMA journal_mode = WAL");
-banco.run("PRAGMA foreign_keys = ON");
+const banco = abrirBanco(config.banco);
 
 const auth = criarAuth(config, banco);
 
@@ -48,6 +50,10 @@ await runMigrations();
 prepararAceites(banco);
 prepararUso(banco);
 prepararApagadas(banco);
+
+// As chaves que assinam os tokens são criadas no primeiro uso. Pedir as públicas aqui as
+// cria já na subida: /saude pode então cobrar que elas existam, mesmo num serviço novo.
+await auth.api.getJwks().catch(() => console.error(JSON.stringify({ evento: "chaves_de_assinatura_ausentes" })));
 
 // O código das telas é empacotado uma vez, na subida.
 const pacote = await Bun.build({ entrypoints: [new URL("./cliente.ts", import.meta.url).pathname], target: "browser", minify: true });
@@ -130,11 +136,25 @@ const servidor = Bun.serve({
     const url = new URL(req.url);
     const caminho = url.pathname;
 
-    if (caminho === "/saude") return Response.json({ status: "ok", service: "conta" });
+    if (caminho === "/saude") return respostaDeSaude(banco);
     // Emissão de código e de token espera a vez com o desconectar e o apagar (ver vez.ts).
     if (caminho.startsWith("/api/auth/oauth2/")) {
       const inteiro = await lerInteiro(req, TETO_DO_OAUTH);
-      return inteiro ? vez.emitir(() => auth.handler(inteiro)) : corpoGrande();
+      if (!inteiro) return corpoGrande();
+      return vez.emitir(async () => {
+        const resposta = await auth.handler(inteiro);
+        // Autorização dada: o registro do programa entra no rastro dos já usados, que a
+        // limpeza respeita (ver limpeza.ts). Falha aqui não muda a resposta: a limpeza
+        // anota de novo antes de tirar qualquer coisa.
+        if (caminho === "/api/auth/oauth2/consent" && resposta.ok) {
+          try {
+            marcarProgramasUsados(banco);
+          } catch {
+            console.error(JSON.stringify({ evento: "rastro_nao_gravado" }));
+          }
+        }
+        return resposta;
+      });
     }
     if (caminho === CAMINHO_DO_CODIGO) return atenderPedidoDeCodigo(() => auth.handler(req));
     if (caminho.startsWith("/api/auth/")) return auth.handler(req);
@@ -163,7 +183,8 @@ const servidor = Bun.serve({
     if (req.method === "GET" && caminho === "/nao-entrou") {
       const pedido = new URLSearchParams(url.search);
       for (const sobra of ["error", "error_description", "state"]) if (!pedido.has("sig")) pedido.delete(sobra);
-      const consultaDeVolta = pedido.has("sig") ? `?${pedido}` : "";
+      // Quem veio confirmar o login (ver ENTRAR_DE_NOVO em cliente-passos.ts) volta com o mesmo pedido.
+      const consultaDeVolta = pedido.has("sig") ? `?${pedido}` : pedido.get("confirmar") === "1" ? "?confirmar=1" : "";
       return pagina(paginaNaoEntrou({ voltar: `/entrar${consultaDeVolta}`, conectando: pedido.has("sig") }));
     }
 
@@ -189,14 +210,23 @@ const servidor = Bun.serve({
       if (!sessao) return Response.json({ erro: "sem sessão" }, { status: 401 });
       const lido = await lerJson(req, TETO_DA_PAGINA);
       if (lido.grande) return corpoGrande();
-      const corpo = lido.valor as { boletim?: unknown; contato_apolus?: unknown } | null;
-      if (!corpo || typeof corpo.boletim !== "boolean" || typeof corpo.contato_apolus !== "boolean") {
-        return Response.json({ erro: "corpo inválido" }, { status: 400 });
-      }
+      // Vêm só os aceites em que a pessoa mexeu, com a versão do texto que estava na tela.
       // A conta pode ter sido apagada em outra aba enquanto o corpo chegava.
       if (!banco.query("SELECT 1 FROM user WHERE id = ?").get(sessao.user.id)) return Response.json({ erro: "sem sessão" }, { status: 401 });
-      registrarAceites(banco, sessao.user.id, { boletim: corpo.boletim, contato_apolus: corpo.contato_apolus });
-      return Response.json({ ok: true });
+      const pedido = lerPedidoDeAceites(lido.valor, estadoDosAceites(banco, sessao.user.id));
+      if ("erro" in pedido) return Response.json({ erro: pedido.erro }, { status: pedido.status, headers: { "cache-control": "no-store" } });
+      registrarAceites(banco, sessao.user.id, pedido.mudancas);
+      // Vai de volta o estado dos dois aceites como ficou, para a tela se acertar por ele:
+      // outra aba pode ter mudado o que esta ainda mostrava.
+      return Response.json({ ok: true, aceites: estadoDosAceites(banco, sessao.user.id) }, { headers: { "cache-control": "no-store" } });
+    }
+
+    // O estado dos dois aceites de quem está na sessão. A tela consulta antes de dizer que
+    // está salvo quando não tem nada para enviar.
+    if (req.method === "GET" && caminho === "/aceites") {
+      const sessao = await auth.api.getSession({ headers: req.headers });
+      if (!sessao) return Response.json({ erro: "sem sessão" }, { status: 401, headers: { "cache-control": "no-store" } });
+      return Response.json({ aceites: estadoDosAceites(banco, sessao.user.id) }, { headers: { "cache-control": "no-store" } });
     }
 
     if (req.method === "GET" && caminho === "/conta-apagada") return pagina(paginaContaApagada());
@@ -205,7 +235,10 @@ const servidor = Bun.serve({
       if (req.headers.get("origin") !== config.url) return Response.json({ erro: "origem recusada" }, { status: 403 });
       const sessao = await auth.api.getSession({ headers: req.headers });
       if (!sessao) return Response.json({ erro: "sem sessão" }, { status: 401 });
-      // Apagar pede o e-mail da conta digitado: a tela só libera o botão quando ele bate,
+      // Apagar pede login recente: sessão aberta há mais tempo num computador que ficou
+      // ligado não basta. A tela leva a pessoa a entrar de novo.
+      if (!loginRecente(sessao.session.createdAt)) return Response.json({ erro: "login antigo" }, { status: 403, headers: { "cache-control": "no-store" } });
+      // Apagar pede também o e-mail da conta digitado: a tela só libera o botão quando ele bate,
       // e o servidor confere de novo, para a trava não depender do navegador.
       const lido = await lerJson(req, TETO_DA_PAGINA);
       if (lido.grande) return corpoGrande();
@@ -278,5 +311,8 @@ const servidor = Bun.serve({
     return new Response("Não encontrado", { status: 404 });
   },
 });
+
+// Com a porta aberta, a primeira limpeza; as seguintes, uma por dia.
+agendarLimpeza(vez, banco);
 
 console.log(`Conta ouvindo em ${servidor.hostname}:${servidor.port} — emissor ${config.url}/api/auth, recursos ${config.recursos.join(", ")}`);

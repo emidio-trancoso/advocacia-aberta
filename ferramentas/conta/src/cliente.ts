@@ -185,14 +185,18 @@ async function gravarAceites(): Promise<Gravacao> {
     const resultado = resultadoDaGravacao(lido.status);
     if (resultado !== "ok") return resultado;
     if (!lido.estado) return "falha";
+    const antes = JSON.stringify(caixasComoEstao());
     const acertadas = acertarPeloServidor(caixasComoEstao(), lido.estado);
     mostrar(acertadas);
+    soAcertou = JSON.stringify(caixasComoEstao()) !== antes;
     corpo = corpoDosAceites(formAceites?.dataset.versao, acertadas);
     if (!temMudanca(corpo)) {
       aceitesTocados.clear();
       return "ok";
     }
   }
+  // Daqui em diante há envio de verdade: o que a pessoa clicou vai ser gravado.
+  soAcertou = false;
   const envio = await pedirAceites(corpo);
   const resultado = resultadoDaGravacao(envio.status);
   if (resultado === "ok") {
@@ -218,6 +222,9 @@ function voltarAoPrograma(destino: string): void {
 
 const destinoDe = (data: unknown) => (data as { url?: string; uri?: string } | null)?.url ?? (data as { uri?: string } | null)?.uri;
 
+/** A última gravação não enviou nada e só trouxe para a tela o que estava gravado. */
+let soAcertou = false;
+
 formAceites?.addEventListener("submit", async (evento) => {
   evento.preventDefault();
   aviso("");
@@ -226,6 +233,7 @@ formAceites?.addEventListener("submit", async (evento) => {
   // Pedido vencido não grava nada: a pessoa não fica com aceite salvo e conexão recusada.
   if (!naConta && venceu()) return aviso(VENCEU);
   ocupado(botao, true);
+  soAcertou = false;
   const gravou = await gravarAceites();
   // O texto dos aceites mudou desde que esta página abriu: recarrega, para a pessoa ler o
   // texto atual antes de aceitar. O botão fica desligado até a página nova chegar.
@@ -237,6 +245,9 @@ formAceites?.addEventListener("submit", async (evento) => {
   // Na página de conta não há pedido de autorização: é só salvar.
   if (naConta) {
     ocupado(botao, false);
+    // Nada foi enviado e a tela só se acertou pelo que outra aba gravou: dizer "salvas"
+    // seria confirmar uma gravação que não houve. A caixa mudada é o aviso.
+    if (soAcertou) return;
     return aviso("Escolhas salvas", "certo");
   }
   const { data, error } = await auth.oauth2.consent({ accept: true });

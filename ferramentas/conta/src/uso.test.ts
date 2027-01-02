@@ -1,6 +1,6 @@
 import { Database } from "bun:sqlite";
 import { describe, expect, test } from "bun:test";
-import { prepararUso, registrarUso, resumoDoUso } from "./uso";
+import { prepararUso, registrarUso, resumoDoUso, somarUso } from "./uso";
 
 function banco(): Database {
   const b = new Database(":memory:");
@@ -54,5 +54,15 @@ describe("uso por conta", () => {
     expect(entraram).toBe(1);
     expect(resumoDoUso(b, "ana").total).toBe(1);
     expect(registrarUso(b, "não é lista")).toBe(0);
+  });
+
+  test("o lote diz quais contas não existem, sem repetir", () => {
+    const b = new Database(":memory:");
+    b.run("CREATE TABLE user (id TEXT PRIMARY KEY, email TEXT)");
+    b.run("INSERT INTO user VALUES ('ana', 'ana@exemplo.test')");
+    prepararUso(b);
+    const linha = (conta: string, ferramenta: string) => ({ conta, dia: "2027-01-02", ferramenta, programa: "Claude", chamadas: 1 });
+    const resultado = somarUso(b, [linha("ana", "buscar_sumula"), linha("foi", "buscar_sumula"), linha("foi", "buscar_tese")]);
+    expect(resultado).toEqual({ entraram: 1, desconhecidas: ["foi"] });
   });
 });

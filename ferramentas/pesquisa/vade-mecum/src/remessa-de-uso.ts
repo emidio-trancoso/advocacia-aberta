@@ -11,6 +11,12 @@
  *
  * O destino é o serviço de conta na própria máquina. Se ele não responde, a busca não
  * falha nem espera: a remessa fica guardada para a próxima tentativa, até um teto.
+ *
+ * Limites conhecidos: a fila vive na memória, então o que estava pendente se perde se o
+ * conector parar com o serviço de conta fora do ar; e, se o serviço gravar um lote e a
+ * resposta se perder, o lote é somado de novo na tentativa seguinte. É contagem para a
+ * pessoa ver o próprio uso, e o caminho é dentro da máquina: os dois casos são raros e
+ * não justificam fila em disco.
  */
 
 export interface LinhaDeUso {
@@ -24,13 +30,24 @@ export interface LinhaDeUso {
 /** Teto de linhas guardadas à espera de entrega. Acima dele, as novas não entram. */
 export const MAX_LINHAS_PENDENTES = 20_000;
 const INTERVALO_MS = 2 * 60 * 1000;
-const PRAZO_MS = 5000;
+// Menor que o prazo de parada do conector (4 s), para a última entrega caber nele.
+const PRAZO_MS = 3000;
 
-type Buscar = (endereco: string, init: RequestInit) => Promise<{ ok: boolean }>;
+type Buscar = (endereco: string, init: RequestInit) => Promise<{ ok: boolean; json?: () => Promise<unknown> }>;
+
+/** Teto de contas apagadas lembradas. Cada uma só importa enquanto um token antigo vale (uma hora). */
+const MAX_APAGADAS = 10_000;
 
 export class RemessaDeUso {
   private readonly pendentes = new Map<string, LinhaDeUso>();
   private enviando: Promise<boolean> | null = null;
+  /**
+   * Contas que o serviço de conta disse não existirem mais. O token de acesso é
+   * conferido pela assinatura, sem consulta, e por isso continuaria valendo até uma hora
+   * depois de a pessoa apagar a conta; com esta lista, o conector passa a recusá-lo assim
+   * que a primeira remessa dela volta sem dono.
+   */
+  private readonly apagadas = new Set<string>();
 
   constructor(
     private readonly destino: string,
@@ -40,6 +57,17 @@ export class RemessaDeUso {
 
   get quantas(): number {
     return this.pendentes.size;
+  }
+
+  apagada(conta: string): boolean {
+    return this.apagadas.has(conta);
+  }
+
+  /** Entrega até esvaziar, para a parada do conector: o que chegou durante um envio também vai. */
+  async esvaziar(): Promise<void> {
+    for (let volta = 0; volta < 3 && (this.enviando || this.pendentes.size > 0); volta += 1) {
+      if (!(await this.enviar())) return;
+    }
   }
 
   anotar(conta: string, dia: string, ferramenta: string, programa: string): void {
@@ -71,7 +99,15 @@ export class RemessaDeUso {
         body: JSON.stringify({ linhas: lote.map(([, linha]) => linha) }),
         signal: AbortSignal.timeout(PRAZO_MS),
       });
-      if (resposta.ok) return true;
+      if (resposta.ok) {
+        const dados = (await resposta.json?.().catch(() => null)) as { desconhecidas?: unknown } | null | undefined;
+        if (Array.isArray(dados?.desconhecidas)) {
+          for (const conta of dados.desconhecidas) {
+            if (typeof conta === "string" && this.apagadas.size < MAX_APAGADAS) this.apagadas.add(conta);
+          }
+        }
+        return true;
+      }
     } catch {
       // Serviço de conta fora do ar ou lento: o lote volta para a fila.
     }

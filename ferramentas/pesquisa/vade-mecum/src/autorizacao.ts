@@ -157,7 +157,10 @@ const texto = (valor: unknown): string | undefined => (typeof valor === "string"
  */
 export function criarConferencia(
   config: ConfigDeLogin,
-  chaves: JWTVerifyGetKey = createRemoteJWKSet(new URL(config.jwks)),
+  // As chaves ficam guardadas por um dia: com o prazo padrão (dez minutos), uma parada curta
+  // do serviço de conta derrubaria toda consulta, mesmo a de token bom. Chave nova, que a
+  // cópia não conhece, continua fazendo a biblioteca buscar de novo na hora.
+  chaves: JWTVerifyGetKey = createRemoteJWKSet(new URL(config.jwks), { cacheMaxAge: 24 * 60 * 60 * 1000 }),
   buscar: typeof fetch = fetch,
 ): (req: IncomingMessage) => Promise<Conferencia> {
   const opacos = criarConferenciaDeOpaco(config, buscar);

@@ -36,7 +36,7 @@ import { contador, instalarDescarga } from "./telemetria.js";
 import { ligarRemessa, remessa } from "./remessa-de-uso.js";
 
 const remessaDeUso = remessa;
-instalarDescarga(remessaDeUso ? () => remessaDeUso.enviar() : undefined);
+instalarDescarga(remessaDeUso ? () => remessaDeUso.esvaziar() : undefined);
 ligarRemessa();
 
 const PORT = Number(process.env.PORT ?? 8080);
@@ -257,7 +257,11 @@ const httpServer = createServer(async (req, res) => {
     // login e não trouxe. Tem de ser aqui, no HTTP: o que a ferramenta devolve sai
     // dentro de um 200, e o 200 não faz o cliente abrir a tela de entrar.
     if (LOGIN && conferirToken) {
-      const conferencia = await conferirToken(req);
+      let conferencia = await conferirToken(req);
+      // Conta apagada: o token ainda passa na assinatura, mas a pessoa já não existe.
+      if (conferencia.estado === "valido" && remessaDeUso?.apagada(conferencia.pessoa.sub)) {
+        conferencia = { estado: "invalido", motivo: "conta apagada" };
+      }
       const decisao = decidir(LOGIN, conferencia, corpo, ator.cliente);
       if (LOGIN.ensaio) {
         console.log(

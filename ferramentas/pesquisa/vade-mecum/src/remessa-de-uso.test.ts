@@ -46,6 +46,37 @@ describe("remessa do uso por conta", () => {
     expect(remessa.quantas).toBe(1);
   });
 
+  test("conta que o serviço não conhece mais passa a ser recusada", async () => {
+    const remessa = new RemessaDeUso("http://127.0.0.1:1/interno/uso", async () => ({
+      ok: true,
+      json: async () => ({ ok: true, linhas: 1, desconhecidas: ["foi", 7] }),
+    }));
+    remessa.anotar("foi", "2027-01-02", "buscar_sumula", "Claude");
+    remessa.anotar("fica", "2027-01-02", "buscar_sumula", "Claude");
+    expect(remessa.apagada("foi")).toBe(false);
+    expect(await remessa.enviar()).toBe(true);
+    expect(remessa.apagada("foi")).toBe(true);
+    expect(remessa.apagada("fica")).toBe(false);
+  });
+
+  test("ao parar, o que chegou durante um envio também é entregue", async () => {
+    const lotes: number[] = [];
+    let soltar: () => void = () => {};
+    const remessa = new RemessaDeUso("http://127.0.0.1:1/interno/uso", async (_e, init) => {
+      if (lotes.length === 0) await new Promise<void>((resolver) => (soltar = resolver));
+      lotes.push((JSON.parse(String(init.body)).linhas as unknown[]).length);
+      return { ok: true };
+    });
+    remessa.anotar("a", "2027-01-02", "buscar_sumula", "Claude");
+    void remessa.enviar();
+    remessa.anotar("a", "2027-01-02", "buscar_tese", "Claude");
+    const fim = remessa.esvaziar();
+    soltar();
+    await fim;
+    expect(lotes).toEqual([1, 1]);
+    expect(remessa.quantas).toBe(0);
+  });
+
   test("teto de linhas pendentes", () => {
     const remessa = new RemessaDeUso("http://127.0.0.1:1/interno/uso", async () => ({ ok: true }), 2);
     remessa.anotar("a", "2027-01-02", "buscar_sumula", "Claude");

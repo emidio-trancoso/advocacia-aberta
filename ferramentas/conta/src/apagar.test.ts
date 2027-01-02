@@ -13,7 +13,7 @@ function banco(): Database {
   b.run("CREATE TABLE oauthRefreshToken (id TEXT PRIMARY KEY, userId TEXT, clientId TEXT)");
   b.run("CREATE TABLE oauthConsent (id TEXT PRIMARY KEY, userId TEXT, clientId TEXT)");
   b.run("CREATE TABLE oauthClient (id TEXT PRIMARY KEY, clientId TEXT, userId TEXT, name TEXT)");
-  b.run("CREATE TABLE verification (id TEXT PRIMARY KEY, identifier TEXT)");
+  b.run("CREATE TABLE verification (id TEXT PRIMARY KEY, identifier TEXT, value TEXT)");
   b.run("CREATE TABLE tabela_futura (id TEXT PRIMARY KEY, user_id TEXT, coisa TEXT)");
   prepararAceites(b);
   prepararUso(b);
@@ -23,7 +23,7 @@ function banco(): Database {
     b.run("INSERT INTO account VALUES (?, ?, 'google')", [`a-${id}`, id]);
     b.run("INSERT INTO oauthRefreshToken VALUES (?, ?, 'claude')", [`r-${id}`, id]);
     b.run("INSERT INTO oauthConsent VALUES (?, ?, 'claude')", [`c-${id}`, id]);
-    b.run("INSERT INTO verification VALUES (?, ?)", [`v-${id}`, `sign-in-otp-${email}`]);
+    b.run("INSERT INTO verification VALUES (?, ?, '123456')", [`v-${id}`, `sign-in-otp-${email}`]);
     b.run("INSERT INTO tabela_futura VALUES (?, ?, 'x')", [`t-${id}`, id]);
     registrarAceites(b, id, { boletim: true, contato_apolus: true });
     registrarUso(b, [{ conta: id, dia: "2027-01-02", ferramenta: "buscar_sumula", programa: "Claude", chamadas: 7 }]);
@@ -61,5 +61,16 @@ describe("apagar a conta", () => {
     const b = banco();
     expect(apagarConta(b, "ninguem")).toEqual({ apagou: false, tabelas: [] });
     expect((b.query("SELECT COUNT(*) AS n FROM user").get() as { n: number }).n).toBe(2);
+  });
+
+  test("pendências: sai o código de programa da pessoa e fica o código de quem tem e-mail parecido", () => {
+    const b = banco();
+    b.run("INSERT INTO user VALUES ('joana', 'joana@exemplo.test')");
+    b.run("INSERT INTO verification VALUES ('v-joana', 'sign-in-otp-joana@exemplo.test', '654321')");
+    b.run("INSERT INTO verification VALUES ('cod-ana', 'abc123', ?)", [JSON.stringify({ type: "authorization_code", userId: "ana", sessionId: "s-ana" })]);
+    b.run("INSERT INTO verification VALUES ('cod-bia', 'def456', ?)", [JSON.stringify({ type: "authorization_code", userId: "bia" })]);
+    apagarConta(b, "ana");
+    const sobrou = (b.query("SELECT id FROM verification ORDER BY id").all() as { id: string }[]).map((l) => l.id);
+    expect(sobrou).toEqual(["cod-bia", "v-bia", "v-joana"]);
   });
 });

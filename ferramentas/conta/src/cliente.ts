@@ -204,8 +204,23 @@ function avisoDeApagar(texto: string): void {
   else caixa.dataset.tom = "erro";
 }
 
+const confirmarEmail = $<HTMLInputElement>("confirmar-email");
+const normal = (texto: string | undefined | null) => (texto ?? "").trim().toLowerCase();
+/** O botão de apagar só liga quando o e-mail digitado é o da conta. */
+function emailConfere(): boolean {
+  const esperado = normal(confirmacao?.dataset.email);
+  return esperado !== "" && normal(confirmarEmail?.value) === esperado;
+}
+function ajustarConfirmar(): void {
+  const botao = $<HTMLButtonElement>("confirmar-apagar");
+  if (botao) botao.disabled = !emailConfere();
+}
+confirmarEmail?.addEventListener("input", ajustarConfirmar);
+
 $("apagar")?.addEventListener("click", () => {
   avisoDeApagar("");
+  if (confirmarEmail) confirmarEmail.value = "";
+  ajustarConfirmar();
   confirmacao?.showModal();
 });
 
@@ -213,17 +228,25 @@ $("cancelar-apagar")?.addEventListener("click", () => confirmacao?.close());
 
 const confirmarApagar = $<HTMLButtonElement>("confirmar-apagar");
 confirmarApagar?.addEventListener("click", async () => {
+  if (!emailConfere()) return ajustarConfirmar();
   avisoDeApagar("");
   ocupado(confirmarApagar, true);
   let status = 0;
   try {
-    const resposta = await fetch("/conta/apagar", { method: "POST", credentials: "same-origin" });
+    const resposta = await fetch("/conta/apagar", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email: confirmarEmail?.value ?? "" }),
+    });
     status = resposta.status;
   } catch {
     status = 0;
   }
   if (status === 200) return window.location.assign("/conta-apagada");
   ocupado(confirmarApagar, false);
+  ajustarConfirmar();
+  if (status === 400) return avisoDeApagar("O e-mail digitado não é o desta conta. Confira e tente de novo.");
   avisoDeApagar(status === 401 ? "A sua sessão acabou. Entre de novo para apagar a conta." : "Não foi possível apagar a conta agora. Confira a conexão e tente de novo.");
 });
 

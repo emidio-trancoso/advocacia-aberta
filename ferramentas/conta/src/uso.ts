@@ -60,7 +60,13 @@ function linhaValida(linha: unknown): linha is LinhaDeUso {
  * Devolve quantas linhas entraram.
  */
 export function registrarUso(banco: Database, linhas: unknown): number {
-  if (!Array.isArray(linhas) || linhas.length > MAX_LINHAS_POR_LOTE) return 0;
+  return somarUso(banco, linhas).entraram;
+}
+
+/** O mesmo, dizendo também quais contas do lote não existem: o conector para de aceitar o token delas. */
+export function somarUso(banco: Database, linhas: unknown): { entraram: number; desconhecidas: string[] } {
+  const desconhecidas = new Set<string>();
+  if (!Array.isArray(linhas) || linhas.length > MAX_LINHAS_POR_LOTE) return { entraram: 0, desconhecidas: [] };
   const existe = banco.prepare<{ n: number }, [string]>("SELECT 1 AS n FROM user WHERE id = ?");
   const somar = banco.prepare(
     `INSERT INTO uso (user_id, dia, ferramenta, programa, chamadas) VALUES (?, ?, ?, ?, ?)
@@ -69,12 +75,16 @@ export function registrarUso(banco: Database, linhas: unknown): number {
   let entraram = 0;
   banco.transaction(() => {
     for (const linha of linhas) {
-      if (!linhaValida(linha) || !existe.get(linha.conta)) continue;
+      if (!linhaValida(linha)) continue;
+      if (!existe.get(linha.conta)) {
+        desconhecidas.add(linha.conta);
+        continue;
+      }
       somar.run(linha.conta, linha.dia, linha.ferramenta, linha.programa.trim() || "(sem identificação)", linha.chamadas);
       entraram += 1;
     }
   })();
-  return entraram;
+  return { entraram, desconhecidas: [...desconhecidas] };
 }
 
 const diaDeBrasilia = (agora: Date): string =>

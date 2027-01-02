@@ -20,7 +20,7 @@ import { oauthProviderAuthServerMetadata, oauthProviderOpenIdConfigMetadata } fr
 import { criarAuth } from "./auth";
 import { estadoDosAceites, prepararAceites, registrarAceites } from "./aceites";
 import { apagarConta } from "./apagar";
-import { prepararUso, registrarUso, resumoDoUso } from "./uso";
+import { prepararUso, somarUso, resumoDoUso } from "./uso";
 import { lerConfig } from "./config";
 import { paginaAutorizar, paginaConectado, paginaConta, paginaContaApagada, paginaEntrar, paginaNaoEntrou } from "./paginas";
 
@@ -169,6 +169,8 @@ const servidor = Bun.serve({
       if (!corpo || typeof corpo.boletim !== "boolean" || typeof corpo.contato_apolus !== "boolean") {
         return Response.json({ erro: "corpo inválido" }, { status: 400 });
       }
+      // A conta pode ter sido apagada em outra aba enquanto o corpo chegava.
+      if (!banco.query("SELECT 1 FROM user WHERE id = ?").get(sessao.user.id)) return Response.json({ erro: "sem sessão" }, { status: 401 });
       registrarAceites(banco, sessao.user.id, { boletim: corpo.boletim, contato_apolus: corpo.contato_apolus });
       return Response.json({ ok: true });
     }
@@ -179,6 +181,13 @@ const servidor = Bun.serve({
       if (req.headers.get("origin") !== config.url) return Response.json({ erro: "origem recusada" }, { status: 403 });
       const sessao = await auth.api.getSession({ headers: req.headers });
       if (!sessao) return Response.json({ erro: "sem sessão" }, { status: 401 });
+      // Apagar pede o e-mail da conta digitado: a tela só libera o botão quando ele bate,
+      // e o servidor confere de novo, para a trava não depender do navegador.
+      const corpo = (await req.json().catch(() => null)) as { email?: unknown } | null;
+      const digitado = typeof corpo?.email === "string" ? corpo.email.trim().toLowerCase() : "";
+      if (digitado === "" || digitado !== sessao.user.email.trim().toLowerCase()) {
+        return Response.json({ erro: "e-mail não confere" }, { status: 400 });
+      }
       // A saída vem antes: é ela que devolve os cabeçalhos que limpam o cookie do navegador.
       const saida = await auth.api.signOut({ headers: req.headers, asResponse: true }).catch(() => null);
       const { apagou } = apagarConta(banco, sessao.user.id);
@@ -198,7 +207,8 @@ const servidor = Bun.serve({
       }
       const corpo = (await req.json().catch(() => null)) as { linhas?: unknown } | null;
       if (!corpo || !Array.isArray(corpo.linhas)) return Response.json({ erro: "corpo inválido" }, { status: 400 });
-      return Response.json({ ok: true, linhas: registrarUso(banco, corpo.linhas) });
+      const { entraram, desconhecidas } = somarUso(banco, corpo.linhas);
+      return Response.json({ ok: true, linhas: entraram, desconhecidas });
     }
 
     return new Response("Não encontrado", { status: 404 });

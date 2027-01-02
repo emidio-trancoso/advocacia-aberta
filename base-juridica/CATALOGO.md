@@ -39,8 +39,8 @@ python3 ferramentas/manutencao/auditar_base_juridica.py --json
 | Espelhos de acórdãos | 1 | 15.797 acórdãos | 4 órgãos uniformizadores do STJ |
 | Índices auxiliares | 554 em `indices/` + 2 de súmulas + índices embutidos | derivados | palavras-chave, termos de busca e anotações de vigência |
 | Declarações de método | 2 | 18 limitações + 3 equivalências | `limitacoes.json` e `lexico_juridico.json`, curados |
-| Leis publicadas | 1 | 74 mudanças de artigo | o que já foi publicado e ainda não vale ou não foi consolidado |
-| Total em JSON | 290 | — | 107.531.177 bytes, cerca de 108 MB |
+| Leis publicadas | 1 | 68 mudanças de artigo | o que já foi publicado e ainda não vale ou não foi consolidado |
+| Total em JSON | 290 | — | 107.521.282 bytes, cerca de 108 MB |
 <!-- /gerado:visao-geral -->
 
 Os números acima são contados diretamente nos JSONs a cada atualização da base. `gerado_em` e `generatedAt`

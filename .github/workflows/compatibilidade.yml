@@ -55,6 +55,13 @@ jobs:
           bun test
           bun run avaliar
 
+      - name: Testar serviço de conta (login do conector)
+        working-directory: ferramentas/conta
+        run: |
+          bun install --frozen-lockfile
+          bun run typecheck
+          bun test
+
       - name: Avisar que uma atualização automática não passou na validação
         if: failure() && github.event_name == 'workflow_dispatch'
         env:

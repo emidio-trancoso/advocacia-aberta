@@ -20,6 +20,8 @@
 #   AA_NOME_WWW   nome com www            (padrão: www.advocaciaaberta.org)
 #   AA_NOME_CONTA nome do serviço de login (padrão: conta.advocaciaaberta.org)
 #   AA_GEO=sim    baixa o DB-IP Lite e monta o índice geográfico do relatório de uso
+#   AA_MCP_ABERTO=1  publica o conector ABERTO, sem login, quando /etc/advocacia/conta.env
+#                 não tem como entrar. Sem este pedido, a montagem para nesse caso.
 #
 # Os três nomes servem para a máquina atender num endereço de teste antes da virada do
 # DNS. Informados aqui, ficam em /etc/caddy/ambiente; para voltar aos de produção, apague
@@ -157,6 +159,28 @@ if [ ! -f /etc/advocacia/interno.env ]; then
   echo "    /etc/advocacia/interno.env criado com o segredo da rota interna"
 fi
 chmod 600 /etc/advocacia/interno.env
+# O MCP só pede login se houver como entrar: cliente do Google (as duas variáveis) ou chave
+# de envio do código por e-mail. Sem nenhum dos dois a tela de entrar não teria botão, e a
+# unidade do MCP teria de ser instalada sem as linhas do login, ou seja, ABERTA. Isso só
+# acontece a pedido (AA_MCP_ABERTO=1). Sem o pedido a montagem para aqui, antes de tocar em
+# qualquer serviço: um conta.env incompleto numa restauração não abre a produção.
+login_pronto=""
+if grep -qE '^GOOGLE_CLIENT_ID=.+' /etc/advocacia/conta.env && grep -qE '^GOOGLE_CLIENT_SECRET=.+' /etc/advocacia/conta.env; then login_pronto="sim"; fi
+if grep -qE '^RESEND_API_KEY=.+' /etc/advocacia/conta.env; then login_pronto="sim"; fi
+if [ -z "$login_pronto" ] && [ "${AA_MCP_ABERTO:-}" != "1" ]; then
+  {
+    echo "    ERRO: /etc/advocacia/conta.env não tem como entrar, e sem isso o MCP subiria ABERTO, sem login."
+    echo "          Falta uma destas duas coisas (uma linha NOME=valor para cada variável):"
+    echo "            - GOOGLE_CLIENT_ID e GOOGLE_CLIENT_SECRET  (o botão do Google)"
+    echo "            - RESEND_API_KEY                           (o código por e-mail)"
+    echo "          Preencha o arquivo (dono root, modo 600) e rode de novo:"
+    echo "            sudo bash $PASTA/montar.sh"
+    echo "          Para publicar o conector aberto de propósito:"
+    echo "            sudo AA_MCP_ABERTO=1 bash $PASTA/montar.sh"
+    echo "          A montagem parou aqui. O serviço de conta, o MCP e o Caddy não foram tocados nesta rodada."
+  } >&2
+  exit 1
+fi
 como_usuario bash -c "cd '$CONTA' && '$BUN' install --frozen-lockfile"
 install -m 644 "$PASTA/conta.service" /etc/systemd/system/conta.service
 systemctl daemon-reload
@@ -173,19 +197,16 @@ if [ -z "$conta_no_ar" ]; then
   exit 1
 fi
 echo "    serviço de conta no ar"
-# O MCP só pede login se houver como entrar. Sem cliente do Google e sem envio de código, a
-# tela de entrar não teria nenhum botão e o MCP ficaria fechado para todo mundo: nesse caso
-# ele sobe aberto, e o login liga na próxima montagem depois de o conta.env ser preenchido.
-login_pronto=""
-if grep -qE '^GOOGLE_CLIENT_ID=.+' /etc/advocacia/conta.env && grep -qE '^GOOGLE_CLIENT_SECRET=.+' /etc/advocacia/conta.env; then login_pronto="sim"; fi
-if grep -qE '^RESEND_API_KEY=.+' /etc/advocacia/conta.env; then login_pronto="sim"; fi
+# Com como entrar, a unidade do MCP vai inteira e ele pede login. Sem, só se chega aqui com
+# AA_MCP_ABERTO=1 (ver acima): a unidade vai sem as linhas do login, e o login liga na
+# próxima montagem depois de o conta.env ser preenchido.
 unidade_do_mcp="$(mktemp)"
 if [ -n "$login_pronto" ]; then
   cp "$PASTA/vade-mecum-mcp.service" "$unidade_do_mcp"
   echo "    há como entrar: o MCP pede login na conexão"
 else
   grep -v '^Environment=AUTH_' "$PASTA/vade-mecum-mcp.service" > "$unidade_do_mcp"
-  echo "    AVISO: /etc/advocacia/conta.env não tem cliente do Google nem chave de envio. O MCP sobe ABERTO, sem login."
+  echo "    AVISO: /etc/advocacia/conta.env não tem cliente do Google nem chave de envio. A pedido (AA_MCP_ABERTO=1), o MCP sobe ABERTO, sem login."
 fi
 
 passo "7/11 Serviço do MCP"
@@ -308,13 +329,17 @@ CONFIG
 fi
 chmod 600 "$CASA/.ssh/config" "$CASA/.ssh/site_known_hosts"
 
-passo "11/11 Atualização automática do MCP e do site"
-for unidade in atualizar.service atualizar.timer atualizar-site.service atualizar-site.timer; do
+passo "11/11 Atualização automática do MCP e do site, e cópia diária do banco das contas"
+# A pasta das cópias é só do usuário do serviço: a cópia tem os e-mails e as sessões das
+# contas. Ela fica nesta máquina; cópia fora dela ainda não existe (implantacao/README.md).
+install -d -m 700 -o "$USUARIO" -g "$USUARIO" /var/backups/advocacia-conta
+for unidade in atualizar.service atualizar.timer atualizar-site.service atualizar-site.timer \
+  copia-conta.service copia-conta.timer; do
   install -m 644 "$PASTA/$unidade" "/etc/systemd/system/$unidade"
 done
 systemctl daemon-reload
-systemctl enable --quiet --now atualizar.timer atualizar-site.timer
-systemctl list-timers atualizar.timer atualizar-site.timer --no-pager 2>/dev/null | sed -n '1,3p' || true
+systemctl enable --quiet --now atualizar.timer atualizar-site.timer copia-conta.timer
+systemctl list-timers atualizar.timer atualizar-site.timer copia-conta.timer --no-pager 2>/dev/null | sed -n '1,4p' || true
 
 if [ "${AA_GEO:-}" = "sim" ]; then
   passo "Extra: índice geográfico do relatório de uso (DB-IP Lite, CC BY 4.0)"

@@ -1,0 +1,14 @@
+# Uma cópia por dia, de madrugada. Se a máquina estava desligada na hora, a cópia sai
+# quando ela voltar (Persistent).
+
+[Unit]
+Description=Cópia diária do banco das contas
+
+[Timer]
+OnCalendar=*-*-* 03:30:00
+RandomizedDelaySec=30min
+Persistent=true
+Unit=copia-conta.service
+
+[Install]
+WantedBy=timers.target

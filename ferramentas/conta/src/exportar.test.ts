@@ -436,6 +436,45 @@ describe("listas de quem aceitou", () => {
     expect(retirados(b, "boletim", { anterior: readFileSync(antiga, "utf8") }).linhas).toEqual([]);
   });
 
+  test("recriar a conta com o mesmo e-mail não deixa aviso de retirada por nomear: nem aceitando de novo, nem desligando depois", async () => {
+    const { b, pessoa } = await banco();
+    const ana = await pessoa("Ana");
+    const bia = await pessoa("Bia");
+    for (const id of [ana, bia]) registrarAceites(b, id, { boletim: true, contato_apolus: false }, em("2027-01-02"));
+    principal(["boletim", "--banco", caminho, "--saida", join(raiz, "boletim.csv")], silencio);
+    apagarConta(b, ana, em("2027-01-08").getTime());
+    apagarConta(b, bia, em("2027-01-08").getTime());
+    // As duas pendências existem; sem conta nova, as duas faltam nomear.
+    expect(retirados(b, "boletim", { desde: "2027-01-01" })).toEqual({ linhas: [], apagadasSemEmail: 2, recusados: 0 });
+
+    // A Ana recria a conta com o mesmo e-mail e aceita de novo: não há o que retirar dela.
+    const deNovo = await pessoa("Ana");
+    registrarAceites(b, deNovo, { boletim: true, contato_apolus: false }, em("2027-01-10"));
+    expect(retirados(b, "boletim", { desde: "2027-01-01" })).toEqual({ linhas: [], apagadasSemEmail: 1, recusados: 0 });
+    expect(retirados(b, "boletim", {}).apagadasSemEmail).toBe(1);
+    const avisos: string[] = [];
+    principal(["boletim", "--banco", caminho, "--saida", join(raiz, "b2.csv"), "--retirados-desde", "2027-01-01"], { agora: AGORA, aviso: (t) => avisos.push(t) });
+    expect(avisos.join("\n")).toContain("1 conta(s) apagada(s)");
+
+    // Depois a conta nova desliga o aceite: o endereço sai nos retirados, pelo histórico, e
+    // não conta outra vez como retirada por nomear.
+    registrarAceites(b, deNovo, { boletim: false }, em("2027-01-12"));
+    expect(retirados(b, "boletim", { desde: "2027-01-01" })).toEqual({
+      linhas: [["ana@exemplo.test", MOTIVO_DESLIGOU, "2027-01-12T15:00:00.000Z"]],
+      apagadasSemEmail: 1,
+      recusados: 0,
+    });
+    // A pendência da Bia, que não voltou, continua contada até a lista anterior nomeá-la.
+    expect(retirados(b, "boletim", { desde: "2027-01-01", anterior: "email\nbia@exemplo.test\nana@exemplo.test\n" })).toEqual({
+      linhas: [
+        ["ana@exemplo.test", MOTIVO_DESLIGOU, "2027-01-12T15:00:00.000Z"],
+        ["bia@exemplo.test", MOTIVO_APAGOU, "2027-01-08T15:00:00.000Z"],
+      ],
+      apagadasSemEmail: 0,
+      recusados: 0,
+    });
+  });
+
   test("depois de 180 dias a limpeza tira a retirada pendente, e a comparação volta ao motivo genérico", async () => {
     const { b, pessoa } = await banco();
     const ana = await pessoa("Ana");

@@ -234,7 +234,9 @@ export interface Retirados {
   /**
    * Pessoas desta lista que apagaram a conta (no período de `desde`, quando ele vem) e que
    * esta chamada não conseguiu nomear: o banco guarda só o resumo do e-mail, e o e-mail
-   * vem da lista anterior. Zero quando a lista anterior cobre todas.
+   * vem da lista anterior. Zero quando a lista anterior cobre todas. Não conta quem
+   * recriou a conta com o mesmo e-mail e está com o aceite ligado agora, nem quem já sai
+   * nesta lista por ter desligado o aceite.
    */
   readonly apagadasSemEmail: number;
   /** E-mails que não podem ir para uma planilha e por isso ficaram fora (nunca saíram numa lista). */
@@ -285,8 +287,16 @@ export function retirados(banco: Database, lista: Lista, opcoes: { readonly desd
       } else saem.set(chave, [email, MOTIVO_FORA_DA_LISTA, ""]);
     }
   }
+  // O que falta nomear: fica de fora a pendência de quem recriou a conta com o mesmo
+  // e-mail e está com o aceite ligado agora (não há o que retirar) e a de quem já sai
+  // nesta lista por ter desligado o aceite (já está nomeada, com o motivo do histórico).
+  const resolvidas = new Set<string>();
+  if (segredo) {
+    for (const email of ligados) resolvidas.add(resumoDoEmail(segredo, email));
+    for (const email of saem.keys()) resolvidas.add(resumoDoEmail(segredo, email));
+  }
   const apagadasSemEmail = [...pendentes].filter(
-    ([resumo, quando]) => !nomeadas.has(resumo) && (desde === undefined || diaDeBrasilia(new Date(quando)) >= desde),
+    ([resumo, quando]) => !nomeadas.has(resumo) && !resolvidas.has(resumo) && (desde === undefined || diaDeBrasilia(new Date(quando)) >= desde),
   ).length;
   return { linhas: [...saem.values()], apagadasSemEmail, recusados: recusados.size };
 }

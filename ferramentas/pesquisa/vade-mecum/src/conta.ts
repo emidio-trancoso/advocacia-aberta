@@ -50,10 +50,15 @@ export function responderMinhaConta(config: ConfigDeLogin, authInfo: AuthInfo | 
     };
   }
 
+  // O e-mail e o nome só vêm no token quando o aplicativo pediu essas permissões ao
+  // conectar (`email` e `profile`). Sem o pedido, a falta é esperada, e a resposta diz isso.
+  // Token opaco chega sem a lista de permissões: aí não dá para dizer o motivo da falta.
+  const naoPediu = pessoa.escopos.length > 0 && !pessoa.escopos.includes("email");
+  const semEmail = naoPediu ? "o aplicativo não pediu essa informação ao conectar" : "o login não informou";
   const linhas = [
     "Você está identificado(a) neste conector.",
     "",
-    `- E-mail: ${pessoa.email ?? "o login não informou"}${pessoa.emailVerificado === true ? " (confirmado)" : pessoa.emailVerificado === false ? " (não confirmado)" : ""}`,
+    `- E-mail: ${pessoa.email ?? semEmail}${pessoa.emailVerificado === true ? " (confirmado)" : pessoa.emailVerificado === false ? " (não confirmado)" : ""}`,
     ...(pessoa.nome ? [`- Nome: ${pessoa.nome}`] : []),
     `- Identificador da conta: ${pessoa.sub}`,
     `- Quem emitiu o login: ${pessoa.emissor}`,

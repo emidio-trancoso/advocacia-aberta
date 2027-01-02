@@ -25,6 +25,25 @@ const SEM_TOKENS_DO_PROVEDOR = {
   refreshTokenExpiresAt: null,
 } as const;
 
+/**
+ * O que vai da pessoa dentro do token de acesso, além do identificador. O conector lê o
+ * e-mail do próprio token, sem outra chamada; mas só vai o que o programa pediu e a
+ * pessoa autorizou: e-mail com o escopo `email`, nome com o escopo `profile`. Programa que
+ * pediu só `openid` recebe um token sem nome nem e-mail.
+ */
+export function dadosDaPessoaNoToken(info: {
+  user?: { email?: unknown; emailVerified?: unknown; name?: unknown } | null;
+  scopes?: readonly string[] | null;
+}): Record<string, unknown> {
+  const { user } = info;
+  if (!user) return {};
+  const escopos = new Set(info.scopes ?? []);
+  return {
+    ...(escopos.has("email") ? { email: user.email, email_verified: user.emailVerified } : {}),
+    ...(escopos.has("profile") ? { name: user.name } : {}),
+  };
+}
+
 export function criarAuth(config: Config, banco: Database) {
   return betterAuth({
     appName: "Advocacia Aberta",
@@ -83,9 +102,7 @@ export function criarAuth(config: Config, banco: Database) {
         // Programa de terminal (Claude Code, Codex) volta para http://localhost:porta; o
         // padrão "web" só aceita https. "infer" decide pelo endereço de volta de cada um.
         clientRegistrationDefaultApplicationType: "infer",
-        // O conector lê o e-mail do próprio token, sem outra chamada.
-        customAccessTokenClaims: ({ user }) =>
-          user ? { email: user.email, email_verified: user.emailVerified, name: user.name } : {},
+        customAccessTokenClaims: dadosDaPessoaNoToken,
       }),
     ],
   });

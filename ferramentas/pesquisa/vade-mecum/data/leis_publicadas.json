@@ -1,7 +1,7 @@
 {
  "_meta": {
   "significado": "Leis já publicadas cujo texto novo ainda não vale, ou ainda não está no texto compilado da base. texto e clausula são cópia da lei; vale_desde vazio quer dizer que a lei não permite calcular a data.",
-  "gerado_em": "2027-01-02T00:27:32+00:00",
+  "gerado_em": "2027-01-02T02:27:31+00:00",
   "fonte": "Senado Federal (lista das normas) e Planalto (texto publicado)",
   "lidas": [
    "EMC-139-2026",
@@ -658,20 +658,6 @@
    "texto": "Art. 15 [...]\n\n§ 8º A preservação da saúde mental e cognitiva, no âmbito da atenção integral à saúde da pessoa idosa, compreende intervenções intersetoriais e articuladas direcionadas ao acesso e à capacitação no uso de tecnologias de informação e comunicação, com vistas à prevenção e atenção aos transtornos mentais e cognitivos, conforme as normas regulamentadoras."
   },
   {
-   "codigo": "L10637",
-   "artigo": "35",
-   "tipo": "redacao",
-   "norma": "Lei Complementar 214/2025",
-   "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
-   "publicada_em": "2025-01-16",
-   "prazo": "",
-   "vale_desde": "2027-01-01",
-   "limite": "2027-01-01",
-   "ajustada_por": [],
-   "clausula": "Art. 544. Esta Lei Complementar entra em vigor na data de sua publicação, produzindo efeitos: Produção de efeitos I - a partir do primeiro dia do quarto mês subsequente ao da sua publicação, em relação aos arts. 537 a 540; II - a partir de 1º de janeiro de 2025, em relação aos arts. 35, 58 , caput, 60, § 3º , 62 , 266 , 317 , 403 , 480 a 484 , 516 e 541; III - a partir de 1º de janeiro de 2027, em relação aos arts. 168 a 171 , 309 a 315 , 444, 450 , exceto os §§ 1º e 5º, 461 , 462 , 467 , 499 , 500 , 502 , 504 a 507 , 509 a 515 , 517 , 519 a 534 e 542; (Redação dada pela Lei Complementar nº 227, de 2026) IV - a partir de 1º de janeiro de 2029, em relação aos arts. 446 , 447 , 449, 450, §§ 1º e 5º , 464 , 465 e 474; V - a partir de 1º de janeiro de 2033, em relação aos arts. 518 e 543 ; e VI - a partir de 1º de janeiro de 2026, em relação aos demais dispositivos.",
-   "texto": "Art. 35. A receita decorrente da avaliação de títulos e valores mobiliários, instrumentos financeiros, derivativos e itens objeto de hedge, registrada pelas instituições financeiras e demais entidades autorizadas a funcionar pelo Banco Central do Brasil, instituições autorizadas a operar pela Superintendência de Seguros Privados - Susep e sociedades autorizadas a operar em seguros ou resseguros em decorrência da valoração a preço de mercado no que exceder ao rendimento produzido até a referida data será computada na base de cálculo do Imposto sobre a Renda das Pessoas Jurídicas e da Contribuição Social sobre o Lucro Líquido somente quando da alienação dos respectivos ativos [...]"
-  },
-  {
    "codigo": "L10833",
    "artigo": "23",
    "tipo": "redacao",
@@ -810,20 +796,6 @@
    "ajustada_por": [],
    "clausula": "Art. 40. Esta lei entra em vigor na data de sua publicação e produzirá efeitos: I - a partir do primeiro dia do quarto mês subsequente ao de sua publicação, quanto ao disposto nos Capítulos I e III; II - na data de sua publicação, quanto ao disposto no Capítulo II; III - a partir de 2 de fevereiro de 2027, quanto ao disposto no Capítulo IV; IV - a partir do dia 1° de janeiro de 2027, quanto ao disposto nas Seções I e II do Capítulo V ; e V - na data de sua publicação em relação aos demais dispositivos. Parágrafo único. O disposto no Capítulo IV permanecerá em vigor até o início da produção de efeitos da lei prevista no art. 31.",
    "texto": "Art. 3º [...]\n\nII-A - 25% (vinte e cinco por cento), no caso das pessoas jurídicas referidas no inciso I do § 1º do art. 1º da Lei Complementar nº 105, de 10 de janeiro de 2001; [...]"
-  },
-  {
-   "codigo": "L7998",
-   "artigo": "11",
-   "tipo": "redacao",
-   "norma": "Lei Complementar 214/2025",
-   "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
-   "publicada_em": "2025-01-16",
-   "prazo": "",
-   "vale_desde": "2027-01-01",
-   "limite": "2027-01-01",
-   "ajustada_por": [],
-   "clausula": "Art. 544. Esta Lei Complementar entra em vigor na data de sua publicação, produzindo efeitos: Produção de efeitos I - a partir do primeiro dia do quarto mês subsequente ao da sua publicação, em relação aos arts. 537 a 540; II - a partir de 1º de janeiro de 2025, em relação aos arts. 35, 58 , caput, 60, § 3º , 62 , 266 , 317 , 403 , 480 a 484 , 516 e 541; III - a partir de 1º de janeiro de 2027, em relação aos arts. 168 a 171 , 309 a 315 , 444, 450 , exceto os §§ 1º e 5º, 461 , 462 , 467 , 499 , 500 , 502 , 504 a 507 , 509 a 515 , 517 , 519 a 534 e 542; (Redação dada pela Lei Complementar nº 227, de 2026) IV - a partir de 1º de janeiro de 2029, em relação aos arts. 446 , 447 , 449, 450, §§ 1º e 5º , 464 , 465 e 474; V - a partir de 1º de janeiro de 2033, em relação aos arts. 518 e 543 ; e VI - a partir de 1º de janeiro de 2026, em relação aos demais dispositivos.",
-   "texto": "Art. 11 [...]\n\nV - 18% (dezoito por cento) da Contribuição Social sobre Bens e Serviços - CBS; e\n\nVI - outros recursos que lhe sejam destinados."
   },
   {
    "codigo": "L8080",

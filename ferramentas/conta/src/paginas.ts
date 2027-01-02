@@ -1,6 +1,7 @@
 /** As três telas do serviço: entrar, aceites (ao conectar) e conta. HTML simples, sem framework. */
 
 import type { Finalidade } from "./aceites";
+import type { Conexao } from "./conexoes";
 import type { ResumoDoUso } from "./uso";
 
 const escapar = (texto: string): string =>
@@ -416,7 +417,42 @@ ${porFerramenta}
 </section>`;
 }
 
-export function paginaConta(opcoes: { email: string; aceites: Record<Finalidade, boolean>; uso: ResumoDoUso }): string {
+/**
+ * Os assistentes conectados, um item por `client_id` (dois com o mesmo nome são duas linhas).
+ * MARCAÇÃO PROVISÓRIA: só o que o cliente.ts precisa para funcionar, com as classes que já
+ * existem. O contrato com o cliente.ts: `#conexoes` (a seção), `#lista-conexoes` (a lista,
+ * ausente quando não há conexão), `li[data-conexao]`, `button[data-desconectar]` com
+ * `data-rotulo-confirmar`, `#conexoes-vazio` (nasce `hidden` quando há conexão) e
+ * `#aviso-conexoes`, que leva em `data-erro` e `data-sem-sessao` as frases de falha.
+ * O nome é autodeclarado pelo assistente: sai sempre escapado.
+ */
+function blocoDasConexoes(conexoes: readonly Conexao[]): string {
+  const SEM_NOME = "Assistente sem nome"; // TEXTO PROVISÓRIO
+  const itens = conexoes
+    .map((c) => {
+      const id = escapar(c.id);
+      // TEXTO PROVISÓRIO: "Conectado desde", "Último acesso em", "Desconectar" e "Confirmar".
+      const ultimo = c.ultimoUso ? ` Último acesso em ${porExtenso(c.ultimoUso)}.` : "";
+      return `<li data-conexao="${id}"><span>${escapar(c.nome || SEM_NOME)}</span><button type="button" data-desconectar="${id}" data-rotulo-confirmar="Confirmar">Desconectar</button><span>Conectado desde ${porExtenso(c.desde)}.${ultimo}</span></li>`;
+    })
+    .join("\n");
+  const lista = conexoes.length ? `<ul id="lista-conexoes" class="ferramentas">\n${itens}\n</ul>\n` : "";
+  // TEXTO PROVISÓRIO: o título, o apoio, o estado vazio e as duas frases de falha.
+  return `<section id="conexoes" class="cartao" aria-labelledby="titulo-conexoes">
+<header>
+<h2 id="titulo-conexoes">Assistentes conectados</h2>
+<p>O assistente desconectado perde o acesso em até uma hora. A contagem de uso continua na conta.</p>
+</header>
+<div class="por-ferramenta">
+${lista}<p id="aviso-conexoes" role="alert" hidden data-erro="O assistente não foi desconectado. Tente de novo em instantes." data-sem-sessao="A sessão acabou. Entre de novo para desconectar o assistente."></p>
+</div>
+<div id="conexoes-vazio" class="vazio"${conexoes.length ? " hidden" : ""}>
+<h3>Nenhum assistente conectado</h3>
+</div>
+</section>`;
+}
+
+export function paginaConta(opcoes: { email: string; aceites: Record<Finalidade, boolean>; uso: ResumoDoUso; conexoes: readonly Conexao[] }): string {
   // O texto vem de login/texto_login_v5.md (cérebro de marketing); não se ajusta frase à mão.
   // Apagar pede três gestos: abrir a dobra, apertar o botão e digitar o próprio e-mail. O botão final nasce
   // desligado, e quem o liga é o cliente.ts, quando o texto de #confirmar-email bate com data-email.
@@ -441,6 +477,7 @@ ${camposDosAceites(opcoes.aceites)}
   <div id="aviso" role="status" hidden></div>
 </form>
 </section>
+${blocoDasConexoes(opcoes.conexoes)}
 <details>
 <summary><span>Apagar a conta</span>${ICONE_SETA}</summary>
 <div class="encerrar">

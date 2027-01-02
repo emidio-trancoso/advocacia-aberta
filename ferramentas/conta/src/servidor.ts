@@ -9,6 +9,7 @@
  *   /autorizar    tela dos dois aceites, mostrada ao conectar um programa
  *   /conta        a conta: ver e mudar os aceites, sair
  *   /aceites      grava os aceites da pessoa que está na sessão
+ *   /conta/desconectar  desfaz a conexão da pessoa com um assistente
  *   /saude        para o monitoramento
  */
 
@@ -22,6 +23,8 @@ import { estadoDosAceites, prepararAceites, registrarAceites } from "./aceites";
 import { timingSafeEqual } from "node:crypto";
 import { apagadasRecentes, apagarConta, prepararApagadas } from "./apagar";
 import { prepararUso, somarUso, resumoDoUso } from "./uso";
+import { conexoesDaPessoa, desconectar } from "./conexoes";
+import { corpoGrande, lerJson, TETO_DA_PAGINA, TETO_DO_USO } from "./corpo";
 import { lerConfig } from "./config";
 import { paginaAutorizar, paginaConectado, paginaConta, paginaContaApagada, paginaEntrar, paginaNaoEntrou } from "./paginas";
 
@@ -112,6 +115,10 @@ function destinoDaConexao(retorno: string | null): string {
 const servidor = Bun.serve({
   port: config.porta,
   hostname: process.env.HOST ?? "127.0.0.1",
+  // Segunda barreira, antes de qualquer rota: corpo acima disto nem chega ao código. Vale
+  // também para /api/auth/*, que é da biblioteca. É o maior dos tetos, o da rota interna de
+  // uso; as rotas das telas conferem o delas, bem menor, em lerJson.
+  maxRequestBodySize: TETO_DO_USO,
   async fetch(req) {
     const url = new URL(req.url);
     const caminho = url.pathname;
@@ -159,7 +166,7 @@ const servidor = Bun.serve({
         return pagina(paginaAutorizar({ email: sessao.user.email, programa: nomeDoPrograma(url.searchParams.get("client_id")), destino: destinoDaConexao(url.searchParams.get("redirect_uri")), aceites }));
       }
       if (caminho === "/") return ir("/conta");
-      return pagina(paginaConta({ email: sessao.user.email, aceites, uso: resumoDoUso(banco, sessao.user.id) }));
+      return pagina(paginaConta({ email: sessao.user.email, aceites, uso: resumoDoUso(banco, sessao.user.id), conexoes: conexoesDaPessoa(banco, sessao.user.id) }));
     }
 
     if (req.method === "POST" && caminho === "/aceites") {
@@ -167,7 +174,9 @@ const servidor = Bun.serve({
       if (req.headers.get("origin") !== config.url) return Response.json({ erro: "origem recusada" }, { status: 403 });
       const sessao = await auth.api.getSession({ headers: req.headers });
       if (!sessao) return Response.json({ erro: "sem sessão" }, { status: 401 });
-      const corpo = (await req.json().catch(() => null)) as { boletim?: unknown; contato_apolus?: unknown } | null;
+      const lido = await lerJson(req, TETO_DA_PAGINA);
+      if (lido.grande) return corpoGrande();
+      const corpo = lido.valor as { boletim?: unknown; contato_apolus?: unknown } | null;
       if (!corpo || typeof corpo.boletim !== "boolean" || typeof corpo.contato_apolus !== "boolean") {
         return Response.json({ erro: "corpo inválido" }, { status: 400 });
       }
@@ -185,7 +194,9 @@ const servidor = Bun.serve({
       if (!sessao) return Response.json({ erro: "sem sessão" }, { status: 401 });
       // Apagar pede o e-mail da conta digitado: a tela só libera o botão quando ele bate,
       // e o servidor confere de novo, para a trava não depender do navegador.
-      const corpo = (await req.json().catch(() => null)) as { email?: unknown } | null;
+      const lido = await lerJson(req, TETO_DA_PAGINA);
+      if (lido.grande) return corpoGrande();
+      const corpo = lido.valor as { email?: unknown } | null;
       const digitado = typeof corpo?.email === "string" ? corpo.email.trim().toLowerCase() : "";
       if (digitado === "" || digitado !== sessao.user.email.trim().toLowerCase()) {
         return Response.json({ erro: "e-mail não confere" }, { status: 400 });
@@ -197,6 +208,22 @@ const servidor = Bun.serve({
       const cabecalhos = new Headers({ "content-type": "application/json", "cache-control": "no-store" });
       for (const cookie of saida?.headers.getSetCookie() ?? []) cabecalhos.append("set-cookie", cookie);
       return new Response(JSON.stringify({ ok: true }), { headers: cabecalhos });
+    }
+
+    // Desfaz a conexão com um assistente só, com as mesmas guardas de apagar a conta: o pedido
+    // vem desta página e de quem está na sessão. O que sai é a autorização e os tokens
+    // guardados; o token de acesso já entregue vale até vencer (ver conexoes.ts), e a
+    // contagem de uso, que é da conta, fica.
+    if (req.method === "POST" && caminho === "/conta/desconectar") {
+      if (req.headers.get("origin") !== config.url) return Response.json({ erro: "origem recusada" }, { status: 403 });
+      const sessao = await auth.api.getSession({ headers: req.headers });
+      if (!sessao) return Response.json({ erro: "sem sessão" }, { status: 401 });
+      const lido = await lerJson(req, TETO_DA_PAGINA);
+      if (lido.grande) return corpoGrande();
+      const cliente = (lido.valor as { cliente?: unknown } | null)?.cliente;
+      if (typeof cliente !== "string" || cliente === "" || cliente.length > 200) return Response.json({ erro: "corpo inválido" }, { status: 400 });
+      if (!desconectar(banco, sessao.user.id, cliente)) return Response.json({ erro: "conexão não encontrada" }, { status: 404 });
+      return Response.json({ ok: true }, { headers: { "cache-control": "no-store" } });
     }
 
     // O conector entrega aqui as somas de uso por conta. Só vale de dentro da máquina: o
@@ -218,7 +245,9 @@ const servidor = Bun.serve({
       if (segredo === "" ? process.env.NODE_ENV === "production" : !confere) {
         return new Response("Não encontrado", { status: 404 });
       }
-      const corpo = (await req.json().catch(() => null)) as { linhas?: unknown; lote?: unknown } | null;
+      const lido = await lerJson(req, TETO_DO_USO);
+      if (lido.grande) return corpoGrande();
+      const corpo = lido.valor as { linhas?: unknown; lote?: unknown } | null;
       if (!corpo || !Array.isArray(corpo.linhas)) return Response.json({ erro: "corpo inválido" }, { status: 400 });
       const { entraram, desconhecidas, recusadas, repetido } = somarUso(banco, corpo.linhas, typeof corpo.lote === "string" ? corpo.lote : undefined);
       if (recusadas > 0) console.log(JSON.stringify({ evento: "uso_recusado", ts: new Date().toISOString(), linhas: recusadas }));

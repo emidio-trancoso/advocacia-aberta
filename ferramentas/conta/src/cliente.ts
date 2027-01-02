@@ -251,6 +251,87 @@ confirmarApagar?.addEventListener("click", async () => {
   avisoDeApagar(status === 401 ? "A sessão acabou. Entre de novo para apagar a conta." : "A conta não foi apagada. Tente de novo em instantes.");
 });
 
+// ── Desconectar um assistente ────────────────────────────────────────────────
+
+// Dois cliques no mesmo botão: o primeiro arma (data-confirmar="1" e o rótulo de
+// data-rotulo-confirmar), o segundo desconecta. Armado, o botão volta sozinho se a pessoa
+// clicar fora ou esperar. As frases vêm todas da página: aqui não há texto.
+const conexoes = $("conexoes");
+const VOLTA_SOZINHO_MS = 6000;
+const armados = new Map<HTMLButtonElement, { rotulo: string; relogio: ReturnType<typeof setTimeout> }>();
+
+function avisoDeConexoes(qual: "" | "erro" | "semSessao"): void {
+  const caixa = $("aviso-conexoes");
+  if (!caixa) return;
+  const texto = qual === "" ? "" : (caixa.dataset[qual] ?? "");
+  caixa.textContent = texto;
+  caixa.hidden = texto === "";
+  if (texto === "") delete caixa.dataset.tom;
+  else caixa.dataset.tom = "erro";
+}
+
+function desarmar(botao: HTMLButtonElement): void {
+  const armado = armados.get(botao);
+  if (!armado) return;
+  clearTimeout(armado.relogio);
+  armados.delete(botao);
+  delete botao.dataset.confirmar;
+  botao.textContent = armado.rotulo;
+}
+
+function armar(botao: HTMLButtonElement): void {
+  const rotulo = botao.textContent ?? "";
+  armados.set(botao, { rotulo, relogio: setTimeout(() => desarmar(botao), VOLTA_SOZINHO_MS) });
+  botao.dataset.confirmar = "1";
+  botao.textContent = botao.dataset.rotuloConfirmar || rotulo;
+}
+
+async function desconectar(botao: HTMLButtonElement): Promise<void> {
+  const cliente = botao.dataset.desconectar ?? "";
+  desarmar(botao);
+  ocupado(botao, true);
+  let status = 0;
+  try {
+    const resposta = await fetch("/conta/desconectar", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ cliente }),
+    });
+    status = resposta.status;
+  } catch {
+    status = 0;
+  }
+  // 404: a conexão já tinha sido desfeita em outra aba. O resultado para a pessoa é o mesmo.
+  if (status === 200 || status === 404) {
+    const lista = $("lista-conexoes");
+    (botao.closest("[data-conexao]") ?? botao).remove();
+    // Saiu a última: a lista some e aparece o estado vazio, que já está na página.
+    if (lista && !lista.querySelector("[data-conexao]")) {
+      lista.remove();
+      const vazio = $("conexoes-vazio");
+      if (vazio) vazio.hidden = false;
+    }
+    return;
+  }
+  ocupado(botao, false);
+  avisoDeConexoes(status === 401 ? "semSessao" : "erro");
+}
+
+conexoes?.addEventListener("click", (evento) => {
+  const botao = (evento.target as Element | null)?.closest<HTMLButtonElement>("button[data-desconectar]");
+  if (!botao || botao.disabled) return;
+  avisoDeConexoes("");
+  if (botao.dataset.confirmar === "1") void desconectar(botao);
+  else armar(botao);
+});
+
+// Clique em qualquer outro lugar desfaz a confirmação pendente.
+document.addEventListener("click", (evento) => {
+  const alvo = (evento.target as Element | null)?.closest?.("button[data-desconectar]") ?? null;
+  for (const botao of [...armados.keys()]) if (botao !== alvo) desarmar(botao);
+});
+
 $("sair")?.addEventListener("click", async () => {
   await auth.signOut();
   window.location.assign("/entrar");

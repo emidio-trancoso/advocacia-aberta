@@ -214,8 +214,9 @@ $COMO src/exportar.ts contato --saida /srv/advocacia/listas/contato.csv \
   --retirados-desde AAAA-MM-DD --anterior /caminho/da/lista-tirada-antes.csv
 ```
 
-O relatório diz, no fim, o que o banco não permite saber (conta apagada fica só cerca de
-65 minutos na guarda; assistente desconectado não deixa registro).
+O relatório diz, no fim, o que o banco não permite saber: os contadores de contas
+apagadas e de assistentes desconectados valem da instalação em diante, e a hora da
+primeira consulta só existe para conta que começou a consultar depois dela.
 
 Cada lista traz só quem está com aquele aceite ligado na hora: `boletim` é quem pediu as
 notícias por e-mail, `contato` é quem autorizou o contato da Apolus, e uma não alimenta a
@@ -242,7 +243,9 @@ Cuidados, porque a lista tem e-mail de pessoas:
   uso, tire a lista de novo com `--retirados-desde` e `--anterior` e retire de onde a
   lista foi posta todos os e-mails do arquivo `.retirados.csv`. O `--retirados-desde`
   sozinho só alcança quem desligou o aceite; quem apagou a conta só aparece com
-  `--anterior`, porque o banco não guarda o e-mail de conta apagada. O mais simples é
+  `--anterior`, porque o banco não guarda o e-mail de conta apagada. Com a lista anterior
+  em mãos ela sai com o motivo `conta apagada` e a data, pelo resumo cifrado do e-mail
+  que fica guardado por 180 dias depois de a lista sair. O mais simples é
   trocar a lista inteira pela nova a cada vez, em vez de somar.
 
 ## Quem pode o quê na máquina

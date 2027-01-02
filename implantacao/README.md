@@ -44,7 +44,8 @@ sudo bash /srv/advocacia/advocacia-aberta/implantacao/montar.sh
 ### Login: a montagem não publica o conector aberto sem pedido
 
 O conector pede login quando há como entrar: o cliente do Google (`GOOGLE_CLIENT_ID` e
-`GOOGLE_CLIENT_SECRET`) ou a chave de envio do código por e-mail (`RESEND_API_KEY`), postos
+`GOOGLE_CLIENT_SECRET`) ou a chave de envio do código por e-mail (`CUSTOMERIO_TOKEN` e
+`CUSTOMERIO_ESPACO`), postos
 à mão em `/etc/advocacia/conta.env` (dono root, modo 600). Sem nenhum dos dois, a unidade
 do MCP teria de ser instalada sem as linhas do login, e o conector ficaria aberto.
 

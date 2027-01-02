@@ -142,7 +142,7 @@ fi
 passo "Serviço de conta (login do MCP)"
 # O MCP pede login na conexão e confere o token neste serviço, que roda na mesma máquina.
 # Ele sobe antes do MCP. O segredo dele nasce aqui e fica aqui; o cliente do Google
-# (GOOGLE_CLIENT_ID e GOOGLE_CLIENT_SECRET) e a chave do envio de e-mail (RESEND_API_KEY)
+# (GOOGLE_CLIENT_ID e GOOGLE_CLIENT_SECRET) e a chave do envio de e-mail (CUSTOMERIO_TOKEN e CUSTOMERIO_ESPACO)
 # são postos à mão em /etc/advocacia/conta.env. Sem o cliente do Google a tela de entrar
 # não tem botão do Google; sem a chave de envio, não oferece o código por e-mail.
 CONTA="$REPO/ferramentas/conta"
@@ -160,19 +160,19 @@ if [ ! -f /etc/advocacia/interno.env ]; then
 fi
 chmod 600 /etc/advocacia/interno.env
 # O MCP só pede login se houver como entrar: cliente do Google (as duas variáveis) ou chave
-# de envio do código por e-mail. Sem nenhum dos dois a tela de entrar não teria botão, e a
+# e espaço do envio do código por e-mail (as duas também). Sem nenhum dos dois a tela de entrar não teria botão, e a
 # unidade do MCP teria de ser instalada sem as linhas do login, ou seja, ABERTA. Isso só
 # acontece a pedido (AA_MCP_ABERTO=1). Sem o pedido a montagem para aqui, antes de tocar em
 # qualquer serviço: um conta.env incompleto numa restauração não abre a produção.
 login_pronto=""
 if grep -qE '^GOOGLE_CLIENT_ID=.+' /etc/advocacia/conta.env && grep -qE '^GOOGLE_CLIENT_SECRET=.+' /etc/advocacia/conta.env; then login_pronto="sim"; fi
-if grep -qE '^RESEND_API_KEY=.+' /etc/advocacia/conta.env; then login_pronto="sim"; fi
+if grep -qE '^CUSTOMERIO_TOKEN=.+' /etc/advocacia/conta.env && grep -qE '^CUSTOMERIO_ESPACO=.+' /etc/advocacia/conta.env; then login_pronto="sim"; fi
 if [ -z "$login_pronto" ] && [ "${AA_MCP_ABERTO:-}" != "1" ]; then
   {
     echo "    ERRO: /etc/advocacia/conta.env não tem como entrar, e sem isso o MCP subiria ABERTO, sem login."
     echo "          Falta uma destas duas coisas (uma linha NOME=valor para cada variável):"
     echo "            - GOOGLE_CLIENT_ID e GOOGLE_CLIENT_SECRET  (o botão do Google)"
-    echo "            - RESEND_API_KEY                           (o código por e-mail)"
+    echo "            - CUSTOMERIO_TOKEN e CUSTOMERIO_ESPACO     (o código por e-mail)"
     echo "          Preencha o arquivo (dono root, modo 600) e rode de novo:"
     echo "            sudo bash $PASTA/montar.sh"
     echo "          Para publicar o conector aberto de propósito:"

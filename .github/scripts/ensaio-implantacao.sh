@@ -101,7 +101,7 @@ conta_antes="$(systemctl show conta -p ActiveEnterTimestampMonotonic --value)"
 saida=0
 AA_ORIGEM="$ORIGEM" AA_BRANCH=ensaio bash "$RAIZ/implantacao/montar.sh" > /tmp/ensaio/montagem-sem-pedido.txt 2>&1 || saida=$?
 confere "sem como entrar e sem AA_MCP_ABERTO: o montar.sh sai com 1" test "$saida" = 1
-confere "a mensagem diz o que falta e como pedir o conector aberto" bash -c "grep -q 'GOOGLE_CLIENT_ID' /tmp/ensaio/montagem-sem-pedido.txt && grep -q 'RESEND_API_KEY' /tmp/ensaio/montagem-sem-pedido.txt && grep -q 'AA_MCP_ABERTO=1' /tmp/ensaio/montagem-sem-pedido.txt"
+confere "a mensagem diz o que falta e como pedir o conector aberto" bash -c "grep -q 'GOOGLE_CLIENT_ID' /tmp/ensaio/montagem-sem-pedido.txt && grep -q 'CUSTOMERIO_TOKEN' /tmp/ensaio/montagem-sem-pedido.txt && grep -q 'AA_MCP_ABERTO=1' /tmp/ensaio/montagem-sem-pedido.txt"
 confere "a montagem parou antes do serviço do MCP" bash -c "! grep -q '7/11' /tmp/ensaio/montagem-sem-pedido.txt"
 confere "o MCP e o serviço de conta não foram reiniciados" test "$antes $conta_antes" = "$(systemctl show vade-mecum-mcp -p ActiveEnterTimestampMonotonic --value) $(systemctl show conta -p ActiveEnterTimestampMonotonic --value)"
 confere "o MCP segue atendendo" bash "$RAIZ/implantacao/conferir.sh" http://mcp.localhost 30

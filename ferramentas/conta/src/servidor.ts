@@ -150,7 +150,7 @@ const servidor = Bun.serve({
     }
 
     if (req.method === "GET" && caminho === "/entrar") {
-      return pagina(paginaEntrar({ google: config.google !== null, codigo: config.resend !== null || config.codigoNoRegistro, conectando: url.searchParams.has("sig") }));
+      return pagina(paginaEntrar({ google: config.google !== null, codigo: config.customerio !== null || config.codigoNoRegistro, conectando: url.searchParams.has("sig") }));
     }
 
     // Desistiu ou falhou no Google: volta para a tela de entrar com o mesmo pedido. O endereço

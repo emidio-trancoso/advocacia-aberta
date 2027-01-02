@@ -24,6 +24,8 @@ Environment=AUTH_RECURSO=https://mcp.advocaciaaberta.org/mcp
 Environment=AUTH_MODO=conexao
 Environment=AUTH_JWKS=http://127.0.0.1:3010/api/auth/jwks
 Environment=AUTH_USERINFO=http://127.0.0.1:3010/api/auth/oauth2/userinfo
+# Segredo da entrega da contagem de uso ao serviço de conta (gerado pelo montar.sh).
+EnvironmentFile=-/etc/advocacia/interno.env
 ExecStart=/srv/advocacia/.bun/bin/bun run src/http.ts
 Restart=on-failure
 RestartSec=3

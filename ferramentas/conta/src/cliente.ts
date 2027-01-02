@@ -23,7 +23,7 @@ function aviso(texto: string, tom: "certo" | "erro" = "erro"): void {
 // pessoa fizer nesta tela funciona: o único caminho é recomeçar pelo assistente.
 const consulta = new URLSearchParams(window.location.search);
 const conectando = consulta.has("sig");
-const VENCEU = "Este pedido de conexão venceu. Volte ao seu assistente e conecte de novo.";
+const VENCEU = "O pedido de conexão venceu. Volte ao assistente e conecte de novo.";
 function venceu(): boolean {
   const ate = Number(consulta.get("exp"));
   return conectando && Number.isFinite(ate) && ate > 0 && ate * 1000 < Date.now();
@@ -48,7 +48,7 @@ google?.addEventListener("click", async () => {
     errorCallbackURL: `/nao-entrou${window.location.search}`,
   });
   if (error) {
-    aviso("Não foi possível abrir o login do Google. Tente de novo.");
+    aviso("A tela para entrar com o Google não abriu. Tente de novo.");
     ocupado(google, false);
   }
 });
@@ -65,7 +65,7 @@ formEmail?.addEventListener("submit", async (evento) => {
   emailInformado = ($<HTMLInputElement>("email")?.value ?? "").trim();
   const { error } = await auth.emailOtp.sendVerificationOtp({ email: emailInformado, type: "sign-in" });
   ocupado(botao, false);
-  if (error) return aviso(venceu() ? VENCEU : "Não foi possível enviar o código. Confira o e-mail e tente de novo.");
+  if (error) return aviso(venceu() ? VENCEU : "O código não foi enviado. Confira o e-mail e tente de novo.");
   formEmail.hidden = true;
   if (formCodigo) formCodigo.hidden = false;
   const destino = $("destino");
@@ -90,7 +90,7 @@ reenviar?.addEventListener("click", async () => {
   campo?.removeAttribute("aria-invalid");
   campo?.focus();
   if (error) aviso("Não foi possível enviar outro código. Tente de novo em instantes.");
-  else aviso("Enviamos outro código.", "certo");
+  else aviso("Outro código foi enviado.", "certo");
 });
 
 $<HTMLButtonElement>("trocar-email")?.addEventListener("click", () => {
@@ -117,7 +117,7 @@ formCodigo?.addEventListener("submit", async (evento) => {
     campo?.setAttribute("aria-invalid", "true");
     campo?.focus();
     campo?.select();
-    return aviso(venceu() ? VENCEU : "Código incorreto ou vencido. Confira e tente de novo.");
+    return aviso(venceu() ? VENCEU : "O código está incorreto ou venceu. Confira e tente de novo.");
   }
   // Com pedido de autorização, a resposta traz para onde seguir; sem ele, vai para a conta.
   const destino = (data as { url?: string } | null)?.url;
@@ -167,18 +167,18 @@ formAceites?.addEventListener("submit", async (evento) => {
   const gravou = await gravarAceites();
   if (gravou !== "ok") {
     ocupado(botao, false);
-    return aviso(gravou === "sem-sessao" ? "A sua sessão acabou. Entre de novo para continuar." : "Não foi possível salvar. Confira a conexão e tente de novo.");
+    return aviso(gravou === "sem-sessao" ? "A sessão acabou. Entre de novo para continuar." : "As escolhas não foram salvas. Tente de novo.");
   }
   // Na página de conta não há pedido de autorização: é só salvar.
   if (naConta) {
     ocupado(botao, false);
-    return aviso("Salvo.", "certo");
+    return aviso("Escolhas salvas", "certo");
   }
   const { data, error } = await auth.oauth2.consent({ accept: true });
   const destino = destinoDe(data);
   if (error || !destino) {
     ocupado(botao, false);
-    return aviso(venceu() ? VENCEU : "Não foi possível concluir a conexão. Volte ao seu assistente e conecte de novo.");
+    return aviso(venceu() ? VENCEU : "A conexão não foi concluída. Feche esta janela e conecte de novo no assistente.");
   }
   voltarAoPrograma(destino);
 });
@@ -189,6 +189,66 @@ $("recusar")?.addEventListener("click", async () => {
   const destino = destinoDe(data);
   if (error || !destino) return aviso("Nada foi conectado. Você pode fechar esta janela.", "certo");
   window.location.assign(destino);
+});
+
+// ── Apagar a conta ───────────────────────────────────────────────────────────
+
+const confirmacao = $<HTMLDialogElement>("confirmacao-apagar");
+
+function avisoDeApagar(texto: string): void {
+  const caixa = $("aviso-apagar");
+  if (!caixa) return;
+  caixa.textContent = texto;
+  caixa.hidden = texto === "";
+  if (texto === "") delete caixa.dataset.tom;
+  else caixa.dataset.tom = "erro";
+}
+
+const confirmarEmail = $<HTMLInputElement>("confirmar-email");
+const normal = (texto: string | undefined | null) => (texto ?? "").trim().toLowerCase();
+/** O botão de apagar só liga quando o e-mail digitado é o da conta. */
+function emailConfere(): boolean {
+  const esperado = normal(confirmacao?.dataset.email);
+  return esperado !== "" && normal(confirmarEmail?.value) === esperado;
+}
+function ajustarConfirmar(): void {
+  const botao = $<HTMLButtonElement>("confirmar-apagar");
+  if (botao) botao.disabled = !emailConfere();
+}
+confirmarEmail?.addEventListener("input", ajustarConfirmar);
+
+$("apagar")?.addEventListener("click", () => {
+  avisoDeApagar("");
+  if (confirmarEmail) confirmarEmail.value = "";
+  ajustarConfirmar();
+  confirmacao?.showModal();
+});
+
+$("cancelar-apagar")?.addEventListener("click", () => confirmacao?.close());
+
+const confirmarApagar = $<HTMLButtonElement>("confirmar-apagar");
+confirmarApagar?.addEventListener("click", async () => {
+  if (!emailConfere()) return ajustarConfirmar();
+  avisoDeApagar("");
+  ocupado(confirmarApagar, true);
+  let status = 0;
+  try {
+    const resposta = await fetch("/conta/apagar", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email: confirmarEmail?.value ?? "" }),
+    });
+    status = resposta.status;
+  } catch {
+    status = 0;
+  }
+  // 404: a conta já tinha sido apagada em outra aba. O resultado para a pessoa é o mesmo.
+  if (status === 200 || status === 404) return window.location.assign("/conta-apagada");
+  ocupado(confirmarApagar, false);
+  ajustarConfirmar();
+  if (status === 400) return avisoDeApagar("O e-mail digitado não é o da conta. Confira e tente de novo.");
+  avisoDeApagar(status === 401 ? "A sessão acabou. Entre de novo para apagar a conta." : "A conta não foi apagada. Tente de novo em instantes.");
 });
 
 $("sair")?.addEventListener("click", async () => {

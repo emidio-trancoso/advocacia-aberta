@@ -61,7 +61,7 @@ confere "timer do MCP ativo" systemctl is-active --quiet atualizar.timer
 confere "timer do site ativo" systemctl is-active --quiet atualizar-site.timer
 confere "unidades sem erro para o systemd" systemd-analyze verify /etc/systemd/system/vade-mecum-mcp.service /etc/systemd/system/atualizar.service /etc/systemd/system/atualizar.timer /etc/systemd/system/atualizar-site.service /etc/systemd/system/atualizar-site.timer
 confere "journal limitado a 90 dias" bash -c "systemd-analyze cat-config systemd/journald.conf | grep -q '^MaxRetentionSec=90day'"
-confere "sudo do usuário do serviço: só as duas linhas" bash -c "[ \"\$(sudo -l -U advocacia | grep -c NOPASSWD)\" = 2 ]"
+confere "sudo do usuário do serviço: só as três linhas" bash -c "[ \"\$(sudo -l -U advocacia | grep -c NOPASSWD)\" = 3 ]"
 confere "busca real pelo Caddy" bash "$RAIZ/implantacao/conferir.sh" http://mcp.localhost 30
 confere "o MCP roda com o sistema de arquivos somente leitura" test "$(systemctl show vade-mecum-mcp -p ProtectSystem --value)" = strict
 ip_da_rede="$(hostname -I | awk '{print $1}')"

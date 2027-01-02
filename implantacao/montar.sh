@@ -150,6 +150,13 @@ if [ ! -f /etc/advocacia/conta.env ]; then
   echo "    /etc/advocacia/conta.env criado com o segredo do serviço; falta o cliente do Google"
 fi
 chmod 600 /etc/advocacia/conta.env
+# Segredo que só o conector e o serviço de conta conhecem: é o que autoriza a entrega da
+# contagem de uso pela rota interna. As duas unidades leem o mesmo arquivo.
+if [ ! -f /etc/advocacia/interno.env ]; then
+  ( umask 077 && echo "AA_SEGREDO_INTERNO=$(head -c 48 /dev/urandom | base64 | tr -d '\n/+=')" > /etc/advocacia/interno.env )
+  echo "    /etc/advocacia/interno.env criado com o segredo da rota interna"
+fi
+chmod 600 /etc/advocacia/interno.env
 como_usuario bash -c "cd '$CONTA' && '$BUN' install --frozen-lockfile"
 install -m 644 "$PASTA/conta.service" /etc/systemd/system/conta.service
 systemctl daemon-reload
@@ -183,13 +190,23 @@ fi
 
 passo "7/11 Serviço do MCP"
 # Reiniciar o MCP tira o endereço do ar enquanto o acervo carrega. Só reinicia quando a
-# unidade mudou; se está igual e o serviço está de pé, fica como está.
+# unidade mudou ou quando o código no disco é mais novo que o processo de pé (o clone
+# avançou e ninguém reiniciou); se está tudo igual e o serviço está de pé, fica como está.
+# O serviço de conta já subiu no passo anterior: o conector novo o encontra pronto.
+motor_mais_novo=""
+inicio_do_mcp="$(date -d "$(systemctl show -p ActiveEnterTimestamp --value vade-mecum-mcp 2>/dev/null)" +%s 2>/dev/null || echo 0)"
+if [ "$inicio_do_mcp" -gt 0 ] && [ -n "$(find "$REPO/ferramentas/pesquisa/vade-mecum" -path '*/node_modules' -prune -o -type f -newermt "@$inicio_do_mcp" -print -quit 2>/dev/null)" ]; then
+  motor_mais_novo="sim"
+fi
 if instalar_se_mudou "$unidade_do_mcp" /etc/systemd/system/vade-mecum-mcp.service; then
   systemctl daemon-reload
   systemctl enable --quiet vade-mecum-mcp
   systemctl restart vade-mecum-mcp
 elif ! systemctl is-active --quiet vade-mecum-mcp; then
   systemctl enable --quiet vade-mecum-mcp
+  systemctl restart vade-mecum-mcp
+elif [ -n "$motor_mais_novo" ]; then
+  echo "    o código do conector no disco é mais novo que o processo: reiniciando"
   systemctl restart vade-mecum-mcp
 else
   echo "    unidade igual e serviço de pé: sem reinício"
@@ -250,11 +267,12 @@ else
 fi
 
 passo "9/11 Permissão mínima para o usuário do serviço"
-# Duas linhas, sem senha: reiniciar o MCP e recarregar o Caddy. Validadas antes de instalar.
+# Três linhas, sem senha: reiniciar o MCP, reiniciar o serviço de conta e recarregar o Caddy. Validadas antes de instalar.
 SYSTEMCTL="$(command -v systemctl)"
 tmp_sudo="$(mktemp)"
 {
   echo "$USUARIO ALL=(root) NOPASSWD: $SYSTEMCTL restart vade-mecum-mcp"
+  echo "$USUARIO ALL=(root) NOPASSWD: $SYSTEMCTL restart conta"
   echo "$USUARIO ALL=(root) NOPASSWD: $SYSTEMCTL reload caddy"
 } > "$tmp_sudo"
 if visudo -cf "$tmp_sudo" >/dev/null; then

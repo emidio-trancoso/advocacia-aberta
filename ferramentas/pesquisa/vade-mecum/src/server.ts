@@ -17,7 +17,8 @@ import {
 } from "@modelcontextprotocol/sdk/types.js";
 
 import { ICONES_DA_MARCA } from "./marca.js";
-import { contador, contextoDaConta, type ContextoDeUso } from "./telemetria.js";
+import { contador, contextoDaConta, diaDe, type ContextoDeUso } from "./telemetria.js";
+import { remessa } from "./remessa-de-uso.js";
 import type { ConfigDeLogin } from "./autorizacao.js";
 import { ferramentaMinhaConta, pessoaDe, responderMinhaConta } from "./conta.js";
 
@@ -106,11 +107,16 @@ function registrarUso(
   medida: { ms: number; bytes: number; achou?: boolean; falhou: boolean },
   contexto?: ContextoDeUso,
 ): void {
-  contador.registrar(
-    { ...categoriasDeUso(request.params.name, request.params.arguments ?? {}), ...medida },
-    contexto,
-  );
+  const categorias = categoriasDeUso(request.params.name, request.params.arguments ?? {});
+  contador.registrar({ ...categorias, ...medida }, contexto);
+  // A página da conta mostra à pessoa quanto ela usou: a chamada de quem entrou, numa
+  // ferramenta do catálogo, entra também na remessa ao serviço de conta.
+  if (remessa && contexto?.ator.startsWith(PREFIXO_DA_CONTA) && categorias.tool !== FORA_DO_CATALOGO) {
+    remessa.anotar(contexto.ator.slice(PREFIXO_DA_CONTA.length), diaDe(new Date()), categorias.tool, contexto.cliente);
+  }
 }
+
+const PREFIXO_DA_CONTA = "conta:";
 
 // O nome da ferramenta e os filtros chegam do cliente como texto livre. Na soma só entra
 // o valor que o catálogo reconhece, já normalizado; o resto vira um rótulo fixo. Sem isso,

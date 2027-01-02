@@ -51,7 +51,7 @@ interface Soma {
 }
 
 const FUSO = "America/Sao_Paulo";
-const diaDe = (agora: Date): string =>
+export const diaDe = (agora: Date): string =>
   new Intl.DateTimeFormat("en-CA", { timeZone: FUSO, year: "numeric", month: "2-digit", day: "2-digit" }).format(agora);
 
 const FORMATO_DA_CONTA = /^conta:[A-Za-z0-9_-]{1,64}$/;
@@ -173,7 +173,7 @@ export const contador = new ContadorDiario();
 // A soma do dia não pode se perder num restart (o deploy reinicia o serviço). Sem
 // tráfego, a virada do dia não aconteceria até a próxima chamada: o relógio confere.
 let instalado = false;
-export function instalarDescarga(): void {
+export function instalarDescarga(antesDeSair?: () => Promise<unknown>): void {
   if (instalado) return;
   instalado = true;
   setInterval(() => contador.conferirVirada(), 10 * 60 * 1000).unref();
@@ -181,7 +181,10 @@ export function instalarDescarga(): void {
   for (const sinal of ["SIGTERM", "SIGINT"] as const) {
     process.on(sinal, () => {
       contador.descarregar();
-      process.exit(0);
+      if (!antesDeSair) return process.exit(0);
+      // Última entrega antes de sair, com prazo curto: a parada não espera por ela.
+      const prazo = new Promise((resolver) => setTimeout(resolver, 4000));
+      void Promise.race([antesDeSair().catch(() => undefined), prazo]).finally(() => process.exit(0));
     });
   }
 }

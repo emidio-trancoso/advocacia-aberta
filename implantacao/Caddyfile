@@ -110,6 +110,10 @@
 # o pedido de autorização e o código, sai do registro deste nome.
 {$AA_NOME_CONTA:conta.advocaciaaberta.org} {
 	encode zstd gzip
+	# O conector entrega a contagem de uso por /interno/, de dentro da máquina. De fora a
+	# rota não existe: o serviço já recusa o que chega por aqui, e esta linha é a segunda tranca.
+	@interno path /interno /interno/*
+	respond @interno 404
 	reverse_proxy 127.0.0.1:3010
 	log {
 		output file /var/log/caddy/conta.log {

@@ -20,6 +20,8 @@
  *                      a pessoa, quando o cliente a identifica, ou o IP (default 60)
  *   RATE_LIMIT_IP_RPM  teto por minuto de um mesmo IP somando todos os identificadores
  *                      que chegam por ele (default 4 × RATE_LIMIT_RPM)
+ *   RATE_LIMIT_CONTAS_RPM  teto por minuto somando as requisições de todas as contas
+ *                      (default 6000)
  *   SESSION_TTL_MIN  minutos sem requisição até a sessão ser encerrada (default 30)
  *   CORPO_MAX_BYTES  tamanho máximo, em bytes, do corpo de uma requisição; acima disso a
  *                    resposta é 413 (default 262144, 256 KiB)
@@ -31,7 +33,7 @@ import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/
 import { isInitializeRequest } from "@modelcontextprotocol/sdk/types.js";
 import { FERRAMENTAS_MEDIDAS, buildServer } from "./server.js";
 import { aquecerBuscaDeLegislacao } from "./search/legislacao.js";
-import { atorDaConta, identificarAtor, type Ator } from "./identidade.js";
+import { identificarAtor } from "./identidade.js";
 import type { AuthInfo } from "@modelcontextprotocol/sdk/server/auth/types.js";
 import {
   caminhosDoDocumento,
@@ -41,10 +43,10 @@ import {
   documentoDoRecurso,
   lerConfigDeLogin,
   resumoParaEnsaio,
-  type Conferencia,
 } from "./autorizacao.js";
 import { doCadastroAntigo, recadoDeReconexao } from "./cadastro-antigo.js";
-import { JANELA_MS, LimiteDeTaxa } from "./limite.js";
+import { JANELA_MS, LimiteDeTaxa, TetoGlobal } from "./limite.js";
+import { admitir } from "./portaria.js";
 import { contador, instalarDescarga } from "./telemetria.js";
 import { ligarRemessa, remessa } from "./remessa-de-uso.js";
 
@@ -56,6 +58,13 @@ const PORT = Number(process.env.PORT ?? 8080);
 const MCP_PATH = process.env.MCP_PATH ?? "/mcp";
 const RATE_LIMIT_RPM = cotaDoAmbiente("RATE_LIMIT_RPM", 60);
 const RATE_LIMIT_IP_RPM = cotaDoAmbiente("RATE_LIMIT_IP_RPM", RATE_LIMIT_RPM * 4);
+// Teto das contas somadas. A conta não tem teto por IP, e sem este muitas contas, cada uma
+// dentro da cota, pediriam juntas mais do que a máquina atende. 6000 por minuto são 100
+// requisições por segundo: o mesmo que 50 contas gastando ao mesmo tempo a cota inteira de
+// 120, quando o tráfego de dezembro de 2026 tinha algumas centenas de atores por minuto,
+// cada um muito abaixo da cota. É folga para o uso real e freio para o que não é uso; não
+// é a capacidade medida da máquina.
+const RATE_LIMIT_CONTAS_RPM = cotaDoAmbiente("RATE_LIMIT_CONTAS_RPM", 6000);
 const CORPO_MAX_BYTES = cotaDoAmbiente("CORPO_MAX_BYTES", 256 * 1024);
 const SESSAO_OCIOSA_MIN = Number(process.env.SESSION_TTL_MIN ?? 30);
 const SESSAO_OCIOSA_MS = SESSAO_OCIOSA_MIN * 60_000;
@@ -83,6 +92,7 @@ const ultimaAtividade = new Map<string, number>();
 // ── Limite de taxa (duas janelas deslizantes em memória; ver limite.ts) ──────
 
 const limite = new LimiteDeTaxa(RATE_LIMIT_RPM, RATE_LIMIT_IP_RPM);
+const tetoDasContas = new TetoGlobal(RATE_LIMIT_CONTAS_RPM);
 
 /**
  * Cota lida do ambiente: inteiro a partir de 1. Valor vazio, zero, negativo ou que não é
@@ -300,45 +310,40 @@ const httpServer = createServer(async (req, res) => {
   // O ator da rede: o IP, ou o identificador que o programa manda. É o que vai à contagem
   // de uso de quem não entrou, e ao limite enquanto não se sabe quem é a conta.
   const ator = identificarAtor(req, ip);
-  /** Conta a requisição no limite; se passou do teto, responde 429 e devolve true. */
-  const barrou = (contado: Ator): boolean => {
-    const veredito = limite.conferir(contado, ip);
-    if (!veredito.excedeu) return false;
-    // Barrado pelo teto do IP, ou pelo teto de chaves: quem conta é a origem de rede, não
-    // a pessoa que o cabeçalho diz ser.
-    const daOrigem = veredito.motivo !== "ator";
-    contador.registrarBloqueio({
-      ator: daOrigem ? `ip:${ip}` : contado.chave,
-      cliente: contado.cliente,
-      identificaPessoa: daOrigem ? false : contado.identificaPessoa,
-    });
-    responderJson(res, 429, erroRpc("Limite de requisições excedido. Tente novamente em instantes."));
-    return true;
-  };
 
   const sessionId = req.headers["mcp-session-id"] as string | undefined;
 
   try {
-    // O token é conferido antes do limite, para o limite saber quem é a conta: quem entrou
-    // é contado pela conta, de qualquer IP e em qualquer assistente. A conferência só lê o
-    // cabeçalho. A única que custa uma chamada ao emissor é a de token opaco ainda não
-    // visto, e essa a origem de rede paga antes, para token inventado em série não virar
-    // chamada em série ao serviço de conta.
-    let conferencia: Conferencia | null = null;
-    let contouARede = false;
-    if (LOGIN && conferirToken) {
-      if (conferirToken.consultaOEmissor(req)) {
-        if (barrou(ator)) return;
-        contouARede = true;
+    // Quem é e se passa no limite: o token é conferido antes, para a conta ser a chave do
+    // limite (portaria.ts).
+    const entrada = await admitir(
+      { limite, conferirToken, tetoDasContas, apagada: remessaDeUso ? (sub) => remessaDeUso.apagada(sub) : undefined },
+      req,
+      ip,
+      ator,
+    );
+    if (!entrada.passa) {
+      const { motivo } = entrada.veredito;
+      if (motivo === "global") {
+        // O teto é de todas as contas: a recusa não é de ninguém, e vai uma linha por janela.
+        if (entrada.avisar) {
+          console.log(JSON.stringify({ evento: "teto_das_contas", ts: new Date().toISOString(), teto: RATE_LIMIT_CONTAS_RPM }));
+        }
+        res.writeHead(429, { "content-type": "application/json", "retry-after": String(entrada.esperaS ?? 60) });
+        res.end(JSON.stringify(erroRpc("Limite de requisições excedido. Tente novamente em instantes.")));
+        return;
       }
-      conferencia = await conferirToken(req);
-      // Conta apagada: o token ainda passa na assinatura, mas a pessoa já não existe.
-      if (conferencia.estado === "valido" && remessaDeUso?.apagada(conferencia.pessoa.sub)) {
-        conferencia = { estado: "invalido", motivo: "conta apagada" };
-      }
+      // Barrado pelo teto do IP, ou pelo teto de chaves: quem conta é a origem de rede, não
+      // a pessoa que o cabeçalho diz ser.
+      const daOrigem = motivo !== "ator";
+      contador.registrarBloqueio({
+        ator: daOrigem ? `ip:${ip}` : entrada.ator.chave,
+        cliente: entrada.ator.cliente,
+        identificaPessoa: daOrigem ? false : entrada.ator.identificaPessoa,
+      });
+      return responderJson(res, 429, erroRpc("Limite de requisições excedido. Tente novamente em instantes."));
     }
-    const conta = conferencia?.estado === "valido" ? atorDaConta(conferencia.pessoa.sub, ator.cliente) : null;
-    if ((conta || !contouARede) && barrou(conta ?? ator)) return;
+    const { conferencia } = entrada;
 
     let corpo: unknown;
     if (req.method === "POST") {

@@ -34,6 +34,9 @@ interface Servidor {
   processo: ReturnType<typeof Bun.spawn>;
 }
 
+// Todo processo que o teste abriu, para nenhum ficar vivo se a subida falhar no meio.
+const abertos: Array<ReturnType<typeof Bun.spawn>> = [];
+
 async function subir(extra: Record<string, string>): Promise<Servidor> {
   const porta = await portaLivre();
   const processo = Bun.spawn(["bun", "run", "src/http.ts"], {
@@ -42,6 +45,7 @@ async function subir(extra: Record<string, string>): Promise<Servidor> {
     stdout: "pipe",
     stderr: "inherit",
   });
+  abertos.push(processo);
   for (let i = 0; i < 600; i++) {
     if (processo.exitCode !== null) throw new Error(`o servidor HTTP saiu com código ${processo.exitCode}`);
     const ok = await fetch(`http://127.0.0.1:${porta}/health`).then((r) => r.ok, () => false);
@@ -133,7 +137,7 @@ beforeAll(async () => {
 });
 
 afterAll(() => {
-  for (const s of [oscila, semEmissor, cotaCurta]) s?.processo.kill();
+  for (const processo of abertos) processo.kill();
   emissor?.stop(true);
 });
 
@@ -263,5 +267,37 @@ describe("limite por conta", () => {
     const respostas: number[] = [];
     for (let i = 0; i < 5; i++) respostas.push((await chamar(cotaCurta, "lixo", de("192.0.2.150", "Claude-User"))).status);
     expect(respostas).toEqual([401, 401, 401, 429, 429]);
+  });
+});
+
+describe("assinatura forjada e teto das contas, no servidor", () => {
+  const de = (ip: string) => ({ "x-forwarded-for": ip, "user-agent": "Claude-User" });
+
+  test("JWT de campos certos e assinatura errada: 401 até a cota do IP, depois 429, sem barrar quem chega por outro IP", async () => {
+    const respostas: number[] = [];
+    for (let i = 0; i < 6; i++) respostas.push((await chamar(cotaCurta, await token({ chave: chaveAlheia }), de("192.0.2.77"))).status);
+    expect(respostas).toEqual([401, 401, 401, 429, 429, 429]);
+    // Com a cota do IP cheia, nenhuma assinatura vinda dele é conferida, nem a boa.
+    expect((await chamar(cotaCurta, await token({ sub: "conta-do-ip-barrado" }), de("192.0.2.77"))).status).toBe(429);
+    expect((await chamar(cotaCurta, await token({ sub: "conta-do-ip-barrado" }), de("192.0.2.78"))).status).toBe(200);
+  });
+
+  test("as contas somadas param no teto do processo, com Retry-After", async () => {
+    const enderecos = { AUTH_EMISSOR: EMISSOR, AUTH_JWKS: `${EMISSOR}/fixo/jwks`, AUTH_USERINFO: `${EMISSOR}/fixo/userinfo` };
+    const servidor = await subir({ ...enderecos, RATE_LIMIT_CONTAS_RPM: "4" });
+    {
+      const respostas: Response[] = [];
+      for (let i = 0; i < 6; i++) respostas.push(await chamar(servidor, await token({ sub: `conta-${i}` }), de(`198.51.100.${i}`)));
+      expect(respostas.map((r) => r.status)).toEqual([200, 200, 200, 200, 429, 429]);
+      const espera = Number(respostas[4]!.headers.get("retry-after"));
+      expect(espera).toBeGreaterThan(0);
+      expect(espera).toBeLessThanOrEqual(60);
+      // Quem não entrou não esbarra nele: recebe o convite a entrar, não 429.
+      expect((await chamar(servidor, undefined, de("198.51.100.200"))).status).toBe(401);
+      const saida = await parar(servidor);
+      const avisos = saida.split("\n").filter((l) => l.includes(`"teto_das_contas"`));
+      expect(avisos).toHaveLength(1);
+      expect(JSON.parse(avisos[0]!)).toMatchObject({ evento: "teto_das_contas", teto: 4 });
+    }
   });
 });

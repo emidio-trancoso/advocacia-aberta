@@ -28,7 +28,7 @@ test("o envio só liga com o token e o espaço de trabalho", () => {
   expect(lerConfig(COM_ENVIO).customerio).toEqual({ token: "token-de-teste", espaco: "123" });
 });
 
-test("o pedido leva o código só no corpo, sem perfil, rastreio nem guarda", async () => {
+test("o pedido leva o código só no corpo, sem perfil da pessoa, rastreio nem guarda", async () => {
   const { pedidos, enviar } = servidor(async () => Response.json({ delivery_id: "1" }));
   await enviarCodigo(lerConfig(COM_ENVIO), "pessoa@exemplo.test", "482913", enviar);
   expect(pedidos).toHaveLength(1);
@@ -41,7 +41,7 @@ test("o pedido leva o código só no corpo, sem perfil, rastreio nem guarda", as
   expect(corpo.body).toContain("482913");
   expect(corpo.body_plain).toContain("482913");
   expect(corpo.subject).not.toContain("482913");
-  expect(corpo).not.toHaveProperty("identifiers");
+  expect(corpo.identifiers).toEqual({ id: "advocacia-aberta-codigo-de-entrada" });
   expect(corpo).toMatchObject({ disable_message_retention: true, tracked: false, send_to_unsubscribed: true });
 });
 

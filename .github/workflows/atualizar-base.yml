@@ -54,7 +54,9 @@ jobs:
           TUDO: ${{ (inputs.recoletar || github.event.schedule == '47 6 * * 0') && '--tudo' || '' }}
         run: |
           # Parte do que está na main: o que a etapa anterior deixou pela metade não entra.
-          git fetch -q origin main && git reset -q --hard origin/main && git clean -fdq
+          git fetch -q origin main
+          git reset -q --hard origin/main
+          git clean -fdq
           python3 ferramentas/manutencao/leis_publicadas.py $TUDO --relato "$RUNNER_TEMP/relato-leis.json" --publicar \
             || { rm -f "$RUNNER_TEMP/relato-leis.json"; exit 1; }  # sem relato, a falha vai para a issue
 
@@ -75,7 +77,9 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           # Parte do que está na main: o que a etapa anterior deixou pela metade não entra.
-          git fetch -q origin main && git reset -q --hard origin/main && git clean -fdq
+          git fetch -q origin main
+          git reset -q --hard origin/main
+          git clean -fdq
           python3 ferramentas/manutencao/atualizar_sozinho.py \
             --conjunto temas_rg_stf,informativo_stf,sumulas_stj,jurisprudencia_teses_stj,sumulas_stf,sumulas_vinculantes --deposito "$RUNNER_TEMP/deposito" \
             --relato "$RUNNER_TEMP/relato-deposito.json" --publicar
@@ -84,7 +88,9 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           # Parte do que está na main: o que a etapa anterior deixou pela metade não entra.
-          git fetch -q origin main && git reset -q --hard origin/main && git clean -fdq
+          git fetch -q origin main
+          git reset -q --hard origin/main
+          git clean -fdq
           python3 ferramentas/manutencao/resumir_novidades.py --receber "$RUNNER_TEMP/deposito" \
             --relato "$RUNNER_TEMP/relato-resumos.json" --publicar \
             || { rm -f "$RUNNER_TEMP/relato-resumos.json"; exit 1; }  # sem relato, a falha vai para a issue

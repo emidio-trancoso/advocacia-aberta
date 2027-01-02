@@ -23,9 +23,9 @@
     "fonte": {
       "arquivo": "lei_l10931.json",
       "colecao": "artigos",
-      "sha256": "6c8c87e461928bac062f75da9badedbf697f455be77b590cf9fe70be22033875",
+      "sha256": "798314a91342ce791051fc3f2da61ae1fc12a90ffc8676dc1f461564dd194327",
       "total_registros": 77,
-      "gerado_em": "2026-12-30T20:47:05+00:00"
+      "gerado_em": "2027-01-02T19:14:07+00:00"
     },
     "relacao": {
       "chave": "numero",
@@ -59,12 +59,12 @@
           "tipo": "redacao",
           "unidade": "caput",
           "diploma": {
-            "especie": "Lei",
-            "numero": "12.844",
-            "ano": 2013
+            "especie": "Lei Complementar",
+            "numero": "214",
+            "ano": 2025
           },
           "trecho": "…nto) da receita mensal recebida, o qual corresponderá ao pagamento mensal unificado do seguinte imposto e contribuições:",
-          "literal": "(Redação dada pela Lei nº 12.844, de 2013)"
+          "literal": "(Redação dada pela Lei Complementar nº 214, de 2025)"
         },
         {
           "tipo": "redacao",
@@ -114,12 +114,12 @@
           "tipo": "redacao",
           "unidade": "§ 6º",
           "diploma": {
-            "especie": "Lei",
-            "numero": "13.970",
-            "ano": 2019
+            "especie": "Lei Complementar",
+            "numero": "214",
+            "ano": 2025
           },
           "trecho": "… a incorporação tenha sido registrada no cartório de imóveis competente ou tenha sido assinado o contrato de construção.",
-          "literal": "(Redação dada pela Lei nº 13.970, de 2019)"
+          "literal": "(Redação dada pela Lei Complementar nº 214, de 2025)"
         },
         {
           "tipo": "redacao",
@@ -133,15 +133,15 @@
           "literal": "(Redação dada pela Lei nº 12.767, de 2012)"
         },
         {
-          "tipo": "inclusao",
+          "tipo": "redacao",
           "unidade": "§ 8º",
           "diploma": {
-            "especie": "Lei",
-            "numero": "14.620",
-            "ano": 2023
+            "especie": "Lei Complementar",
+            "numero": "214",
+            "ano": 2025
           },
-          "trecho": "… (um por cento) da receita mensal recebida, conforme regulamentação da Secretaria Especial da Receita Federal do Brasil.",
-          "literal": "(Incluído pela Lei nº 14.620, de 2023)"
+          "trecho": "…imos por cento) da receita mensal recebida, conforme regulamentação da Secretaria Especial da Receita Federal do Brasil.",
+          "literal": "(Redação dada pela Lei Complementar nº 214, de 2025)"
         },
         {
           "tipo": "inclusao",
@@ -208,12 +208,12 @@
           "tipo": "redacao",
           "unidade": "caput",
           "diploma": {
-            "especie": "Lei",
-            "numero": "12.844",
-            "ano": 2013
+            "especie": "Lei Complementar",
+            "numero": "214",
+            "ano": 2025
           },
-          "trecho": "…do disposto no § 2º do art. 4º , o percentual de 4% (quatro por cento) de que trata o caput do art. 4º será considerado:",
-          "literal": "(Redação dada pela Lei nº 12.844, de 2013)"
+          "trecho": "…percentual de 1,92% (um inteiro e noventa e dois centésimos por cento) de que trata o caput do art. 4º será considerado:",
+          "literal": "(Redação dada pela Lei Complementar nº 214, de 2025)"
         },
         {
           "tipo": "redacao",
@@ -260,37 +260,37 @@
           "literal": "(Redação dada pela Lei nº 12.844, de 2013)"
         },
         {
-          "tipo": "inclusao",
+          "tipo": "redacao",
           "unidade": "parágrafo único",
           "diploma": {
-            "especie": "Lei",
-            "numero": "12.024",
-            "ano": 2009
+            "especie": "Lei Complementar",
+            "numero": "214",
+            "ano": 2025
           },
-          "trecho": "…rágrafo único. O percentual de 1% (um por cento) de que trata o § 6º do art. 4º será considerado para os fins do caput :",
-          "literal": "(Incluído pela Lei nº 12.024, de 2009)"
+          "trecho": "…l de 0,47% (quarenta e sete centésimos por cento) de que trata o § 6º do art. 4º será considerado para os fins do caput:",
+          "literal": "(Redação dada pela Lei Complementar nº 214, de 2025)"
         },
         {
-          "tipo": "inclusao",
+          "tipo": "revogacao",
           "unidade": "inciso I",
           "diploma": {
-            "especie": "Lei",
-            "numero": "12.024",
-            "ano": 2009
+            "especie": "Lei Complementar",
+            "numero": "214",
+            "ano": 2025
           },
-          "trecho": "I - 0,44% (quarenta e quatro centésimos por cento) como Cofins;",
-          "literal": "(Incluído pela Lei nº 12.024, de 2009)"
+          "trecho": "I -",
+          "literal": "(Revogado pela Lei Complementar nº 214, de 2025)"
         },
         {
-          "tipo": "inclusao",
+          "tipo": "revogacao",
           "unidade": "inciso II",
           "diploma": {
-            "especie": "Lei",
-            "numero": "12.024",
-            "ano": 2009
+            "especie": "Lei Complementar",
+            "numero": "214",
+            "ano": 2025
           },
-          "trecho": "II - 0,09% (nove centésimos por cento) como Contribuição para o PIS/Pasep;",
-          "literal": "(Incluído pela Lei nº 12.024, de 2009)"
+          "trecho": "II -",
+          "literal": "(Revogado pela Lei Complementar nº 214, de 2025)"
         },
         {
           "tipo": "inclusao",

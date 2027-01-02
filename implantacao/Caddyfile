@@ -96,3 +96,51 @@
 {$AA_NOME_WWW:www.advocaciaaberta.org} {
 	redir https://{$AA_NOME_SITE:advocaciaaberta.org}{uri} permanent
 }
+
+# Conta: o servidor de login do conector (ferramentas/conta, conta.service).
+# O registro de acesso não grava consulta nem cabeçalho de autorização (ver `registro`),
+# mas a linha da requisição leva o endereço inteiro: por isso a consulta, que carrega
+# o pedido de autorização e o código, sai do registro deste nome.
+{$AA_NOME_CONTA:conta.advocaciaaberta.org} {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3010
+	log {
+		output file /var/log/caddy/conta.log {
+			roll_size 10MiB
+			roll_keep 600
+			roll_keep_for 2160h
+		}
+		format filter {
+			wrap json
+			fields {
+				request>remote_ip ip_mask {
+					ipv4 24
+					ipv6 32
+				}
+				request>client_ip ip_mask {
+					ipv4 24
+					ipv6 32
+				}
+				request>uri query {
+					delete code
+					delete state
+					delete sig
+					delete code_challenge
+				}
+				request>headers>X-Forwarded-For delete
+				request>headers>Cookie delete
+				request>headers>Authorization delete
+				request>headers>Referer delete
+				resp_headers>Set-Cookie delete
+				resp_headers>Location delete
+			}
+		}
+	}
+}
+
+# Conector de ensaio, com login na conexão (ensaio-mcp.service). Sai quando o ensaio acabar.
+{$AA_NOME_ENSAIO:ensaio.advocaciaaberta.org} {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8081
+	import registro ensaio
+}

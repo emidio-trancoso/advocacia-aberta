@@ -1,0 +1,21 @@
+{
+  "name": "conta",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Conta da Advocacia Aberta — servidor de login (OAuth 2.1) do conector",
+  "type": "module",
+  "scripts": {
+    "start": "bun run src/servidor.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@better-auth/oauth-provider": "^1.7.32",
+    "better-auth": "^1.7.32"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.5.0",
+    "typescript": "^7.1.2"
+  }
+}

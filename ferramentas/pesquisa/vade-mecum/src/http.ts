@@ -29,6 +29,8 @@ import { isInitializeRequest } from "@modelcontextprotocol/sdk/types.js";
 import { buildServer } from "./server.js";
 import { aquecerBuscaDeLegislacao } from "./search/legislacao.js";
 import { identificarAtor } from "./identidade.js";
+import type { AuthInfo } from "@modelcontextprotocol/sdk/server/auth/types.js";
+import { caminhosDoDocumento, criarConferencia, decidir, documentoDoRecurso, ferramentasChamadas, lerConfigDeLogin, metodosDoCorpo } from "./autorizacao.js";
 import { JANELA_MS, LimiteDeTaxa } from "./limite.js";
 import { contador, instalarDescarga } from "./telemetria.js";
 
@@ -40,6 +42,11 @@ const RATE_LIMIT_RPM = cotaDoAmbiente("RATE_LIMIT_RPM", 60);
 const RATE_LIMIT_IP_RPM = cotaDoAmbiente("RATE_LIMIT_IP_RPM", RATE_LIMIT_RPM * 4);
 const SESSAO_OCIOSA_MIN = Number(process.env.SESSION_TTL_MIN ?? 30);
 const SESSAO_OCIOSA_MS = SESSAO_OCIOSA_MIN * 60_000;
+
+// Login por ferramenta (autorizacao.ts). Sem AUTH_EMISSOR, `LOGIN` é null e nada muda.
+const LOGIN = lerConfigDeLogin();
+const conferirToken = LOGIN ? criarConferencia(LOGIN) : null;
+const CAMINHOS_DO_DOCUMENTO = LOGIN ? new Set(caminhosDoDocumento(LOGIN)) : null;
 
 // Sessões vivas: mcp-session-id → transporte.
 const transportes = new Map<string, StreamableHTTPServerTransport>();
@@ -181,7 +188,7 @@ async function atenderSemSessao(
     ator: ator.chave,
     cliente: ator.cliente,
     identificaPessoa: ator.identificaPessoa,
-  });
+  }, { login: LOGIN });
   res.on("close", () => {
     void Promise.resolve(transport.close()).catch(() => {});
     void Promise.resolve(server.close()).catch(() => {});
@@ -212,6 +219,13 @@ const httpServer = createServer(async (req, res) => {
     return responderJson(res, 200, { status: "ok", service: "vade-mecum-mcp" });
   }
 
+  // Documento de recurso protegido: é por ele que o cliente descobre onde entrar.
+  if (LOGIN && req.method === "GET" && CAMINHOS_DO_DOCUMENTO!.has(url.pathname)) {
+    res.writeHead(200, { "content-type": "application/json", "access-control-allow-origin": "*", "cache-control": "max-age=300" });
+    res.end(JSON.stringify(documentoDoRecurso(LOGIN)));
+    return;
+  }
+
   if (url.pathname !== MCP_PATH) {
     return responderJson(res, 404, { error: "not found" });
   }
@@ -234,17 +248,56 @@ const httpServer = createServer(async (req, res) => {
   const sessionId = req.headers["mcp-session-id"] as string | undefined;
 
   try {
+    const corpo = req.method === "POST" ? await lerCorpo(req) : undefined;
+
+    // Login: confere o token de quem mandou um e recusa, com 401, a chamada que pede
+    // login e não trouxe. Tem de ser aqui, no HTTP: o que a ferramenta devolve sai
+    // dentro de um 200, e o 200 não faz o cliente abrir a tela de entrar.
+    if (LOGIN && conferirToken) {
+      const conferencia = await conferirToken(req);
+      const decisao = decidir(LOGIN, conferencia, corpo, ator.cliente);
+      if (LOGIN.ensaio) {
+        console.log(
+          JSON.stringify({
+            evento: "ensaio_login",
+            ts: new Date().toISOString(),
+            cliente: ator.cliente,
+            http: req.method,
+            metodos: metodosDoCorpo(corpo),
+            ferramentas: ferramentasChamadas(corpo),
+            token: conferencia.estado,
+            formato: conferencia.estado === "valido" ? conferencia.formato : undefined,
+            motivo: decisao.acao === "recusar" ? decisao.motivo : undefined,
+            resposta: decisao.acao === "recusar" ? 401 : "segue",
+          }),
+        );
+      }
+      if (decisao.acao === "recusar") {
+        res.writeHead(401, { "content-type": "application/json", "www-authenticate": decisao.desafio });
+        res.end(JSON.stringify(erroRpc("Entre na sua conta para continuar.")));
+        return;
+      }
+      if (decisao.pessoa && decisao.token) {
+        const info: AuthInfo = {
+          token: decisao.token,
+          clientId: decisao.pessoa.cliente ?? "",
+          scopes: [...decisao.pessoa.escopos],
+          expiresAt: decisao.pessoa.expiraEm,
+          extra: { pessoa: decisao.pessoa },
+        };
+        (req as IncomingMessage & { auth?: AuthInfo }).auth = info;
+      }
+    }
+
     // Sessão existente: GET (stream SSE), POST (requisições) ou DELETE (encerrar).
     if (sessionId && transportes.has(sessionId)) {
       ultimaAtividade.set(sessionId, Date.now());
-      const corpo = req.method === "POST" ? await lerCorpo(req) : undefined;
       await transportes.get(sessionId)!.handleRequest(req, res, corpo);
       return;
     }
 
     // Nova sessão: apenas via POST com `initialize`.
     if (req.method === "POST") {
-      const corpo = await lerCorpo(req);
       if (isInitializeRequest(corpo)) {
         const transport: StreamableHTTPServerTransport = new StreamableHTTPServerTransport({
           sessionIdGenerator: () => randomUUID(),
@@ -263,7 +316,7 @@ const httpServer = createServer(async (req, res) => {
           ator: ator.chave,
           cliente: ator.cliente,
           identificaPessoa: ator.identificaPessoa,
-        });
+        }, { login: LOGIN });
         await server.connect(transport);
         await transport.handleRequest(req, res, corpo);
         return;

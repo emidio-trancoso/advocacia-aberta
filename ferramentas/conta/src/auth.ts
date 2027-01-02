@@ -17,6 +17,7 @@ import { oauthProvider } from "@better-auth/oauth-provider";
 import type { Config } from "./config";
 import { enviarCodigo } from "./email";
 import { formaDaEntrada, registrarEntrada } from "./entrada";
+import { enviarComLimite, LimiteDeEnvio } from "./pedido-de-codigo";
 
 const SEM_TOKENS_DO_PROVEDOR = {
   accessToken: null,
@@ -45,7 +46,20 @@ export function dadosDaPessoaNoToken(info: {
   };
 }
 
+/** Pedido feito de dentro da máquina, direto ao serviço, sem passar pelo Caddy. */
+export function pedidoDeDentro(pedido: Request): boolean {
+  let nome = "";
+  try {
+    nome = new URL(pedido.url).hostname;
+  } catch {
+    return false;
+  }
+  if (!["127.0.0.1", "localhost", "[::1]"].includes(nome)) return false;
+  return !pedido.headers.has("x-forwarded-for") && !pedido.headers.has("x-forwarded-host");
+}
+
 export function criarAuth(config: Config, banco: Database) {
+  const limiteDeEnvio = new LimiteDeEnvio();
   return betterAuth({
     appName: "Advocacia Aberta",
     baseURL: config.url,
@@ -54,7 +68,19 @@ export function criarAuth(config: Config, banco: Database) {
     emailAndPassword: { enabled: false },
     // O limite de pedidos da biblioteca só liga sozinho com NODE_ENV=production. Aqui fica
     // ligado sempre: o endereço é público. Conta por endereço de rede e por caminho.
-    rateLimit: { enabled: true, window: 60, max: 120 },
+    rateLimit: {
+      enabled: true,
+      window: 60,
+      max: 120,
+      customRules: {
+        // O conector confere token opaco nesta rota, de dentro da máquina, e todas as
+        // conferências dele chegam do mesmo endereço: com o limite comum, muita gente
+        // usando ao mesmo tempo esgotaria a cota e o conector responderia que o serviço
+        // de conta está fora. Pedido de dentro (sem passar pelo Caddy, que sempre põe
+        // X-Forwarded-For) não tem limite aqui; o conector já limita quem o chama.
+        "/oauth2/userinfo": (pedido) => (pedidoDeDentro(pedido) ? false : { window: 60, max: 120 }),
+      },
+    },
     socialProviders: config.google
       ? { google: { clientId: config.google.id, clientSecret: config.google.segredo, prompt: "select_account" } }
       : undefined,
@@ -97,7 +123,7 @@ export function criarAuth(config: Config, banco: Database) {
         allowedAttempts: 5,
         async sendVerificationOTP({ email, otp, type }) {
           if (type !== "sign-in") return;
-          await enviarCodigo(config, email, otp);
+          await enviarComLimite(limiteDeEnvio, email, () => enviarCodigo(config, email, otp));
         },
       }),
       jwt({ disableSettingJwtHeader: true }),

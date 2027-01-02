@@ -8,7 +8,7 @@
  *   PORT                  porta (padrão: 3010)
  *   GOOGLE_CLIENT_ID      cliente OAuth do Google; sem os dois, o botão do Google não aparece
  *   GOOGLE_CLIENT_SECRET
- *   CUSTOMERIO_TOKEN      envio do código por e-mail, pelo Customer.io; sem ele, a tela não oferece o código
+ *   CUSTOMERIO_TOKEN      envio do código por e-mail, pelo Customer.io; sem ele ou sem o espaço, a tela não oferece o código
  *   CUSTOMERIO_ESPACO     número do espaço de trabalho (workspace) de onde o código sai
  *   EMAIL_REMETENTE       remetente do código (endereço de domínio autenticado no Customer.io)
  *   CONTA_CODIGO_NO_REGISTRO  "1" escreve o código no registro. Só para desenvolvimento.
@@ -53,6 +53,7 @@ export function lerConfig(env: Record<string, string | undefined> = process.env)
     google: googleId && googleSegredo ? { id: googleId, segredo: googleSegredo } : null,
     customerio: customerioToken && customerioEspaco ? { token: customerioToken, espaco: customerioEspaco } : null,
     remetente: env.EMAIL_REMETENTE?.trim() || '"Advocacia Aberta" <conta@ola.apolus.ai>',
-    codigoNoRegistro: env.CONTA_CODIGO_NO_REGISTRO === "1",
+    // O registro da máquina fica 90 dias: em produção, código e e-mail nunca vão para lá.
+    codigoNoRegistro: env.CONTA_CODIGO_NO_REGISTRO === "1" && env.NODE_ENV !== "production",
   };
 }

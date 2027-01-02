@@ -11,8 +11,9 @@ User=advocacia
 WorkingDirectory=/srv/advocacia/advocacia-aberta/ferramentas/pesquisa/vade-mecum
 Environment=PORT=8080
 Environment=MCP_PATH=/mcp
-# Limite por minuto: 120 por ator (a pessoa, quando o cliente a identifica, ou o IP) e 480
-# por IP somando todos os identificadores que chegam por ele.
+# Limite por minuto: 120 por ator (a conta de quem entrou; sem login, a pessoa, quando o
+# cliente a identifica, ou o IP) e 480 por IP somando todos os identificadores que chegam
+# por ele sem login. As contas somadas têm teto de 6000 (RATE_LIMIT_CONTAS_RPM, no padrão).
 Environment=RATE_LIMIT_RPM=120
 Environment=RATE_LIMIT_IP_RPM=480
 # Login na conexão: toda chamada precisa de um token emitido pelo serviço de conta

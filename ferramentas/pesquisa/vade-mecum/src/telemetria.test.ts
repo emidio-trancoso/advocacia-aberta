@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 
-import { ContadorDiario, origemIncompleta } from "./telemetria.js";
+import { ContadorDiario, contextoDaConta, origemIncompleta } from "./telemetria.js";
 
 const medida = { tool: "buscar_sumula", ms: 10, bytes: 100, achou: true, falhou: false };
 
@@ -60,4 +60,29 @@ test("acima do teto de somas, a chamada é contada sem origem e o mapa para de c
   const sobra = somas.find((s) => s.tool === "buscar_sumula" && s.ator === "(demais origens)");
   expect(sobra.chamadas).toBe(7);
   expect(somas.find((s) => s.tool === "(limite excedido)").bloqueios).toBe(1);
+});
+
+test("quem entrou com a conta é somado pela conta, sem e-mail e em qualquer rede", () => {
+  expect(origemIncompleta("conta:eaEs1qNHXCKnsItKKGkPYt0lmPOACh82")).toBe("conta:eaEs1qNHXCKnsItKKGkPYt0lmPOACh82");
+  // Fora do formato do serviço de login, o valor não entra no registro como veio.
+  expect(origemIncompleta("conta:pessoa@exemplo.test")).toBe("conta:?");
+  expect(origemIncompleta("conta:")).toBe("conta:?");
+
+  const daOrigem = { ator: "ip:160.79.106.10", cliente: "claude.ai", identificaPessoa: false };
+  expect(contextoDaConta(daOrigem, undefined)).toBe(daOrigem);
+  expect(contextoDaConta(daOrigem, "abc123")).toEqual({ ator: "conta:abc123", cliente: "claude.ai", identificaPessoa: true });
+  expect(contextoDaConta(undefined, "abc123")?.ator).toBe("conta:abc123");
+
+  const linhas: string[] = [];
+  const contador = new ContadorDiario((l) => linhas.push(l), () => new Date("2027-01-02T15:00:00Z"));
+  // A mesma conta, de duas redes e dois programas: uma soma por programa, as duas da conta.
+  contador.registrar(medida, contextoDaConta(daOrigem, "abc123"));
+  contador.registrar(medida, contextoDaConta(daOrigem, "abc123"));
+  contador.registrar(medida, contextoDaConta({ ator: "ip:189.4.12.77", cliente: "Claude Code", identificaPessoa: true }, "abc123"));
+  contador.descarregar();
+  const somas = linhas.map((l) => JSON.parse(l));
+  expect(somas.every((s) => s.ator === "conta:abc123" && s.pessoa === true)).toBe(true);
+  expect(somas.find((s) => s.cliente === "claude.ai").chamadas).toBe(2);
+  expect(somas.find((s) => s.cliente === "Claude Code").chamadas).toBe(1);
+  expect(linhas.join("")).not.toContain("189.4.12");
 });

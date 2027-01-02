@@ -1,0 +1,43 @@
+# Conta
+
+Servidor de login do conector da Advocacia Aberta. Guarda as contas e emite os tokens
+(OAuth 2.1, com a biblioteca Better Auth); o conector só confere os tokens.
+
+A pessoa entra com a conta Google ou com um código de seis dígitos enviado por e-mail.
+Não há senha. Depois de entrar, ao conectar um programa, ela vê dois aceites opcionais e
+desmarcados: receber o boletim e ser procurada pela Apolus.
+
+## Rodar na sua máquina
+
+```bash
+bun install
+CONTA_URL=http://localhost:3010 \
+CONTA_SEGREDO=$(openssl rand -hex 24) \
+CONTA_RECURSOS=http://localhost:8090/mcp \
+CONTA_CODIGO_NO_REGISTRO=1 \
+bun run src/servidor.ts
+```
+
+Com `CONTA_CODIGO_NO_REGISTRO=1` o código de entrada sai no registro, em vez de ir por
+e-mail. Não use isso fora da sua máquina.
+
+Para o conector aceitar este login, suba-o com `AUTH_EMISSOR=http://localhost:3010/api/auth`
+e `AUTH_RECURSO=http://localhost:8090/mcp` (ver `ferramentas/pesquisa/vade-mecum/src/autorizacao.ts`).
+
+`ensaio/ponta-a-ponta.ts` percorre o caminho inteiro contra os dois serviços locais:
+registro do programa, autorização com PKCE, entrada com código, aceites, token, renovação
+e chamada ao conector. Uso: `bun run ensaio/ponta-a-ponta.ts <arquivo de registro do serviço de conta>`.
+
+## Variáveis
+
+Estão descritas em `src/config.ts`. Na máquina de produção, os segredos ficam em
+`/etc/advocacia/conta.env`, fora do repositório (ver `implantacao/conta.service`).
+
+## O que fica guardado
+
+- a conta: e-mail, nome (quando o Google informa) e a confirmação do e-mail;
+- os dois aceites, com data e a versão do texto lido, e cada mudança deles;
+- o que o login precisa para funcionar: sessões, programas registrados e tokens (estes,
+  só a impressão).
+
+Nada do que a pessoa pesquisa passa por este serviço.

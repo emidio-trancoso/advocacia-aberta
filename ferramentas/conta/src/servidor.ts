@@ -1,0 +1,177 @@
+/**
+ * Conta da Advocacia Aberta — servidor de login do conector.
+ *
+ * Um processo pequeno, separado do conector: guarda as contas e emite os tokens. O
+ * conector só confere os tokens, pelas chaves públicas daqui.
+ *
+ *   /api/auth/*   Better Auth: login, OAuth 2.1 (authorize, token, register), chaves
+ *   /entrar       tela de login
+ *   /autorizar    tela dos dois aceites, mostrada ao conectar um programa
+ *   /conta        a conta: ver e mudar os aceites, sair
+ *   /aceites      grava os aceites da pessoa que está na sessão
+ *   /saude        para o monitoramento
+ */
+
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { extname, join } from "node:path";
+import { Database } from "bun:sqlite";
+import { getMigrations } from "better-auth/db/migration";
+import { oauthProviderAuthServerMetadata, oauthProviderOpenIdConfigMetadata } from "@better-auth/oauth-provider";
+import { criarAuth } from "./auth";
+import { estadoDosAceites, prepararAceites, registrarAceites } from "./aceites";
+import { lerConfig } from "./config";
+import { paginaAutorizar, paginaConectado, paginaConta, paginaEntrar, paginaNaoEntrou } from "./paginas";
+
+const config = lerConfig();
+const banco = new Database(config.banco, { create: true });
+banco.run("PRAGMA journal_mode = WAL");
+banco.run("PRAGMA foreign_keys = ON");
+
+const auth = criarAuth(config, banco);
+
+// As tabelas do login são criadas e atualizadas na subida, antes de abrir a porta.
+const { runMigrations } = await getMigrations(auth.options);
+await runMigrations();
+prepararAceites(banco);
+
+// O código das telas é empacotado uma vez, na subida.
+const pacote = await Bun.build({ entrypoints: [new URL("./cliente.ts", import.meta.url).pathname], target: "browser", minify: true });
+if (!pacote.success) throw new Error(`Não foi possível empacotar as telas: ${pacote.logs.join("\n")}`);
+const APP_JS = await pacote.outputs[0]!.text();
+
+// Fonte e imagem das telas: os arquivos da pasta `publico/`, lidos uma vez na partida e
+// servidos em /arquivos/<nome>. Só entram os tipos da lista, e só o que está na pasta
+// (sem subpasta): o nome pedido é procurado no mapa, nunca montado como caminho de disco.
+const TIPOS_DE_ARQUIVO: Record<string, string> = {
+  ".woff2": "font/woff2",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".ico": "image/x-icon",
+  ".webp": "image/webp",
+};
+const ARQUIVOS = new Map<string, { corpo: Blob; tipo: string }>();
+const pastaPublica = new URL("../publico/", import.meta.url).pathname;
+if (existsSync(pastaPublica)) {
+  for (const nome of readdirSync(pastaPublica)) {
+    const tipo = TIPOS_DE_ARQUIVO[extname(nome).toLowerCase()];
+    if (!tipo) continue;
+    ARQUIVOS.set(nome, { corpo: new Blob([new Uint8Array(readFileSync(join(pastaPublica, nome)))]), tipo });
+  }
+}
+
+const metadadosOAuth = oauthProviderAuthServerMetadata(auth);
+const metadadosOidc = oauthProviderOpenIdConfigMetadata(auth);
+
+// Os programas procuram a descoberta em mais de um lugar: na raiz e no caminho do
+// emissor (RFC 8414). Respondemos em todos, para nenhum cair em 404.
+const DESCOBERTA_OAUTH = new Set(["/.well-known/oauth-authorization-server", "/.well-known/oauth-authorization-server/api/auth"]);
+const DESCOBERTA_OIDC = new Set(["/.well-known/openid-configuration", "/.well-known/openid-configuration/api/auth"]);
+
+const CABECALHOS_DE_PAGINA = {
+  "content-type": "text/html; charset=utf-8",
+  "cache-control": "no-store",
+  "referrer-policy": "no-referrer",
+  "x-frame-options": "DENY",
+  "x-content-type-options": "nosniff",
+  "content-security-policy":
+    "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+};
+
+const pagina = (html: string, status = 200) => new Response(html, { status, headers: CABECALHOS_DE_PAGINA });
+const ir = (para: string) => new Response(null, { status: 302, headers: { location: para, "cache-control": "no-store" } });
+
+/** Nome do programa que pediu a conexão, como ele se registrou. */
+function nomeDoPrograma(clientId: string | null): string {
+  if (!clientId) return "o seu assistente";
+  try {
+    const linha = banco.query<{ name: string | null }, [string]>("SELECT name FROM oauthClient WHERE clientId = ?").get(clientId);
+    return linha?.name?.trim() || "o seu assistente";
+  } catch {
+    return "o seu assistente";
+  }
+}
+
+/**
+ * Para onde a conexão volta, dito de um jeito que a pessoa confere: o nome do programa é
+ * autodeclarado no registro, o endereço de retorno não. Programa instalado volta para o
+ * próprio computador.
+ */
+function destinoDaConexao(retorno: string | null): string {
+  if (!retorno || !URL.canParse(retorno)) return "um endereço não informado";
+  const endereco = new URL(retorno);
+  if (endereco.protocol !== "https:" && endereco.protocol !== "http:") return `o aplicativo ${endereco.protocol.replace(/:$/, "")} neste computador`;
+  if (["localhost", "127.0.0.1", "[::1]"].includes(endereco.hostname)) return "um programa neste computador";
+  return endereco.hostname;
+}
+
+const servidor = Bun.serve({
+  port: config.porta,
+  hostname: process.env.HOST ?? "127.0.0.1",
+  async fetch(req) {
+    const url = new URL(req.url);
+    const caminho = url.pathname;
+
+    if (caminho === "/saude") return Response.json({ status: "ok", service: "conta" });
+    if (caminho.startsWith("/api/auth/")) return auth.handler(req);
+    if (req.method === "GET" && DESCOBERTA_OAUTH.has(caminho)) return metadadosOAuth(req);
+    if (req.method === "GET" && DESCOBERTA_OIDC.has(caminho)) return metadadosOidc(req);
+
+    if (req.method === "GET" && caminho === "/app.js") {
+      return new Response(APP_JS, { headers: { "content-type": "text/javascript; charset=utf-8", "cache-control": "no-cache" } });
+    }
+
+    const prefixo = ["/publico/", "/arquivos/"].find((p) => caminho.startsWith(p));
+    if (req.method === "GET" && (prefixo || caminho === "/favicon.svg")) {
+      const arquivo = ARQUIVOS.get(prefixo ? caminho.slice(prefixo.length) : "favicon.svg");
+      if (!arquivo) return new Response("Não encontrado", { status: 404 });
+      return new Response(arquivo.corpo, {
+        headers: { "content-type": arquivo.tipo, "cache-control": "public, max-age=86400", "x-content-type-options": "nosniff", "content-security-policy": "default-src 'none'" },
+      });
+    }
+
+    if (req.method === "GET" && caminho === "/entrar") {
+      return pagina(paginaEntrar({ google: config.google !== null, codigo: config.resend !== null || config.codigoNoRegistro, conectando: url.searchParams.has("sig") }));
+    }
+
+    // Desistiu ou falhou no Google: volta para a tela de entrar com o mesmo pedido. O endereço
+    // de volta é montado aqui, sempre dentro deste serviço.
+    if (req.method === "GET" && caminho === "/nao-entrou") {
+      const pedido = new URLSearchParams(url.search);
+      for (const sobra of ["error", "error_description", "state"]) if (!pedido.has("sig")) pedido.delete(sobra);
+      const consultaDeVolta = pedido.has("sig") ? `?${pedido}` : "";
+      return pagina(paginaNaoEntrou({ voltar: `/entrar${consultaDeVolta}`, conectando: pedido.has("sig") }));
+    }
+
+    if (req.method === "GET" && caminho === "/conectado") {
+      return pagina(paginaConectado({ programa: nomeDoPrograma(url.searchParams.get("client_id")) }));
+    }
+
+    if (req.method === "GET" && (caminho === "/autorizar" || caminho === "/conta" || caminho === "/")) {
+      const sessao = await auth.api.getSession({ headers: req.headers });
+      if (!sessao) return ir(caminho === "/autorizar" ? `/entrar${url.search}` : "/entrar");
+      const aceites = estadoDosAceites(banco, sessao.user.id);
+      if (caminho === "/autorizar") {
+        return pagina(paginaAutorizar({ email: sessao.user.email, programa: nomeDoPrograma(url.searchParams.get("client_id")), destino: destinoDaConexao(url.searchParams.get("redirect_uri")), aceites }));
+      }
+      if (caminho === "/") return ir("/conta");
+      return pagina(paginaConta({ email: sessao.user.email, aceites }));
+    }
+
+    if (req.method === "POST" && caminho === "/aceites") {
+      // Só a própria página grava: pedido vindo de outro site não traz esta origem.
+      if (req.headers.get("origin") !== config.url) return Response.json({ erro: "origem recusada" }, { status: 403 });
+      const sessao = await auth.api.getSession({ headers: req.headers });
+      if (!sessao) return Response.json({ erro: "sem sessão" }, { status: 401 });
+      const corpo = (await req.json().catch(() => null)) as { boletim?: unknown; contato_apolus?: unknown } | null;
+      if (!corpo || typeof corpo.boletim !== "boolean" || typeof corpo.contato_apolus !== "boolean") {
+        return Response.json({ erro: "corpo inválido" }, { status: 400 });
+      }
+      registrarAceites(banco, sessao.user.id, { boletim: corpo.boletim, contato_apolus: corpo.contato_apolus });
+      return Response.json({ ok: true });
+    }
+
+    return new Response("Não encontrado", { status: 404 });
+  },
+});
+
+console.log(`Conta ouvindo em ${servidor.hostname}:${servidor.port} — emissor ${config.url}/api/auth, recursos ${config.recursos.join(", ")}`);

@@ -48,6 +48,38 @@ if ! pedir -sS -m 30 -D "$tmp/cabecalhos" -o "$tmp/corpo" "${H[@]}" -X POST "$UR
   log "FALHA: o initialize não completou"
   exit 1
 fi
+# Com login na conexão, o initialize sem token é recusado com 401 e o endereço do documento
+# que diz onde entrar. Esta conferência não tem conta: o sinal de saúde passa a ser o
+# pedido de login bem formado, o documento do recurso no ar e o emissor respondendo.
+if head -1 "$tmp/cabecalhos" | grep -q ' 401'; then
+  documento="$(grep -i '^www-authenticate:' "$tmp/cabecalhos" | sed -n 's/.*resource_metadata="\([^"]*\)".*/\1/p' | tr -d '\r')"
+  if [ -z "$documento" ]; then
+    log "FALHA: o MCP respondeu 401 sem dizer onde entrar (WWW-Authenticate sem resource_metadata)"
+    exit 1
+  fi
+  # O documento é servido pelo próprio MCP: pede-se a ele, no endereço que está sendo conferido.
+  caminho="/${documento#*://*/}"
+  if ! pedir -fsS -m 10 -o "$tmp/recurso" "${BASE%/}$caminho"; then
+    log "FALHA: o documento do recurso não respondeu em $caminho"
+    exit 1
+  fi
+  if ! grep -q '"authorization_servers"' "$tmp/recurso"; then
+    log "FALHA: o documento do recurso não aponta o serviço de login"
+    exit 1
+  fi
+  # O serviço de conta roda nesta máquina. Conferindo de fora, este passo é pulado.
+  case "$BASE" in
+    http://127.0.0.1:*|http://localhost:*)
+      if ! curl -fsS -m 10 -o /dev/null "http://127.0.0.1:${AA_PORTA_CONTA:-3010}/saude"; then
+        log "FALHA: o MCP pede login, mas o serviço de conta não responde na porta ${AA_PORTA_CONTA:-3010}"
+        exit 1
+      fi
+      ;;
+  esac
+  log "OK: o MCP pede login na conexão e o serviço de conta responde (busca não conferida: exige conta)"
+  exit 0
+fi
+
 sessao="$(grep -i '^mcp-session-id:' "$tmp/cabecalhos" | awk '{print $2}' | tr -d '\r')"
 if [ -z "$sessao" ]; then
   log "FALHA: o initialize não devolveu sessão"

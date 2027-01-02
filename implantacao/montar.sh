@@ -18,6 +18,7 @@
 #   AA_NOME_MCP   nome do MCP             (padrão: mcp.advocaciaaberta.org)
 #   AA_NOME_SITE  nome do site            (padrão: advocaciaaberta.org)
 #   AA_NOME_WWW   nome com www            (padrão: www.advocaciaaberta.org)
+#   AA_NOME_CONTA nome do serviço de login (padrão: conta.advocaciaaberta.org)
 #   AA_GEO=sim    baixa o DB-IP Lite e monta o índice geográfico do relatório de uso
 #
 # Os três nomes servem para a máquina atender num endereço de teste antes da virada do
@@ -136,10 +137,54 @@ if instalar_se_mudou "$PASTA/journald-retencao.conf" /etc/systemd/journald.conf.
   systemctl restart systemd-journald
 fi
 
+passo "Serviço de conta (login do MCP)"
+# O MCP pede login na conexão e confere o token neste serviço, que roda na mesma máquina.
+# Ele sobe antes do MCP. O segredo dele nasce aqui e fica aqui; o cliente do Google
+# (GOOGLE_CLIENT_ID e GOOGLE_CLIENT_SECRET) e a chave do envio de e-mail (RESEND_API_KEY)
+# são postos à mão em /etc/advocacia/conta.env. Sem o cliente do Google a tela de entrar
+# não tem botão do Google; sem a chave de envio, não oferece o código por e-mail.
+CONTA="$REPO/ferramentas/conta"
+install -d -m 700 /etc/advocacia
+if [ ! -f /etc/advocacia/conta.env ]; then
+  ( umask 077 && echo "CONTA_SEGREDO=$(head -c 48 /dev/urandom | base64 | tr -d '\n')" > /etc/advocacia/conta.env )
+  echo "    /etc/advocacia/conta.env criado com o segredo do serviço; falta o cliente do Google"
+fi
+chmod 600 /etc/advocacia/conta.env
+como_usuario bash -c "cd '$CONTA' && '$BUN' install --frozen-lockfile"
+install -m 644 "$PASTA/conta.service" /etc/systemd/system/conta.service
+systemctl daemon-reload
+systemctl enable --quiet conta
+# Reiniciar custa dois segundos e não derruba quem já entrou: sessões e tokens estão no banco.
+systemctl restart conta
+conta_no_ar=""
+for _ in $(seq 1 30); do
+  if curl -fsS -m 3 -o /dev/null http://127.0.0.1:3010/saude; then conta_no_ar="sim"; break; fi
+  sleep 1
+done
+if [ -z "$conta_no_ar" ]; then
+  echo "    ERRO: o serviço de conta não respondeu em 30 s. Veja: journalctl -u conta -n 50" >&2
+  exit 1
+fi
+echo "    serviço de conta no ar"
+# O MCP só pede login se houver como entrar. Sem cliente do Google e sem envio de código, a
+# tela de entrar não teria nenhum botão e o MCP ficaria fechado para todo mundo: nesse caso
+# ele sobe aberto, e o login liga na próxima montagem depois de o conta.env ser preenchido.
+login_pronto=""
+if grep -qE '^GOOGLE_CLIENT_ID=.+' /etc/advocacia/conta.env && grep -qE '^GOOGLE_CLIENT_SECRET=.+' /etc/advocacia/conta.env; then login_pronto="sim"; fi
+if grep -qE '^RESEND_API_KEY=.+' /etc/advocacia/conta.env; then login_pronto="sim"; fi
+unidade_do_mcp="$(mktemp)"
+if [ -n "$login_pronto" ]; then
+  cp "$PASTA/vade-mecum-mcp.service" "$unidade_do_mcp"
+  echo "    há como entrar: o MCP pede login na conexão"
+else
+  grep -v '^Environment=AUTH_' "$PASTA/vade-mecum-mcp.service" > "$unidade_do_mcp"
+  echo "    AVISO: /etc/advocacia/conta.env não tem cliente do Google nem chave de envio. O MCP sobe ABERTO, sem login."
+fi
+
 passo "7/11 Serviço do MCP"
 # Reiniciar o MCP tira o endereço do ar enquanto o acervo carrega. Só reinicia quando a
 # unidade mudou; se está igual e o serviço está de pé, fica como está.
-if instalar_se_mudou "$PASTA/vade-mecum-mcp.service" /etc/systemd/system/vade-mecum-mcp.service; then
+if instalar_se_mudou "$unidade_do_mcp" /etc/systemd/system/vade-mecum-mcp.service; then
   systemctl daemon-reload
   systemctl enable --quiet vade-mecum-mcp
   systemctl restart vade-mecum-mcp
@@ -149,6 +194,7 @@ elif ! systemctl is-active --quiet vade-mecum-mcp; then
 else
   echo "    unidade igual e serviço de pé: sem reinício"
 fi
+rm -f "$unidade_do_mcp"
 "$PASTA/conferir.sh" http://127.0.0.1:8080 180
 
 # A caixa de entrada relê o código a cada montagem: reiniciar custa menos de um segundo.
@@ -180,11 +226,12 @@ echo "import $PASTA/Caddyfile" > "$tmp_caddy/Caddyfile"
 printf '[Service]\nEnvironmentFile=-/etc/caddy/ambiente\n' > "$tmp_caddy/ambiente.conf"
 instalar_se_mudou "$tmp_caddy/Caddyfile" /etc/caddy/Caddyfile && mudou_caddy="sim"
 instalar_se_mudou "$tmp_caddy/ambiente.conf" /etc/systemd/system/caddy.service.d/ambiente.conf && mudou_caddy="sim"
-if [ -n "${AA_NOME_MCP:-}${AA_NOME_SITE:-}${AA_NOME_WWW:-}" ]; then
+if [ -n "${AA_NOME_MCP:-}${AA_NOME_SITE:-}${AA_NOME_WWW:-}${AA_NOME_CONTA:-}" ]; then
   {
     [ -n "${AA_NOME_MCP:-}" ] && echo "AA_NOME_MCP=$AA_NOME_MCP"
     [ -n "${AA_NOME_SITE:-}" ] && echo "AA_NOME_SITE=$AA_NOME_SITE"
     [ -n "${AA_NOME_WWW:-}" ] && echo "AA_NOME_WWW=$AA_NOME_WWW"
+    [ -n "${AA_NOME_CONTA:-}" ] && echo "AA_NOME_CONTA=$AA_NOME_CONTA"
     true
   } > "$tmp_caddy/ambiente"
   instalar_se_mudou "$tmp_caddy/ambiente" /etc/caddy/ambiente && mudou_caddy="sim"

@@ -17,7 +17,9 @@ import {
 } from "@modelcontextprotocol/sdk/types.js";
 
 import { ICONES_DA_MARCA } from "./marca.js";
-import { contador, type ContextoDeUso } from "./telemetria.js";
+import { contador, contextoDaConta, type ContextoDeUso } from "./telemetria.js";
+import type { ConfigDeLogin } from "./autorizacao.js";
+import { ferramentaMinhaConta, pessoaDe, responderMinhaConta } from "./conta.js";
 
 import {
   buscarSumulasAmpliado,
@@ -146,7 +148,13 @@ function facetaDoCatalogo(
   return normalizar(valor) ?? FORA_DO_CATALOGO;
 }
 
-export function buildServer(contexto?: ContextoDeUso): Server {
+/** O que muda de uma implantação para outra. Sem `login`, as ferramentas de conta não existem. */
+export interface OpcoesDoServidor {
+  readonly login?: ConfigDeLogin | null;
+}
+
+export function buildServer(contexto?: ContextoDeUso, opcoes?: OpcoesDoServidor): Server {
+  const login = opcoes?.login ?? null;
   const server = new Server(
     {
       // `name` é o identificador programático e não muda: clientes já conectados
@@ -429,6 +437,7 @@ Use antes de concluir que algo "não existe": resultado vazio pode ser lacuna de
           annotations: { ...ANOTACOES_LEITURA, title: "Ver o que o acervo cobre e de quando é" },
           inputSchema: { type: "object", properties: {} },
         },
+        ...(login ? [ferramentaMinhaConta()] : []),
       ],
     };
   });
@@ -650,7 +659,12 @@ Use antes de concluir que algo "não existe": resultado vazio pode ser lacuna de
     return { content: [{ type: "text", text: `Tool desconhecida: ${name}` }] };
   };
 
-  server.setRequestHandler(CallToolRequestSchema, async (request) => {
+  server.setRequestHandler(CallToolRequestSchema, async (request, extra) => {
+    // Ferramenta de conta não é pesquisa: responde antes da contagem de uso, que só
+    // conhece as ferramentas do catálogo.
+    if (login && request.params.name === "minha_conta") {
+      return responderMinhaConta(login, extra.authInfo);
+    }
     const inicio = performance.now();
     let achou: boolean | undefined;
     let falhou = false;
@@ -676,7 +690,8 @@ Use antes de concluir que algo "não existe": resultado vazio pode ser lacuna de
       registrarUso(
         request,
         { ms: Math.round((performance.now() - inicio) * 10) / 10, bytes, achou, falhou },
-        contexto,
+        // Com login, a chamada é somada na conta de quem entrou; sem login, na origem.
+        contextoDaConta(contexto, pessoaDe(extra.authInfo)?.sub),
       );
     }
   });

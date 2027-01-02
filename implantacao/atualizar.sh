@@ -55,7 +55,7 @@ reiniciar_e_conferir() {
 
 # O que mudou entre o commit no ar e o da main. Preenchidas em principal().
 local_sha="" remoto_sha=""
-mudou_motor="" mudou_deps="" mudou_caddy="" mudou_unidades=""
+mudou_motor="" mudou_deps="" mudou_caddy="" mudou_unidades="" mudou_conta=""
 
 # Põe a versão nova para atender. Devolve 1 na primeira coisa que falhar.
 aplicar() {
@@ -179,6 +179,8 @@ principal() {
   # Os curingas vão entre aspas: quem os resolve é o git, nos dois commits, e não o shell.
   git diff --quiet "$local_sha" "$remoto_sha" -- "$PASTA/*.service" "$PASTA/*.timer" \
     "$PASTA/journald-retencao.conf" "$PASTA/versoes.env" "$PASTA/montar.sh" || mudou_unidades="sim"
+  # O serviço de conta (login) não é reiniciado por esta rotina: quem o põe no ar é o montar.sh.
+  git diff --quiet "$local_sha" "$remoto_sha" -- "ferramentas/conta" || mudou_conta="sim"
 
   if ! git merge --ff-only FETCH_HEAD >/dev/null 2>&1; then
     log "ERRO: o clone não avança direto para origin/$BRANCH (arquivo não versionado no caminho?)." >&2
@@ -188,6 +190,9 @@ principal() {
   # A ponta da branch já não é o commit recusado: a anotação perde o sentido.
   rm -f "$ESTADO/recusado"
 
+  if [ -n "$mudou_conta" ]; then
+    log "ATENÇÃO: o serviço de conta (ferramentas/conta) mudou. Só vale depois de: sudo bash $REPO/$PASTA/montar.sh"
+  fi
   if [ -n "$mudou_unidades" ]; then
     log "ATENÇÃO: unidades, versões ou o montar.sh mudaram. Só valem depois de: sudo bash $REPO/$PASTA/montar.sh"
   fi

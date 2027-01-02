@@ -9,6 +9,9 @@
  *   - A origem fica incompleta: o IP vira a faixa (/24 no IPv4, /32 no IPv6, como no
  *     Caddy) e o identificador de usuário da OpenAI vira um resumo (hash) que permite
  *     contar quem voltou sem guardar o valor original.
+ *   - Quem entrou com a conta é contado pela conta: a soma leva o identificador dela no
+ *     serviço de login ("conta:<id>"), nunca o e-mail. O e-mail mora só no serviço de
+ *     conta, e quem junta os dois é o relatório (ferramentas/conta/src/relatorio-de-uso.ts).
  *
  *   - A soma vive na memória até ser gravada. Se o processo morrer sem aviso (falta de
  *     memória, queda da máquina), a soma do dia se perde. É o preço de não gravar cada
@@ -51,11 +54,27 @@ const FUSO = "America/Sao_Paulo";
 const diaDe = (agora: Date): string =>
   new Intl.DateTimeFormat("en-CA", { timeZone: FUSO, year: "numeric", month: "2-digit", day: "2-digit" }).format(agora);
 
+const FORMATO_DA_CONTA = /^conta:[A-Za-z0-9_-]{1,64}$/;
+
+/**
+ * O contexto de uma chamada feita por quem entrou com a conta: a soma passa a ser da
+ * conta, em qualquer programa e de qualquer rede. Sem conta, fica o contexto da origem.
+ */
+export function contextoDaConta(contexto: ContextoDeUso | undefined, sub: string | undefined): ContextoDeUso | undefined {
+  if (!sub) return contexto;
+  return { ator: `conta:${sub}`, cliente: contexto?.cliente ?? "(sem identificação)", identificaPessoa: true };
+}
+
 /** Reduz a chave do ator ao que a página de privacidade permite guardar. */
 export function origemIncompleta(ator: string | undefined): string | undefined {
   if (!ator) return undefined;
   if (ator.startsWith("openai:")) {
     return `openai:${createHash("sha256").update(ator.slice(7)).digest("hex").slice(0, 16)}`;
+  }
+  if (ator.startsWith("conta:")) {
+    // O identificador da conta é gerado pelo serviço de login e não diz quem a pessoa é.
+    // Qualquer coisa fora do formato dele não entra no registro como veio.
+    return FORMATO_DA_CONTA.test(ator) ? ator : "conta:?";
   }
   if (ator.startsWith("ip:")) {
     // IPv4 que chega embrulhado em IPv6 (::ffff:189.4.12.77) é IPv4.

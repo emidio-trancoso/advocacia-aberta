@@ -1,0 +1,36 @@
+[Unit]
+Description=Conta (login do conector) — Advocacia Aberta
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=advocacia
+WorkingDirectory=/srv/advocacia/advocacia-aberta/ferramentas/conta
+Environment=PORT=3010
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=CONTA_URL=https://conta.advocaciaaberta.org
+Environment=CONTA_BANCO=/var/lib/advocacia-conta/conta.sqlite
+# O MCP que aceita este login.
+Environment=CONTA_RECURSOS=https://mcp.advocaciaaberta.org/mcp
+# Segredos, fora do repositório (dono root, modo 600):
+#   CONTA_SEGREDO, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, RESEND_API_KEY
+EnvironmentFile=/etc/advocacia/conta.env
+ExecStart=/srv/advocacia/.bun/bin/bun run src/servidor.ts
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=30
+
+# Este serviço fala com o Google e com o provedor de e-mail: não há bloqueio de saída,
+# como há no conector. Só ele escreve no banco das contas.
+StateDirectory=advocacia-conta
+StateDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+Environment=BUN_RUNTIME_TRANSPILER_CACHE_PATH=0
+
+[Install]
+WantedBy=multi-user.target

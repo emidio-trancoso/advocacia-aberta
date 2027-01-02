@@ -11,6 +11,9 @@ import { MAX_LINHAS_POR_LOTE } from "./uso";
 /** As rotas das telas mandam um punhado de campos: 16 KiB sobram. */
 export const TETO_DA_PAGINA = 16 * 1024;
 
+/** Pedidos de OAuth: o maior é o registro do programa, com nome, endereços e chaves. */
+export const TETO_DO_OAUTH = 64 * 1024;
+
 /**
  * Bytes reservados por linha do lote de uso. Uma linha comum tem perto de 130 bytes:
  * `{"conta":"<32>","dia":"AAAA-MM-DD","ferramenta":"buscar_legislacao","programa":"claude.ai","chamadas":3},`.
@@ -48,17 +51,14 @@ async function escoar(leitor: ReadableStreamDefaultReader<Uint8Array> | undefine
   }
 }
 
-/**
- * Lê o corpo como JSON, até `teto` bytes. Acima do teto devolve `grande`; corpo vazio,
- * ilegível ou interrompido devolve `valor: null`, que cada rota já trata como inválido.
- */
-export async function lerJson(req: Request, teto: number): Promise<Corpo> {
+/** Os bytes do corpo; "grande" acima de `teto`, `null` se ele for interrompido. */
+async function lerBytes(req: Request, teto: number): Promise<Buffer | "grande" | null> {
   const declarado = req.headers.get("content-length");
   if (declarado !== null && (!/^\d+$/.test(declarado.trim()) || Number(declarado) > teto)) {
     await escoar(req.body?.getReader());
-    return { grande: true };
+    return "grande";
   }
-  if (!req.body) return { grande: false, valor: null };
+  if (!req.body) return Buffer.alloc(0);
   const leitor = req.body.getReader();
   const pedacos: Uint8Array[] = [];
   let lidos = 0;
@@ -70,16 +70,40 @@ export async function lerJson(req: Request, teto: number): Promise<Corpo> {
       if (lidos > teto) {
         pedacos.length = 0;
         await escoar(leitor);
-        return { grande: true };
+        return "grande";
       }
       pedacos.push(value);
     }
   } catch {
-    return { grande: false, valor: null };
+    return null;
   }
+  return Buffer.concat(pedacos);
+}
+
+/**
+ * Lê o corpo como JSON, até `teto` bytes. Acima do teto devolve `grande`; corpo vazio,
+ * ilegível ou interrompido devolve `valor: null`, que cada rota já trata como inválido.
+ */
+export async function lerJson(req: Request, teto: number): Promise<Corpo> {
+  const bytes = await lerBytes(req, teto);
+  if (bytes === "grande") return { grande: true };
   try {
-    return { grande: false, valor: JSON.parse(Buffer.concat(pedacos).toString("utf8")) };
+    return { grande: false, valor: JSON.parse(bytes?.toString("utf8") ?? "") };
   } catch {
     return { grande: false, valor: null };
   }
+}
+
+/**
+ * O mesmo pedido com o corpo já na memória; `null` se passar do teto. A emissão de token
+ * segura a vez de quem quer desconectar ou apagar (ver vez.ts): lendo antes, um corpo
+ * mandado a conta-gotas não prende ninguém.
+ */
+export async function lerInteiro(req: Request, teto: number): Promise<Request | null> {
+  if (!req.body) return req;
+  const bytes = await lerBytes(req, teto);
+  if (bytes === "grande") return null;
+  const headers = new Headers(req.headers);
+  headers.delete("content-length");
+  return new Request(req.url, { method: req.method, headers, body: new Uint8Array(bytes ?? Buffer.alloc(0)) });
 }

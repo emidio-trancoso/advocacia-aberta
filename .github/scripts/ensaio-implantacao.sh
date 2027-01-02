@@ -106,6 +106,13 @@ confere "a montagem parou antes do serviço do MCP" bash -c "! grep -q '7/11' /t
 confere "o MCP e o serviço de conta não foram reiniciados" test "$antes $conta_antes" = "$(systemctl show vade-mecum-mcp -p ActiveEnterTimestampMonotonic --value) $(systemctl show conta -p ActiveEnterTimestampMonotonic --value)"
 confere "o MCP segue atendendo" bash "$RAIZ/implantacao/conferir.sh" http://mcp.localhost 30
 
+# Daqui em diante o ensaio chama o atualizar.sh à mão e confere o resultado de cada
+# chamada. Os temporizadores, que a montagem deixou ligados (conferido em 1), rodam o
+# mesmo script a cada dez minutos: quando um dispara no meio, fica com a trava e a
+# chamada do ensaio sai com "outra rodada em andamento" sem fazer nada.
+systemctl stop atualizar.timer atualizar-site.timer
+while systemctl is-active --quiet atualizar.service || systemctl is-active --quiet atualizar-site.service; do sleep 1; done
+
 titulo "4. atualizar.sh: sem novidade, só documentação, motor que funciona"
 inicial="$(no_ar)"
 como "$CLONE/implantacao/atualizar.sh"

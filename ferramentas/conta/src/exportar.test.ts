@@ -7,7 +7,8 @@ import { getMigrations } from "better-auth/db/migration";
 import { prepararAceites, registrarAceites, VERSAO_DO_TEXTO } from "./aceites";
 import { apagarConta, prepararApagadas } from "./apagar";
 import { criarAuth } from "./auth";
-import { campo, colunasDaLista, emailsDaLista, exportar, lerCsv, linhasDaLista, MOTIVO_DESLIGOU, MOTIVO_FORA_DA_LISTA, principal, retirados } from "./exportar";
+import { campo, colunasDaLista, emailsDaLista, exportar, lerCsv, linhasDaLista, MOTIVO_APAGOU, MOTIVO_DESLIGOU, MOTIVO_FORA_DA_LISTA, principal, retirados } from "./exportar";
+import { limpar } from "./limpeza";
 import { prepararUso, registrarUso } from "./uso";
 
 const AGORA = new Date("2027-01-15T15:00:00Z");
@@ -194,6 +195,8 @@ describe("listas de quem aceitou", () => {
     registrarAceites(b, await pessoa("Ana"), { boletim: true, contato_apolus: false }, em("2027-01-05"));
     expect(() => principal(["boletim", "--banco", caminho, "--saida", join(raiz, "pasta-que-nao-existe", "x.csv")], silencio)).toThrow();
     expect(registro(b)).toEqual([]);
+    // Nem o resumo do e-mail: ele entra na mesma transação do registro.
+    expect((b.query("SELECT COUNT(*) AS n FROM exportacao_resumo").get() as { n: number }).n).toBe(0);
   });
 
   test("retirados desde uma data: quem desligou aquele aceite, e só aquele", async () => {
@@ -213,7 +216,7 @@ describe("listas de quem aceitou", () => {
     expect(emails(retirados(b, "contato", { desde: "2027-01-01" }).linhas)).toEqual(["caio@exemplo.test", "ana@exemplo.test"]);
   });
 
-  test("conta apagada: o banco não diz o e-mail; a lista anterior diz", async () => {
+  test("conta apagada: o banco não guarda o e-mail; com a lista anterior, ela sai com o motivo certo e a data", async () => {
     const { b, pessoa } = await banco();
     const ana = await pessoa("Ana");
     const bia = await pessoa("Bia");
@@ -222,7 +225,11 @@ describe("listas de quem aceitou", () => {
     const antiga = join(raiz, "contato-antiga.csv");
     principal(["contato", "--banco", caminho, "--saida", antiga], silencio);
 
-    apagarConta(b, ana);
+    // A Dora está na lista que quem recebeu guardou, e não há resumo dela: lista tirada
+    // antes de os resumos existirem.
+    writeFileSync(antiga, `${readFileSync(antiga, "utf8")}dora@exemplo.test,Dora,2026-12-01T15:00:00.000Z,${VERSAO_DO_TEXTO},0,0,,,,\n`);
+
+    apagarConta(b, ana, em("2027-01-09").getTime());
     registrarAceites(b, bia, { boletim: false, contato_apolus: false }, em("2027-01-10"));
 
     // Só pelo histórico: a conta apagada fica de fora, e o programa avisa.
@@ -235,16 +242,22 @@ describe("listas de quem aceitou", () => {
     expect(avisos.join("\n")).toContain("1 conta(s) apagada(s)");
     expect(avisos.join("\n")).not.toContain("@");
 
-    // Com a lista anterior: saem as duas, e quem continua ligado não sai.
+    // Com a lista anterior: saem as duas com o motivo de cada uma, e quem continua ligado
+    // não sai. Só quem não tem resumo guardado cai no motivo genérico.
     const nova = join(raiz, "contato-nova.csv");
-    principal(["contato", "--banco", caminho, "--saida", nova, "--retirados-desde", "2027-01-01", "--anterior", antiga], silencio);
+    const comAnterior: string[] = [];
+    const completo = principal(["contato", "--banco", caminho, "--saida", nova, "--retirados-desde", "2027-01-01", "--anterior", antiga], { agora: AGORA, aviso: (t) => comAnterior.push(t) });
     const arquivo = join(raiz, "contato-nova.retirados.csv");
     expect(statSync(arquivo).mode & 0o777).toBe(0o600);
     expect(lerCsv(readFileSync(arquivo, "utf8"))).toEqual([
       ["email", "motivo", "quando"],
       ["bia@exemplo.test", MOTIVO_DESLIGOU, "2027-01-10T15:00:00.000Z"],
-      ["ana@exemplo.test", MOTIVO_FORA_DA_LISTA, ""],
+      ["ana@exemplo.test", MOTIVO_APAGOU, "2027-01-09T15:00:00.000Z"],
+      ["dora@exemplo.test", MOTIVO_FORA_DA_LISTA, ""],
     ]);
+    // Todas as contas apagadas desta lista foram nomeadas: não sobra aviso.
+    expect(completo.retirados?.apagadasSemEmail).toBe(0);
+    expect(comAnterior.join("\n")).not.toContain("conta(s) apagada(s)");
     expect(readFileSync(nova, "utf8")).not.toContain("ana@exemplo.test");
     expect(readFileSync(nova, "utf8")).toContain("caio@exemplo.test");
   });
@@ -277,5 +290,136 @@ describe("listas de quem aceitou", () => {
     const antiga = join(raiz, "antiga.csv");
     writeFileSync(antiga, "email,nome,aceito_em,versao_do_texto\nANA@exemplo.test,Ana,x,y\n");
     expect(retirados(b, "boletim", { anterior: readFileSync(antiga, "utf8") }).linhas).toEqual([]);
+  });
+
+  test("exporta → a pessoa desliga → os retirados trazem o e-mail, o motivo e a data", async () => {
+    const { b, pessoa } = await banco();
+    const ana = await pessoa("Ana");
+    const bia = await pessoa("Bia");
+    for (const id of [ana, bia]) registrarAceites(b, id, { boletim: true, contato_apolus: false }, em("2027-01-02"));
+    const primeira = join(raiz, "boletim-1.csv");
+    principal(["boletim", "--banco", caminho, "--saida", primeira], { ...silencio, agora: em("2027-01-05") });
+    expect(emailsDaLista(readFileSync(primeira, "utf8"))).toEqual(["ana@exemplo.test", "bia@exemplo.test"]);
+
+    // A Ana desliga o boletim na tela da conta, depois da exportação.
+    registrarAceites(b, ana, { boletim: false }, em("2027-01-08"));
+
+    // Só com a data da última exportação, sem a lista anterior: o histórico dos aceites basta.
+    const segunda = join(raiz, "boletim-2.csv");
+    const feito = principal(["boletim", "--banco", caminho, "--saida", segunda, "--retirados-desde", "2027-01-05"], silencio);
+    expect(lerCsv(readFileSync(join(raiz, "boletim-2.retirados.csv"), "utf8"))).toEqual([
+      ["email", "motivo", "quando"],
+      ["ana@exemplo.test", MOTIVO_DESLIGOU, "2027-01-08T15:00:00.000Z"],
+    ]);
+    expect(feito.retirados?.apagadasSemEmail).toBe(0);
+    expect(emailsDaLista(readFileSync(segunda, "utf8"))).toEqual(["bia@exemplo.test"]);
+
+    // Com a lista anterior, o mesmo resultado: o motivo e a data vêm do histórico, não da comparação.
+    principal(["boletim", "--banco", caminho, "--saida", join(raiz, "boletim-3.csv"), "--retirados-desde", "2027-01-05", "--anterior", primeira], silencio);
+    expect(lerCsv(readFileSync(join(raiz, "boletim-3.retirados.csv"), "utf8")).slice(1)).toEqual([["ana@exemplo.test", MOTIVO_DESLIGOU, "2027-01-08T15:00:00.000Z"]]);
+
+    // Ligou de novo: sai dos retirados e volta para a lista.
+    registrarAceites(b, ana, { boletim: true }, em("2027-01-12"));
+    expect(retirados(b, "boletim", { desde: "2027-01-05", anterior: readFileSync(primeira, "utf8") }).linhas).toEqual([]);
+  });
+
+  test("a exportação guarda só o resumo de cada e-mail, com a lista e a data; a chave não sai do banco", async () => {
+    const { b, pessoa } = await banco();
+    const ana = await pessoa("Ana");
+    const bia = await pessoa("Bia");
+    registrarAceites(b, ana, { boletim: true, contato_apolus: true }, em("2027-01-02"));
+    registrarAceites(b, bia, { boletim: true, contato_apolus: false }, em("2027-01-06"));
+    const avisos: string[] = [];
+    const lista = join(raiz, "boletim.csv");
+    principal(["boletim", "--banco", caminho, "--saida", lista], { agora: AGORA, aviso: (t) => avisos.push(t) });
+    principal(["contato", "--banco", caminho, "--saida", join(raiz, "contato.csv")], silencio);
+    // --desde: só quem saiu na lista ganha resumo novo; a data do que já estava se renova.
+    principal(["boletim", "--banco", caminho, "--saida", join(raiz, "boletim-2.csv"), "--desde", "2027-01-05"], { ...silencio, agora: em("2027-01-20") });
+
+    const resumos = b.query("SELECT resumo, lista, quando FROM exportacao_resumo ORDER BY lista, quando").all() as { resumo: string; lista: string; quando: number }[];
+    expect(resumos.map((r) => [r.lista, r.quando])).toEqual([
+      ["boletim", AGORA.getTime()],
+      ["boletim", em("2027-01-20").getTime()],
+      ["contato", AGORA.getTime()],
+    ]);
+    for (const r of resumos) expect(r.resumo).toMatch(/^[0-9a-f]{64}$/);
+    // A mesma pessoa tem o mesmo resumo nas duas listas; pessoas diferentes, resumos diferentes.
+    expect(resumos[0]!.resumo).toBe(resumos[2]!.resumo);
+    expect(resumos[0]!.resumo).not.toBe(resumos[1]!.resumo);
+    expect((b.query("PRAGMA table_info(exportacao_resumo)").all() as { name: string }[]).map((c) => c.name)).toEqual(["resumo", "lista", "quando"]);
+    expect(JSON.stringify(resumos)).not.toContain("@");
+
+    // A chave: uma só, sorteada uma vez, 32 bytes. Não aparece em lista nem em aviso.
+    const chaves = b.query("SELECT chave, valor FROM configuracao_interna WHERE chave = 'segredo_dos_resumos'").all() as { valor: string }[];
+    expect(chaves).toHaveLength(1);
+    expect(chaves[0]!.valor).toMatch(/^[0-9a-f]{64}$/);
+    for (const saida of [readFileSync(lista, "utf8"), readFileSync(join(raiz, "contato.csv"), "utf8"), avisos.join("\n")]) {
+      expect(saida).not.toContain(chaves[0]!.valor);
+      for (const r of resumos) expect(saida).not.toContain(r.resumo);
+    }
+    // O resumo depende da chave: não é o SHA-256 puro do e-mail, que qualquer um calcularia.
+    const puro = new Bun.CryptoHasher("sha256").update("ana@exemplo.test").digest("hex");
+    expect(resumos.map((r) => r.resumo)).not.toContain(puro);
+  });
+
+  test("sem a lista anterior o programa diz quantas pessoas da lista apagaram a conta; de outra lista, não conta", async () => {
+    const { b, pessoa } = await banco();
+    const ana = await pessoa("Ana");
+    const bia = await pessoa("Bia");
+    const caio = await pessoa("Caio");
+    registrarAceites(b, ana, { boletim: true, contato_apolus: false }, em("2027-01-02"));
+    registrarAceites(b, bia, { boletim: false, contato_apolus: true }, em("2027-01-02"));
+    registrarAceites(b, caio, { boletim: true, contato_apolus: false }, em("2027-01-02"));
+    const boletim = join(raiz, "boletim.csv");
+    principal(["boletim", "--banco", caminho, "--saida", boletim], silencio);
+    principal(["contato", "--banco", caminho, "--saida", join(raiz, "contato.csv")], silencio);
+    apagarConta(b, ana, em("2027-01-08").getTime());
+    apagarConta(b, bia, em("2027-01-09").getTime());
+
+    expect(retirados(b, "boletim", { desde: "2027-01-01" })).toEqual({ linhas: [], apagadasSemEmail: 1 });
+    expect(retirados(b, "contato", { desde: "2027-01-01" })).toEqual({ linhas: [], apagadasSemEmail: 1 });
+    // Apagou antes do período pedido: não entra na contagem do período.
+    expect(retirados(b, "boletim", { desde: "2027-01-09" }).apagadasSemEmail).toBe(0);
+    // A lista anterior nomeia a Ana; a Bia era da outra lista e não aparece nesta.
+    expect(retirados(b, "boletim", { desde: "2027-01-01", anterior: readFileSync(boletim, "utf8") })).toEqual({
+      linhas: [["ana@exemplo.test", MOTIVO_APAGOU, "2027-01-08T15:00:00.000Z"]],
+      apagadasSemEmail: 0,
+    });
+    // Lista anterior que não traz a pessoa: o programa avisa que falta nomear uma.
+    const outra = join(raiz, "outra.csv");
+    writeFileSync(outra, "email,nome,aceito_em,versao_do_texto\ncaio@exemplo.test,Caio,x,y\n");
+    const avisos: string[] = [];
+    principal(["boletim", "--banco", caminho, "--saida", join(raiz, "b2.csv"), "--anterior", outra], { agora: AGORA, aviso: (t) => avisos.push(t) });
+    expect(avisos.join("\n")).toContain("1 conta(s) apagada(s)");
+    expect(avisos.join("\n")).toContain("não constam da lista anterior");
+    expect(avisos.join("\n")).not.toContain("@");
+  });
+
+  test("quem apagou a conta e voltou a aceitar com o mesmo e-mail não é retirado", async () => {
+    const { b, pessoa } = await banco();
+    const ana = await pessoa("Ana");
+    registrarAceites(b, ana, { boletim: true, contato_apolus: false }, em("2027-01-02"));
+    const antiga = join(raiz, "boletim.csv");
+    principal(["boletim", "--banco", caminho, "--saida", antiga], silencio);
+    apagarConta(b, ana, em("2027-01-08").getTime());
+    const deNovo = await pessoa("Ana");
+    // Conta nova, sem aceite: continua a sair, como conta apagada.
+    expect(retirados(b, "boletim", { anterior: readFileSync(antiga, "utf8") }).linhas).toEqual([["ana@exemplo.test", MOTIVO_APAGOU, "2027-01-08T15:00:00.000Z"]]);
+    registrarAceites(b, deNovo, { boletim: true, contato_apolus: false }, em("2027-01-10"));
+    expect(retirados(b, "boletim", { anterior: readFileSync(antiga, "utf8") }).linhas).toEqual([]);
+  });
+
+  test("depois de 180 dias a limpeza tira a retirada pendente, e a comparação volta ao motivo genérico", async () => {
+    const { b, pessoa } = await banco();
+    const ana = await pessoa("Ana");
+    registrarAceites(b, ana, { boletim: true, contato_apolus: false }, em("2027-01-02"));
+    const antiga = join(raiz, "boletim.csv");
+    principal(["boletim", "--banco", caminho, "--saida", antiga], silencio);
+    const apagou = em("2027-01-08").getTime();
+    apagarConta(b, ana, apagou);
+    limpar(b, apagou + 179 * 86_400_000);
+    expect(retirados(b, "boletim", { anterior: readFileSync(antiga, "utf8") }).linhas[0]![1]).toBe(MOTIVO_APAGOU);
+    limpar(b, apagou + 181 * 86_400_000);
+    expect(retirados(b, "boletim", { anterior: readFileSync(antiga, "utf8") })).toEqual({ linhas: [["ana@exemplo.test", MOTIVO_FORA_DA_LISTA, ""]], apagadasSemEmail: 0 });
   });
 });

@@ -23,22 +23,27 @@
  *   a lista de contato leva os totais de uso da conta — nunca o que foi pesquisado, que
  *   este serviço não recebe.
  * - Cada lista tirada deixa uma linha na tabela `exportacao` (quando, qual lista, quantas
- *   linhas), sem e-mail nenhum. É a única coisa que este programa grava no banco.
+ *   linhas), sem e-mail nenhum, e, para cada e-mail que saiu, um resumo com chave em
+ *   `exportacao_resumo` (retirada.ts), com a lista e a data. É tudo o que este programa
+ *   grava no banco. O resumo não se desfaz em e-mail e sai depois de 180 dias.
  *
  * Retirada. Uma lista que saiu daqui não se atualiza sozinha: quem a recebeu precisa
  * retirar as pessoas que voltaram atrás. Há dois caminhos, que podem ser usados juntos:
  *
- * - `--retirados-desde`: o histórico dos aceites diz quem desligou e quando. Não alcança
- *   quem apagou a conta: o aceite e o e-mail saem do banco na hora, e da conta apagada
- *   fica só o identificador, por cerca de 65 minutos (apagar.ts).
- * - `--anterior`: compara a lista que já tinha saído com quem está ligado agora. Pega
- *   quem desligou e também quem apagou a conta, porque o e-mail vem da lista antiga, não
- *   do banco. É o caminho completo, e depende de quem recebeu a lista ainda tê-la.
+ * - `--retirados-desde`: o histórico dos aceites diz quem desligou e quando. Sozinho, não
+ *   lista quem apagou a conta: o aceite e o e-mail saem do banco na hora. O programa diz
+ *   quantas pessoas desta lista apagaram a conta no período, e pede a lista anterior.
+ * - `--anterior`: a lista que já tinha saído traz os e-mails. Quem está nela e desligou
+ *   sai com o motivo e a data do histórico; quem está nela e apagou a conta sai com o
+ *   motivo "conta apagada" e a data, com certeza, porque apagar.ts deixou uma retirada
+ *   pendente com o resumo do e-mail. Só cai no motivo genérico (desligou ou apagou) o
+ *   e-mail de lista tirada antes de os resumos existirem ou há mais de 180 dias.
  */
 
 import { Database } from "bun:sqlite";
 import { closeSync, existsSync, fchmodSync, openSync, readFileSync, writeSync } from "node:fs";
 import type { Finalidade } from "./aceites";
+import { anotarExportados, prepararRetirada, resumoDoEmail, retiradasPendentes, segredoDosResumos } from "./retirada";
 import { diaDeBrasilia, resumoDoUso } from "./uso";
 
 export const LISTAS = { boletim: "boletim", contato: "contato_apolus" } as const satisfies Record<string, Finalidade>;
@@ -165,11 +170,16 @@ export function linhasDaLista(banco: Database, lista: Lista, opcoes: OpcoesDaLis
 
 export interface Retirados {
   readonly linhas: string[][];
-  /** Contas apagadas há pouco, de que o banco só guarda o identificador: não dá para listar o e-mail. */
+  /**
+   * Pessoas desta lista que apagaram a conta (no período de `desde`, quando ele vem) e que
+   * esta chamada não conseguiu nomear: o banco guarda só o resumo do e-mail, e o e-mail
+   * vem da lista anterior. Zero quando a lista anterior cobre todas.
+   */
   readonly apagadasSemEmail: number;
 }
 
 export const MOTIVO_DESLIGOU = "desligou o aceite";
+export const MOTIVO_APAGOU = "conta apagada";
 export const MOTIVO_FORA_DA_LISTA = "estava na lista anterior e não está mais com o aceite ligado (desligou ou apagou a conta)";
 
 /**
@@ -180,26 +190,43 @@ export function retirados(banco: Database, lista: Lista, opcoes: { readonly desd
   const emVigor = aceitesEmVigor(banco, LISTAS[lista]);
   const ligados = new Set(emVigor.filter((a) => a.aceito === 1).map((a) => a.email.toLowerCase()));
   const saem = new Map<string, string[]>();
-  if (opcoes.desde !== undefined) {
-    const desde = diaValido(opcoes.desde, "--retirados-desde");
+  const desde = opcoes.desde === undefined ? undefined : diaValido(opcoes.desde, "--retirados-desde");
+  if (desde !== undefined) {
     // Só há linha de desligado para quem esteve ligado: só a mudança é gravada.
     for (const a of emVigor) {
       if (a.aceito !== 1 && diaDoInstante(a.em) >= desde) saem.set(a.email.toLowerCase(), [a.email, MOTIVO_DESLIGOU, a.em]);
     }
   }
+  // Quem apagou a conta: a retirada pendente guarda o resumo do e-mail, e a lista anterior
+  // traz o e-mail. O resumo de cada e-mail da lista diz, com certeza, se é o caso.
+  const pendentes = retiradasPendentes(banco, lista);
+  const segredo = pendentes.size > 0 ? segredoDosResumos(banco) : null;
+  const nomeadas = new Set<string>();
   if (opcoes.anterior !== undefined) {
     for (const email of emailsDaLista(opcoes.anterior)) {
-      const chave = email.toLowerCase();
-      if (!ligados.has(chave) && !saem.has(chave)) saem.set(chave, [email, MOTIVO_FORA_DA_LISTA, ""]);
+      const chave = email.trim().toLowerCase();
+      if (ligados.has(chave) || saem.has(chave)) continue;
+      const resumo = segredo ? resumoDoEmail(segredo, email) : null;
+      const apagouEm = resumo === null ? undefined : pendentes.get(resumo);
+      if (resumo !== null && apagouEm !== undefined) {
+        nomeadas.add(resumo);
+        saem.set(chave, [email, MOTIVO_APAGOU, new Date(apagouEm).toISOString()]);
+      } else saem.set(chave, [email, MOTIVO_FORA_DA_LISTA, ""]);
     }
   }
-  const temApagadas = banco.query("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'conta_apagada'").get() !== null;
-  const apagadasSemEmail = temApagadas ? banco.query<{ n: number }, []>("SELECT COUNT(*) AS n FROM conta_apagada").get()!.n : 0;
+  const apagadasSemEmail = [...pendentes].filter(
+    ([resumo, quando]) => !nomeadas.has(resumo) && (desde === undefined || diaDeBrasilia(new Date(quando)) >= desde),
+  ).length;
   return { linhas: [...saem.values()], apagadasSemEmail };
 }
 
-/** O registro de que uma lista foi tirada: quando, qual e com quantas linhas. Sem e-mail. */
+/**
+ * O registro de que uma lista foi tirada: quando, qual e com quantas linhas. Sem e-mail.
+ * Junto, as tabelas da retirada (retirada.ts), para o caso de este programa rodar num
+ * banco em que o serviço ainda não subiu com elas.
+ */
 export function prepararExportacao(banco: Database): void {
+  prepararRetirada(banco);
   banco.run(`CREATE TABLE IF NOT EXISTS exportacao (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     quando TEXT NOT NULL,
@@ -242,6 +269,8 @@ export function exportar(banco: Database, pedido: Pedido, entregar: (saida: Expo
     const registrar = banco.prepare("INSERT INTO exportacao (quando, lista, linhas) VALUES (?, ?, ?)");
     registrar.run(agora.toISOString(), pedido.lista, saida.linhas);
     if (saida.retirados) registrar.run(agora.toISOString(), `${pedido.lista}:retirados`, saida.retirados.linhas);
+    // O resumo de cada e-mail que saiu: é por ele que apagar.ts sabe deixar a retirada pendente.
+    anotarExportados(banco, pedido.lista, linhas.map((l) => String(l[0])), agora.getTime());
     return saida;
     // Pede a vez de escrever logo no começo: a lista é lida e registrada sem mudança no meio.
   }).immediate();
@@ -310,11 +339,12 @@ export function principal(argumentos: readonly string[], ambiente: Ambiente = {}
     aviso(`[exportar] lista ${lista}: ${feito.linhas} pessoa(s) com o aceite ligado agora${saida ? `, em ${saida} (modo 600)` : ""}. Registrado em exportacao.`);
     if (feito.retirados) {
       aviso(`[exportar] retirados: ${feito.retirados.linhas} e-mail(s) a retirar de onde a lista foi posta, em ${saidaRetirados} (modo 600).`);
-      if (retiradosDesde !== undefined && arquivoAnterior === undefined) {
-        aviso("[exportar] ATENÇÃO: --retirados-desde só alcança quem desligou o aceite. Quem apagou a conta não aparece: o banco não guarda o e-mail de conta apagada. Para pegar também essas pessoas, passe a lista tirada antes em --anterior.");
-      }
-      if (feito.retirados.apagadasSemEmail > 0 && arquivoAnterior === undefined) {
-        aviso(`[exportar] Há ${feito.retirados.apagadasSemEmail} conta(s) apagada(s) nos últimos ~65 minutos, sem e-mail guardado.`);
+      const semEmail = feito.retirados.apagadasSemEmail;
+      if (arquivoAnterior === undefined) {
+        aviso("[exportar] ATENÇÃO: --retirados-desde sozinho só lista quem desligou o aceite. Quem apagou a conta não aparece: o banco não guarda o e-mail de conta apagada. Para listar também essas pessoas, passe a lista tirada antes em --anterior.");
+        if (semEmail > 0) aviso(`[exportar] Há ${semEmail} conta(s) apagada(s) de pessoa(s) que estavam nesta lista e ainda não foram nomeadas: é preciso a lista anterior.`);
+      } else if (semEmail > 0) {
+        aviso(`[exportar] Há ${semEmail} conta(s) apagada(s) de pessoa(s) desta lista que não constam da lista anterior passada: confira com as outras listas já tiradas.`);
       }
     }
     return feito;

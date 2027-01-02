@@ -23,15 +23,15 @@
     "fonte": {
       "arquivo": "lei_l9430.json",
       "colecao": "artigos",
-      "sha256": "5c8b7edb955ad671d8c611ed40cfaeb7f4cf5c4247a5bf4bf3c5b1fcc1f6b664",
+      "sha256": "600bd9d21b463e694637791da01f7e231eeeb2cacc4eec5f11d840711cb7d241",
       "total_registros": 103,
-      "gerado_em": "2026-12-30T20:48:09+00:00"
+      "gerado_em": "2027-01-02T02:26:49+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
       "artigos_com_anotacao": 55,
-      "anotacoes": 272,
+      "anotacoes": 273,
       "anotacoes_sem_diploma_nomeado": 40
     }
   },
@@ -1767,6 +1767,17 @@
     "64": {
       "situacao": null,
       "eventos": [
+        {
+          "tipo": "redacao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "214",
+            "ano": 2025
+          },
+          "trecho": "…erviços, estão sujeitos à incidência, na fonte, do imposto sobre a renda e da Contribuição Social sobre o Lucro Líquido.",
+          "literal": "(Redação dada pela Lei Complementar nº 214, de 2025)"
+        },
         {
           "tipo": "inclusao",
           "unidade": "§ 9º",

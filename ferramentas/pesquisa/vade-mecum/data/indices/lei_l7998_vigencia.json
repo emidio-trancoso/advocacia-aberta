@@ -23,15 +23,15 @@
     "fonte": {
       "arquivo": "lei_l7998.json",
       "colecao": "artigos",
-      "sha256": "4bb44325537881ba79d34087ad1a51f667fcff60c1411aa0e874b9c42d86c4a0",
+      "sha256": "19f0fc323cac48652fc093342721f2a5a81ea87d9e99d37ce07de93bcb1d9baa",
       "total_registros": 45,
-      "gerado_em": "2026-12-30T20:48:06+00:00"
+      "gerado_em": "2027-01-02T02:26:27+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
-      "artigos_com_anotacao": 32,
-      "anotacoes": 97,
+      "artigos_com_anotacao": 33,
+      "anotacoes": 99,
       "anotacoes_sem_diploma_nomeado": 12
     }
   },
@@ -880,6 +880,33 @@
           },
           "trecho": "…do abono salarial e ao financiamento de programas de educação profissional e tecnológica e de desenvolvimento econômico.",
           "literal": "(Redação dada pela Lei nº 12.513, de 2011)"
+        }
+      ]
+    },
+    "11": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "redacao",
+          "unidade": "inciso V",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "214",
+            "ano": 2025
+          },
+          "trecho": "V - 18% (dezoito por cento) da Contribuição Social sobre Bens e Serviços - CBS; e",
+          "literal": "(Redação dada pela Lei Complementar nº 214, de 2025)"
+        },
+        {
+          "tipo": "inclusao",
+          "unidade": "inciso VI",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "214",
+            "ano": 2025
+          },
+          "trecho": "VI - outros recursos que lhe sejam destinados.",
+          "literal": "(Incluído pela Lei Complementar nº 214, de 2025)"
         }
       ]
     },

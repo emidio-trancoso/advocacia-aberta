@@ -2,6 +2,84 @@
  "significado": "O que mudou na base a cada atualização, comparando o texto publicado antes com o que a fonte oficial traz agora. promovido_em é quando a mudança entrou na base, e não a data de publicação da norma ou da decisão. natureza: norma = a página oficial passou a citar a norma que alterou o dispositivo (em normas); pagina = o texto da página ou a leitura dela mudou sem norma nova citada; tribunal = súmula, tema, tese, informativo ou acórdão.",
  "lotes": [
   {
+   "promovido_em": "2027-01-02T02:26:02+00:00",
+   "conjunto": "legislacao_esparsas_tributario",
+   "arquivo": "lei_l9430.json",
+   "nome": "Legislação Tributária Federal (IRPJ, compensação etc.)",
+   "incluidos": 0,
+   "alterados": 1,
+   "retirados": 0,
+   "so_registro": 0,
+   "itens": [
+    {
+     "id": "64",
+     "tipo": "alterado",
+     "rotulo": "art. 64",
+     "natureza": "pagina",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/l9430compilada.htm#:~:text=Art.%2064.%20Os%20pagamentos%20efetuados%20por%20%C3%B3rg%C3%A3os%2C%20autarquias%20e%20funda%C3%A7%C3%B5es%20da%20administra%C3%A7%C3%A3o%20p%C3%BAblica%20federal%20a%20pessoas%20jur%C3%ADdicas%2C%20pela%20fornecimento%20de%20bens%20ou",
+     "antes": {
+      "texto": "Art. 64. Os pagamentos efetuados por órgãos, autarquias e fundações da administração pública federal a pessoas jurídicas, pela fornecimento de bens ou prestação de serviços, estão sujeitos à incidência, na fonte, do imposto sobre a renda, da contribuição social sobre o lucro líquido, da contribuição para seguridade social - COFINS e da contribuição para o PIS/PASEP. § 1º A obrigação pela retenção é do órgão ou entidade que efetuar o pagamento. § 2º O valor retido, correspondente a cada tributo ou contribuição, será levado a crédito da respectiva conta de receita da União. § 3º O valor do imposto e das contribuições sociais retido será considerado como antecipação do que for devido pela contribuinte em relação ao mesmo imposto e às mesmas contribuições. § 4º O valor retido correspondente ao imposto de renda e a cada contribuição social somente poderá ser compensado com o que for devido em relação à mesma espécie de imposto ou contribuição. § 5º O imposto de renda a ser retido será determinado mediante a aplicação da alíquota de quinze por cento sobre o resultado da multiplicação do valor a ser pago pela percentual de que trata o art. 15 da Lei nº 9.249, de 26 de dezembro de 1995, aplicável à espécie de receita correspondente ao tipo de bem fornecido ou de serviço prestado. § 6º O valor da contribuição social sobre o lucro líquido, a ser retido, será determinado mediante a aplicação da alíquota de um por cento, sobre o montante a ser pago. § 7º O valor da contribuição para a s…"
+     },
+     "depois": {
+      "texto": "Art. 64. Os pagamentos efetuados por órgãos, autarquias e fundações da administração pública federal a pessoas jurídicas, pelo fornecimento de bens ou prestação de serviços, estão sujeitos à incidência, na fonte, do imposto sobre a renda e da Contribuição Social sobre o Lucro Líquido. (Redação dada pela Lei Complementar nº 214, de 2025) Produção de efeitos § 1º A obrigação pela retenção é do órgão ou entidade que efetuar o pagamento. § 2º O valor retido, correspondente a cada tributo ou contribuição, será levado a crédito da respectiva conta de receita da União. § 3º O valor do imposto e das contribuições sociais retido será considerado como antecipação do que for devido pela contribuinte em relação ao mesmo imposto e às mesmas contribuições. § 4º O valor retido correspondente ao imposto de renda e a cada contribuição social somente poderá ser compensado com o que for devido em relação à mesma espécie de imposto ou contribuição. § 5º O imposto de renda a ser retido será determinado mediante a aplicação da alíquota de quinze por cento sobre o resultado da multiplicação do valor a ser pago pela percentual de que trata o art. 15 da Lei nº 9.249, de 26 de dezembro de 1995, aplicável à espécie de receita correspondente ao tipo de bem fornecido ou de serviço prestado. § 6º O valor da contribuição social sobre o lucro líquido, a ser retido, será determinado mediante a aplicação da alíquota de um por cento, sobre o montante a ser pago. § 7º O valor da contribuição para a seguridade …"
+     }
+    }
+   ],
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9430compilada.htm"
+  },
+  {
+   "promovido_em": "2027-01-02T02:26:02+00:00",
+   "conjunto": "legislacao_esparsas_trabalhista",
+   "arquivo": "lei_l7998.json",
+   "nome": "Seguro‑Desemprego, Abono e FAT",
+   "incluidos": 0,
+   "alterados": 1,
+   "retirados": 0,
+   "so_registro": 0,
+   "itens": [
+    {
+     "id": "11",
+     "tipo": "alterado",
+     "rotulo": "art. 11",
+     "natureza": "pagina",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/l7998compilado.htm#:~:text=Art.%2011.%20Constituem%20recursos%20do%20FAT%3A",
+     "antes": {
+      "texto": "Art. 11. Constituem recursos do FAT: I - o produto da arrecadação das contribuições devidas ao PIS e ao Pasep; II - o produto dos encargos devidos pelos contribuintes, em decorrência da inobservância de suas obrigações; III - a correção monetária e os juros devidos pelo agente aplicador dos recursos do fundo, bem como pelos agentes pagadores, incidentes sobre o saldo dos repasses recebidos; IV - o produto da arrecadação da contribuição adicional pelo índice de rotatividade, de que trata o § 4º do art. 239 da Constituição Federal."
+     },
+     "depois": {
+      "texto": "Art. 11. Constituem recursos do FAT: I - o produto da arrecadação das contribuições devidas ao PIS e ao Pasep; II - o produto dos encargos devidos pelos contribuintes, em decorrência da inobservância de suas obrigações; III - a correção monetária e os juros devidos pelo agente aplicador dos recursos do fundo, bem como pelos agentes pagadores, incidentes sobre o saldo dos repasses recebidos; IV - o produto da arrecadação da contribuição adicional pelo índice de rotatividade, de que trata o § 4º do art. 239 da Constituição Federal. V - 18% (dezoito por cento) da Contribuição Social sobre Bens e Serviços - CBS; e (Redação dada pela Lei Complementar nº 214, de 2025) Produção de efeitos VI - outros recursos que lhe sejam destinados. (Incluído pela Lei Complementar nº 214, de 2025) Produção de efeitos"
+     }
+    }
+   ],
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l7998compilado.htm"
+  },
+  {
+   "promovido_em": "2027-01-02T02:26:02+00:00",
+   "conjunto": "legislacao_esparsas_tributario",
+   "arquivo": "lei_l10637.json",
+   "nome": "PIS (não cumulativo)",
+   "incluidos": 0,
+   "alterados": 1,
+   "retirados": 0,
+   "so_registro": 0,
+   "itens": [
+    {
+     "id": "35",
+     "tipo": "alterado",
+     "rotulo": "art. 35",
+     "natureza": "pagina",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10637compilado.htm#:~:text=Art.%2035.%20A%20receita%20decorrente%20da%20avalia%C3%A7%C3%A3o%20de%20t%C3%ADtulos%20e%20valores%20mobili%C3%A1rios%2C%20instrumentos%20financeiros%2C%20derivativos%20e%20itens%20objeto%20de%20hedge%2C%20registrada%20pelas",
+     "antes": {
+      "texto": "…hedge, registrada pelas instituições financeiras e demais entidades autorizadas a funcionar pelo Banco Central do Brasil, instituições autorizadas a operar pela Superintendência de Seguros Privados – Susep e sociedades autorizadas a operar em seguros ou resseguros em decorrência da valoração a preço de mercado no que exceder ao rendimento produzido até a referida data somente será computada na base de cálculo do Imposto de Renda das Pessoas Jurídicas, da Contribuição Social sobre o Lucro Líquido, da Contribuição para o Financiamento da Seguridade Social (Cofins) e da contribuição para o PIS/Pasep quando da alienação dos respectivos ativos. § 1o Na hipótese de desvalorização decorrente da avaliação mencionada no caput, o reconhecimento da perda para efeito do Imposto de Renda das Pessoas Jurídicas e da Contribuição Social sobre o Lucro Líquido será computada também quando da alienação. § 2o Para fins do disposto neste artigo, considera-se alienação qualquer forma de transmissão da propriedade, bem como a liquidação, o resgate e a cessão dos referidos títulos e valores mobiliários, instrumentos financeiros derivativos e itens objeto de hedge. § 3o Os registros contábeis de que trata este artigo serão efetuados em contrapartida à conta de ajustes específica para esse fim, na forma a ser estabelecida pela Secretaria da Receita Federal. § 4o Ficam convalidados os procedimentos efetuados anteriormente à vigência desta Lei, no curso do ano-calendário de 2002, desde que observado o …"
+     },
+     "depois": {
+      "texto": "…hedge, registrada pelas instituições financeiras e demais entidades autorizadas a funcionar pelo Banco Central do Brasil, instituições autorizadas a operar pela Superintendência de Seguros Privados - Susep e sociedades autorizadas a operar em seguros ou resseguros em decorrência da valoração a preço de mercado no que exceder ao rendimento produzido até a referida data será computada na base de cálculo do Imposto sobre a Renda das Pessoas Jurídicas e da Contribuição Social sobre o Lucro Líquido somente quando da alienação dos respectivos ativos. (Redação dada pela Lei Complementar nº 214, de 2025) Produção de efeitos § 1o Na hipótese de desvalorização decorrente da avaliação mencionada no caput, o reconhecimento da perda para efeito do Imposto de Renda das Pessoas Jurídicas e da Contribuição Social sobre o Lucro Líquido será computada também quando da alienação. § 2o Para fins do disposto neste artigo, considera-se alienação qualquer forma de transmissão da propriedade, bem como a liquidação, o resgate e a cessão dos referidos títulos e valores mobiliários, instrumentos financeiros derivativos e itens objeto de hedge. § 3o Os registros contábeis de que trata este artigo serão efetuados em contrapartida à conta de ajustes específica para esse fim, na forma a ser estabelecida pela Secretaria da Receita Federal. § 4o Ficam convalidados os procedimentos efetuados anteriormente à vigência desta Lei, no curso do ano-calendário de 2002, desde que observado o disposto neste artigo."
+     }
+    }
+   ],
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10637compilado.htm"
+  },
+  {
    "promovido_em": "2027-01-02T00:26:28+00:00",
    "conjunto": "legislacao_estatutos",
    "arquivo": "lei_lc123.json",

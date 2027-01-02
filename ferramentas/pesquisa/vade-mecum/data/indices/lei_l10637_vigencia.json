@@ -23,15 +23,15 @@
     "fonte": {
       "arquivo": "lei_l10637.json",
       "colecao": "artigos",
-      "sha256": "155ff0e68dc3d87f2e51180c8e7a52703b077dc0fa1921c816ad5aa4ef04a286",
+      "sha256": "8f5d77b590126ea7a8d74505f9f9625c71654f77cce3c1041c64fdc94b2b158f",
       "total_registros": 65,
-      "gerado_em": "2026-12-30T20:48:07+00:00"
+      "gerado_em": "2027-01-02T02:26:49+00:00"
     },
     "relacao": {
       "chave": "numero",
       "cobertura": "parcial por desenho: só entram os artigos cuja fonte traz anotação de alteração; a ausência significa que o Planalto não anotou mudança, nunca que o dispositivo está vigente",
-      "artigos_com_anotacao": 29,
-      "anotacoes": 147,
+      "artigos_com_anotacao": 30,
+      "anotacoes": 148,
       "anotacoes_sem_diploma_nomeado": 47
     }
   },
@@ -1326,6 +1326,22 @@
           "diploma": null,
           "trecho": "Art. 33.",
           "literal": "(VETADO)"
+        }
+      ]
+    },
+    "35": {
+      "situacao": null,
+      "eventos": [
+        {
+          "tipo": "redacao",
+          "unidade": "caput",
+          "diploma": {
+            "especie": "Lei Complementar",
+            "numero": "214",
+            "ano": 2025
+          },
+          "trecho": "…das Pessoas Jurídicas e da Contribuição Social sobre o Lucro Líquido somente quando da alienação dos respectivos ativos.",
+          "literal": "(Redação dada pela Lei Complementar nº 214, de 2025)"
         }
       ]
     },

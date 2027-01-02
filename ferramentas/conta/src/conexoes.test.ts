@@ -13,7 +13,7 @@ async function banco() {
   const b = new Database(":memory:");
   b.run("PRAGMA foreign_keys = ON");
   const auth = criarAuth(
-    { url: "http://localhost:3013", segredo: "k3Jq9vLx2Zp7Wm4Rt8Yb1Nc6Hd5Fg0Sa-teste", recursos: ["http://localhost:8099/mcp"], banco: ":memory:", porta: 0, google: null, resend: null, remetente: "teste", codigoNoRegistro: false },
+    { url: "http://localhost:3013", segredo: "k3Jq9vLx2Zp7Wm4Rt8Yb1Nc6Hd5Fg0Sa-teste", recursos: ["http://localhost:8099/mcp"], banco: ":memory:", porta: 0, google: null, customerio: null, remetente: "teste", codigoNoRegistro: false },
     b,
   );
   const { runMigrations } = await getMigrations(auth.options);

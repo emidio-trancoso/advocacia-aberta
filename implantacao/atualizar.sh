@@ -82,6 +82,8 @@ reiniciar_conta() {
     return 2
   fi
   log "ATENÇÃO: o serviço de conta (ferramentas/conta) mudou e não pôde ser reiniciado daqui. Só vale depois de: sudo bash $REPO/$PASTA/montar.sh"
+  # Não reiniciou agora, mas pode estar fora do ar desde uma rodada anterior.
+  conta_sem_resposta
 }
 
 # O que fazer à mão quando o serviço de conta não volta. Nada disto é feito sozinho: o
@@ -216,8 +218,12 @@ principal() {
   fi
 
   # Commit que já falhou na conferência não é tentado de novo.
+  # A recusa não apaga o outro aviso: se o serviço de conta ficou sem responder, a rodada
+  # segue terminando com erro.
   if [ "$(cat "$ESTADO/recusado" 2>/dev/null || true)" = "$remoto_sha" ]; then
-    exit 0
+    local com_recusa=0
+    conta_sem_resposta || com_recusa=$?
+    exit "$com_recusa"
   fi
 
   # Só avança clone limpo: a volta atrás usa `git reset --hard`, que apagaria uma

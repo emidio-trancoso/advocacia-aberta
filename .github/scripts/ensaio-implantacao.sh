@@ -239,7 +239,15 @@ confere "conta que não sobe: a anotação ficou" test "$(cat /srv/advocacia/.at
 confere "conta que não sobe: o MCP segue atendendo" bash "$RAIZ/implantacao/conferir.sh" http://mcp.localhost 30
 saida=0; como "$CLONE/implantacao/atualizar.sh" < /dev/null || saida=$?
 confere "rodada seguinte, sem novidade: continua saindo com 2" test "$saida" = 2
-G revert --no-edit HEAD >/dev/null; G push -q
+# Um commit recusado na ponta da branch não esconde a conta fora do ar.
+echo "nota de ensaio, conta fora do ar" >> "$AUTOR/CONTRIBUTING.md"; G commit -qam "docs: commit que será dado como recusado"; G push -q
+dado_como_recusado="$(git -C "$AUTOR" rev-parse HEAD)"
+como bash -c "echo $dado_como_recusado > /srv/advocacia/.atualizacao/recusado"
+saida=0; como "$CLONE/implantacao/atualizar.sh" < /dev/null || saida=$?
+confere "commit recusado na ponta, conta fora do ar: continua saindo com 2" test "$saida" = 2
+confere "commit recusado na ponta: o clone não avançou" test "$(git -C "$CLONE" rev-parse HEAD)" = "$conta_quebrada"
+como rm -f /srv/advocacia/.atualizacao/recusado
+G revert --no-edit "$conta_quebrada" >/dev/null; G push -q
 saida=0; como "$CLONE/implantacao/atualizar.sh" < /dev/null || saida=$?
 confere "conserto da conta: o script sai com 0" test "$saida" = 0
 confere "conserto da conta: o serviço responde" curl -fsS -m 5 http://127.0.0.1:3010/saude

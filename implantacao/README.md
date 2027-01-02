@@ -159,7 +159,11 @@ BANCO=/var/lib/advocacia-conta/conta.sqlite
 ( cd /srv/advocacia/advocacia-aberta/ferramentas/conta &&
   sudo -u advocacia env BUN_RUNTIME_TRANSPILER_CACHE_PATH=0 /srv/advocacia/.bun/bin/bun run src/copia.ts conferir "$COPIA" )
 
-# 2) Pare o serviço de conta. O login fica fora do ar até o passo 5.
+# 2) Pare os timers que mexem no serviço de conta e espere a rodada em curso acabar: a
+#    atualização automática pode reiniciá-lo no meio da troca, e ele criaria um banco
+#    vazio no lugar. Depois pare o serviço. O login fica fora do ar até o passo 5.
+sudo systemctl stop atualizar.timer copia-conta.timer
+while systemctl is-active --quiet atualizar.service || systemctl is-active --quiet copia-conta.service; do sleep 1; done
 sudo systemctl stop conta
 
 # 3) Guarde o banco atual ao lado, com os arquivos do WAL, em vez de apagar.
@@ -174,6 +178,9 @@ sudo install -o advocacia -g advocacia -m 600 "$COPIA" "$BANCO"
 sudo systemctl start conta
 curl -fsS http://127.0.0.1:3010/saude            # {"status":"ok","service":"conta"}
 journalctl -u conta -n 20
+
+# 6) Só depois de entrar pelo endereço público e ver que o login funciona, religue os timers.
+sudo systemctl start atualizar.timer copia-conta.timer
 ```
 
 O passo 3 importa: um `-wal` antigo deixado ao lado de um banco restaurado seria aplicado

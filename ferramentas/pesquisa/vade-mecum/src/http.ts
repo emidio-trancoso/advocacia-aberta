@@ -30,7 +30,8 @@ import { buildServer } from "./server.js";
 import { aquecerBuscaDeLegislacao } from "./search/legislacao.js";
 import { identificarAtor } from "./identidade.js";
 import type { AuthInfo } from "@modelcontextprotocol/sdk/server/auth/types.js";
-import { caminhosDoDocumento, criarConferencia, decidir, documentoDoRecurso, ferramentasChamadas, lerConfigDeLogin, metodosDoCorpo } from "./autorizacao.js";
+import { caminhosDoDocumento, criarConferencia, decidir, documentoDoRecurso, ferramentasChamadas, formaDoPedido, lerConfigDeLogin, metodosDoCorpo } from "./autorizacao.js";
+import { doCadastroAntigo, recadoDeReconexao } from "./cadastro-antigo.js";
 import { JANELA_MS, LimiteDeTaxa } from "./limite.js";
 import { contador, instalarDescarga } from "./telemetria.js";
 import { ligarRemessa, remessa } from "./remessa-de-uso.js";
@@ -185,13 +186,14 @@ async function atenderSemSessao(
   res: ServerResponse,
   corpo: unknown,
   ator: ReturnType<typeof identificarAtor>,
+  recado?: string,
 ): Promise<void> {
   const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
   const server = buildServer({
     ator: ator.chave,
     cliente: ator.cliente,
     identificaPessoa: ator.identificaPessoa,
-  }, { login: LOGIN });
+  }, { login: LOGIN, recado });
   res.on("close", () => {
     void Promise.resolve(transport.close()).catch(() => {});
     void Promise.resolve(server.close()).catch(() => {});
@@ -263,6 +265,7 @@ const httpServer = createServer(async (req, res) => {
         conferencia = { estado: "invalido", motivo: "conta apagada" };
       }
       const decisao = decidir(LOGIN, conferencia, corpo, ator.cliente);
+      const daRecado = decisao.acao === "recusar" && conferencia.estado === "ausente" && doCadastroAntigo(req);
       if (LOGIN.ensaio) {
         console.log(
           JSON.stringify({
@@ -272,12 +275,25 @@ const httpServer = createServer(async (req, res) => {
             http: req.method,
             metodos: metodosDoCorpo(corpo),
             ferramentas: ferramentasChamadas(corpo),
+            forma: formaDoPedido(corpo),
+            cabecalhos: Object.keys(req.headers).sort(),
             token: conferencia.estado,
             formato: conferencia.estado === "valido" ? conferencia.formato : undefined,
             motivo: decisao.acao === "recusar" ? decisao.motivo : undefined,
-            resposta: decisao.acao === "recusar" ? 401 : "segue",
+            resposta: daRecado ? "recado" : decisao.acao === "recusar" ? 401 : "segue",
           }),
         );
+      }
+      // Cadastro anterior ao login: em vez do 401, que ele não sabe tratar, cada ferramenta
+      // responde como trocar o cadastro. Não abre sessão nem alcança as que existem.
+      if (daRecado) {
+        if (req.method !== "POST") {
+          res.writeHead(405, { "content-type": "application/json", allow: "POST" });
+          res.end(JSON.stringify(erroRpc("Método não permitido.")));
+          return;
+        }
+        await atenderSemSessao(req, res, corpo, ator, recadoDeReconexao(LOGIN.recurso));
+        return;
       }
       if (decisao.acao === "recusar") {
         res.writeHead(401, { "content-type": "application/json", "www-authenticate": decisao.desafio });

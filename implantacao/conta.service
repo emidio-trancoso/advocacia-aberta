@@ -5,7 +5,12 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-User=advocacia
+# Usuário próprio, diferente do que roda o conector: quem comprometer o conector (que é
+# quem processa o que chega da internet) não lê o banco das contas, as cópias nem os
+# segredos do login, nem o ambiente deste processo. O código é lido do clone do usuário
+# `advocacia`, que este usuário não consegue alterar.
+User=advocacia-conta
+Group=advocacia-conta
 WorkingDirectory=/srv/advocacia/advocacia-aberta/ferramentas/conta
 Environment=PORT=3010
 Environment=NODE_ENV=production
@@ -14,7 +19,7 @@ Environment=CONTA_URL=https://conta.advocaciaaberta.org
 Environment=CONTA_BANCO=/var/lib/advocacia-conta/conta.sqlite
 # O MCP que aceita este login.
 Environment=CONTA_RECURSOS=https://mcp.advocaciaaberta.org/mcp
-# Segredos, fora do repositório (dono root, modo 600):
+# Segredos, fora do repositório (dono root, grupo advocacia-conta, modo 640):
 #   CONTA_SEGREDO, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, CUSTOMERIO_TOKEN,
 #   CUSTOMERIO_ESPACO
 EnvironmentFile=/etc/advocacia/conta.env
@@ -26,14 +31,37 @@ RestartSec=3
 TimeoutStopSec=30
 
 # Este serviço fala com o Google e com o provedor de e-mail: não há bloqueio de saída,
-# como há no conector. Só ele escreve no banco das contas.
+# como há no conector. Só ele escreve no banco das contas: o sistema de arquivos inteiro
+# fica somente leitura, menos a pasta do banco (StateDirectory) e um /tmp particular. O que
+# ele cria nasce legível só por ele (UMask). O Bun fica sem o cache de transpilação, que
+# seria escrita fora dessa pasta.
 StateDirectory=advocacia-conta
 StateDirectoryMode=0700
+UMask=0077
+Environment=BUN_RUNTIME_TRANSPILER_CACHE_PATH=0
 NoNewPrivileges=true
 PrivateTmp=true
+PrivateDevices=true
 ProtectSystem=strict
 ProtectHome=true
-Environment=BUN_RUNTIME_TRANSPILER_CACHE_PATH=0
+ProtectProc=invisible
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+RestrictNamespaces=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+LockPersonality=true
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+# Ficam de fora, de propósito: MemoryDenyWriteExecute (o Bun compila em tempo de execução
+# e precisa de memória gravável e executável) e SystemCallFilter (a lista de chamadas do
+# Bun muda de versão para versão).
 
 [Install]
 WantedBy=multi-user.target

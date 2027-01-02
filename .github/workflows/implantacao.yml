@@ -1,8 +1,9 @@
 name: Implantação
 
 # Monta a máquina do zero num runner descartável e ensaia o que ela faz sozinha:
-# atualizar o MCP, voltar atrás numa versão quebrada, copiar o banco das contas e publicar
-# o site. Roda só quando a pasta implantacao/ (ou este ensaio, ou o script da cópia) muda.
+# atualizar o MCP, voltar atrás numa versão quebrada, copiar o banco das contas (na máquina
+# e para fora, contra um servidor falso), vigiar o login e publicar o site. Confere também
+# a separação dos usuários e o acerto de uma máquina montada por versão anterior. Roda só quando a pasta implantacao/ (ou este ensaio, ou o script da cópia) muda.
 
 on:
   pull_request:
@@ -25,7 +26,7 @@ permissions:
 jobs:
   montar:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - name: Baixar o repositório
         uses: actions/checkout@v4

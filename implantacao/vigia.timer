@@ -1,0 +1,14 @@
+# A cada 5 minutos. O aviso não se repete a cada rodada: sai um quando a falha aparece e
+# um quando volta ao normal (ver vigia.sh).
+
+[Unit]
+Description=Vigia de saúde do conector e do login, a cada 5 minutos
+
+[Timer]
+OnBootSec=4min
+OnUnitActiveSec=5min
+RandomizedDelaySec=20
+Unit=vigia.service
+
+[Install]
+WantedBy=timers.target

@@ -11,6 +11,7 @@
  */
 
 import { createRequire } from "module";
+import { comNovoInicio } from "./adiamentos.js";
 import { dataDoSnapshot, tokenize } from "./utils.js";
 
 const require = createRequire(import.meta.url);
@@ -28,6 +29,8 @@ export interface MudancaPublicada {
   readonly texto: string;
   /** Leis que já mexeram neste texto novo antes de ele começar a valer. */
   readonly ajustada_por?: readonly string[];
+  /** Presente quando um tribunal adiou a data da lei; `vale_desde` já é a nova. */
+  readonly adiada?: string;
 }
 
 // Cláusula maior que isto só aparece quando é ela que responde pela data.
@@ -57,7 +60,7 @@ export function hojeEmBrasilia(): string {
 }
 
 export function mudancasPublicadas(codigo: string, artigo: string): readonly MudancaPublicada[] {
-  return indice().get(`${codigo} ${artigo}`) ?? [];
+  return (indice().get(`${codigo} ${artigo}`) ?? []).map(comNovoInicio);
 }
 
 /** O dia, em Brasília, de um instante gravado em UTC. */
@@ -67,7 +70,7 @@ export function diaEmBrasilia(instante: string): string {
 
 /** Todas as mudanças por artigo que têm data certa para começar a valer. */
 export function mudancasComData(): MudancaPublicada[] {
-  return [...indice().values()].flat().filter((m) => m.vale_desde);
+  return [...indice().values()].flat().filter((m) => m.vale_desde).map(comNovoInicio);
 }
 
 /** Artigos que só existem na lei já publicada e respondem às palavras da consulta. */
@@ -141,6 +144,8 @@ function descrever(
   } else {
     aviso = `**Já mudou em ${desde}**, pela ${lei}. O texto compilado do Planalto ainda não traz a mudança.`;
   }
+
+  if (mudanca.adiada) aviso += ` ${mudanca.adiada}`;
 
   const partes = [aviso];
   if (!desde || mudanca.clausula.length <= CLAUSULA_CURTA) {

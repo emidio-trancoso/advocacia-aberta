@@ -3,83 +3,6 @@
  "faltam": [],
  "resumos": [
   {
-   "norma": "Lei Complementar nº 227, de 2026",
-   "promovido_em": "2027-01-02T00:26:28+00:00",
-   "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp227.htm",
-   "publicada_em": "",
-   "vacatio_legis": "",
-   "titulo": "Comitê Gestor é criado para regulamentar, arrecadar e julgar litígios do IBS",
-   "resumo": "A lei institui o Comitê Gestor do IBS, trata do processo administrativo do imposto e da divisão da arrecadação e fixa normas gerais do ITCMD. Estados, Municípios e contribuintes passam a lidar com um regulamento único do IBS, e micro e pequenas empresas e MEIs têm novas regras no Simples Nacional.",
-   "vigencia": "Em vigor desde a publicação. As mudanças no Simples Nacional e a alínea \"c\" do inciso II do art. 76 produzem efeitos desde 1º de janeiro de 2027. Os §§ 4º e 5º do art. 52 dependem da eleição do presidente do Comitê Gestor.",
-   "atencao": "O MEI que comunicar em 2027 o desenquadramento por opção só terá efeitos em 1º de janeiro de 2028.",
-   "areas": [
-    "Direito Tributário"
-   ],
-   "comparacao": [
-    {
-     "tema": "Saída do MEI por opção",
-     "onde": "art. 18-A, § 7º, I, da LC 123",
-     "era": "Comunicação no início do ano-calendário, com efeitos a partir de 1º de janeiro do próprio ano da comunicação.",
-     "ficou": "Comunicação até 31 de dezembro, com efeitos a partir de 1º de janeiro do ano-calendário subsequente.",
-     "vale_desde": "2027-01-01"
-    },
-    {
-     "tema": "Redução de multa por obrigação acessória",
-     "onde": "art. 38-B, II, da LC 123",
-     "era": "Redução de 50% para microempresas e empresas de pequeno porte do Simples Nacional, em multas de valor fixo ou mínimo, observadas as condições do artigo.",
-     "ficou": "Redução de 60% para microempresas e empresas de pequeno porte do Simples Nacional, observadas as condições do artigo. A do MEI continua em 90%.",
-     "vale_desde": "2027-01-01"
-    },
-    {
-     "tema": "Casos sem redução da multa",
-     "onde": "art. 38-B, parágrafo único, I, da LC 123",
-     "era": "Fraude, resistência ou embaraço à fiscalização.",
-     "ficou": "Sonegação, fraude, simulação, conluio, resistência ou embaraço à fiscalização.",
-     "vale_desde": "2027-01-01"
-    },
-    {
-     "tema": "Alíquota do ISS retido na fonte",
-     "onde": "art. 21, § 4º, I, da LC 123",
-     "era": "Alíquota efetiva de ISS do mês anterior ao da prestação do serviço.",
-     "ficou": "Alíquota efetiva de ISS do mês da prestação do serviço.",
-     "vale_desde": "2027-01-01"
-    },
-    {
-     "tema": "Receitas com IBS e CBS no Simples",
-     "onde": "art. 18, § 4º, VIII e IX, da LC 123",
-     "era": "não havia regra",
-     "ficou": "Serviços e bens imateriais sem ISS e ICMS: Anexo III, deduzido o ISS. Demais bens materiais sem ICMS: Anexo I, observado o inciso II, deduzido o ICMS.",
-     "vale_desde": "2027-01-01"
-    },
-    {
-     "tema": "Fiscalização do Simples Nacional",
-     "onde": "art. 33, caput, da LC 123",
-     "era": "Receita Federal e Fazendas estaduais ou do DF, conforme o local do estabelecimento. O Município também era competente nos serviços de sua competência tributária.",
-     "ficou": "Receita Federal e secretarias de fazenda ou de finanças do Estado, do DF ou do Município, sem aquelas ressalvas no caput.",
-     "vale_desde": "2027-01-01"
-    }
-   ],
-   "noticias": [
-    {
-     "titulo": "Reforma Tributária: sancionada a Lei Complementar 227/2026",
-     "veiculo": "Cescon Barrieu",
-     "url": "https://cesconbarrieu.com.br/reforma-tributaria-sancionada-a-lei-complementar-227-2026/",
-     "data": ""
-    }
-   ],
-   "artigos": {
-    "lei_lc123.json": [
-     "18",
-     "18-A",
-     "21",
-     "33",
-     "38-B"
-    ]
-   },
-   "escrito_por": "claude-sonnet-5-6",
-   "escrito_em": "2027-01-02T00:45:12+00:00"
-  },
-  {
    "norma": "Lei nº 15.619, de 2026",
    "promovido_em": "2026-12-30T20:09:52+00:00",
    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15619.htm",
@@ -6847,6 +6770,83 @@
    "artigos": {},
    "escrito_por": "claude-sonnet-5-6",
    "escrito_em": "2026-12-31T03:48:05+00:00"
+  },
+  {
+   "norma": "Lei Complementar nº 227, de 2026",
+   "promovido_em": "2027-01-02T00:26:28+00:00",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp227.htm",
+   "publicada_em": "2026-01-14",
+   "vacatio_legis": "",
+   "titulo": "Comitê Gestor é criado para regulamentar, arrecadar e julgar litígios do IBS",
+   "resumo": "A lei institui o Comitê Gestor do IBS, trata do processo administrativo do imposto e da divisão da arrecadação e fixa normas gerais do ITCMD. Estados, Municípios e contribuintes passam a lidar com um regulamento único do IBS, e micro e pequenas empresas e MEIs têm novas regras no Simples Nacional.",
+   "vigencia": "Em vigor desde a publicação. As mudanças no Simples Nacional e a alínea \"c\" do inciso II do art. 76 produzem efeitos desde 1º de janeiro de 2027. Os §§ 4º e 5º do art. 52 dependem da eleição do presidente do Comitê Gestor.",
+   "atencao": "O MEI que comunicar em 2027 o desenquadramento por opção só terá efeitos em 1º de janeiro de 2028.",
+   "areas": [
+    "Direito Tributário"
+   ],
+   "comparacao": [
+    {
+     "tema": "Saída do MEI por opção",
+     "onde": "art. 18-A, § 7º, I, da LC 123",
+     "era": "Comunicação no início do ano-calendário, com efeitos a partir de 1º de janeiro do próprio ano da comunicação.",
+     "ficou": "Comunicação até 31 de dezembro, com efeitos a partir de 1º de janeiro do ano-calendário subsequente.",
+     "vale_desde": "2027-01-01"
+    },
+    {
+     "tema": "Redução de multa por obrigação acessória",
+     "onde": "art. 38-B, II, da LC 123",
+     "era": "Redução de 50% para microempresas e empresas de pequeno porte do Simples Nacional, em multas de valor fixo ou mínimo, observadas as condições do artigo.",
+     "ficou": "Redução de 60% para microempresas e empresas de pequeno porte do Simples Nacional, observadas as condições do artigo. A do MEI continua em 90%.",
+     "vale_desde": "2027-01-01"
+    },
+    {
+     "tema": "Casos sem redução da multa",
+     "onde": "art. 38-B, parágrafo único, I, da LC 123",
+     "era": "Fraude, resistência ou embaraço à fiscalização.",
+     "ficou": "Sonegação, fraude, simulação, conluio, resistência ou embaraço à fiscalização.",
+     "vale_desde": "2027-01-01"
+    },
+    {
+     "tema": "Alíquota do ISS retido na fonte",
+     "onde": "art. 21, § 4º, I, da LC 123",
+     "era": "Alíquota efetiva de ISS do mês anterior ao da prestação do serviço.",
+     "ficou": "Alíquota efetiva de ISS do mês da prestação do serviço.",
+     "vale_desde": "2027-01-01"
+    },
+    {
+     "tema": "Receitas com IBS e CBS no Simples",
+     "onde": "art. 18, § 4º, VIII e IX, da LC 123",
+     "era": "não havia regra",
+     "ficou": "Serviços e bens imateriais sem ISS e ICMS: Anexo III, deduzido o ISS. Demais bens materiais sem ICMS: Anexo I, observado o inciso II, deduzido o ICMS.",
+     "vale_desde": "2027-01-01"
+    },
+    {
+     "tema": "Fiscalização do Simples Nacional",
+     "onde": "art. 33, caput, da LC 123",
+     "era": "Receita Federal e Fazendas estaduais ou do DF, conforme o local do estabelecimento. O Município também era competente nos serviços de sua competência tributária.",
+     "ficou": "Receita Federal e secretarias de fazenda ou de finanças do Estado, do DF ou do Município, sem aquelas ressalvas no caput.",
+     "vale_desde": "2027-01-01"
+    }
+   ],
+   "noticias": [
+    {
+     "titulo": "Reforma Tributária: sancionada a Lei Complementar 227/2026",
+     "veiculo": "Cescon Barrieu",
+     "url": "https://cesconbarrieu.com.br/reforma-tributaria-sancionada-a-lei-complementar-227-2026/",
+     "data": ""
+    }
+   ],
+   "artigos": {
+    "lei_lc123.json": [
+     "18",
+     "18-A",
+     "21",
+     "33",
+     "38-B"
+    ]
+   },
+   "escrito_por": "claude-sonnet-5-6",
+   "escrito_em": "2027-01-02T00:45:12+00:00"
   },
   {
    "norma": "Lei nº 15.335, de 2026",

@@ -80,6 +80,15 @@ class RecebidosTest(unittest.TestCase):
             (pasta / "resumos" / "resumos.json").write_text(json.dumps({"resumos": lista}), encoding="utf-8")
             self.assertEqual(set(resumir.recebidos(pasta)), {"Lei A", "Lei D"})
 
+    def test_resumo_refeito_mantem_a_data_de_publicacao(self):
+        grupos = {"Lei A": {"itens": []}, "Lei B": {"publicada_em": "2026-05-05"}}
+        resumir.manter_publicacao(grupos, [
+            {"norma": "Lei A", "publicada_em": "2026-01-14"}, {"norma": "Lei B", "publicada_em": "2026-01-01"},
+            {"norma": "Lei C", "sem_mudanca": True},
+        ])
+        self.assertEqual("2026-01-14", grupos["Lei A"]["publicada_em"])
+        self.assertEqual("2026-05-05", grupos["Lei B"]["publicada_em"])
+
     def test_registro_recebido_guarda_quem_escreveu(self):
         grupo = {"promovido_em": "2026-12-31", "itens": [{"arquivo": "lei_x.json", "id": "1"}]}
         dados = {"titulo": "t", "resumo": "r", "vigencia": "v", "publicada_em": "2026-12-29", "vacatio_legis": "2 meses", "noticias": [],

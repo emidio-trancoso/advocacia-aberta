@@ -6,6 +6,7 @@
  */
 
 import { readFileSync, statSync } from "node:fs";
+import { formatarDecisao, lerDecisoes } from "./adiamentos.js";
 import {
   chaveDaNorma, diaDaLei, diasDaLei, falaDe, formatLei, inicioDeVigencia, leisNovas, lerPergunta, periodoNaPergunta,
   type PedidoDeLeis, type RegistroDeLeis, type ResumoDeLei,
@@ -215,7 +216,18 @@ function outrasVigencias(leis: RegistroDeLeis, pedido: Pedido, hoje: string): st
     && (codigo === "todos" || m.codigo === codigo) && !comResumo.has(chaveDaNorma(m.norma)));
   const linhas = [...Map.groupBy(achadas, (m) => `${m.norma}|${m.vale_desde}`).values()].map((ms) =>
     `- [${ms[0].norma}](${ms[0].url}), em ${dataDoSnapshot(ms[0].vale_desde)}: ${listar([...new Set(ms.map((m) => `${m.codigo} art. ${m.artigo}`))])}`);
-  return linhas.length > 0 ? `**Também começa a valer neste período, por lei mais antiga:**\n${linhas.join("\n")}` : "";
+  return linhas.length > 0 ? `**Com início marcado para este período, por lei mais antiga:**\n${linhas.join("\n")}` : "";
+}
+
+/** A decisão que mudou a data de uma lei vem antes da lista: sem ela, a data da lei engana. */
+function decisoesDeVigencia(pedido: Pedido, palavras: readonly string[], hoje: string): string {
+  const { de, ate = hoje, area, fonte, codigo = "todos" } = pedido;
+  return lerDecisoes().filter((d) => hoje >= d.decidida_em
+    && fonte !== "stj" && (!area || area === d.area) && (codigo === "todos" || codigo === d.diploma)
+    && falaDe(palavras, [d.processo, d.titulo, d.resumo, d.assuntos])
+    // Quem pergunta pelo assunto sem dizer a data recebe a decisão em qualquer dia.
+    && ((palavras.length > 0 && !de && !pedido.ate) || ((de ?? hoje) <= d.novo_inicio && ate >= d.decidida_em)))
+    .map(formatarDecisao).join("\n\n");
 }
 
 function formatar(n: Novidade, hoje: string, detalhe: boolean, inicio: string): string {
@@ -275,6 +287,8 @@ export function responderNovidades(
   ].filter(Boolean).join("\n\n");
 
   const comPeriodo = Boolean(de || ate);
+  const decisoes = pergunta.normas.size === 0
+    ? decisoesDeVigencia({ ...pedido, codigo: pergunta.codigo }, pergunta.palavras, hoje) : "";
   const semAssunto = !area && !pergunta.palavras.length && pergunta.normas.size === 0;
   const extras = comPeriodo ? [
     (!fonte || fonte === "lei") && semAssunto ? outrasVigencias(leis, pedido, hoje) : "",
@@ -285,7 +299,7 @@ export function responderNovidades(
   if (achadas.length === 0) {
     const anterior = de ? novidades(leis, classificados, { ...pedido, de: undefined, ate: de }, hoje).find((n) => n.data < de) : undefined;
     const antes = anterior ? `A mais recente antes disso: [${anterior.nome}](${anterior.url})${anterior.lei ? `, de ${dataDoSnapshot(anterior.data)}: ${anterior.lei.titulo}` : ""}.\n\n` : "";
-    return `Nenhuma ${extras ? "lei ou decisão com data" : "novidade registrada"}${recorte}.\n\n${antes}${fecho}`;
+    return `${decisoes ? `${decisoes}\n\n---\n\n` : ""}Nenhuma ${decisoes ? "outra " : ""}${extras ? "lei ou decisão com data" : "novidade registrada"}${recorte}.\n\n${antes}${fecho}`;
   }
   const quantasLeis = mostradas.filter((n) => n.lei).length;
   const detalhe = quantasLeis <= COM_DETALHE && mostradas.length <= COM_DETALHE * 2;
@@ -299,5 +313,5 @@ export function responderNovidades(
   const resto = achadas.length > mostradas.length
     ? ` Aqui estão ${mostradas.length}; para ver as demais, aumente \`limit\` ou use \`ate\` com ${dataDoSnapshot(mostradas.at(-1)!.data)}.` : "";
   const como = detalhe || quantasLeis === 0 ? "" : " Para ver como era e como ficou uma lei, pergunte pelo número dela.";
-  return `${total}${separadas}${resto}${como}\n\n${mostradas.map((n) => formatar(n, hoje, detalhe, n.lei ? inicioDeVigencia(n.lei, comPeriodo ? de ?? "" : n.data, fimDoPeriodo(pedido, hoje), hoje) : "")).join("\n---\n\n")}\n---\n\n${fecho}`;
+  return `${total}${separadas}${resto}${como}\n\n${decisoes ? `${decisoes}\n\n---\n\n` : ""}${mostradas.map((n) => formatar(n, hoje, detalhe, n.lei ? inicioDeVigencia(n.lei, comPeriodo ? de ?? "" : n.data, fimDoPeriodo(pedido, hoje), hoje) : "")).join("\n---\n\n")}\n---\n\n${fecho}`;
 }

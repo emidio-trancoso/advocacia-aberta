@@ -64,7 +64,7 @@ describe("leis novas por data", () => {
 
   test("lei com parte já valendo não sai como se nada valesse", () => {
     const lc242 = registro.resumos.find((l) => l.norma.startsWith("Lei Complementar nº 242"))!;
-    expect(aindaNaoVale(lc242, HOJE)).toBe("**Há mudança que ainda não vale: começa em 01/01/2027.** ");
+    expect(aindaNaoVale(lc242, HOJE)).toBe("**Há mudança que ainda não vale: começa em 01/01/2027, 01/03/2027.** ");
   });
 
   test("a data escrita na pergunta vale como filtro", () => {

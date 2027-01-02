@@ -489,7 +489,6 @@
   ]
  },
  "registros": {
-  "lei-complementar-227-de-2026": {"fonte": "lei", "data": "2027-01-02", "areas": {"Tributário": "resumo"}},
   "lei-15619-de-2026": {"fonte": "lei", "data": "2026-12-30", "areas": {"Administrativo": "leitura", "Família e infância": "leitura"}},
   "lei-15618-de-2026": {"fonte": "lei", "data": "2026-12-30", "areas": {"Administrativo": "resumo", "Trabalho": "resumo"}},
   "lei-15607-de-2026": {"fonte": "lei", "data": "2026-12-29", "areas": {"Administrativo": "resumo"}},
@@ -948,6 +947,7 @@
   "stj-tema-1081": {"fonte": "stj", "data": "2026-02-05", "areas": {"Previdenciário": "regra", "Processo civil": "regra"}},
   "inf-1204-002": {"fonte": "stf", "data": "2026-02-05", "areas": {"Constitucional": "oficial", "Penal": "oficial"}},
   "inf-1204-001": {"fonte": "stf", "data": "2026-02-05", "areas": {"Administrativo": "leitura", "Constitucional": "oficial"}},
+  "lei-complementar-227-de-2026": {"fonte": "lei", "data": "2026-01-14", "areas": {"Tributário": "resumo"}},
   "lei-complementar-225-de-2026": {"fonte": "lei", "data": "2026-01-09", "areas": {"Penal": "resumo", "Tributário": "resumo"}},
   "lei-15335-de-2026": {"fonte": "lei", "data": "2026-01-09", "areas": {"Administrativo": "resumo", "Trabalho": "resumo"}},
   "lei-15333-de-2026": {"fonte": "lei", "data": "2026-01-08", "areas": {"Administrativo": "resumo"}},

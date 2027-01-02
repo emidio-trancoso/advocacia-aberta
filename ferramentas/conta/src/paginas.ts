@@ -16,7 +16,7 @@ const ESTILO = `
     color-scheme: light dark;
     --fundo: #FAFAF8; --superficie: #F1F0EA; --branco: #FFF; --borda: #D8D6CE; --fio: #B9B6AB;
     --texto: #111; --texto-2: #52504A; --link: #1D4ED8; --azul: #2563EB; --azul-forte: #1D4ED8;
-    --botao: #FFF; --borda-botao: #D8D6CE; --alerta: #B91C1C; --certo: #1F6B32;
+    --botao: #FFF; --borda-botao: #D8D6CE; --controle: #85827A; --alerta: #B91C1C; --certo: #1F6B32;
     --serifa: "EB Garamond", Garamond, Georgia, serif;
     --sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --t-titulo: 1.875rem; --t-marca: 1.25rem; --t-corpo: 1.0625rem; --t-apoio: .9375rem;
@@ -25,8 +25,10 @@ const ESTILO = `
     :root {
       --fundo: #111; --superficie: #171717; --branco: #1E1E1E; --borda: #2E2E2E; --fio: #75726B;
       --texto: #F1F0EA; --texto-2: #A8A6A0; --link: #60A5FA;
-      --botao: #2A2A2A; --borda-botao: #45443F; --alerta: #F87171; --certo: #74D181;
+      --botao: #2A2A2A; --borda-botao: #45443F; --controle: #85827A; --alerta: #F87171; --certo: #74D181;
     }
+    main { --borda: #3A3A38; }
+    button.forte .g { background: none; margin-left: -8px; }
   }
   *, *::before, *::after { box-sizing: border-box; }
   [hidden] { display: none !important; }
@@ -44,14 +46,14 @@ const ESTILO = `
   p { margin: 0 0 20px; text-wrap: pretty; }
   .apoio { margin-bottom: 28px; font-size: var(--t-corpo); color: var(--texto-2); }
   strong { font-weight: 600; }
-  .apoio strong { color: var(--texto); }
+  .apoio strong { color: var(--texto); font-size: var(--t-apoio); }
   a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .2em; }
   a:hover { text-decoration-thickness: 2px; }
   :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 6px; }
 
   button {
     display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 48px; padding: 10px 20px;
-    border: 1px solid var(--fio); border-radius: 6px; background: var(--botao); color: var(--texto);
+    border: 1px solid var(--borda-botao); border-radius: 6px; background: var(--superficie); color: var(--texto);
     font: 500 var(--t-apoio)/1.3 var(--sans); text-align: center; cursor: pointer;
   }
   button:hover { border-color: var(--texto-2); }
@@ -76,7 +78,7 @@ const ESTILO = `
   label { display: block; margin-bottom: 8px; font-weight: 500; }
   input[type=email], input[type=text] {
     display: block; width: 100%; min-height: 48px; margin-bottom: 12px; padding: 10px 14px;
-    border: 1px solid var(--fio); border-radius: 6px; background: var(--branco); color: var(--texto);
+    border: 1px solid var(--controle); border-radius: 6px; background: var(--branco); color: var(--texto);
     font: 400 var(--t-corpo)/1.3 var(--sans);
   }
   input::placeholder { color: var(--texto-2); opacity: .7; }
@@ -85,17 +87,17 @@ const ESTILO = `
 
   label.aceite { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; margin: 0; padding: 18px 0; border-top: 1px solid var(--borda); cursor: pointer; }
   label.aceite:last-of-type { margin-bottom: 28px; border-bottom: 1px solid var(--borda); }
-  label.aceite input { -webkit-appearance: none; appearance: none; display: grid; place-content: center; width: 22px; height: 22px; margin: 0; border: 1.5px solid var(--fio); border-radius: 4px; background: transparent; cursor: pointer; }
+  label.aceite input { -webkit-appearance: none; appearance: none; display: grid; place-content: center; width: 22px; height: 22px; margin: 0; border: 1.5px solid var(--controle); border-radius: 4px; background: transparent; cursor: pointer; }
   label.aceite input::before { content: ""; width: 13px; height: 13px; background: #fff; clip-path: polygon(14% 52%, 0 66%, 38% 100%, 100% 22%, 86% 9%, 37% 70%); transform: scale(0); }
   label.aceite input:checked { border-color: var(--azul); background: var(--azul); }
   label.aceite input:checked::before { transform: scale(1); }
-  label.aceite:hover input { border-color: var(--texto-2); }
-  label.aceite:hover input:checked { border-color: var(--azul); }
+  @media (hover: hover) { label.aceite:hover input { border-color: var(--texto-2); } label.aceite:hover input:checked { border-color: var(--azul); } }
   label.aceite small { display: block; margin-top: 4px; font-size: 1em; font-weight: 400; color: var(--texto-2); }
 
   .miudo { margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--borda); color: var(--texto-2); }
   #aviso { margin-bottom: 20px; padding: 12px 14px; border-left: 3px solid var(--alerta); border-radius: 0 6px 6px 0; background: var(--superficie); }
-  #aviso[role=status] { border-left-color: var(--certo); }
+  #aviso[role=status], #aviso[data-tom=certo] { border-left-color: var(--certo); }
+  #aviso[data-tom=erro] { border-left-color: var(--alerta); }
   form #aviso { margin: 12px 0 0; }
 
   @media (min-width: 600px) {
@@ -103,8 +105,8 @@ const ESTILO = `
     .folha { max-width: 480px; }
     .marca { margin-bottom: 20px; padding-inline: 41px; }
     main { padding: 40px; border: 1px solid var(--borda); border-radius: 10px; background: var(--branco); }
-    input[type=email], input[type=text] { background: var(--fundo); }
   }
+  @media (min-width: 1080px) { :root { --t-titulo: 2.125rem; --t-marca: 1.625rem; } .marca svg { width: 40px; height: 40px; } }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
 `;
 

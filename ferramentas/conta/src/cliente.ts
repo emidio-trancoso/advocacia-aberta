@@ -9,11 +9,14 @@ const auth = createAuthClient({ plugins: [emailOTPClient(), oauthProviderClient(
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
 
-function aviso(texto: string): void {
+/** `certo` marca o aviso de sucesso, que a tela pinta diferente do de erro. */
+function aviso(texto: string, tom?: "certo"): void {
   const caixa = $("aviso");
   if (!caixa) return;
   caixa.textContent = texto;
   caixa.hidden = texto === "";
+  if (tom && texto !== "") caixa.dataset.tom = tom;
+  else delete caixa.dataset.tom;
 }
 
 function ocupado(botao: HTMLButtonElement | null, sim: boolean): void {
@@ -70,7 +73,8 @@ reenviar?.addEventListener("click", async () => {
   if (campo) campo.value = "";
   campo?.removeAttribute("aria-invalid");
   campo?.focus();
-  aviso(error ? "Não foi possível enviar outro código. Tente de novo em instantes." : "Enviamos outro código.");
+  if (error) aviso("Não foi possível enviar outro código. Tente de novo em instantes.");
+  else aviso("Enviamos outro código.", "certo");
 });
 
 $<HTMLButtonElement>("trocar-email")?.addEventListener("click", () => {
@@ -133,7 +137,7 @@ formAceites?.addEventListener("submit", async (evento) => {
   // Na página de conta não há pedido de autorização: é só salvar.
   if (formAceites.dataset.modo === "conta") {
     ocupado(botao, false);
-    return aviso("Salvo.");
+    return aviso("Salvo.", "certo");
   }
   const { data, error } = await auth.oauth2.consent({ accept: true });
   if (error) {

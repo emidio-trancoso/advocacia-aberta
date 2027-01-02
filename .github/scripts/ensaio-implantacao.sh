@@ -49,6 +49,14 @@ vigia_a_parte() {  # vigia_a_parte VAR=valor... ; a saída fica em /tmp/ensaio/v
     AA_NOME_MCP=http://mcp.localhost AA_NOME_SITE=http://site.localhost AA_NOME_WWW=http://www.localhost AA_NOME_CONTA=http://conta.localhost \
     "$@" bash "$CLONE/implantacao/vigia.sh" > /tmp/ensaio/vigia-a-parte.txt 2>&1
 }
+# O ensaio parte a mesma unidade várias vezes em poucos segundos, e o systemd recusa a
+# sexta partida em dez segundos ("start request repeated too quickly") sem rodar nada.
+# `reset-failed` zera essa contagem. Em produção a cópia roda uma vez por dia e o vigia a
+# cada cinco minutos: o limite não é alcançado.
+partir() {  # partir <unidade>
+  systemctl reset-failed "$1" 2>/dev/null || true
+  systemctl start "$1"
+}
 BANCO=/var/lib/advocacia-conta/conta.sqlite
 COPIAS=/var/backups/advocacia-conta
 MARCA=/var/lib/advocacia-copia/ultima
@@ -174,7 +182,7 @@ confere "o serviço de conta não escreve no clone" bash -c "! runuser -u advoca
 titulo "2b. cópia de segurança do banco das contas"
 confere "timer da cópia habilitado e ativo" bash -c "systemctl is-enabled --quiet copia-conta.timer && systemctl is-active --quiet copia-conta.timer"
 confere "unidades da cópia sem erro para o systemd" systemd-analyze verify /etc/systemd/system/copia-conta.service /etc/systemd/system/copia-conta.timer
-confere "rodar a cópia uma vez termina bem" systemctl start copia-conta.service
+confere "rodar a cópia uma vez termina bem" partir copia-conta.service
 copia_feita="$(find "$COPIAS" -maxdepth 1 -type f -name 'conta-*.sqlite' | head -n 1)"
 copia_feita="${copia_feita:-$COPIAS/nenhuma-copia}"
 conferir_copia() { como_conta bash -c "cd $CLONE/ferramentas/conta && /srv/advocacia/.bun/bin/bun run src/copia.ts conferir '$1'"; }
@@ -199,13 +207,13 @@ confere "conector aberto a pedido (VIGIA_MCP_ABERTO=1): o vigia sai com 0" test 
 
 titulo "2d. cópia fora da máquina, contra um servidor falso"
 printf 'AA_COPIA_DESTINO=gs://balde-de-ensaio/contas\nAA_COPIA_METADADOS=http://127.0.0.1:9911/token\nAA_COPIA_API=http://127.0.0.1:9911\n' > /etc/advocacia/copia.env
-confere "com destino de fora: a cópia termina bem" systemctl start copia-conta.service
+confere "com destino de fora: a cópia termina bem" partir copia-conta.service
 confere "o balde recebeu um objeto, e só um, com o prefixo e a data no nome" bash -c "[ \"\$(wc -l < $FALSO/recebidos)\" = 1 ] && grep -qE '^balde-de-ensaio contas/conta-$(date +%F)-[0-9]{6}Z\.sqlite\$' $FALSO/recebidos"
 confere "o que chegou ao balde é a cópia local, byte a byte" bash -c "cmp \"\$(find $FALSO/objetos -type f | head -n 1)\" '$copia_feita'"
 confere "a marca diz que a cópia foi enviada" grep -qx 'fora=enviada' "$MARCA"
 confere "o token não ficou no registro da cópia" bash -c "! journalctl -u copia-conta.service --no-pager | grep -q 'token-de-ensaio'"
 touch "$FALSO/recusar"
-saida=0; systemctl start copia-conta.service || saida=$?
+saida=0; partir copia-conta.service || saida=$?
 confere "envio recusado: a unidade termina com erro" test "$saida" != 0
 confere "envio recusado: a unidade aparece em falha" systemctl is-failed --quiet copia-conta.service
 confere "envio recusado: a cópia local continua lá e boa" conferir_copia "$copia_feita"
@@ -213,13 +221,13 @@ confere "envio recusado: a marca diz que o envio falhou, com a cópia local de h
 confere "envio recusado: nada novo chegou ao balde" test "$(wc -l < "$FALSO/recebidos")" = 1
 rm -f "$FALSO/recusar"
 printf 'AA_COPIA_DESTINO=gs://balde-de-ensaio/contas\nAA_COPIA_METADADOS=http://127.0.0.1:9/token\nAA_COPIA_API=http://127.0.0.1:9911\n' > /etc/advocacia/copia.env
-saida=0; systemctl start copia-conta.service || saida=$?
+saida=0; partir copia-conta.service || saida=$?
 confere "sem servidor de metadados: a unidade termina com erro e a cópia local fica" bash -c "[ '$saida' != 0 ] && [ -s '$copia_feita' ]"
 printf 'AA_COPIA_DESTINO=balde-sem-gs\n' > /etc/advocacia/copia.env
-saida=0; systemctl start copia-conta.service || saida=$?
+saida=0; partir copia-conta.service || saida=$?
 confere "destino mal escrito: a unidade termina com erro" test "$saida" != 0
 rm -f /etc/advocacia/copia.env
-confere "sem o arquivo de destino: a cópia volta a ser só local e termina bem" bash -c "systemctl start copia-conta.service && grep -qx 'fora=so-local' $MARCA"
+confere "sem o arquivo de destino: a cópia volta a ser só local e termina bem" bash -c "systemctl reset-failed copia-conta.service 2>/dev/null; systemctl start copia-conta.service && grep -qx 'fora=so-local' $MARCA"
 confere "a cópia segue sendo um arquivo só na pasta" test "$(find "$COPIAS" -mindepth 1 | wc -l)" = 1
 
 titulo "3. rodar o montar.sh de novo não reinicia o que não mudou"
@@ -502,21 +510,25 @@ systemctl stop vigia.timer
 while systemctl is-active --quiet vigia.service || [ "$(systemctl show vigia.service -p ActiveState --value)" = activating ]; do sleep 1; done
 rm -f /var/lib/advocacia-vigia/avisado
 systemctl reset-failed vigia.service 2>/dev/null || true
+# A marca da cópia não fica por conta do que as seções anteriores deixaram: uma cópia
+# agora, sem destino de fora, deixa a de hoje como boa e só local.
+rm -f /etc/advocacia/copia.env
+confere "antes do vigia: cópia de hoje feita, só local" bash -c "systemctl reset-failed copia-conta.service 2>/dev/null; systemctl start copia-conta.service && grep -qx 'local=$(date +%F)' $MARCA && grep -qx 'fora=so-local' $MARCA"
 printf 'AA_ALERTA_URL=http://127.0.0.1:9911/alerta\nVIGIA_ESPERA=2\nVIGIA_DISCO_MAX=99\n' > /etc/advocacia/vigia.env
 : > "$FALSO/alertas"
 avisos() { wc -l < "$FALSO/alertas"; }
 
-saida=0; systemctl start vigia.service || saida=$?
+saida=0; partir vigia.service || saida=$?
 confere "tudo certo: o vigia sai com 0" test "$saida" = 0
 confere "tudo certo: o registro diz o que foi conferido" bash -c "journalctl -u vigia.service --no-pager -n 5 | grep -q 'ok: login, documentos, chaves'"
 confere "tudo certo: nenhum aviso enviado" test "$(avisos)" = 0
 
 systemctl stop conta
-saida=0; systemctl start vigia.service || saida=$?
+saida=0; partir vigia.service || saida=$?
 confere "serviço de conta parado: o vigia sai com erro" test "$saida" != 0
 confere "serviço de conta parado: a unidade aparece em falha" systemctl is-failed --quiet vigia.service
 confere "serviço de conta parado: um aviso só, em JSON com o campo text, dizendo o que falhou" bash -c "[ \"\$(wc -l < $FALSO/alertas)\" = 1 ] && python3 -c 'import json,sys; t=json.loads(open(sys.argv[1], encoding=\"utf-8\").readline())[\"text\"]; sys.exit(0 if \"serviço de conta\" in t and \"falha\" in t else 1)' $FALSO/alertas"
-saida=0; systemctl start vigia.service || saida=$?
+saida=0; partir vigia.service || saida=$?
 confere "rodada seguinte com a mesma falha: erro de novo, e nenhum aviso novo" bash -c "[ '$saida' != 0 ] && [ \"\$(wc -l < $FALSO/alertas)\" = 1 ]"
 
 systemctl start conta
@@ -524,10 +536,10 @@ for _ in $(seq 1 30); do
   if curl -fsS -m 3 -o /dev/null http://127.0.0.1:3010/saude; then break; fi
   sleep 1
 done
-saida=0; systemctl start vigia.service || saida=$?
+saida=0; partir vigia.service || saida=$?
 confere "serviço de conta de volta: o vigia sai com 0" test "$saida" = 0
 confere "serviço de conta de volta: saiu o aviso de volta ao normal, e só ele" bash -c "[ \"\$(wc -l < $FALSO/alertas)\" = 2 ] && tail -n 1 $FALSO/alertas | grep -q 'voltou ao normal'"
-saida=0; systemctl start vigia.service || saida=$?
+saida=0; partir vigia.service || saida=$?
 confere "rodada seguinte, tudo certo: sai com 0 e nenhum aviso novo" bash -c "[ '$saida' = 0 ] && [ \"\$(wc -l < $FALSO/alertas)\" = 2 ]"
 
 # As conferências da máquina, chamando o script direto, com estado à parte e sem aviso.

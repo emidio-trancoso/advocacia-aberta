@@ -1,7 +1,8 @@
 import { afterAll, beforeAll, describe, expect, setDefaultTimeout, test } from "bun:test";
 import { createServer, type AddressInfo } from "node:net";
 import { SignJWT, exportJWK, generateKeyPair } from "jose";
-import { caminhosDoDocumento, decidir, desafio, ferramentasChamadas, lerConfigDeLogin } from "./autorizacao";
+import { caminhosDoDocumento, decidir, desafio, ferramentasChamadas, formaDoPedido, lerConfigDeLogin } from "./autorizacao";
+import { recadoDeReconexao } from "./cadastro-antigo";
 
 // O servidor carrega o acervo antes de ouvir.
 setDefaultTimeout(90_000);
@@ -240,6 +241,60 @@ describe("login na conexão", () => {
     }
   });
 
+  // Em conversa, o ChatGPT manda o identificador da pessoa; ao conectar, não manda.
+  const EM_CONVERSA = { "user-agent": "openai-mcp/1.0.0 (Codex)", "x-openai-subject": "v1/pessoa" };
+
+  test("cadastro anterior ao login recebe o recado em toda ferramenta, e nenhuma pesquisa", async () => {
+    const inicio = await chamar(porConexao, INITIALIZE, EM_CONVERSA);
+    expect(inicio.status).toBe(200);
+    expect(inicio.headers.get("mcp-session-id")).toBeNull();
+    const lista = await resultado(await chamar(porConexao, LISTAR, EM_CONVERSA));
+    expect(lista.result.tools.length).toBeGreaterThan(5);
+    for (const { name } of [...lista.result.tools, { name: "nao_existe" }]) {
+      const { result } = await resultado(await chamar(porConexao, ferramenta(name, { query: "7" }), EM_CONVERSA));
+      expect(result.isError).toBe(true);
+      expect(result.content).toHaveLength(1);
+      expect(result.content[0].text).toBe(recadoDeReconexao(RECURSO));
+    }
+  });
+
+  test("o recado não alcança sessão de quem entrou", async () => {
+    const entrou = await chamar(porConexao, INITIALIZE, { authorization: `Bearer ${await token()}` });
+    const sessao = { "mcp-session-id": entrou.headers.get("mcp-session-id")! };
+    expect(sessao["mcp-session-id"]).toBeTruthy();
+    const { result } = await resultado(await chamar(porConexao, ferramenta("cobertura_da_base"), { ...EM_CONVERSA, ...sessao }));
+    expect(result.content[0].text).toBe(recadoDeReconexao(RECURSO));
+    for (const method of ["GET", "DELETE"]) {
+      const r = await fetch(`${porConexao.url}/mcp`, { method, headers: { ...EM_CONVERSA, ...sessao, accept: "text/event-stream" } });
+      expect(r.status).toBe(405);
+    }
+  });
+
+  test("conectar pela primeira vez e token que não serve continuam em 401", async () => {
+    const casos: Record<string, string>[] = [
+      { "user-agent": "openai-mcp/1.0.0" },
+      { "user-agent": "openai-mcp/1.0.0", "x-openai-subject": "" },
+      { "user-agent": "Claude-User", "x-openai-subject": "v1/pessoa" },
+      { "user-agent": "Google" },
+      { ...EM_CONVERSA, authorization: `Bearer ${await token({ exp: "-1m" })}` },
+      { ...EM_CONVERSA, authorization: "Bearer lixo" },
+      { ...EM_CONVERSA, authorization: "Basic abc" },
+    ];
+    for (const cabecalhos of casos) {
+      const resposta = await chamar(porConexao, INITIALIZE, cabecalhos);
+      expect(resposta.status).toBe(401);
+      expect(resposta.headers.get("www-authenticate")).toContain("resource_metadata=");
+    }
+  });
+
+  test("com token, em conversa, o ChatGPT pesquisa de verdade", async () => {
+    const { result } = await resultado(
+      await chamar(porConexao, ferramenta("cobertura_da_base"), { ...EM_CONVERSA, authorization: `Bearer ${await token()}` }),
+    );
+    expect(result.isError).not.toBe(true);
+    expect(result.content[0].text).not.toBe(recadoDeReconexao(RECURSO));
+  });
+
   test("com token, conecta e pesquisa", async () => {
     const cabecalho = { authorization: `Bearer ${await token()}` };
     expect((await chamar(porConexao, INITIALIZE, cabecalho)).status).toBe(200);
@@ -286,6 +341,14 @@ describe("regras, sem servidor", () => {
     for (const corpo of [undefined, null, "texto", 7, [null, 3], { method: "tools/call" }, { method: "tools/call", params: { name: 9 } }]) {
       expect(ferramentasChamadas(corpo)).toEqual([]);
     }
+  });
+
+  test("a forma do pedido traz nomes de campos, nunca o conteúdo", () => {
+    const segredo = "consulta sigilosa";
+    const forma = formaDoPedido({ method: "tools/call", params: { name: "x", arguments: { query: segredo }, _meta: { "openai/session": segredo } } });
+    expect(JSON.stringify(forma)).not.toContain(segredo);
+    expect(forma[0]!.meta).toEqual(["openai/session"]);
+    for (const corpo of [undefined, null, "texto", 7, [null, 3], { params: null }, { params: 4 }]) expect(formaDoPedido(corpo)).toEqual([]);
   });
 
   test("o sinal pode ser forçado para o ensaio", () => {
